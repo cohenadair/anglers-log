@@ -68,7 +68,7 @@ dependencies:
   syncfusion_flutter_calendar: ^28.2.5                  # https://pub.dev/packages/syncfusion_flutter_calendar (verified)
   syncfusion_flutter_core: ^28.2.5                      # https://pub.dev/packages/syncfusion_flutter_core (verified)
   syncfusion_localizations: ^28.2.5                     # https://pub.dev/packages/syncfusion_localizations (verified)
-  timezone: ^0.10.0                                     # https://pub.dev/packages/timezone
+  timezone: ^0.11.2                                     # https://pub.dev/packages/timezone
   url_launcher: ^6.1.5                                  # https://pub.dev/packages/url_launcher (Flutter)
   uuid: ^4.1.1                                          # https://pub.dev/packages/uuid (verified)
   version: ^3.0.2                                       # https://pub.dev/packages/version (verified)
@@ -88,6 +88,10 @@ dev_dependencies:
   test: ^1.24.9                                         # https://pub.dev/packages/test (Dart)
 
 dependency_overrides:
+  # BC's permanent UTC-7 needs tzdata 2026b+, which only timezone 0.11 has.
+  # flutter_local_notifications 19 and syncfusion 28 still ask for 0.10;
+  # remove once both are upgraded.
+  timezone: ^0.11.2
   # Required for build_runner. TODO: Test if this is still needed after updating dependencies.
   watcher: ^1.1.0
 
