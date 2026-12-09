@@ -3,18 +3,6 @@
     "rules": "database.rules.json"
   },
   "hosting": {
-    "public": "public",
-    "redirects": [
-      {
-        "source": "/go",
-        "destination": "/",
-        "type": 302
-      },
-      {
-        "source": "/go/",
-        "destination": "/",
-        "type": 302
-      }
-    ]
+    "public": "public"
   }
 }
