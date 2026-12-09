@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="robots" content="noindex">
+	<title>Get Anglers' Log</title>
+	<link rel="shortcut icon" type="image/x-icon" href="/favicon.png">
+	<style>
+		body {
+			margin: 0;
+			padding: 2em 1em;
+			text-align: center;
+			font-family: Helvetica, Arial, sans-serif;
+			color: #333;
+		}
+		img.badge {
+			height: 48px;
+			margin: 0.4em;
+		}
+	</style>
+</head>
+<body>
+	<!--
+		Campaign link for social posts. Use /go?src=<where the link is>, e.g.
+		/go?src=ig_bio or /go?src=yt_2026-12-09-spot. iPhones go to the App
+		Store and Android phones to Google Play, each tagged with src so the
+		installs show up in App Store Connect (Analytics > Campaigns) and the
+		Play Console (UTM-tagged traffic). Anything else sees both store links.
+	-->
+	<h1>Anglers' Log</h1>
+	<p id="status">Choose your store:</p>
+	<p>
+		<a id="ios" href="https://apps.apple.com/app/id959989008"><img class="badge" src="/assets/img/appstore.svg" alt="Download on the App Store"></a>
+		<a id="android" href="https://play.google.com/store/apps/details?id=com.cohenadair.anglerslog"><img class="badge" src="/assets/img/googleplay.png" alt="Get it on Google Play"></a>
+	</p>
+	<script>
+		// From App Store Connect > Analytics > Campaigns > Campaign Links (the
+		// "pt" value). Without it Apple ignores the campaign tag.
+		var APP_STORE_PROVIDER_TOKEN = "117133518";
+
+		var APP_STORE_URL = "https://apps.apple.com/app/id959989008";
+		var PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.cohenadair.anglerslog";
+
+		// Letters, numbers, "_" and "-" only, so nothing odd ends up in a URL.
+		function cleanSource(raw) {
+			var src = (raw || "").replace(/[^A-Za-z0-9_-]/g, "").substring(0, 60);
+			return src || "unknown";
+		}
+
+		function platformOf(userAgent, maxTouchPoints) {
+			if (/iPhone|iPad|iPod/i.test(userAgent)) {
+				return "ios";
+			}
+			// iPadOS reports itself as a Mac.
+			if (/Macintosh/i.test(userAgent) && maxTouchPoints > 1) {
+				return "ios";
+			}
+			if (/Android/i.test(userAgent)) {
+				return "android";
+			}
+			return "other";
+		}
+
+		function storeUrl(platform, src) {
+			if (platform === "ios") {
+				return APP_STORE_PROVIDER_TOKEN
+					? APP_STORE_URL + "?pt=" + APP_STORE_PROVIDER_TOKEN + "&ct=" + src + "&mt=8"
+					: APP_STORE_URL;
+			}
+			var medium = src.split(/[_-]/)[0];
+			var referrer = "utm_source=anglerslog.ca&utm_medium=" + medium + "&utm_campaign=" + src;
+			return PLAY_STORE_URL + "&referrer=" + encodeURIComponent(referrer);
+		}
+
+		(function () {
+			var src = cleanSource(new URLSearchParams(window.location.search).get("src"));
+			var ios = document.getElementById("ios");
+			var android = document.getElementById("android");
+			ios.href = storeUrl("ios", src);
+			android.href = storeUrl("android", src);
+
+			var platform = platformOf(navigator.userAgent, navigator.maxTouchPoints);
+			if (platform !== "other") {
+				document.getElementById("status").textContent = "Opening the store…";
+				window.location.replace(platform === "ios" ? ios.href : android.href);
+			}
+		})();
+	</script>
+</body>
+</html>
