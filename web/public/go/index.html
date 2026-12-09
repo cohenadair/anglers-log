@@ -7,16 +7,66 @@
 	<title>Get Anglers' Log</title>
 	<link rel="shortcut icon" type="image/x-icon" href="/favicon.png">
 	<style>
-		body {
+		/* Matches the home page's banner: blue gradient, white logo, Poppins. */
+		html, body {
+			height: 100%;
 			margin: 0;
+		}
+		body {
+			position: relative;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			box-sizing: border-box;
 			padding: 2em 1em;
 			text-align: center;
-			font-family: Helvetica, Arial, sans-serif;
-			color: #333;
+			color: #fff;
+			font-family: 'Poppins', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+			background: #03a9f4;
+			background: linear-gradient(135deg, #03a9f4 0%, #2ab4f4 50%, #5fc5f4 100%);
+		}
+		body::before {
+			content: "";
+			position: absolute;
+			top: 0;
+			right: 0;
+			bottom: 0;
+			left: 0;
+			opacity: 0.07;
+			background: url(/assets/img/appbox-img-1/header-shape.png) no-repeat center / cover;
+		}
+		main {
+			position: relative;
+			max-width: 22em;
+		}
+		img.logo {
+			width: 88px;
+			height: auto;
+		}
+		h1 {
+			margin: 0.3em 0 0.2em;
+			font-size: 2.4em;
+			font-weight: 500;
+		}
+		p {
+			margin: 0 0 1.4em;
+			font-size: 1.05em;
+			line-height: 1.5;
+		}
+		#status {
+			min-height: 1.5em;
+			font-weight: 500;
+		}
+		.stores a {
+			display: block;
+			margin: 0.7em 0;
 		}
 		img.badge {
-			height: 48px;
-			margin: 0.4em;
+			height: 56px;
+		}
+		.hashtag {
+			margin-top: 1.8em;
+			font-weight: 500;
 		}
 	</style>
 </head>
@@ -28,12 +78,17 @@
 		installs show up in App Store Connect (Analytics > Campaigns) and the
 		Play Console (UTM-tagged traffic). Anything else sees both store links.
 	-->
-	<h1>Anglers' Log</h1>
-	<p id="status">Choose your store:</p>
-	<p>
-		<a id="ios" href="https://apps.apple.com/app/id959989008"><img class="badge" src="/assets/img/appstore.svg" alt="Download on the App Store"></a>
-		<a id="android" href="https://play.google.com/store/apps/details?id=com.cohenadair.anglerslog"><img class="badge" src="/assets/img/googleplay.png" alt="Get it on Google Play"></a>
-	</p>
+	<main>
+		<img class="logo" src="/assets/img/logo.png" alt="">
+		<h1>Anglers' Log</h1>
+		<p>Track, analyze, and share your catches in the sport of fishing.</p>
+		<p id="status">Choose your store:</p>
+		<div class="stores">
+			<a id="ios" href="https://apps.apple.com/app/id959989008"><img class="badge" src="/assets/img/appstore.svg" alt="Download on the App Store"></a>
+			<a id="android" href="https://play.google.com/store/apps/details?id=com.cohenadair.anglerslog"><img class="badge" src="/assets/img/googleplay.png" alt="Get it on Google Play"></a>
+		</div>
+		<p class="hashtag">#AnglersLogApp</p>
+	</main>
 	<script>
 		// From App Store Connect > Analytics > Campaigns > Campaign Links (the
 		// "pt" value). Without it Apple ignores the campaign tag.
