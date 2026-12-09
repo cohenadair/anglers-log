@@ -11,6 +11,36 @@
 		<meta name="author" content="Cohen Adair">
         <meta name="robots" content="NOODP">
         <meta name="googlebot" content="NOODP">
+		<!-- Phones go straight to their store. ?src=<where the link is> (e.g. ig_bio)
+		     tags the install in App Store Connect (Analytics > Campaigns) and the
+		     Play Console (UTM-tagged traffic). Desktops and search bots see this page. -->
+		<script>
+			(function () {
+				var APP_STORE_PROVIDER_TOKEN = "117133518";
+				var ua = navigator.userAgent;
+				if (/bot|crawl|spider|slurp|facebookexternalhit|preview/i.test(ua)) {
+					return;
+				}
+				var ios = /iPhone|iPad|iPod/i.test(ua) ||
+					(/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+				var android = /Android/i.test(ua);
+				if (!ios && !android) {
+					return;
+				}
+				// Letters, numbers, "_" and "-" only, so nothing odd ends up in a URL.
+				var src = (new URLSearchParams(window.location.search).get("src") || "")
+					.replace(/[^A-Za-z0-9_-]/g, "").substring(0, 60) || "web";
+				if (ios) {
+					window.location.replace("https://apps.apple.com/app/id959989008?pt=" +
+						APP_STORE_PROVIDER_TOKEN + "&ct=" + src + "&mt=8");
+				} else {
+					var referrer = "utm_source=anglerslog.ca&utm_medium=" + src.split(/[_-]/)[0] +
+						"&utm_campaign=" + src;
+					window.location.replace("https://play.google.com/store/apps/details?id=" +
+						"com.cohenadair.anglerslog&referrer=" + encodeURIComponent(referrer));
+				}
+			})();
+		</script>
 		<!-- Website Favicon -->
 		<link rel="shortcut icon" type="image/x-icon" href="favicon.png" />
 		<!-- Bootstrap CSS -->

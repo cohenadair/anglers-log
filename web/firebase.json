@@ -4,10 +4,16 @@
   },
   "hosting": {
     "public": "public",
-    "rewrites": [
+    "redirects": [
       {
         "source": "/go",
-        "destination": "/go/index.html"
+        "destination": "/",
+        "type": 302
+      },
+      {
+        "source": "/go/",
+        "destination": "/",
+        "type": 302
       }
     ]
   }
