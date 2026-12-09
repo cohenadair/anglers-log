@@ -3,12 +3,6 @@
     "rules": "database.rules.json"
   },
   "hosting": {
-    "public": "public",
-    "rewrites": [
-      {
-        "source": "/go",
-        "destination": "/go/index.html"
-      }
-    ]
+    "public": "public"
   }
 }
