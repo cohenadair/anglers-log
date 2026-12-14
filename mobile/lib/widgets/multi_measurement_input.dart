@@ -85,7 +85,7 @@ class MultiMeasurementInput extends StatelessWidget {
       controller: controller.mainController,
       decimal:
           (decimalPlaces == null || decimalPlaces > 0) && unitAllowsDecimals,
-      signed: false,
+      signed: spec.allowsNegative,
       showMaxLength: false,
       onChanged: (_) => onChanged?.call(),
     );
@@ -261,6 +261,9 @@ class MultiMeasurementInputSpec {
   /// measurement system is [MeasurementSystem.imperial_whole].
   final int Function(BuildContext)? mainValueDecimalPlaces;
 
+  /// When true, the main input's keyboard includes a minus sign.
+  final bool allowsNegative;
+
   MultiMeasurementInputSpec._(
     this.context, {
     this.imperialUnit,
@@ -271,6 +274,7 @@ class MultiMeasurementInputSpec {
     this.system,
     this.title,
     this.mainValueDecimalPlaces,
+    this.allowsNegative = false,
   }) {
     assert(
       (availableUnits.isNotEmpty &&
@@ -333,6 +337,7 @@ class MultiMeasurementInputSpec {
         metricUnit: (_) => Unit.celsius,
         system: (context) => UserPreferenceManager.get.waterTemperatureSystem,
         title: (context) => Strings.of(context).fieldWaterTemperatureLabel,
+        allowsNegative: true,
       );
 
   MultiMeasurementInputSpec.windSpeed(BuildContext context)
@@ -353,6 +358,7 @@ class MultiMeasurementInputSpec {
         system: (context) => UserPreferenceManager.get.airTemperatureSystem,
         title: (context) => Strings.of(context).atmosphereInputAirTemperature,
         mainValueDecimalPlaces: (_) => 0,
+        allowsNegative: true,
       );
 
   MultiMeasurementInputSpec.airPressure(BuildContext context)

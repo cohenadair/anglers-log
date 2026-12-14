@@ -1310,9 +1310,9 @@ extension Units on Unit {
         .roundToDouble();
 
     // If rounding causes the value to equal 1 full whole value, reset fraction
-    // value to 0 and increment main value by 1.
+    // value to 0 and move the main value 1 further from zero.
     if (fractionValue == fractionalUnitsPerWhole) {
-      measurement.mainValue.value += 1;
+      measurement.mainValue.value += value < 0 ? -1 : 1;
     } else {
       measurement.fractionValue = Measurement(
         unit: fractionalUnit,

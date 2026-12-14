@@ -685,4 +685,26 @@ void main() {
     expect(find.text("mph"), findsNothing);
     expect(find.text("m/s"), findsOneWidget);
   });
+
+  testWidgets("Negative air temperature is kept", (tester) async {
+    when(
+      managers.userPreferenceManager.airTemperatureSystem,
+    ).thenReturn(MeasurementSystem.metric);
+
+    late MultiMeasurementInputController controller;
+    await pumpContext(tester, (context) {
+      var spec = MultiMeasurementInputSpec.airTemperature(context);
+      controller = spec.newInputController();
+
+      return MultiMeasurementInput(controller, spec: spec);
+    });
+
+    await enterTextAndSettle(tester, find.byType(TextInput), "-4");
+
+    expect(controller.value.mainValue.value, -4);
+    expect(
+      tester.widget<TextField>(find.byType(TextField)).keyboardType,
+      const TextInputType.numberWithOptions(signed: true, decimal: false),
+    );
+  });
 }
