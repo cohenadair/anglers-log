@@ -6550,6 +6550,24 @@ abstract class AnglersLogLocalizations {
   /// **'Fixed an issue where the app could use location in the background and drain the battery.'**
   String get changeLog_284_5;
 
+  /// No description provided for @changeLog_285_1.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed an issue where negative air and water temperatures couldn\'\'t be entered.'**
+  String get changeLog_285_1;
+
+  /// No description provided for @changeLog_285_2.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed an issue where some negative tide heights were shown incorrectly.'**
+  String get changeLog_285_2;
+
+  /// No description provided for @changeLog_285_3.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated time zones for regions no longer using Daylight Saving Time.'**
+  String get changeLog_285_3;
+
   /// No description provided for @changeLog_2720_1.
   ///
   /// In en, this message translates to:
