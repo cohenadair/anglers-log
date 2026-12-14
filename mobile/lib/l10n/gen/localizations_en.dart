@@ -3694,6 +3694,18 @@ class AnglersLogLocalizationsEn extends AnglersLogLocalizations {
       'Fixed an issue where the app could use location in the background and drain the battery.';
 
   @override
+  String get changeLog_285_1 =>
+      'Fixed an issue where negative air and water temperatures couldn\'t be entered.';
+
+  @override
+  String get changeLog_285_2 =>
+      'Fixed an issue where some negative tide heights were shown incorrectly.';
+
+  @override
+  String get changeLog_285_3 =>
+      'Updated time zones for regions no longer using Daylight Saving Time.';
+
+  @override
   String get changeLog_2720_1 => 'Fixed a crash opening the map.';
 
   @override

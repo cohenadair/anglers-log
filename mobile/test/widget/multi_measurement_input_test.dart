@@ -704,7 +704,8 @@ void main() {
     expect(controller.value.mainValue.value, -4);
     expect(
       tester.widget<TextField>(find.byType(TextField)).keyboardType,
-      const TextInputType.numberWithOptions(signed: true, decimal: false),
+      const TextInputType.numberWithOptions(decimal: false),
     );
+    expect(find.text("±"), findsOneWidget);
   });
 }

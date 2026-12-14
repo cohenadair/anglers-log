@@ -3740,6 +3740,18 @@ class AnglersLogLocalizationsEs extends AnglersLogLocalizations {
       'Se corrigió un problema por el que la aplicación podía usar la ubicación en segundo plano y agotar la batería.';
 
   @override
+  String get changeLog_285_1 =>
+      'Se corrigió un problema por el que no se podían introducir temperaturas negativas del aire y del agua.';
+
+  @override
+  String get changeLog_285_2 =>
+      'Se corrigió un problema por el que algunas alturas de marea negativas se mostraban incorrectamente.';
+
+  @override
+  String get changeLog_285_3 =>
+      'Se actualizaron las zonas horarias de las regiones que ya no usan el horario de verano.';
+
+  @override
   String get changeLog_2720_1 => 'Se corrigió un bloqueo al abrir el mapa.';
 
   @override
