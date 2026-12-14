@@ -1085,6 +1085,19 @@ void main() {
       );
     });
 
+    testWidgets("toMultiMeasurement rounds negative values away from zero", (
+      tester,
+    ) async {
+      var context = await buildContext(tester);
+      String display(double value) => Unit.feet
+          .toMultiMeasurement(value, MeasurementSystem.imperial_whole)
+          .displayValue(context);
+
+      expect(display(-0.99), "-1 ft");
+      expect(display(-1.99), "-2 ft");
+      expect(display(-1.5), "-1 ft 6 in");
+    });
+
     testWidgets("toMultiMeasurement for inches < 1", (tester) async {
       expect(
         Unit.inches
