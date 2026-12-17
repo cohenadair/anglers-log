@@ -16,10 +16,14 @@ class ImageInput extends StatefulWidget {
   final SetInputController<PickedImage> controller;
   final bool isMulti;
 
+  /// See [ImagePicker.label].
+  final String? label;
+
   const ImageInput({
     required this.controller,
     this.initialImageNames = const [],
     this.isMulti = true,
+    this.label,
   });
 
   @override
@@ -56,6 +60,7 @@ class ImageInputState extends State<ImageInput> {
         return ImagePicker(
           initialImages: _controller.value,
           isMulti: widget.isMulti,
+          label: widget.label,
           onImagesPicked: (pickedImages) {
             setState(() {
               if (widget.isMulti) {
@@ -106,7 +111,14 @@ class SingleImageInput extends StatefulWidget {
   final String? initialImageName;
   final InputController<PickedImage> controller;
 
-  const SingleImageInput({required this.controller, this.initialImageName});
+  /// See [ImagePicker.label].
+  final String? label;
+
+  const SingleImageInput({
+    required this.controller,
+    this.initialImageName,
+    this.label,
+  });
 
   @override
   SingleImageInputState createState() => SingleImageInputState();
@@ -138,6 +150,7 @@ class SingleImageInputState extends State<SingleImageInput> {
           : [widget.initialImageName!],
       controller: _multiController,
       isMulti: false,
+      label: widget.label,
     );
   }
 

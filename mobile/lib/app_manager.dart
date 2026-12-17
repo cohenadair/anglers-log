@@ -19,6 +19,7 @@ import 'bait_manager.dart';
 import 'body_of_water_manager.dart';
 import 'catch_manager.dart';
 import 'custom_entity_manager.dart';
+import 'fishing_license_manager.dart';
 import 'fishing_spot_manager.dart';
 import 'gear_manager.dart';
 import 'image_manager.dart';
@@ -257,6 +258,7 @@ class AppManager {
     await bodyOfWaterManager.init();
     await CatchManager.get.init();
     await customEntityManager.init();
+    await FishingLicenseManager.get.init();
     await FishingSpotManager.get.init();
     await gearManager.init();
     await gpsTrailManager.init();

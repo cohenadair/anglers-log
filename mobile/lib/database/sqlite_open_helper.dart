@@ -130,6 +130,15 @@ final List<String> _schema7 = [
   """,
 ];
 
+final List<String> _schema8 = [
+  """
+  CREATE TABLE fishing_license (
+    id BLOB PRIMARY KEY,
+    bytes BLOB NOT NULL
+  );
+  """,
+];
+
 final List<List<String>> _schema = [
   _schema0,
   _schema1,
@@ -139,9 +148,10 @@ final List<List<String>> _schema = [
   _schema5,
   _schema6,
   _schema7,
+  _schema8,
 ];
 
-const int _version = 8;
+const int _version = 9;
 
 Future<String> _dbPath() async => join(await getDatabasesPath(), "2.0", _name);
 

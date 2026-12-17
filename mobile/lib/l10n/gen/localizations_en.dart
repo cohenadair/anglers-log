@@ -956,6 +956,51 @@ class AnglersLogLocalizationsEn extends AnglersLogLocalizations {
       'Device does not have App Store installed.';
 
   @override
+  String fishingLicenseListPageTitle(int numOfLicenses) {
+    return 'Fishing Licenses ($numOfLicenses)';
+  }
+
+  @override
+  String get fishingLicenseListPageEmptyListTitle => 'No Fishing Licenses';
+
+  @override
+  String get fishingLicenseListPageEmptyListDescription =>
+      'You haven\'t yet added any fishing licenses. Tap the %s button to begin.';
+
+  @override
+  String fishingLicenseListPageDeleteMessage(String license) {
+    return 'Are you sure you want to delete $license? This cannot be undone.';
+  }
+
+  @override
+  String get saveFishingLicensePageNewTitle => 'New Fishing License';
+
+  @override
+  String get saveFishingLicensePageEditTitle => 'Edit Fishing License';
+
+  @override
+  String get saveFishingLicensePageExistsMessage =>
+      'Fishing license already exists';
+
+  @override
+  String get saveFishingLicensePageFrontPhoto => 'Front Photo';
+
+  @override
+  String get saveFishingLicensePageBackPhoto => 'Back Photo';
+
+  @override
+  String get fishingLicenseCardFront => 'Front';
+
+  @override
+  String get fishingLicenseCardBack => 'Back';
+
+  @override
+  String get fishingLicenseCardNoPhoto => 'No photo';
+
+  @override
+  String get morePageFishingLicenses => 'Fishing Licenses';
+
+  @override
   String get morePageRateErrorAndroid =>
       'Device has no web browser app installed.';
 

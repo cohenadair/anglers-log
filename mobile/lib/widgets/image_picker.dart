@@ -20,6 +20,11 @@ import 'safe_image.dart';
 class ImagePicker extends StatelessWidget {
   final bool isEnabled;
   final bool isMulti;
+
+  /// The text shown at the top of the input. Defaults to a generic "Photo" or
+  /// "Photos" label, depending on [isMulti].
+  final String? label;
+
   final void Function(Set<PickedImage>) onImagesPicked;
   final void Function(PickedImage) onImageDeleted;
 
@@ -30,6 +35,7 @@ class ImagePicker extends StatelessWidget {
     required this.onImageDeleted,
     this.isEnabled = true,
     this.isMulti = true,
+    this.label,
     Set<PickedImage> initialImages = const {},
   }) {
     _currentImages = initialImages.toList();
@@ -78,9 +84,10 @@ class ImagePicker extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: <Widget>[
                       Text(
-                        isMulti
-                            ? Strings.of(context).inputPhotosLabel
-                            : Strings.of(context).inputPhotoLabel,
+                        label ??
+                            (isMulti
+                                ? Strings.of(context).inputPhotosLabel
+                                : Strings.of(context).inputPhotoLabel),
                         style: stylePrimary(context),
                       ),
                       RightChevronIcon(),

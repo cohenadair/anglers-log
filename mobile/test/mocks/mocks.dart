@@ -25,6 +25,7 @@ import 'package:mobile/catch_manager.dart';
 import 'package:mobile/custom_entity_manager.dart';
 import 'package:mobile/database/legacy_importer.dart';
 import 'package:mobile/entity_manager.dart';
+import 'package:mobile/fishing_license_manager.dart';
 import 'package:mobile/fishing_spot_manager.dart';
 import 'package:mobile/gear_manager.dart';
 import 'package:mobile/gps_trail_manager.dart';
@@ -94,6 +95,7 @@ Trip_CatchesPerEntity newInputItemShim(dynamic pickerItem) =>
 @GenerateMocks([g_drive.FilesResource])
 @GenerateMocks([DriveApiWrapper])
 @GenerateMocks([Exif])
+@GenerateMocks([FishingLicenseManager])
 @GenerateMocks([FishingSpotManager])
 @GenerateMocks([GearManager])
 @GenerateMocks([GeolocatorWrapper])

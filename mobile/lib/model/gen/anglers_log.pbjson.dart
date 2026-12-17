@@ -1220,6 +1220,23 @@ final $typed_data.Uint8List anglerDescriptor = $convert.base64Decode(
     'CgZBbmdsZXISHwoCaWQYASABKAsyDy5hbmdsZXJzX2xvZy5JZFICaWQSEgoEbmFtZRgCIAEoCV'
     'IEbmFtZQ==');
 
+@$core.Deprecated('Use fishingLicenseDescriptor instead')
+const FishingLicense$json = {
+  '1': 'FishingLicense',
+  '2': [
+    {'1': 'id', '3': 1, '4': 1, '5': 11, '6': '.anglers_log.Id', '10': 'id'},
+    {'1': 'name', '3': 2, '4': 1, '5': 9, '10': 'name'},
+    {'1': 'front_image_name', '3': 3, '4': 1, '5': 9, '10': 'frontImageName'},
+    {'1': 'back_image_name', '3': 4, '4': 1, '5': 9, '10': 'backImageName'},
+  ],
+};
+
+/// Descriptor for `FishingLicense`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List fishingLicenseDescriptor = $convert.base64Decode(
+    'Cg5GaXNoaW5nTGljZW5zZRIfCgJpZBgBIAEoCzIPLmFuZ2xlcnNfbG9nLklkUgJpZBISCgRuYW'
+    '1lGAIgASgJUgRuYW1lEigKEGZyb250X2ltYWdlX25hbWUYAyABKAlSDmZyb250SW1hZ2VOYW1l'
+    'EiYKD2JhY2tfaW1hZ2VfbmFtZRgEIAEoCVINYmFja0ltYWdlTmFtZQ==');
+
 @$core.Deprecated('Use methodDescriptor instead')
 const Method$json = {
   '1': 'Method',
