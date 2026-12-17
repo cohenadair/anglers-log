@@ -244,6 +244,57 @@ void main() {
     expect(findFirst<AsyncFeedback>(tester).state, AsyncFeedbackState.none);
   });
 
+  testWidgets("Scrolls to bottom only when progress state changes", (
+    tester,
+  ) async {
+    var controller = StreamController<BackupRestoreProgress>.broadcast(
+      sync: true,
+    );
+    when(
+      managers.backupRestoreManager.progressStream,
+    ).thenAnswer((_) => controller.stream);
+
+    // Small enough that the page must scroll.
+    await tester.binding.setSurfaceSize(const Size(400, 300));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+
+    await pumpContext(tester, (_) => BackupPage());
+
+    double offset() => tester
+        .state<ScrollableState>(find.byType(Scrollable).first)
+        .position
+        .pixels;
+
+    // State changes scroll to the bottom.
+    controller.add(BackupRestoreProgress(.backingUpData, percentage: 10));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(seconds: 1));
+    expect(offset(), greaterThan(0));
+
+    // The user scrolls back to the top.
+    tester
+        .state<ScrollableState>(find.byType(Scrollable).first)
+        .position
+        .jumpTo(0);
+    await tester.pump();
+    expect(offset(), 0);
+
+    // Percentage updates within the same state don't scroll.
+    controller.add(BackupRestoreProgress(.backingUpData, percentage: 20));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(seconds: 1));
+    expect(offset(), 0);
+
+    // A new state scrolls to the bottom again.
+    controller.add(BackupRestoreProgress(.finished));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(seconds: 1));
+    expect(offset(), greaterThan(0));
+  });
+
   testWidgets("Access denied hides feedback button", (tester) async {
     var controller = StreamController<BackupRestoreProgress>.broadcast(
       sync: true,
