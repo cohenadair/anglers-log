@@ -178,8 +178,14 @@ class _BackupRestorePageState extends State<_BackupRestorePage> {
     _progressSubscription = _backupRestoreManager.progressStream.listen((
       progress,
     ) {
+      // Progress events fire repeatedly while in the same state (such as
+      // percentage updates). Only scroll when the state changes, so users
+      // aren't forced back to the bottom while they're scrolling.
+      final didStateChange = progress.value != _backupRestoreProgress?.value;
       setState(() => _backupRestoreProgress = progress);
-      _postFrameScrollToBottom();
+      if (didStateChange) {
+        _postFrameScrollToBottom();
+      }
     });
 
     _backupRestoreProgress = _backupRestoreManager.lastProgressError;
