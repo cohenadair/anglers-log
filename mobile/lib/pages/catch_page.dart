@@ -10,7 +10,7 @@ import 'package:mobile/gear_manager.dart';
 import 'package:mobile/pages/gear_page.dart';
 import 'package:mobile/utils/share_utils.dart';
 import 'package:mobile/widgets/static_fishing_spot_map.dart';
-import 'package:mobile/widgets/tide_chart.dart';
+import 'package:mobile/widgets/tide_details.dart';
 import 'package:mobile/widgets/water_conditions.dart';
 import 'package:quiver/strings.dart';
 
@@ -248,29 +248,7 @@ class CatchPageState extends State<CatchPage> {
       return const SizedBox();
     }
 
-    if (_catch.tide.daysHeights.isEmpty) {
-      var current = _catch.tide.currentDisplayValue(context, useChipName: true);
-      var extremes = _catch.tide.extremesDisplayValue(context);
-
-      // No information to show.
-      if (isEmpty(current) && isEmpty(extremes)) {
-        return const SizedBox();
-      }
-
-      var title = isEmpty(current)
-          ? Strings.of(context).catchFieldTide
-          : current;
-
-      return ListItem(
-        leading: const GreyAccentIcon(Icons.waves),
-        title: isEmpty(title) ? null : Text(title),
-        subtitle: isEmpty(extremes)
-            ? null
-            : Text(extremes, overflow: TextOverflow.visible),
-      );
-    }
-
-    return Padding(padding: insetsDefault, child: TideChart(_catch.tide));
+    return TideDetails(_catch.tide);
   }
 
   Widget _buildAngler() {

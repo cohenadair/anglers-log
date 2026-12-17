@@ -347,6 +347,18 @@ class AnglersLogState extends State<AnglersLog> {
         );
       }
 
+      // TODO: Remove when there are no more 2.8.5 users.
+      // Ensure the new trip tide field is shown by default. An empty list
+      // means all fields are shown, so only customized lists need updating.
+      if (isNotEmpty(oldVersion) &&
+          Version.parse(oldVersion!) <= Version(2, 8, 5) &&
+          UserPreferenceManager.get.tripFieldIds.isNotEmpty &&
+          !UserPreferenceManager.get.tripFieldIds.contains(tripFieldIdTide)) {
+        UserPreferenceManager.get.setTripFieldIds(
+          UserPreferenceManager.get.tripFieldIds..add(tripFieldIdTide),
+        );
+      }
+
       // TODO: Remove when there are no more 2.7.0 users.
       // Migrate tide deprecations.
       // ignore_for_file: deprecated_member_use_from_same_package

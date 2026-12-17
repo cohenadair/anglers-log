@@ -340,6 +340,26 @@ void main() {
     expect(find.byType(ImageListItem), findsNothing);
   });
 
+  testWidgets("Tide shown", (tester) async {
+    when(managers.tripManager.entity(any)).thenReturn(null);
+
+    await pumpContext(
+      tester,
+      (_) => TripPage(defaultTrip()..tide = Tide(type: TideType.outgoing)),
+    );
+
+    expect(find.byIcon(Icons.waves), findsOneWidget);
+    expect(find.text("Outgoing Tide"), findsOneWidget);
+  });
+
+  testWidgets("Tide hidden", (tester) async {
+    when(managers.tripManager.entity(any)).thenReturn(null);
+
+    await pumpContext(tester, (_) => TripPage(defaultTrip()));
+
+    expect(find.byIcon(Icons.waves), findsNothing);
+  });
+
   testWidgets("Atmosphere hidden", (tester) async {
     when(managers.tripManager.entity(any)).thenReturn(null);
 

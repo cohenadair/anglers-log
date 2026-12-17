@@ -649,7 +649,7 @@
   "settingsPageFetchAtmosphereTitle": "Auto-fetch Weather",
   "settingsPageFetchAtmosphereDescription": "Automatically fetch atmosphere and weather data when adding new catches and trips.",
   "settingsPageFetchTideTitle": "Auto-fetch Tide",
-  "settingsPageFetchTideDescription": "Automatically fetch tide data when adding new catches.",
+  "settingsPageFetchTideDescription": "Automatically fetch tide data when adding new catches and trips.",
   "settingsPageCopyCatchDateTimeTitle": "Copy Catches at Current Time",
   "settingsPageCopyCatchDateTimeDescription": "Use the current date and time for copied catches, instead of the original catch date and time.",
   "settingsPageLogout": "Logout",

@@ -413,6 +413,8 @@ class _CsvPageState extends State<CsvPage> {
           row.add(
             trip.hasWaterDepth() ? trip.waterDepth.displayValue(context) : "",
           );
+        } else if (field.id == tripFieldIdTide) {
+          row.add(trip.hasTide() ? trip.tide.currentDisplayValue(context) : "");
         } else if (field.id == tripFieldIdWaterTemperature) {
           row.add(
             trip.hasWaterTemperature()

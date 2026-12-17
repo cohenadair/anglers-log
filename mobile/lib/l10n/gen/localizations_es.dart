@@ -1121,7 +1121,7 @@ class AnglersLogLocalizationsEs extends AnglersLogLocalizations {
 
   @override
   String get settingsPageFetchTideDescription =>
-      'Obtener automáticamente datos de mareas al agregar nuevas capturas.';
+      'Obtener automáticamente datos de mareas al agregar nuevas capturas y viajes.';
 
   @override
   String get settingsPageCopyCatchDateTimeTitle =>

@@ -1116,7 +1116,7 @@ class AnglersLogLocalizationsEn extends AnglersLogLocalizations {
 
   @override
   String get settingsPageFetchTideDescription =>
-      'Automatically fetch tide data when adding new catches.';
+      'Automatically fetch tide data when adding new catches and trips.';
 
   @override
   String get settingsPageCopyCatchDateTimeTitle =>

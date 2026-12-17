@@ -2591,6 +2591,7 @@ class Trip extends $pb.GeneratedMessage {
     Id? waterClarityId,
     MultiMeasurement? waterDepth,
     MultiMeasurement? waterTemperature,
+    Tide? tide,
   }) {
     final result = create();
     if (id != null) result.id = id;
@@ -2616,6 +2617,7 @@ class Trip extends $pb.GeneratedMessage {
     if (waterClarityId != null) result.waterClarityId = waterClarityId;
     if (waterDepth != null) result.waterDepth = waterDepth;
     if (waterTemperature != null) result.waterTemperature = waterTemperature;
+    if (tide != null) result.tide = tide;
     return result;
   }
 
@@ -2672,6 +2674,7 @@ class Trip extends $pb.GeneratedMessage {
         subBuilder: MultiMeasurement.create)
     ..aOM<MultiMeasurement>(19, _omitFieldNames ? '' : 'waterTemperature',
         subBuilder: MultiMeasurement.create)
+    ..aOM<Tide>(20, _omitFieldNames ? '' : 'tide', subBuilder: Tide.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2819,6 +2822,17 @@ class Trip extends $pb.GeneratedMessage {
   void clearWaterTemperature() => $_clearField(19);
   @$pb.TagNumber(19)
   MultiMeasurement ensureWaterTemperature() => $_ensure(18);
+
+  @$pb.TagNumber(20)
+  Tide get tide => $_getN(19);
+  @$pb.TagNumber(20)
+  set tide(Tide value) => $_setField(20, value);
+  @$pb.TagNumber(20)
+  $core.bool hasTide() => $_has(19);
+  @$pb.TagNumber(20)
+  void clearTide() => $_clearField(20);
+  @$pb.TagNumber(20)
+  Tide ensureTide() => $_ensure(19);
 }
 
 class Measurement extends $pb.GeneratedMessage {

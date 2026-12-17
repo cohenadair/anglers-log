@@ -813,7 +813,7 @@
   "settingsPageCatchListSubtitleTitle": "Subtítulo de la lista de capturas",
   "settingsPageFetchAtmosphereDescription": "Obtener automáticamente datos de atmósfera y clima al agregar nuevas capturas y viajes.",
   "settingsPageFetchAtmosphereTitle": "Auto-obtener clima",
-  "settingsPageFetchTideDescription": "Obtener automáticamente datos de mareas al agregar nuevas capturas.",
+  "settingsPageFetchTideDescription": "Obtener automáticamente datos de mareas al agregar nuevas capturas y viajes.",
   "settingsPageFetchTideTitle": "Auto-obtener mareas",
   "settingsPageCopyCatchDateTimeTitle": "Copiar capturas con la hora actual",
   "settingsPageCopyCatchDateTimeDescription": "Usar la fecha y hora actuales en las capturas copiadas, en lugar de la fecha y hora de la captura original.",
