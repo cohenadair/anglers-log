@@ -37,6 +37,11 @@ abstract class PreferenceManager {
     }
   }
 
+  /// Notifies [stream] listeners that [key] changed, for changes that didn't
+  /// go through [put], such as reloading preferences from a restored database.
+  @protected
+  void notify(String key) => _controller.add(key);
+
   @protected
   Future<void> put(String key, dynamic value) async {
     // Note that == for List objects does not do a deep comparison. A separate

@@ -83,7 +83,15 @@ class UserPreferenceManager extends PreferenceManager {
 
   @override
   Future<void> init() async {
+    var previousThemeMode = themeMode;
     await super.init();
+
+    // Preferences are reloaded when a backup is restored. The app theme is
+    // only refreshed from stream events, so without this, the restored theme
+    // would only partially apply until the user changed it manually.
+    if (themeMode != previousThemeMode) {
+      notify(keyThemeMode);
+    }
 
     // Ensure gear tracking is enabled by default.
     if (!_didSetDefaultGearTracking) {

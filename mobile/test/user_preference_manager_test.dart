@@ -65,6 +65,41 @@ void main() {
     );
   });
 
+  test("Theme mode change on init notifies listeners", () async {
+    // Simulates restoring a backup made with a different theme: the
+    // preferences are reloaded from the restored database, and the app must
+    // be told so it can rebuild with the restored theme.
+    when(managers.localDatabaseManager.fetchAll(any)).thenAnswer((_) {
+      return Future.value([
+        {"id": "did_set_default_gear_tracking", "value": "true"},
+      ]);
+    });
+    await UserPreferenceManager.get.init();
+    expect(UserPreferenceManager.get.themeMode, ThemeMode.system);
+
+    var keys = <String>[];
+    var sub = UserPreferenceManager.get.stream.listen(keys.add);
+
+    when(managers.localDatabaseManager.fetchAll(any)).thenAnswer((_) {
+      return Future.value([
+        {"id": "did_set_default_gear_tracking", "value": "true"},
+        {"id": "theme_mode", "value": jsonEncode(ThemeMode.dark.index)},
+      ]);
+    });
+    await UserPreferenceManager.get.init();
+    await Future.delayed(Duration.zero);
+
+    expect(UserPreferenceManager.get.themeMode, ThemeMode.dark);
+    expect(keys, [UserPreferenceManager.keyThemeMode]);
+
+    // Reloading the same theme doesn't notify again.
+    await UserPreferenceManager.get.init();
+    await Future.delayed(Duration.zero);
+    expect(keys, [UserPreferenceManager.keyThemeMode]);
+
+    await sub.cancel();
+  });
+
   test("catchLengthSystem defaults to imperial", () {
     expect(UserPreferenceManager.get.preference("catch_length_system"), isNull);
     expect(
