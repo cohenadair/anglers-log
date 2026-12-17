@@ -5,6 +5,7 @@ import 'package:adair_flutter_lib/widgets/padded_checkbox.dart';
 import 'package:collection/src/iterable_extensions.dart';
 import 'package:fixnum/fixnum.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/model/gen/anglers_log.pb.dart';
 import 'package:mobile/pages/save_trip_page.dart';
@@ -12,6 +13,7 @@ import 'package:mobile/utils/protobuf_utils.dart';
 import 'package:mobile/utils/trip_utils.dart';
 import 'package:mobile/widgets/atmosphere_input.dart';
 import 'package:mobile/widgets/text.dart';
+import 'package:mobile/widgets/tide_input.dart';
 import 'package:mockito/mockito.dart';
 
 import '../../../../adair-flutter-lib/test/mocks/mocks.mocks.dart';
@@ -138,6 +140,7 @@ void main() {
       bodyOfWaterIds: [bodiesOfWater[2].id],
       gpsTrailIds: [gpsTrails[0].id, gpsTrails[1].id],
       atmosphere: atmosphere,
+      tide: Tide(type: TideType.incoming, timeZone: defaultTimeZone),
       notes: "Test notes for a test trip.",
       waterClarityId: waterClarities[0].id,
       waterDepth: MultiMeasurement(
@@ -375,6 +378,7 @@ void main() {
     expect(find.text("12"), findsOneWidget);
     expect(find.text("65"), findsOneWidget);
     expect(find.text("Cloudy"), findsOneWidget);
+    expect(find.text("Incoming"), findsOneWidget);
     expect(find.text("Rainbow Trout"), findsOneWidget);
     expect(find.text("5"), findsOneWidget);
     expect(find.text("Spot 1"), findsOneWidget);
@@ -648,6 +652,183 @@ void main() {
     expect(find.text("Jan 1, 2020 at 5:00 AM"), findsOneWidget);
   });
 
+  // Stubs everything needed to auto-fetch a tide when a catch is picked, and
+  // returns the stubbed catch's timestamp in seconds.
+  int stubTideAutoFetch({bool isFree = false, bool autoFetchTide = true}) {
+    when(managers.userPreferenceManager.tripFieldIds).thenReturn([
+      tripFieldIdStartTimestamp,
+      tripFieldIdEndTimestamp,
+      tripFieldIdCatches,
+      tripFieldIdTide,
+    ]);
+    when(managers.lib.subscriptionManager.isFree).thenReturn(isFree);
+    when(
+      managers.userPreferenceManager.autoFetchTide,
+    ).thenReturn(autoFetchTide);
+    when(managers.userPreferenceManager.autoSetTripFields).thenReturn(true);
+    when(managers.propertiesManager.worldTidesApiKey).thenReturn("");
+    when(
+      managers.userPreferenceManager.tideHeightSystem,
+    ).thenReturn(MeasurementSystem.metric);
+    when(
+      managers.locationMonitor.currentLatLng,
+    ).thenReturn(LatLng(lat: 1, lng: 2));
+
+    var catches = [
+      Catch(
+        id: randomId(),
+        timestamp: Int64(dateTime(2020, 1, 1, 5).millisecondsSinceEpoch),
+      ),
+    ];
+    when(
+      managers.catchManager.catches(
+        any,
+        filter: anyNamed("filter"),
+        opt: anyNamed("opt"),
+      ),
+    ).thenReturn(catches);
+
+    var seconds = dateTime(2020, 1, 1, 5).millisecondsSinceEpoch ~/ 1000;
+    var json =
+        '{"heights": ['
+        '{"dt": ${seconds - 3600}, "height": 1.0},'
+        '{"dt": $seconds, "height": 2.0},'
+        '{"dt": ${seconds + 3600}, "height": 3.0}'
+        '], "extremes": []}';
+    when(
+      managers.httpWrapper.get(any),
+    ).thenAnswer((_) => Future.value(Response(json, HttpStatus.ok)));
+
+    return seconds;
+  }
+
+  Future<void> pickFirstCatch(WidgetTester tester) async {
+    await tapAndSettle(tester, find.text("No catches"));
+    await tapAndSettle(tester, find.byType(PaddedCheckbox).first);
+    await tapAndSettle(tester, find.byType(BackButton));
+  }
+
+  testWidgets("Tide is auto-fetched", (tester) async {
+    stubTideAutoFetch();
+
+    await tester.pumpWidget(Testable((_) => const SaveTripPage()));
+    expect(findFirst<TideInput>(tester).controller.hasValue, isFalse);
+
+    await pickFirstCatch(tester);
+
+    var uri = verify(managers.httpWrapper.get(captureAny)).captured.single;
+    expect((uri as Uri).host, "worldtides.info");
+
+    var tide = findFirst<TideInput>(tester).controller.value!;
+    expect(tide.type, TideType.incoming);
+    expect(tide.daysHeights.length, 3);
+  });
+
+  testWidgets("Tide not auto-fetched for free users", (tester) async {
+    stubTideAutoFetch(isFree: true);
+
+    await tester.pumpWidget(Testable((_) => const SaveTripPage()));
+    await pickFirstCatch(tester);
+
+    verifyNever(managers.httpWrapper.get(any));
+    expect(findFirst<TideInput>(tester).controller.hasValue, isFalse);
+  });
+
+  testWidgets("Tide not auto-fetched if not tracked", (tester) async {
+    stubTideAutoFetch();
+    when(managers.userPreferenceManager.tripFieldIds).thenReturn([
+      tripFieldIdStartTimestamp,
+      tripFieldIdEndTimestamp,
+      tripFieldIdCatches,
+    ]);
+
+    await tester.pumpWidget(Testable((_) => const SaveTripPage()));
+    expect(find.byType(TideInput), findsNothing);
+
+    await pickFirstCatch(tester);
+
+    verifyNever(managers.httpWrapper.get(any));
+  });
+
+  testWidgets("Tide not auto-fetched if auto-fetch preference is false", (
+    tester,
+  ) async {
+    stubTideAutoFetch(autoFetchTide: false);
+
+    await tester.pumpWidget(Testable((_) => const SaveTripPage()));
+    await pickFirstCatch(tester);
+
+    verifyNever(managers.httpWrapper.get(any));
+    expect(findFirst<TideInput>(tester).controller.hasValue, isFalse);
+  });
+
+  testWidgets("Tide not auto-fetched if auto-set trip fields is false", (
+    tester,
+  ) async {
+    stubTideAutoFetch();
+    when(managers.userPreferenceManager.autoSetTripFields).thenReturn(false);
+
+    await tester.pumpWidget(Testable((_) => const SaveTripPage()));
+    await pickFirstCatch(tester);
+
+    verifyNever(managers.httpWrapper.get(any));
+  });
+
+  testWidgets("Tide fetcher uses first catch fishing spot location", (
+    tester,
+  ) async {
+    when(managers.userPreferenceManager.tripFieldIds).thenReturn([
+      tripFieldIdStartTimestamp,
+      tripFieldIdEndTimestamp,
+      tripFieldIdCatches,
+      tripFieldIdTide,
+    ]);
+
+    var fishingSpotId = randomId();
+    var catchId = randomId();
+    when(
+      managers.catchManager.entity(catchId),
+    ).thenReturn(Catch(id: catchId, fishingSpotId: fishingSpotId));
+    when(
+      managers.fishingSpotManager.entity(fishingSpotId),
+    ).thenReturn(FishingSpot(id: fishingSpotId, lat: 3, lng: 4));
+
+    await tester.pumpWidget(
+      Testable(
+        (_) => SaveTripPage.edit(Trip(id: randomId(), catchIds: [catchId])),
+      ),
+    );
+
+    var fishingSpot = findFirst<TideInput>(tester).fishingSpot;
+    expect(fishingSpot, isNotNull);
+    expect(fishingSpot!.lat, 3);
+    expect(fishingSpot.lng, 4);
+  });
+
+  testWidgets("Saving sets tide and its time zone", (tester) async {
+    stubTideAutoFetch();
+
+    await tester.pumpWidget(Testable((_) => const SaveTripPage()));
+    await pickFirstCatch(tester);
+
+    await ensureVisibleAndSettle(tester, find.text("SAVE"));
+    await tapAndSettle(tester, find.text("SAVE"));
+
+    var result = verify(
+      managers.tripManager.addOrUpdate(
+        captureAny,
+        imageFiles: anyNamed("imageFiles"),
+        setImages: true,
+      ),
+    );
+    result.called(1);
+
+    var newTrip = result.captured.first as Trip;
+    expect(newTrip.hasTide(), isTrue);
+    expect(newTrip.tide.type, TideType.incoming);
+    expect(newTrip.tide.timeZone, newTrip.timeZone);
+  });
+
   testWidgets("Saving edits updates existing trip", (tester) async {
     var trip = defaultTrip();
 
@@ -699,6 +880,7 @@ void main() {
     expect(newTrip.customEntityValues, isEmpty);
     expect(newTrip.hasName(), isFalse);
     expect(newTrip.hasAtmosphere(), isFalse);
+    expect(newTrip.hasTide(), isFalse);
     expect(newTrip.hasNotes(), isFalse);
     expect(newTrip.hasWaterClarityId(), isFalse);
     expect(newTrip.hasWaterDepth(), isFalse);

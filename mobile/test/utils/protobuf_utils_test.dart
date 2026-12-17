@@ -1378,6 +1378,17 @@ void main() {
   });
 
   group("Tides", () {
+    testWidgets("matchesFilter", (tester) async {
+      var context = await buildContext(tester);
+
+      expect(Tide().matchesFilter(context, "tide"), isFalse);
+
+      var tide = Tide(type: TideType.high);
+      expect(tide.matchesFilter(context, "high"), isTrue);
+      expect(tide.matchesFilter(context, "  HIGH "), isTrue);
+      expect(tide.matchesFilter(context, "low"), isFalse);
+    });
+
     test("Tides.isValid", () {
       expect(Tide().isValid, isFalse);
       expect(Tide(type: TideType.incoming).isValid, isTrue);

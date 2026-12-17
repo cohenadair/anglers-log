@@ -1892,6 +1892,14 @@ extension TideTypeList on List<TideType> {
 }
 
 extension Tides on Tide {
+  bool matchesFilter(BuildContext context, String filter) {
+    var searchString = currentDisplayValue(context, useChipName: true);
+    searchString += extremesDisplayValue(context);
+
+    return isNotEmpty(searchString) &&
+        containsTrimmedLowerCase(searchString, filter);
+  }
+
   bool get isValid =>
       hasType() ||
       hasHeight() ||

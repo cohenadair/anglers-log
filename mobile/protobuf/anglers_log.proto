@@ -369,6 +369,7 @@ message Trip {
   Id water_clarity_id = 17;
   MultiMeasurement water_depth = 18;
   MultiMeasurement water_temperature = 19;
+  Tide tide = 20;
 }
 
 message Measurement {

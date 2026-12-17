@@ -660,6 +660,7 @@ void main() {
     expect(csvList[1][10], "");
     expect(csvList[1][11], "");
     expect(csvList[1][12], "");
+    expect(csvList[1][12], "");
     expect(csvList[1][13], "");
     expect(csvList[1][14], "");
     expect(csvList[1][15], "");
@@ -780,6 +781,7 @@ void main() {
         waterClarityId: randomId(),
         waterDepth: MultiMeasurement(mainValue: Measurement(value: 10)),
         waterTemperature: MultiMeasurement(mainValue: Measurement(value: 65)),
+        tide: Tide(type: TideType.incoming),
       ),
     ]);
 
@@ -814,10 +816,11 @@ void main() {
     expect(csvList[0][9], "Water Clarity");
     expect(csvList[0][10], "Water Depth");
     expect(csvList[0][11], "Water Temperature");
-    expect(csvList[0][12], "Catches Per Angler");
-    expect(csvList[0][13], "Catches Per Bait");
-    expect(csvList[0][14], "Catches Per Fishing Spot");
-    expect(csvList[0][15], "Catches Per Species");
+    expect(csvList[0][12], "Tide");
+    expect(csvList[0][13], "Catches Per Angler");
+    expect(csvList[0][14], "Catches Per Bait");
+    expect(csvList[0][15], "Catches Per Fishing Spot");
+    expect(csvList[0][16], "Catches Per Species");
     expect(csvList[1][0], "Dec 31, 1969");
     expect(csvList[1][1], "7:00 PM");
     expect(csvList[1][2], "Jan 1, 1970");
@@ -830,10 +833,11 @@ void main() {
     expect(csvList[1][9], "Clear");
     expect(csvList[1][10], "10");
     expect(csvList[1][11], "65");
-    expect(csvList[1][12], "Cohen: 10");
-    expect(csvList[1][13], "Bait: 20, Bait: 25");
-    expect(csvList[1][14], "Spot 1: 5, Spot 1: 12");
-    expect(csvList[1][15], "Rainbow: 15");
+    expect(csvList[1][12], "Incoming");
+    expect(csvList[1][13], "Cohen: 10");
+    expect(csvList[1][14], "Bait: 20, Bait: 25");
+    expect(csvList[1][15], "Spot 1: 5, Spot 1: 12");
+    expect(csvList[1][16], "Rainbow: 15");
   });
 
   testWidgets("All trip and custom fields are included", (tester) async {
@@ -930,6 +934,7 @@ void main() {
         waterClarityId: randomId(),
         waterDepth: MultiMeasurement(mainValue: Measurement(value: 10)),
         waterTemperature: MultiMeasurement(mainValue: Measurement(value: 65)),
+        tide: Tide(type: TideType.incoming),
       ),
     ]);
 
@@ -964,10 +969,11 @@ void main() {
     expect(csvList[0][9], "Water Clarity");
     expect(csvList[0][10], "Water Depth");
     expect(csvList[0][11], "Water Temperature");
-    expect(csvList[0][12], "Catches Per Angler");
-    expect(csvList[0][13], "Catches Per Bait");
-    expect(csvList[0][14], "Catches Per Fishing Spot");
-    expect(csvList[0][15], "Catches Per Species");
+    expect(csvList[0][12], "Tide");
+    expect(csvList[0][13], "Catches Per Angler");
+    expect(csvList[0][14], "Catches Per Bait");
+    expect(csvList[0][15], "Catches Per Fishing Spot");
+    expect(csvList[0][16], "Catches Per Species");
     expect(csvList[1][0], "Dec 31, 1969");
     expect(csvList[1][1], "7:00 PM");
     expect(csvList[1][2], "Jan 1, 1970");
@@ -980,12 +986,13 @@ void main() {
     expect(csvList[1][9], "Clear");
     expect(csvList[1][10], "10");
     expect(csvList[1][11], "65");
-    expect(csvList[1][12], "Cohen: 10");
-    expect(csvList[1][13], "Bait: 20, Bait: 25");
-    expect(csvList[1][14], "Spot 1: 5, Spot 1: 12");
-    expect(csvList[1][15], "Rainbow: 15");
-    expect(csvList[1][16], "15");
-    expect(csvList[1][17], "5");
+    expect(csvList[1][12], "Incoming");
+    expect(csvList[1][13], "Cohen: 10");
+    expect(csvList[1][14], "Bait: 20, Bait: 25");
+    expect(csvList[1][15], "Spot 1: 5, Spot 1: 12");
+    expect(csvList[1][16], "Rainbow: 15");
+    expect(csvList[1][17], "15");
+    expect(csvList[1][18], "5");
   });
 
   testWidgets("Only required trip fields have values", (tester) async {
@@ -1042,10 +1049,11 @@ void main() {
     expect(csvList[0][9], "Water Clarity");
     expect(csvList[0][10], "Water Depth");
     expect(csvList[0][11], "Water Temperature");
-    expect(csvList[0][12], "Catches Per Angler");
-    expect(csvList[0][13], "Catches Per Bait");
-    expect(csvList[0][14], "Catches Per Fishing Spot");
-    expect(csvList[0][15], "Catches Per Species");
+    expect(csvList[0][12], "Tide");
+    expect(csvList[0][13], "Catches Per Angler");
+    expect(csvList[0][14], "Catches Per Bait");
+    expect(csvList[0][15], "Catches Per Fishing Spot");
+    expect(csvList[0][16], "Catches Per Species");
     expect(csvList[1][0], "Dec 31, 1969");
     expect(csvList[1][1], "7:00 PM");
     expect(csvList[1][2], "Jan 1, 1970");
@@ -1058,9 +1066,9 @@ void main() {
     expect(csvList[1][9], "");
     expect(csvList[1][10], "");
     expect(csvList[1][11], "");
-    expect(csvList[1][12], "");
     expect(csvList[1][13], "");
     expect(csvList[1][14], "");
     expect(csvList[1][15], "");
+    expect(csvList[1][16], "");
   });
 }

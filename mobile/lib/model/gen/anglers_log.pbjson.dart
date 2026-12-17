@@ -1355,6 +1355,14 @@ const Trip$json = {
       '6': '.anglers_log.MultiMeasurement',
       '10': 'waterTemperature'
     },
+    {
+      '1': 'tide',
+      '3': 20,
+      '4': 1,
+      '5': 11,
+      '6': '.anglers_log.Tide',
+      '10': 'tide'
+    },
   ],
   '3': [Trip_CatchesPerEntity$json, Trip_CatchesPerBait$json],
 };
@@ -1411,11 +1419,12 @@ final $typed_data.Uint8List tripDescriptor = $convert.base64Decode(
     'JzX2xvZy5JZFILZ3BzVHJhaWxJZHMSOQoQd2F0ZXJfY2xhcml0eV9pZBgRIAEoCzIPLmFuZ2xl'
     'cnNfbG9nLklkUg53YXRlckNsYXJpdHlJZBI+Cgt3YXRlcl9kZXB0aBgSIAEoCzIdLmFuZ2xlcn'
     'NfbG9nLk11bHRpTWVhc3VyZW1lbnRSCndhdGVyRGVwdGgSSgoRd2F0ZXJfdGVtcGVyYXR1cmUY'
-    'EyABKAsyHS5hbmdsZXJzX2xvZy5NdWx0aU1lYXN1cmVtZW50UhB3YXRlclRlbXBlcmF0dXJlGl'
-    'YKEENhdGNoZXNQZXJFbnRpdHkSLAoJZW50aXR5X2lkGAEgASgLMg8uYW5nbGVyc19sb2cuSWRS'
-    'CGVudGl0eUlkEhQKBXZhbHVlGAIgASgNUgV2YWx1ZRpjCg5DYXRjaGVzUGVyQmFpdBI7CgphdH'
-    'RhY2htZW50GAEgASgLMhsuYW5nbGVyc19sb2cuQmFpdEF0dGFjaG1lbnRSCmF0dGFjaG1lbnQS'
-    'FAoFdmFsdWUYAiABKA1SBXZhbHVl');
+    'EyABKAsyHS5hbmdsZXJzX2xvZy5NdWx0aU1lYXN1cmVtZW50UhB3YXRlclRlbXBlcmF0dXJlEi'
+    'UKBHRpZGUYFCABKAsyES5hbmdsZXJzX2xvZy5UaWRlUgR0aWRlGlYKEENhdGNoZXNQZXJFbnRp'
+    'dHkSLAoJZW50aXR5X2lkGAEgASgLMg8uYW5nbGVyc19sb2cuSWRSCGVudGl0eUlkEhQKBXZhbH'
+    'VlGAIgASgNUgV2YWx1ZRpjCg5DYXRjaGVzUGVyQmFpdBI7CgphdHRhY2htZW50GAEgASgLMhsu'
+    'YW5nbGVyc19sb2cuQmFpdEF0dGFjaG1lbnRSCmF0dGFjaG1lbnQSFAoFdmFsdWUYAiABKA1SBX'
+    'ZhbHVl');
 
 @$core.Deprecated('Use measurementDescriptor instead')
 const Measurement$json = {

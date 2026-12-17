@@ -1966,7 +1966,7 @@ abstract class AnglersLogLocalizations {
   /// No description provided for @settingsPageFetchTideDescription.
   ///
   /// In en, this message translates to:
-  /// **'Automatically fetch tide data when adding new catches.'**
+  /// **'Automatically fetch tide data when adding new catches and trips.'**
   String get settingsPageFetchTideDescription;
 
   /// No description provided for @settingsPageCopyCatchDateTimeTitle.

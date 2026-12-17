@@ -213,6 +213,7 @@ class TripManager extends NamedEntityManager<Trip> {
         (trip.hasNotes() && containsTrimmedLowerCase(trip.notes, filter!)) ||
         (trip.hasAtmosphere() &&
             trip.atmosphere.matchesFilter(context, filter)) ||
+        (trip.hasTide() && trip.tide.matchesFilter(context, filter!)) ||
         filterMatchesEntityValues(
           trip.customEntityValues,
           context,

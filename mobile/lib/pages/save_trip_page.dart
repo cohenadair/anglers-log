@@ -30,10 +30,13 @@ import 'package:mobile/widgets/entity_picker_input.dart';
 import 'package:mobile/widgets/field.dart';
 import 'package:mobile/widgets/image_input.dart';
 import 'package:mobile/widgets/quantity_picker_input.dart';
+import 'package:mobile/widgets/tide_input.dart';
 import 'package:quiver/strings.dart';
+import 'package:timezone/timezone.dart';
 
 import '../atmosphere_fetcher.dart';
 import '../model/gen/anglers_log.pb.dart';
+import '../tide_fetcher.dart';
 import '../utils/protobuf_utils.dart';
 import '../utils/string_utils.dart';
 import '../utils/trip_utils.dart';
@@ -69,6 +72,7 @@ class SaveTripPageState extends State<SaveTripPage> {
   static final _idCatchesPerBait = tripFieldIdCatchesPerBait;
   static final _idNotes = tripFieldIdNotes;
   static final _idAtmosphere = tripFieldIdAtmosphere;
+  static final _idTide = tripFieldIdTide;
   static final _idGpsTrails = tripFieldIdGpsTrails;
   static final _idWaterClarity = tripFieldIdWaterClarity;
   static final _idWaterDepth = tripFieldIdWaterDepth;
@@ -121,6 +125,9 @@ class SaveTripPageState extends State<SaveTripPage> {
 
   InputController<Atmosphere> get _atmosphereController =>
       _fields[_idAtmosphere]!.controller as InputController<Atmosphere>;
+
+  InputController<Tide> get _tideController =>
+      _fields[_idTide]!.controller as InputController<Tide>;
 
   TextInputController get _notesController =>
       _fields[_idNotes]!.controller as TextInputController;
@@ -178,6 +185,7 @@ class SaveTripPageState extends State<SaveTripPage> {
       _atmosphereController.value = _oldTrip!.hasAtmosphere()
           ? _oldTrip!.atmosphere
           : null;
+      _tideController.value = _oldTrip!.hasTide() ? _oldTrip!.tide : null;
       _notesController.value = _oldTrip!.hasNotes() ? _oldTrip!.notes : null;
       _speciesCatchesController.value = _oldTrip!.catchesPerSpecies.toSet();
       _anglerCatchesController.value = _oldTrip!.catchesPerAngler.toSet();
@@ -272,6 +280,8 @@ class SaveTripPageState extends State<SaveTripPage> {
       return _buildBodiesOfWater();
     } else if (id == _idAtmosphere) {
       return _buildAtmosphere();
+    } else if (id == _idTide) {
+      return _buildTide();
     } else if (id == _idGpsTrails) {
       return _buildGpsTrails();
     } else if (id == _idWaterClarity) {
@@ -424,6 +434,7 @@ class SaveTripPageState extends State<SaveTripPage> {
         if (ids.isNotEmpty) {
           _updateFieldsFromCatches(ids);
           _updateAtmosphereIfNeeded();
+          _updateTideIfNeeded();
         }
       }),
     );
@@ -449,6 +460,14 @@ class SaveTripPageState extends State<SaveTripPage> {
     );
   }
 
+  Widget _buildTide() {
+    return TideInput(
+      fishingSpot: _firstKnownFishingSpot(),
+      dateTime: _midTripDateTime(),
+      controller: _tideController,
+    );
+  }
+
   Widget _buildGpsTrails() {
     return EntityPickerInput<GpsTrail>.multi(
       manager: _gpsTrailManager,
@@ -462,16 +481,27 @@ class SaveTripPageState extends State<SaveTripPage> {
   }
 
   AtmosphereFetcher _newAtmosphereFetcher() {
-    // Use the timestamp in the middle of the start and end times.
-    var startMs = _startTimestampController.timestamp;
-    var endMs = _endTimestampController.timestamp;
-    var time = ((endMs + startMs) / 2).round();
-
     return AtmosphereFetcher(
-      TimeManager.get.dateTime(time, _timeZoneController.value),
+      _midTripDateTime(),
       // Use the first location we know about.
       _firstKnownFishingSpot()?.latLng,
     );
+  }
+
+  TideFetcher _newTideFetcher() {
+    return TideFetcher(
+      _midTripDateTime(),
+      // Use the first location we know about.
+      _firstKnownFishingSpot()?.latLng,
+    );
+  }
+
+  /// Returns the date and time in the middle of the start and end times.
+  TZDateTime _midTripDateTime() {
+    var startMs = _startTimestampController.timestamp;
+    var endMs = _endTimestampController.timestamp;
+    var time = ((endMs + startMs) / 2).round();
+    return TimeManager.get.dateTime(time, _timeZoneController.value);
   }
 
   FishingSpot? _firstKnownFishingSpot() {
@@ -492,8 +522,8 @@ class SaveTripPageState extends State<SaveTripPage> {
   }
 
   /// Updates all fields that are derived from the catches with the given IDs,
-  /// other than atmosphere. Each update respects the user's "auto-set fields"
-  /// preference and which fields are currently showing.
+  /// other than atmosphere and tide. Each update respects the user's
+  /// "auto-set fields" preference and which fields are currently showing.
   void _updateFieldsFromCatches(Set<Id> catchIds) {
     var catches = CatchManager.get.catches(
       context,
@@ -609,6 +639,19 @@ class SaveTripPageState extends State<SaveTripPage> {
         .then((result) => _atmosphereController.value = result.data);
   }
 
+  void _updateTideIfNeeded() {
+    if (!_fields[_idTide]!.isShowing ||
+        SubscriptionManager.get.isFree ||
+        !UserPreferenceManager.get.autoFetchTide ||
+        !UserPreferenceManager.get.autoSetTripFields) {
+      return;
+    }
+
+    _newTideFetcher()
+        .fetch(context)
+        .then((result) => _tideController.value = result.data);
+  }
+
   /// Adds images based on the given catches. This will add photos to any
   /// existing photos already attached by the user.
   void _updateCatchImages(List<Catch> catches) {
@@ -669,6 +712,11 @@ class SaveTripPageState extends State<SaveTripPage> {
     if (_atmosphereController.hasValue) {
       newTrip.atmosphere = _atmosphereController.value!;
       newTrip.atmosphere.timeZone = newTrip.timeZone;
+    }
+
+    if (_tideController.hasValue) {
+      newTrip.tide = _tideController.value!;
+      newTrip.tide.timeZone = newTrip.timeZone;
     }
 
     if (isNotEmpty(_notesController.value)) {

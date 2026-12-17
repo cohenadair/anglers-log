@@ -297,11 +297,7 @@ bool catchFilterMatchesTide(BuildContext context, String filter, Catch cat) {
     return false;
   }
 
-  var searchString = cat.tide.currentDisplayValue(context, useChipName: true);
-  searchString += cat.tide.extremesDisplayValue(context);
-
-  return isNotEmpty(searchString) &&
-      containsTrimmedLowerCase(searchString, filter);
+  return cat.tide.matchesFilter(context, filter);
 }
 
 String formatNumberOfCatches(BuildContext context, int numberOfCatches) {

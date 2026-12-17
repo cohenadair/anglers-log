@@ -500,6 +500,32 @@ void main() {
     expect(tripManager.matchesFilter(trip.id, context, "clear"), isTrue);
   });
 
+  testWidgets("matchesFilter true for tide", (tester) async {
+    when(managers.catchManager.idsMatchFilter(any, any, any)).thenReturn(false);
+    when(
+      managers.speciesManager.idsMatchFilter(any, any, any),
+    ).thenReturn(false);
+    when(
+      managers.fishingSpotManager.idsMatchFilter(any, any, any),
+    ).thenReturn(false);
+    when(
+      managers.anglerManager.idsMatchFilter(any, any, any),
+    ).thenReturn(false);
+    when(
+      managers.baitManager.attachmentsMatchesFilter(any, any, any),
+    ).thenReturn(false);
+    when(
+      managers.waterClarityManager.matchesFilter(any, any, any),
+    ).thenReturn(false);
+
+    var context = await buildContext(tester);
+    var trip = defaultTrip()..tide = Tide(type: TideType.outgoing);
+    await tripManager.addOrUpdate(trip);
+
+    expect(tripManager.matchesFilter(trip.id, context, "outgoing"), isTrue);
+    expect(tripManager.matchesFilter(trip.id, context, "incoming"), isFalse);
+  });
+
   testWidgets("matchesFilter true for custom entity values", (tester) async {
     when(managers.catchManager.idsMatchFilter(any, any, any)).thenReturn(false);
     when(

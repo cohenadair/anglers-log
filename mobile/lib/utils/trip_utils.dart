@@ -37,6 +37,7 @@ final tripFieldIdCatchesPerBait = Id(
 );
 final tripFieldIdNotes = Id(uuid: "3d3bc3c9-e316-49fe-8427-ae344dffe38e");
 final tripFieldIdAtmosphere = Id(uuid: "b7f6ad7f-e1b8-4e15-b29c-688429787dd9");
+final tripFieldIdTide = Id(uuid: "4f2714f0-db1a-4210-a7e7-b1b91d897b1c");
 final tripFieldIdGpsTrails = Id(uuid: "fa8600e6-c18e-44d5-9761-dd8eb8433e43");
 final tripFieldIdWaterClarity = Id(
   uuid: "c3ddafbb-3525-4d9b-97e6-0c0f42b22c28",
@@ -117,6 +118,11 @@ List<Field> allTripFields(BuildContext context) {
       id: tripFieldIdAtmosphere,
       name: (context) => Strings.of(context).inputAtmosphere,
       controller: InputController<Atmosphere>(),
+    ),
+    Field(
+      id: tripFieldIdTide,
+      name: (context) => Strings.of(context).tideInputTitle,
+      controller: InputController<Tide>(),
     ),
     Field(
       id: tripFieldIdCatchesPerAngler,

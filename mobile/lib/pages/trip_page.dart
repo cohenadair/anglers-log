@@ -21,6 +21,7 @@ import 'package:mobile/utils/string_utils.dart';
 import 'package:mobile/widgets/atmosphere_wrap.dart';
 import 'package:mobile/widgets/label_value_list.dart';
 import 'package:mobile/widgets/list_item.dart';
+import 'package:mobile/widgets/tide_details.dart';
 import 'package:mobile/widgets/water_conditions.dart';
 import 'package:mobile/widgets/widget.dart';
 import 'package:quiver/strings.dart';
@@ -73,6 +74,7 @@ class TripPage extends StatelessWidget {
             _buildCatches(context, trip),
             _buildGpsTrails(context, trip),
             _buildAtmosphere(context, trip),
+            _buildTide(trip),
             _buildCatchesPerAngler(context, trip),
             _buildCatchesPerSpecies(context, trip),
             _buildCatchesPerBait(context, trip),
@@ -196,6 +198,14 @@ class TripPage extends StatelessWidget {
       padding: insetsDefault,
       child: AtmosphereWrap(trip.atmosphere),
     );
+  }
+
+  Widget _buildTide(Trip trip) {
+    if (!trip.hasTide()) {
+      return const SizedBox();
+    }
+
+    return TideDetails(trip.tide);
   }
 
   Widget _buildCatchesPerAngler(BuildContext context, Trip trip) {
