@@ -2195,6 +2195,100 @@ class Angler extends $pb.GeneratedMessage {
   void clearName() => $_clearField(2);
 }
 
+class FishingLicense extends $pb.GeneratedMessage {
+  factory FishingLicense({
+    Id? id,
+    $core.String? name,
+    $core.String? frontImageName,
+    $core.String? backImageName,
+  }) {
+    final result = create();
+    if (id != null) result.id = id;
+    if (name != null) result.name = name;
+    if (frontImageName != null) result.frontImageName = frontImageName;
+    if (backImageName != null) result.backImageName = backImageName;
+    return result;
+  }
+
+  FishingLicense._();
+
+  factory FishingLicense.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory FishingLicense.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'FishingLicense',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'anglers_log'),
+      createEmptyInstance: create)
+    ..aOM<Id>(1, _omitFieldNames ? '' : 'id', subBuilder: Id.create)
+    ..aOS(2, _omitFieldNames ? '' : 'name')
+    ..aOS(3, _omitFieldNames ? '' : 'frontImageName')
+    ..aOS(4, _omitFieldNames ? '' : 'backImageName')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  FishingLicense clone() => FishingLicense()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  FishingLicense copyWith(void Function(FishingLicense) updates) =>
+      super.copyWith((message) => updates(message as FishingLicense))
+          as FishingLicense;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static FishingLicense create() => FishingLicense._();
+  @$core.override
+  FishingLicense createEmptyInstance() => create();
+  static $pb.PbList<FishingLicense> createRepeated() =>
+      $pb.PbList<FishingLicense>();
+  @$core.pragma('dart2js:noInline')
+  static FishingLicense getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<FishingLicense>(create);
+  static FishingLicense? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  Id get id => $_getN(0);
+  @$pb.TagNumber(1)
+  set id(Id value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearId() => $_clearField(1);
+  @$pb.TagNumber(1)
+  Id ensureId() => $_ensure(0);
+
+  @$pb.TagNumber(2)
+  $core.String get name => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set name($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasName() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearName() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get frontImageName => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set frontImageName($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasFrontImageName() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearFrontImageName() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get backImageName => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set backImageName($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasBackImageName() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearBackImageName() => $_clearField(4);
+}
+
 class Method extends $pb.GeneratedMessage {
   factory Method({
     Id? id,

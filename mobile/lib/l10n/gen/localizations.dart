@@ -1759,6 +1759,84 @@ abstract class AnglersLogLocalizations {
   /// **'Device does not have App Store installed.'**
   String get morePageRateErrorApple;
 
+  /// No description provided for @fishingLicenseListPageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fishing Licenses ({numOfLicenses})'**
+  String fishingLicenseListPageTitle(int numOfLicenses);
+
+  /// No description provided for @fishingLicenseListPageEmptyListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No Fishing Licenses'**
+  String get fishingLicenseListPageEmptyListTitle;
+
+  /// No description provided for @fishingLicenseListPageEmptyListDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven\'\'t yet added any fishing licenses. Tap the %s button to begin.'**
+  String get fishingLicenseListPageEmptyListDescription;
+
+  /// No description provided for @fishingLicenseListPageDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete {license}? This cannot be undone.'**
+  String fishingLicenseListPageDeleteMessage(String license);
+
+  /// No description provided for @saveFishingLicensePageNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New Fishing License'**
+  String get saveFishingLicensePageNewTitle;
+
+  /// No description provided for @saveFishingLicensePageEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Fishing License'**
+  String get saveFishingLicensePageEditTitle;
+
+  /// No description provided for @saveFishingLicensePageExistsMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Fishing license already exists'**
+  String get saveFishingLicensePageExistsMessage;
+
+  /// No description provided for @saveFishingLicensePageFrontPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Front Photo'**
+  String get saveFishingLicensePageFrontPhoto;
+
+  /// No description provided for @saveFishingLicensePageBackPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Back Photo'**
+  String get saveFishingLicensePageBackPhoto;
+
+  /// No description provided for @fishingLicenseCardFront.
+  ///
+  /// In en, this message translates to:
+  /// **'Front'**
+  String get fishingLicenseCardFront;
+
+  /// No description provided for @fishingLicenseCardBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get fishingLicenseCardBack;
+
+  /// No description provided for @fishingLicenseCardNoPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'No photo'**
+  String get fishingLicenseCardNoPhoto;
+
+  /// No description provided for @morePageFishingLicenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Fishing Licenses'**
+  String get morePageFishingLicenses;
+
   /// No description provided for @morePageRateErrorAndroid.
   ///
   /// In en, this message translates to:

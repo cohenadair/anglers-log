@@ -6,6 +6,7 @@ import 'package:mobile/backup_restore_manager.dart';
 import 'package:mobile/pages/anglers_log_pro_page.dart';
 import 'package:mobile/pages/bait_category_list_page.dart';
 import 'package:mobile/pages/feedback_page.dart';
+import 'package:mobile/pages/fishing_license_list_page.dart';
 import 'package:mobile/pages/more_page.dart';
 import 'package:mobile/pages/species_counter_page.dart';
 import 'package:mobile/widgets/list_item.dart';
@@ -240,5 +241,42 @@ void main() {
 
     expect(find.byType(AnglersLogProPage), findsNothing);
     expect(find.byType(SpeciesCounterPage), findsOneWidget);
+  });
+
+  testWidgets("ProPage shown on fishing licenses", (tester) async {
+    when(managers.lib.subscriptionManager.isFree).thenReturn(true);
+    when(managers.lib.subscriptionManager.isPro).thenReturn(false);
+    when(
+      managers.lib.subscriptionManager.subscriptions(),
+    ).thenAnswer((_) => Future.value());
+
+    await pumpContext(tester, (_) => const MorePage());
+
+    await tester.ensureVisible(find.text("Fishing Licenses"));
+
+    var item = findFirstWithText<ListItem>(tester, "Fishing Licenses");
+    item.onTap!();
+    await tester.pumpAndSettle();
+
+    expect(find.byType(AnglersLogProPage), findsOneWidget);
+    expect(find.byType(FishingLicenseListPage), findsNothing);
+  });
+
+  testWidgets("Fishing licenses shown", (tester) async {
+    when(managers.lib.subscriptionManager.isFree).thenReturn(false);
+    when(
+      managers.fishingLicenseManager.listSortedByDisplayName(any),
+    ).thenReturn([]);
+
+    await pumpContext(tester, (_) => const MorePage());
+
+    await tester.ensureVisible(find.text("Fishing Licenses"));
+
+    var item = findFirstWithText<ListItem>(tester, "Fishing Licenses");
+    item.onTap!();
+    await tester.pumpAndSettle();
+
+    expect(find.byType(AnglersLogProPage), findsNothing);
+    expect(find.byType(FishingLicenseListPage), findsOneWidget);
   });
 }

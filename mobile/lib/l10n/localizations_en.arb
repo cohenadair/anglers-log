@@ -567,6 +567,33 @@
   "morePageRateApp": "Rate Anglers'' Log",
   "morePagePro": "Anglers'' Log Pro",
   "morePageRateErrorApple": "Device does not have App Store installed.",
+  "fishingLicenseListPageTitle": "Fishing Licenses ({numOfLicenses})",
+  "@fishingLicenseListPageTitle": {
+    "placeholders": {
+      "numOfLicenses": {
+        "type": "int"
+      }
+    }
+  },
+  "fishingLicenseListPageEmptyListTitle": "No Fishing Licenses",
+  "fishingLicenseListPageEmptyListDescription": "You haven''t yet added any fishing licenses. Tap the %s button to begin.",
+  "fishingLicenseListPageDeleteMessage": "Are you sure you want to delete {license}? This cannot be undone.",
+  "@fishingLicenseListPageDeleteMessage": {
+    "placeholders": {
+      "license": {
+        "type": "String"
+      }
+    }
+  },
+  "saveFishingLicensePageNewTitle": "New Fishing License",
+  "saveFishingLicensePageEditTitle": "Edit Fishing License",
+  "saveFishingLicensePageExistsMessage": "Fishing license already exists",
+  "saveFishingLicensePageFrontPhoto": "Front Photo",
+  "saveFishingLicensePageBackPhoto": "Back Photo",
+  "fishingLicenseCardFront": "Front",
+  "fishingLicenseCardBack": "Back",
+  "fishingLicenseCardNoPhoto": "No photo",
+  "morePageFishingLicenses": "Fishing Licenses",
   "morePageRateErrorAndroid": "Device has no web browser app installed.",
   "tripListPageTitle": "Trips ({numOfTrips})",
   "@tripListPageTitle": {

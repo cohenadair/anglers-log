@@ -13,6 +13,7 @@ import 'package:mobile/user_preference_manager.dart';
 import 'package:mobile/utils/entity_utils.dart';
 
 import '../pages/feedback_page.dart';
+import '../pages/fishing_license_list_page.dart';
 import '../pages/photos_page.dart';
 import '../pages/settings_page.dart';
 import '../utils/share_utils.dart';
@@ -86,6 +87,13 @@ class MorePage extends StatelessWidget {
               icon: Icons.photo_library,
               title: Strings.of(context).photosPageMenuLabel,
               page: PhotosPage(),
+            ),
+            _buildPageItem(
+              context,
+              icon: Icons.badge,
+              title: Strings.of(context).morePageFishingLicenses,
+              page: const FishingLicenseListPage(),
+              isProFeature: true,
             ),
             const MinDivider(),
             StreamBuilder<void>(

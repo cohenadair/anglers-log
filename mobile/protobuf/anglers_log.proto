@@ -329,6 +329,13 @@ message Angler {
   string name = 2;
 }
 
+message FishingLicense {
+  Id id = 1;
+  string name = 2;
+  string front_image_name = 3;
+  string back_image_name = 4;
+}
+
 message Method {
   Id id = 1;
   string name = 2;

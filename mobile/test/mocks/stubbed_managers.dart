@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/app_manager.dart';
 import 'package:mobile/catch_manager.dart';
+import 'package:mobile/fishing_license_manager.dart';
 import 'package:mobile/fishing_spot_manager.dart';
 import 'package:mobile/l10n/gen/localizations.dart';
 import 'package:mobile/l10n/syncfusion/sf_localizations.dart';
@@ -30,6 +31,7 @@ class StubbedManagers {
   MockBodyOfWaterManager bodyOfWaterManager = MockBodyOfWaterManager();
   MockCatchManager catchManager = MockCatchManager();
   MockCustomEntityManager customEntityManager = MockCustomEntityManager();
+  MockFishingLicenseManager fishingLicenseManager = MockFishingLicenseManager();
   MockFishingSpotManager fishingSpotManager = MockFishingSpotManager();
   MockGearManager gearManager = MockGearManager();
   MockGpsTrailManager gpsTrailManager = MockGpsTrailManager();
@@ -98,6 +100,7 @@ class StubbedManagers {
 
     AppManager.set(app);
     CatchManager.set(catchManager);
+    FishingLicenseManager.set(fishingLicenseManager);
     FishingSpotManager.set(fishingSpotManager);
     LocalDatabaseManager.set(localDatabaseManager);
     MapboxWrapper.set(mapboxWrapper);
@@ -170,6 +173,16 @@ class StubbedManagers {
       ),
     ).thenReturn(MockStreamSubscription());
     when(customEntityManager.entity(any)).thenReturn(null);
+
+    when(
+      fishingLicenseManager.addTypedListener(
+        onAdd: anyNamed("onAdd"),
+        onUpdate: anyNamed("onUpdate"),
+        onDelete: anyNamed("onDelete"),
+        onReset: anyNamed("onReset"),
+      ),
+    ).thenReturn(MockStreamSubscription());
+    when(fishingLicenseManager.entity(any)).thenReturn(null);
 
     when(
       fishingSpotManager.addTypedListener(
