@@ -676,22 +676,106 @@ void main() {
     var result = verify(
       managers.userPreferenceManager.setTripFieldIds(captureAny),
     );
-    result.called(1);
+    // Once for the water fields, and once for the tide field.
+    result.called(2);
     List<Id> ids = result.captured.first;
     expect(ids.contains(tripFieldIdWaterClarity), isTrue);
     expect(ids.contains(tripFieldIdWaterDepth), isTrue);
     expect(ids.contains(tripFieldIdWaterTemperature), isTrue);
   });
 
-  testWidgets("Trip fields not set when updating from 2.7+", (tester) async {
+  testWidgets("Include tide field for trips when updating from 2.8.5", (
+    tester,
+  ) async {
     when(managers.userPreferenceManager.didOnboard).thenReturn(true);
-    when(managers.userPreferenceManager.appVersion).thenReturn("2.7.0");
+    when(managers.userPreferenceManager.appVersion).thenReturn("2.8.5");
     when(managers.lib.packageInfoWrapper.fromPlatform()).thenAnswer(
       (_) => Future.value(
         PackageInfo(
           buildNumber: "5",
           appName: "Test",
-          version: "2.7.1",
+          version: "2.8.6",
+          packageName: "test.com",
+        ),
+      ),
+    );
+    when(managers.userPreferenceManager.baitVariantFieldIds).thenReturn([]);
+    when(managers.userPreferenceManager.tripFieldIds).thenReturn([randomId()]);
+    when(managers.catchManager.list()).thenReturn([]);
+
+    await tester.pumpWidget(const AnglersLog());
+    // Wait for delayed initialization + AnimatedSwitcher.
+    await tester.pump(const Duration(milliseconds: 200));
+
+    var result = verify(
+      managers.userPreferenceManager.setTripFieldIds(captureAny),
+    );
+    result.called(1);
+    List<Id> ids = result.captured.first;
+    expect(ids.contains(tripFieldIdTide), isTrue);
+  });
+
+  testWidgets("Tide trip field not added if already tracked", (tester) async {
+    when(managers.userPreferenceManager.didOnboard).thenReturn(true);
+    when(managers.userPreferenceManager.appVersion).thenReturn("2.8.5");
+    when(managers.lib.packageInfoWrapper.fromPlatform()).thenAnswer(
+      (_) => Future.value(
+        PackageInfo(
+          buildNumber: "5",
+          appName: "Test",
+          version: "2.8.6",
+          packageName: "test.com",
+        ),
+      ),
+    );
+    when(managers.userPreferenceManager.baitVariantFieldIds).thenReturn([]);
+    when(
+      managers.userPreferenceManager.tripFieldIds,
+    ).thenReturn([tripFieldIdTide]);
+    when(managers.catchManager.list()).thenReturn([]);
+
+    await tester.pumpWidget(const AnglersLog());
+    // Wait for delayed initialization + AnimatedSwitcher.
+    await tester.pump(const Duration(milliseconds: 200));
+
+    verifyNever(managers.userPreferenceManager.setTripFieldIds(any));
+  });
+
+  testWidgets("Tide trip field not added when trip field prefs are empty", (
+    tester,
+  ) async {
+    when(managers.userPreferenceManager.didOnboard).thenReturn(true);
+    when(managers.userPreferenceManager.appVersion).thenReturn("2.8.5");
+    when(managers.lib.packageInfoWrapper.fromPlatform()).thenAnswer(
+      (_) => Future.value(
+        PackageInfo(
+          buildNumber: "5",
+          appName: "Test",
+          version: "2.8.6",
+          packageName: "test.com",
+        ),
+      ),
+    );
+    when(managers.userPreferenceManager.baitVariantFieldIds).thenReturn([]);
+    when(managers.userPreferenceManager.tripFieldIds).thenReturn(<Id>[]);
+    when(managers.catchManager.list()).thenReturn([]);
+
+    await tester.pumpWidget(const AnglersLog());
+    // Wait for delayed initialization + AnimatedSwitcher.
+    await tester.pump(const Duration(milliseconds: 200));
+
+    verifyNever(managers.userPreferenceManager.setTripFieldIds(any));
+  });
+
+  testWidgets("Trip fields not set when updating from 2.8.6+", (tester) async {
+    when(managers.userPreferenceManager.didOnboard).thenReturn(true);
+    when(managers.userPreferenceManager.appVersion).thenReturn("2.8.6");
+    when(managers.lib.packageInfoWrapper.fromPlatform()).thenAnswer(
+      (_) => Future.value(
+        PackageInfo(
+          buildNumber: "5",
+          appName: "Test",
+          version: "2.8.7",
           packageName: "test.com",
         ),
       ),
