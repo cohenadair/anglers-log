@@ -1,10 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:mobile/model/gen/anglers_log.pb.dart';
 import 'package:mobile/pages/photo_gallery_page.dart';
-import 'package:mobile/pages/save_fishing_license_page.dart';
-import 'package:mobile/utils/protobuf_utils.dart';
-import 'package:mobile/widgets/fishing_license_card.dart';
+import 'package:mobile/widgets/fishing_license_list_item.dart';
 import 'package:mobile/widgets/photo.dart';
 import 'package:mockito/mockito.dart';
 
@@ -21,22 +18,15 @@ void main() {
 
     when(managers.lib.ioWrapper.isAndroid).thenReturn(false);
     when(managers.fishingLicenseManager.imageNames(any)).thenReturn([]);
-    when(managers.fishingLicenseManager.nameExists(any)).thenReturn(false);
     when(
       managers.fishingLicenseManager.displayName(any, any),
     ).thenAnswer((i) => (i.positionalArguments[1] as FishingLicense).name);
-    when(
-      managers.fishingLicenseManager.deleteMessage(any, any),
-    ).thenReturn("Delete Ontario?");
-    when(
-      managers.fishingLicenseManager.delete(any),
-    ).thenAnswer((_) => Future.value(true));
   });
 
   testWidgets("Name is shown", (tester) async {
     await pumpContext(
       tester,
-      (_) => FishingLicenseCard(FishingLicense(name: "Ontario")),
+      (_) => FishingLicenseListItem(FishingLicense(name: "Ontario")),
     );
     expect(find.text("Ontario"), findsOneWidget);
   });
@@ -44,7 +34,7 @@ void main() {
   testWidgets("Missing photos show placeholders", (tester) async {
     await pumpContext(
       tester,
-      (_) => FishingLicenseCard(FishingLicense(name: "Ontario")),
+      (_) => FishingLicenseListItem(FishingLicense(name: "Ontario")),
     );
     expect(find.text("No photo"), findsNWidgets(2));
     expect(find.byType(Photo), findsNothing);
@@ -58,7 +48,7 @@ void main() {
 
     await pumpContext(
       tester,
-      (_) => FishingLicenseCard(
+      (_) => FishingLicenseListItem(
         FishingLicense(
           name: "Ontario",
           frontImageName: "flutter_logo.png",
@@ -81,7 +71,7 @@ void main() {
 
     await pumpContext(
       tester,
-      (_) => FishingLicenseCard(
+      (_) => FishingLicenseListItem(
         FishingLicense(name: "Ontario", frontImageName: "flutter_logo.png"),
       ),
     );
@@ -98,7 +88,7 @@ void main() {
 
     await pumpContext(
       tester,
-      (_) => FishingLicenseCard(
+      (_) => FishingLicenseListItem(
         FishingLicense(
           name: "Ontario",
           frontImageName: "flutter_logo.png",
@@ -110,46 +100,5 @@ void main() {
 
     await tapAndSettle(tester, find.byType(Photo).first);
     expect(find.byType(PhotoGalleryPage), findsOneWidget);
-  });
-
-  testWidgets("Edit menu item opens the edit page", (tester) async {
-    await pumpContext(
-      tester,
-      (_) =>
-          FishingLicenseCard(FishingLicense(id: randomId(), name: "Ontario")),
-    );
-
-    await tapAndSettle(tester, find.byIcon(Icons.more_vert));
-    await tapAndSettle(tester, find.text("Edit"));
-
-    expect(find.byType(SaveFishingLicensePage), findsOneWidget);
-    expect(find.text("Edit Fishing License"), findsOneWidget);
-  });
-
-  testWidgets("Delete menu item deletes after confirming", (tester) async {
-    var license = FishingLicense(id: randomId(), name: "Ontario");
-    await pumpContext(tester, (_) => FishingLicenseCard(license));
-
-    await tapAndSettle(tester, find.byIcon(Icons.more_vert));
-    await tapAndSettle(tester, find.text("Delete"));
-    expect(find.text("Delete Ontario?"), findsOneWidget);
-    verifyNever(managers.fishingLicenseManager.delete(any));
-
-    await tapAndSettle(tester, find.text("DELETE"));
-    verify(managers.fishingLicenseManager.delete(license.id)).called(1);
-  });
-
-  testWidgets("Delete is cancelled", (tester) async {
-    await pumpContext(
-      tester,
-      (_) =>
-          FishingLicenseCard(FishingLicense(id: randomId(), name: "Ontario")),
-    );
-
-    await tapAndSettle(tester, find.byIcon(Icons.more_vert));
-    await tapAndSettle(tester, find.text("Delete"));
-    await tapAndSettle(tester, find.text("CANCEL"));
-
-    verifyNever(managers.fishingLicenseManager.delete(any));
   });
 }

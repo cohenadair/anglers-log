@@ -9,5 +9,14 @@
   "unitsPageWindSpeedKilometers": "Kilometers per hour ({value})",
   "unitsPageWindSpeedMeters": "Meters per second ({value})",
   "inputColorLabel": "Color",
-  "changeLog_2717_2": "Fixed an issue where the Stats/Calendar title had the wrong color in light mode."
+  "changeLog_2717_2": "Fixed an issue where the Stats/Calendar title had the wrong color in light mode.",
+  "fishingLicenseListPageTitle": "Licenses ({numOfLicenses})",
+  "fishingLicenseListPageEmptyListTitle": "No Licenses",
+  "fishingLicenseListPageEmptyListDescription": "You haven''t yet added any licenses. Tap the %s button to begin.",
+  "saveFishingLicensePageNewTitle": "New License",
+  "saveFishingLicensePageEditTitle": "Edit License",
+  "saveFishingLicensePageExistsMessage": "License already exists",
+  "morePageFishingLicenses": "Licenses",
+  "proPageFishingLicenses": "Manage licenses",
+  "changeLog_290_1": "Added licenses, with photos of the front and back."
 }

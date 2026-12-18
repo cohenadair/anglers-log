@@ -961,16 +961,15 @@ class AnglersLogLocalizationsEs extends AnglersLogLocalizations {
 
   @override
   String fishingLicenseListPageTitle(int numOfLicenses) {
-    return 'Licencias de pesca ($numOfLicenses)';
+    return 'Licencias ($numOfLicenses)';
   }
 
   @override
-  String get fishingLicenseListPageEmptyListTitle =>
-      'No hay licencias de pesca';
+  String get fishingLicenseListPageEmptyListTitle => 'No hay licencias';
 
   @override
   String get fishingLicenseListPageEmptyListDescription =>
-      'Aún no has agregado ninguna licencia de pesca. Toca el botón %s para comenzar.';
+      'Aún no has agregado ninguna licencia. Toca el botón %s para comenzar.';
 
   @override
   String fishingLicenseListPageDeleteMessage(String license) {
@@ -978,14 +977,13 @@ class AnglersLogLocalizationsEs extends AnglersLogLocalizations {
   }
 
   @override
-  String get saveFishingLicensePageNewTitle => 'Nueva licencia de pesca';
+  String get saveFishingLicensePageNewTitle => 'Nueva licencia';
 
   @override
-  String get saveFishingLicensePageEditTitle => 'Editar licencia de pesca';
+  String get saveFishingLicensePageEditTitle => 'Editar licencia';
 
   @override
-  String get saveFishingLicensePageExistsMessage =>
-      'La licencia de pesca ya existe';
+  String get saveFishingLicensePageExistsMessage => 'La licencia ya existe';
 
   @override
   String get saveFishingLicensePageFrontPhoto => 'Foto del anverso';
@@ -1003,7 +1001,7 @@ class AnglersLogLocalizationsEs extends AnglersLogLocalizations {
   String get fishingLicenseCardNoPhoto => 'Sin foto';
 
   @override
-  String get morePageFishingLicenses => 'Licencias de pesca';
+  String get morePageFishingLicenses => 'Licencias';
 
   @override
   String get morePageRateErrorAndroid =>
@@ -1771,7 +1769,7 @@ class AnglersLogLocalizationsEs extends AnglersLogLocalizations {
       'Subtítulo personalizable en la lista de capturas';
 
   @override
-  String get proPageFishingLicenses => 'Guarda licencias de pesca';
+  String get proPageFishingLicenses => 'Guarda licencias';
 
   @override
   String get periodDawn => 'Amanecer';
@@ -3802,7 +3800,7 @@ class AnglersLogLocalizationsEs extends AnglersLogLocalizations {
 
   @override
   String get changeLog_290_1 =>
-      'Se agregaron las licencias de pesca, con fotos del anverso y el reverso.';
+      'Se agregaron las licencias, con fotos del anverso y el reverso.';
 
   @override
   String get changeLog_290_2 =>

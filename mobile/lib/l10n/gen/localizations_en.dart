@@ -957,15 +957,15 @@ class AnglersLogLocalizationsEn extends AnglersLogLocalizations {
 
   @override
   String fishingLicenseListPageTitle(int numOfLicenses) {
-    return 'Fishing Licenses ($numOfLicenses)';
+    return 'Licences ($numOfLicenses)';
   }
 
   @override
-  String get fishingLicenseListPageEmptyListTitle => 'No Fishing Licenses';
+  String get fishingLicenseListPageEmptyListTitle => 'No Licences';
 
   @override
   String get fishingLicenseListPageEmptyListDescription =>
-      'You haven\'t yet added any fishing licenses. Tap the %s button to begin.';
+      'You haven\'t yet added any licences. Tap the %s button to begin.';
 
   @override
   String fishingLicenseListPageDeleteMessage(String license) {
@@ -973,14 +973,13 @@ class AnglersLogLocalizationsEn extends AnglersLogLocalizations {
   }
 
   @override
-  String get saveFishingLicensePageNewTitle => 'New Fishing License';
+  String get saveFishingLicensePageNewTitle => 'New Licence';
 
   @override
-  String get saveFishingLicensePageEditTitle => 'Edit Fishing License';
+  String get saveFishingLicensePageEditTitle => 'Edit Licence';
 
   @override
-  String get saveFishingLicensePageExistsMessage =>
-      'Fishing license already exists';
+  String get saveFishingLicensePageExistsMessage => 'Licence already exists';
 
   @override
   String get saveFishingLicensePageFrontPhoto => 'Front Photo';
@@ -998,7 +997,7 @@ class AnglersLogLocalizationsEn extends AnglersLogLocalizations {
   String get fishingLicenseCardNoPhoto => 'No photo';
 
   @override
-  String get morePageFishingLicenses => 'Fishing Licenses';
+  String get morePageFishingLicenses => 'Licences';
 
   @override
   String get morePageRateErrorAndroid =>
@@ -1761,7 +1760,7 @@ class AnglersLogLocalizationsEn extends AnglersLogLocalizations {
   String get proPageCatchListSubtitle => 'Customizable catch list subtitle';
 
   @override
-  String get proPageFishingLicenses => 'Store fishing licenses';
+  String get proPageFishingLicenses => 'Manage licences';
 
   @override
   String get periodDawn => 'Dawn';
@@ -3755,7 +3754,7 @@ class AnglersLogLocalizationsEn extends AnglersLogLocalizations {
 
   @override
   String get changeLog_290_1 =>
-      'Added fishing licenses, with photos of the front and back.';
+      'Added licences, with photos of the front and back.';
 
   @override
   String get changeLog_290_2 => 'Tide details can now be added to trips.';
@@ -3888,6 +3887,37 @@ class AnglersLogLocalizationsEnUs extends AnglersLogLocalizationsEn {
 
   @override
   String get inputColorLabel => 'Color';
+
+  @override
+  String fishingLicenseListPageTitle(int numOfLicenses) {
+    return 'Licenses ($numOfLicenses)';
+  }
+
+  @override
+  String get fishingLicenseListPageEmptyListTitle => 'No Licenses';
+
+  @override
+  String get fishingLicenseListPageEmptyListDescription =>
+      'You haven\'t yet added any licenses. Tap the %s button to begin.';
+
+  @override
+  String get saveFishingLicensePageNewTitle => 'New License';
+
+  @override
+  String get saveFishingLicensePageEditTitle => 'Edit License';
+
+  @override
+  String get saveFishingLicensePageExistsMessage => 'License already exists';
+
+  @override
+  String get morePageFishingLicenses => 'Licenses';
+
+  @override
+  String get proPageFishingLicenses => 'Manage licenses';
+
+  @override
+  String get changeLog_290_1 =>
+      'Added licenses, with photos of the front and back.';
 
   @override
   String get changeLog_2717_2 =>

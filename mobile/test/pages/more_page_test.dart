@@ -243,7 +243,7 @@ void main() {
     expect(find.byType(SpeciesCounterPage), findsOneWidget);
   });
 
-  testWidgets("ProPage shown on fishing licenses", (tester) async {
+  testWidgets("ProPage shown on licenses", (tester) async {
     when(managers.lib.subscriptionManager.isFree).thenReturn(true);
     when(managers.lib.subscriptionManager.isPro).thenReturn(false);
     when(
@@ -252,9 +252,9 @@ void main() {
 
     await pumpContext(tester, (_) => const MorePage());
 
-    await tester.ensureVisible(find.text("Fishing Licenses"));
+    await tester.ensureVisible(find.text("Licences"));
 
-    var item = findFirstWithText<ListItem>(tester, "Fishing Licenses");
+    var item = findFirstWithText<ListItem>(tester, "Licences");
     item.onTap!();
     await tester.pumpAndSettle();
 
@@ -262,7 +262,7 @@ void main() {
     expect(find.byType(FishingLicenseListPage), findsNothing);
   });
 
-  testWidgets("Fishing licenses shown", (tester) async {
+  testWidgets("Licenses shown", (tester) async {
     when(managers.lib.subscriptionManager.isFree).thenReturn(false);
     when(
       managers.fishingLicenseManager.listSortedByDisplayName(any),
@@ -270,9 +270,9 @@ void main() {
 
     await pumpContext(tester, (_) => const MorePage());
 
-    await tester.ensureVisible(find.text("Fishing Licenses"));
+    await tester.ensureVisible(find.text("Licences"));
 
-    var item = findFirstWithText<ListItem>(tester, "Fishing Licenses");
+    var item = findFirstWithText<ListItem>(tester, "Licences");
     item.onTap!();
     await tester.pumpAndSettle();
 

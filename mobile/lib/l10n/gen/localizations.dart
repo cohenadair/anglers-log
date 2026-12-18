@@ -1762,19 +1762,19 @@ abstract class AnglersLogLocalizations {
   /// No description provided for @fishingLicenseListPageTitle.
   ///
   /// In en, this message translates to:
-  /// **'Fishing Licenses ({numOfLicenses})'**
+  /// **'Licences ({numOfLicenses})'**
   String fishingLicenseListPageTitle(int numOfLicenses);
 
   /// No description provided for @fishingLicenseListPageEmptyListTitle.
   ///
   /// In en, this message translates to:
-  /// **'No Fishing Licenses'**
+  /// **'No Licences'**
   String get fishingLicenseListPageEmptyListTitle;
 
   /// No description provided for @fishingLicenseListPageEmptyListDescription.
   ///
   /// In en, this message translates to:
-  /// **'You haven\'\'t yet added any fishing licenses. Tap the %s button to begin.'**
+  /// **'You haven\'\'t yet added any licences. Tap the %s button to begin.'**
   String get fishingLicenseListPageEmptyListDescription;
 
   /// No description provided for @fishingLicenseListPageDeleteMessage.
@@ -1786,19 +1786,19 @@ abstract class AnglersLogLocalizations {
   /// No description provided for @saveFishingLicensePageNewTitle.
   ///
   /// In en, this message translates to:
-  /// **'New Fishing License'**
+  /// **'New Licence'**
   String get saveFishingLicensePageNewTitle;
 
   /// No description provided for @saveFishingLicensePageEditTitle.
   ///
   /// In en, this message translates to:
-  /// **'Edit Fishing License'**
+  /// **'Edit Licence'**
   String get saveFishingLicensePageEditTitle;
 
   /// No description provided for @saveFishingLicensePageExistsMessage.
   ///
   /// In en, this message translates to:
-  /// **'Fishing license already exists'**
+  /// **'Licence already exists'**
   String get saveFishingLicensePageExistsMessage;
 
   /// No description provided for @saveFishingLicensePageFrontPhoto.
@@ -1834,7 +1834,7 @@ abstract class AnglersLogLocalizations {
   /// No description provided for @morePageFishingLicenses.
   ///
   /// In en, this message translates to:
-  /// **'Fishing Licenses'**
+  /// **'Licences'**
   String get morePageFishingLicenses;
 
   /// No description provided for @morePageRateErrorAndroid.
@@ -3121,7 +3121,7 @@ abstract class AnglersLogLocalizations {
   /// No description provided for @proPageFishingLicenses.
   ///
   /// In en, this message translates to:
-  /// **'Store fishing licenses'**
+  /// **'Manage licences'**
   String get proPageFishingLicenses;
 
   /// No description provided for @periodDawn.
@@ -6655,7 +6655,7 @@ abstract class AnglersLogLocalizations {
   /// No description provided for @changeLog_290_1.
   ///
   /// In en, this message translates to:
-  /// **'Added fishing licenses, with photos of the front and back.'**
+  /// **'Added licences, with photos of the front and back.'**
   String get changeLog_290_1;
 
   /// No description provided for @changeLog_290_2.

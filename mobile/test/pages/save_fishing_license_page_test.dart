@@ -28,7 +28,7 @@ void main() {
 
   testWidgets("New title", (tester) async {
     await pumpContext(tester, (_) => const SaveFishingLicensePage());
-    expect(find.text("New Fishing License"), findsOneWidget);
+    expect(find.text("New Licence"), findsOneWidget);
   });
 
   testWidgets("Edit title", (tester) async {
@@ -36,7 +36,7 @@ void main() {
       tester,
       (_) => SaveFishingLicensePage.edit(FishingLicense(name: "Ontario")),
     );
-    expect(find.text("Edit Fishing License"), findsOneWidget);
+    expect(find.text("Edit Licence"), findsOneWidget);
   });
 
   testWidgets("Front and back photo inputs are labelled", (tester) async {
@@ -139,6 +139,6 @@ void main() {
     await tester.pumpAndSettle();
 
     await enterTextAndSettle(tester, find.byType(TextField), "Ontario");
-    expect(find.text("Fishing license already exists"), findsOneWidget);
+    expect(find.text("Licence already exists"), findsOneWidget);
   });
 }
