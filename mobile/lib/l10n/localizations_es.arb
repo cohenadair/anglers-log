@@ -647,6 +647,7 @@
   "proPageCopyCatch": "Copiar capturas",
   "proPageCsv": "Exportar registro a hoja de cálculo (CSV)",
   "proPageCustomFields": "Crear campos de entrada personalizados",
+  "proPageFishingLicenses": "Guarda licencias de pesca",
   "proPageGpsTrails": "Crea y rastrea senderos GPS en tiempo real",
   "proPageReports": "Crea informes y filtros personalizados",
   "proPageSpeciesCounter": "Contador de especies capturadas en tiempo real",

@@ -29,6 +29,7 @@ class AnglersLogProPage extends StatelessWidget {
         ProPageFeatureRow(Strings.of(context).proPageCopyCatch),
         ProPageFeatureRow(Strings.of(context).proPageSpeciesCounter),
         ProPageFeatureRow(Strings.of(context).proPageCatchListSubtitle),
+        ProPageFeatureRow(Strings.of(context).proPageFishingLicenses),
       ],
       embedsInScrollPage: embedsInScrollPage,
       footnote: _buildBackupWarning(),

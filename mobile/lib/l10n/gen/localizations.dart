@@ -3118,6 +3118,12 @@ abstract class AnglersLogLocalizations {
   /// **'Customizable catch list subtitle'**
   String get proPageCatchListSubtitle;
 
+  /// No description provided for @proPageFishingLicenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Store fishing licenses'**
+  String get proPageFishingLicenses;
+
   /// No description provided for @periodDawn.
   ///
   /// In en, this message translates to:

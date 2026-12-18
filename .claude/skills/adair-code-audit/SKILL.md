@@ -28,3 +28,14 @@ diff \
   <(jq -r 'keys[] | select(startswith("@") | not)' anglers-log/mobile/lib/l10n/localizations_en.arb | sort) \
   <(jq -r 'keys[] | select(startswith("@") | not)' anglers-log/mobile/lib/l10n/localizations_es.arb | sort)
 ```
+
+## Pro features
+
+- **Every new Pro feature gets a line on the Pro page.** When a change gates
+  something behind Pro (`isProFeature: true`, `ProCheckboxInput`,
+  `SubscriptionManager.get.isFree` checks), add a `ProPageFeatureRow` for it
+  in `mobile/lib/pages/anglers_log_pro_page.dart`, with a new
+  `proPage<Feature>` string in both `localizations_en.arb` and
+  `localizations_es.arb`. Flag a diff that adds a Pro gate with no matching
+  row. Fishing licenses (2.9.0) shipped without one.
+

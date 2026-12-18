@@ -1761,6 +1761,9 @@ class AnglersLogLocalizationsEn extends AnglersLogLocalizations {
   String get proPageCatchListSubtitle => 'Customizable catch list subtitle';
 
   @override
+  String get proPageFishingLicenses => 'Store fishing licenses';
+
+  @override
   String get periodDawn => 'Dawn';
 
   @override
