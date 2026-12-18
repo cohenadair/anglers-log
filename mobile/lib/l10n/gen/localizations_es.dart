@@ -3798,6 +3798,14 @@ class AnglersLogLocalizationsEs extends AnglersLogLocalizations {
       'Se actualizaron las zonas horarias de las regiones que ya no usan el horario de verano.';
 
   @override
+  String get changeLog_290_1 =>
+      'Se agregaron las licencias de pesca, con fotos del anverso y el reverso.';
+
+  @override
+  String get changeLog_290_2 =>
+      'Ahora se pueden agregar detalles de la marea a los viajes.';
+
+  @override
   String get changeLog_2720_1 => 'Se corrigió un bloqueo al abrir el mapa.';
 
   @override

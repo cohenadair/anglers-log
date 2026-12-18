@@ -1931,6 +1931,8 @@
   "changeLog_285_1": "Fixed an issue where negative air and water temperatures couldn''t be entered.",
   "changeLog_285_2": "Fixed an issue where some negative tide heights were shown incorrectly.",
   "changeLog_285_3": "Updated time zones for regions no longer using Daylight Saving Time.",
+  "changeLog_290_1": "Added fishing licenses, with photos of the front and back.",
+  "changeLog_290_2": "Tide details can now be added to trips.",
   "changeLog_2720_1": "Fixed a crash opening the map.",
   "changeLog_2720_2": "Fixed a crash when picking photos.",
   "changeLog_2720_3": "Fixed a rare issue where selecting a fishing spot would fail.",

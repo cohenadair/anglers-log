@@ -3751,6 +3751,13 @@ class AnglersLogLocalizationsEn extends AnglersLogLocalizations {
       'Updated time zones for regions no longer using Daylight Saving Time.';
 
   @override
+  String get changeLog_290_1 =>
+      'Added fishing licenses, with photos of the front and back.';
+
+  @override
+  String get changeLog_290_2 => 'Tide details can now be added to trips.';
+
+  @override
   String get changeLog_2720_1 => 'Fixed a crash opening the map.';
 
   @override

@@ -6646,6 +6646,18 @@ abstract class AnglersLogLocalizations {
   /// **'Updated time zones for regions no longer using Daylight Saving Time.'**
   String get changeLog_285_3;
 
+  /// No description provided for @changeLog_290_1.
+  ///
+  /// In en, this message translates to:
+  /// **'Added fishing licenses, with photos of the front and back.'**
+  String get changeLog_290_1;
+
+  /// No description provided for @changeLog_290_2.
+  ///
+  /// In en, this message translates to:
+  /// **'Tide details can now be added to trips.'**
+  String get changeLog_290_2;
+
   /// No description provided for @changeLog_2720_1.
   ///
   /// In en, this message translates to:

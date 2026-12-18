@@ -1095,6 +1095,8 @@
   "changeLog_285_1": "Se corrigió un problema por el que no se podían introducir temperaturas negativas del aire y del agua.",
   "changeLog_285_2": "Se corrigió un problema por el que algunas alturas de marea negativas se mostraban incorrectamente.",
   "changeLog_285_3": "Se actualizaron las zonas horarias de las regiones que ya no usan el horario de verano.",
+  "changeLog_290_1": "Se agregaron las licencias de pesca, con fotos del anverso y el reverso.",
+  "changeLog_290_2": "Ahora se pueden agregar detalles de la marea a los viajes.",
   "changeLog_2720_1": "Se corrigió un bloqueo al abrir el mapa.",
   "changeLog_2720_2": "Se corrigió un bloqueo al seleccionar fotos.",
   "changeLog_2720_3": "Se corrigió un problema poco frecuente que impedía seleccionar un lugar de pesca.",
