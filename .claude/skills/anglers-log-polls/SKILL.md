@@ -68,6 +68,12 @@ again instead (step 1).
    - The options for each replaced poll, in English.
    - The "coming soon" text for each replaced poll. This is usually the
      winner of the previous poll, so suggest it from the results.
+
+   If the user wants candidates gathered, take the open feature issues with
+   the most requests from GitHub (the `(UR: n)` count in the title, and
+   reactions). Flag which candidates are already in the live polls, and let
+   the user decide the Free/Pro split. Issues for voted winners are titled
+   `[Voted] …` in place of `(UR: n)`; retitle them only when the user asks.
 4. **Translate.** Every option and "coming soon" string needs an `en` value
    (the app asserts on it) plus a real translation for every other language
    the app supports. Find those languages from the
