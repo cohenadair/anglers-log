@@ -106,9 +106,6 @@ void main() {
     expect(find.text("Next Pro Feature"), findsNothing);
     expect(find.text("No Polls"), findsOneWidget);
 
-    when(managers.userPreferenceManager.userName).thenReturn(null);
-    when(managers.userPreferenceManager.userEmail).thenReturn(null);
-
     await tapAndSettle(tester, find.text("SEND FEEDBACK"));
     expect(find.byType(FeedbackPage), findsOneWidget);
   });

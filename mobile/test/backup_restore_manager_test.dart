@@ -575,9 +575,7 @@ void main() {
     );
     await backupRestoreManager.initialize();
 
-    verify(
-      managers.userPreferenceManager.setUserEmail("test@test.com"),
-    ).called(1);
+    verify(managers.lib.contactInfoManager.setEmail("test@test.com")).called(1);
   });
 
   test("Logout exits early if already logged out", () async {
@@ -613,7 +611,6 @@ void main() {
       }),
     );
     await UserPreferenceManager.get.setDidSetupBackup(false);
-    await UserPreferenceManager.get.setUserEmail(null);
     verify(managers.googleSignInWrapper.disconnect()).called(1);
     verifyNever(managers.googleSignInWrapper.signOut());
   });
@@ -632,7 +629,7 @@ void main() {
     await UserPreferenceManager.get.setDidSetupBackup(false);
     await untilCalled(managers.googleSignInWrapper.disconnect());
     expect(backupRestoreManager.isSignedIn, isFalse);
-    expect(UserPreferenceManager.get.userEmail, isNull);
+    verify(managers.lib.contactInfoManager.setEmail(null)).called(1);
   });
 
   test("Sign in waits for a pending sign out to finish", () async {

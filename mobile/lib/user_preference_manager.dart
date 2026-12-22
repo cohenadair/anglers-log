@@ -341,11 +341,7 @@ class UserPreferenceManager extends PreferenceManager {
 
   String? get appVersion => preferences[_keyAppVersion];
 
-  Future<void> setUserEmail(String? email) => put(_keyUserEmail, email);
-
   String? get userEmail => preferences[_keyUserEmail];
-
-  Future<void> setUserName(String? name) => put(_keyUserName, name);
 
   String? get userName => preferences[_keyUserName];
 

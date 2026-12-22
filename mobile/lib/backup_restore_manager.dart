@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io' as io;
 import 'dart:math';
 
+import 'package:adair_flutter_lib/managers/contact_info_manager.dart';
 import 'package:adair_flutter_lib/managers/subscription_manager.dart';
 import 'package:adair_flutter_lib/managers/time_manager.dart';
 import 'package:adair_flutter_lib/utils/io.dart';
@@ -283,7 +284,7 @@ class BackupRestoreManager {
     // stopped for good. Startup sign in is retried on the next launch instead.
     if (_currentUser != null) {
       _authController.add(BackupRestoreAuthState.signedIn);
-      UserPreferenceManager.get.setUserEmail(_currentUser!.email);
+      ContactInfoManager.get.setEmail(_currentUser!.email);
     }
   }
 
@@ -295,7 +296,7 @@ class BackupRestoreManager {
     // Sign out locally first, so the UI updates even if disconnecting fails.
     _currentUser = null;
     _authController.add(BackupRestoreAuthState.signedOut);
-    UserPreferenceManager.get.setUserEmail(null);
+    ContactInfoManager.get.setEmail(null);
 
     final disconnect = _disconnect();
     _pendingDisconnect = disconnect;

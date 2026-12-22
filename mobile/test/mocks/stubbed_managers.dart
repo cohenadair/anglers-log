@@ -102,10 +102,13 @@ class StubbedManagers {
     CatchManager.set(catchManager);
     FishingLicenseManager.set(fishingLicenseManager);
     FishingSpotManager.set(fishingSpotManager);
+    when(localDatabaseManager.databasePath()).thenReturn("");
     LocalDatabaseManager.set(localDatabaseManager);
     MapboxWrapper.set(mapboxWrapper);
     PollManager.set(pollManager);
     PropertiesManager.set(propertiesManager);
+    when(userPreferenceManager.userName).thenReturn(null);
+    when(userPreferenceManager.userEmail).thenReturn(null);
     UserPreferenceManager.set(userPreferenceManager);
     stubRegionManager(regionManager);
 

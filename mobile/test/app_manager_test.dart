@@ -77,6 +77,8 @@ void main() {
 
     var userPreferenceManager = MockUserPreferenceManager();
     when(userPreferenceManager.init()).thenAnswer((_) => Future.value());
+    when(userPreferenceManager.userName).thenReturn("Name");
+    when(userPreferenceManager.userEmail).thenReturn("a@b.com");
     UserPreferenceManager.set(userPreferenceManager);
 
     pollManager = MockPollManager();
@@ -126,6 +128,13 @@ void main() {
     verify(appManager.imageManager.initialize()).called(1);
     verify(appManager.notificationManager.init()).called(1);
     verify(pollManager.initialize()).called(1);
+  });
+
+  test("Contact info saved by the app is carried over", () async {
+    await appManager.init(isStartup: true);
+    verify(
+      managers.lib.contactInfoManager.migrate(name: "Name", email: "a@b.com"),
+    ).called(1);
   });
 
   test("Initialize after startup", () async {

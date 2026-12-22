@@ -1,5 +1,6 @@
 import 'package:adair_flutter_lib/adair_flutter_lib.dart';
 import 'package:adair_flutter_lib/managers/app_review_manager.dart';
+import 'package:adair_flutter_lib/managers/contact_info_manager.dart';
 import 'package:adair_install_attribution/install_attribution_manager.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/gps_trail_manager.dart';
@@ -251,6 +252,11 @@ class AppManager {
     // entity managers depend on the local database.
     await LocalDatabaseManager.get.init();
     await UserPreferenceManager.get.init();
+    await ContactInfoManager.get.init();
+    await ContactInfoManager.get.migrate(
+      name: UserPreferenceManager.get.userName,
+      email: UserPreferenceManager.get.userEmail,
+    );
     await AppReviewManager.get.init();
     await anglerManager.init();
     await baitCategoryManager.init();

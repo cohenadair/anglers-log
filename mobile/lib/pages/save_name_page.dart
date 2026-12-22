@@ -1,12 +1,12 @@
 import 'package:adair_flutter_lib/utils/string.dart';
 import 'package:adair_flutter_lib/utils/validator.dart';
+import 'package:adair_flutter_lib/widgets/route_autofocus.dart';
 import 'package:adair_flutter_lib/widgets/text_input.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:quiver/strings.dart';
 
 import '../pages/form_page.dart';
 import '../widgets/input_controller.dart';
-import '../widgets/route_autofocus.dart';
 
 /// A generic page for getting a "Name" input from the user.
 class SaveNamePage extends StatefulWidget {

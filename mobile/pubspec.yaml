@@ -116,7 +116,6 @@ flutter:
   assets:
     - assets/active-pin.svg
     - assets/catches.svg
-    - assets/feedback_template
     - assets/google-logo.svg
     - assets/mapbox-logo.svg
     - assets/sensitive.properties

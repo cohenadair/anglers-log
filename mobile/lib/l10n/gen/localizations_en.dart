@@ -1579,28 +1579,6 @@ class AnglersLogLocalizationsEn extends AnglersLogLocalizations {
   String get feedbackPageTitle => 'Send Feedback';
 
   @override
-  String get feedbackPageSend => 'Send';
-
-  @override
-  String get feedbackPageMessage => 'Message';
-
-  @override
-  String get feedbackPageBugType => 'Bug';
-
-  @override
-  String get feedbackPageSuggestionType => 'Suggestion';
-
-  @override
-  String get feedbackPageFeedbackType => 'Feedback';
-
-  @override
-  String get feedbackPageErrorSending =>
-      'Error sending feedback. Please try again later, or email support@anglerslog.ca directly.';
-
-  @override
-  String get feedbackPageSending => 'Sending feedback...';
-
-  @override
   String get backupPageMoreTitle => 'Backup and Restore';
 
   @override
@@ -3618,13 +3596,6 @@ class AnglersLogLocalizationsEn extends AnglersLogLocalizations {
   @override
   String get changeLog_2711_3 =>
       'Fixed missing \"Since Last Catch\" and \"Since Last Trip\" stats tiles.';
-
-  @override
-  String get feedbackPageSendData => 'Send Data';
-
-  @override
-  String get feedbackPageSendDataDescription =>
-      'Your log data, excluding photos, will be sent to help our investigation.';
 
   @override
   String get changeLog_2712_1 =>
