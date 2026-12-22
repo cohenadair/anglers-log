@@ -1,5 +1,4 @@
 import 'package:adair_flutter_lib/utils/validator.dart';
-import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/model/gen/anglers_log.pb.dart';
@@ -163,6 +162,45 @@ void main() {
       expect(controller.value!.location.name, defaultTimeZone);
       controller.timeZone = "America/Chicago";
       expect(controller.value!.location.name, "America/Chicago");
+    });
+
+    testWidgets("Listeners are notified of all changes", (tester) async {
+      var controller = DateTimeInputController(await buildContext(tester));
+      var count = 0;
+      controller.addListener(() => count++);
+
+      // Setting both parts at once only notifies once.
+      controller.value = dateTime(2020, 1, 15, 15, 30);
+      expect(count, 1);
+
+      controller.date = dateTime(2020, 1, 16);
+      expect(count, 2);
+
+      controller.time = const TimeOfDay(hour: 5, minute: 10);
+      expect(count, 3);
+
+      controller.timeZone = "America/Chicago";
+      expect(count, 4);
+
+      controller.clear();
+      expect(count, 5);
+      expect(controller.date, isNull);
+      expect(controller.time, isNull);
+    });
+
+    testWidgets("Listeners are not notified when nothing changed", (
+      tester,
+    ) async {
+      var controller = DateTimeInputController(
+        await buildContext(tester),
+        value: dateTime(2020, 1, 15, 15, 30),
+      );
+      var count = 0;
+      controller.addListener(() => count++);
+
+      controller.value = dateTime(2020, 1, 15, 15, 30);
+      controller.time = const TimeOfDay(hour: 15, minute: 30);
+      expect(count, 0);
     });
 
     testWidgets("isMidnight returns true", (tester) async {

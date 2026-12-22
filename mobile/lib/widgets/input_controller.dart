@@ -134,15 +134,22 @@ class IdInputController extends lib.InputController<Id> {
 class DateTimeInputController extends lib.InputController<TZDateTime?> {
   final BuildContext context;
 
-  /// The date component of the controller. Defaults to null.
-  TZDateTime? date;
-
-  /// The time component of the controller. Defaults to null.
-  TimeOfDay? time;
+  TZDateTime? _date;
+  TimeOfDay? _time;
 
   DateTimeInputController(this.context, {TZDateTime? value}) {
     this.value = value;
   }
+
+  /// The date component of the controller. Defaults to null.
+  TZDateTime? get date => _date;
+
+  set date(TZDateTime? date) => _update(date, _time);
+
+  /// The time component of the controller. Defaults to null.
+  TimeOfDay? get time => _time;
+
+  set time(TimeOfDay? time) => _update(_date, time);
 
   /// Sets the time zone of the controller. If [date] is null, this method
   /// does nothing.
@@ -163,28 +170,29 @@ class DateTimeInputController extends lib.InputController<TZDateTime?> {
   @override
   set value(TZDateTime? dateTime) {
     if (dateTime == null) {
-      date = null;
-      time = null;
-      return;
+      _update(null, null);
+    } else {
+      _update(
+        dateTimeToDayAccuracy(dateTime, dateTime.locationName),
+        TimeOfDay.fromDateTime(dateTime),
+      );
     }
-    date = dateTimeToDayAccuracy(dateTime, dateTime.locationName);
-    time = TimeOfDay.fromDateTime(dateTime);
-
-    // TODO: Listeners aren't notified when date and time variables are set.
-    super.value = value;
-  }
-
-  @override
-  void clear() {
-    super.clear();
-    date = null;
-    time = null;
   }
 
   @override
   bool get hasValue => value != null;
 
   int? get timestamp => value?.millisecondsSinceEpoch;
+
+  /// Sets the date and time together, so listeners are notified once.
+  void _update(TZDateTime? date, TimeOfDay? time) {
+    if (date == _date && time == _time) {
+      return;
+    }
+    _date = date;
+    _time = time;
+    notifyListeners();
+  }
 }
 
 /// A [DateTimeInputController] that defaults to the current date and time.
