@@ -24,6 +24,7 @@ import 'package:mobile/body_of_water_manager.dart';
 import 'package:mobile/catch_manager.dart';
 import 'package:mobile/custom_entity_manager.dart';
 import 'package:mobile/fishing_spot_manager.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/res/style.dart';
 import 'package:mobile/species_manager.dart';
 import 'package:mobile/trip_manager.dart';
@@ -99,14 +100,14 @@ class _CsvPageState extends State<CsvPage> {
         Center(
           child: WatermarkLogo(
             icon: shareIconData(context),
-            title: Strings.of(context).csvPageTitle,
+            title: L10n.get.app.csvPageTitle,
           ),
         ),
         Container(height: paddingLarge),
         Padding(
           padding: insetsHorizontalDefault,
           child: Text(
-            Strings.of(context).csvPageDescription,
+            L10n.get.app.csvPageDescription,
             style: stylePrimary(context),
           ),
         ),
@@ -128,7 +129,7 @@ class _CsvPageState extends State<CsvPage> {
         Padding(
           padding: insetsHorizontalDefault,
           child: Text(
-            Strings.of(context).csvPageImportWarning,
+            L10n.get.app.csvPageImportWarning,
             style: stylePrimary(context),
           ),
         ),
@@ -136,7 +137,7 @@ class _CsvPageState extends State<CsvPage> {
         Padding(
           padding: insetsHorizontalDefault,
           child: WarningContainer(
-            children: [Text(Strings.of(context).csvPageBackupWarning)],
+            children: [Text(L10n.get.app.csvPageBackupWarning)],
           ),
         ),
         Container(height: paddingDefault),
@@ -145,7 +146,7 @@ class _CsvPageState extends State<CsvPage> {
             state: _progressState,
             description: _progressDescription,
             actionKey: _exportButtonKey,
-            actionText: Strings.of(context).csvPageAction,
+            actionText: L10n.get.app.csvPageAction,
             action: _export,
             actionRequiresPro: true,
           ),
@@ -175,13 +176,13 @@ class _CsvPageState extends State<CsvPage> {
     if (files.isEmpty) {
       setState(() {
         _progressState = AsyncFeedbackState.error;
-        _progressDescription = Strings.of(context).csvPageMustSelect;
+        _progressDescription = L10n.get.app.csvPageMustSelect;
       });
       return;
     } else {
       setState(() {
         _progressState = AsyncFeedbackState.success;
-        _progressDescription = Strings.of(context).csvPageSuccess;
+        _progressDescription = L10n.get.app.csvPageSuccess;
       });
     }
 
@@ -237,16 +238,16 @@ class _CsvPageState extends State<CsvPage> {
     );
     if (fishingSpotIndex != -1) {
       catchColumns
-        ..insert(fishingSpotIndex + 1, Strings.of(context).latitude)
-        ..insert(fishingSpotIndex + 2, Strings.of(context).longitude);
+        ..insert(fishingSpotIndex + 1, L10n.get.app.latitude)
+        ..insert(fishingSpotIndex + 2, L10n.get.app.longitude);
     }
 
     var csv = <List<String>>[];
 
     // Header.
     csv.add([
-      Strings.of(context).catchFieldDate,
-      Strings.of(context).catchFieldTime,
+      L10n.get.app.catchFieldDate,
+      L10n.get.app.catchFieldTime,
       ...catchColumns,
       ...catchCustomEntityIds.map((e) => _customEntityManager.entity(e)!.name),
       ...atmosphereFields.map((e) => e.name!(context)),
@@ -337,10 +338,10 @@ class _CsvPageState extends State<CsvPage> {
 
     // Header.
     csv.add([
-      Strings.of(context).tripFieldStartDate,
-      Strings.of(context).tripFieldStartTime,
-      Strings.of(context).tripFieldEndDate,
-      Strings.of(context).tripFieldEndTime,
+      L10n.get.app.tripFieldStartDate,
+      L10n.get.app.tripFieldStartTime,
+      L10n.get.app.tripFieldEndDate,
+      L10n.get.app.tripFieldEndTime,
       ...tripFields.map((e) => e.name!(context)),
       ...tripCustomEntityIds.map((e) => _customEntityManager.entity(e)!.name),
       ...atmosphereFields.map((e) => e.name!(context)),

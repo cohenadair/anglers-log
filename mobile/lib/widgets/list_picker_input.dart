@@ -1,13 +1,14 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/managers/subscription_manager.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:quiver/strings.dart';
 
 import '../pages/manageable_list_page.dart';
 import '../pages/picker_page.dart';
 import '../res/style.dart';
-import '../utils/string_utils.dart';
 import '../widgets/radio_input.dart';
 import 'detail_input.dart';
 import 'input_controller.dart';
@@ -46,7 +47,7 @@ class ListPickerInput extends StatelessWidget {
             initialValue: controller.value ?? noneItem,
             itemBuilder: () => itemBuilder(context),
             allItem: PickerPageItem<T>(
-              title: Strings.of(context).none,
+              title: L10n.get.app.none,
               value: noneItem,
               onTap: () {
                 onPicked(null);
@@ -67,7 +68,7 @@ class ListPickerInput extends StatelessWidget {
   final String? value;
 
   /// The text shown on the right side of the input view. If null, defaults to
-  /// [Strings.of(context).inputNotSelected].
+  /// [L10n.get.app.inputNotSelected].
   final String? placeholderText;
 
   final VoidCallback? onTap;
@@ -97,7 +98,7 @@ class ListPickerInput extends StatelessWidget {
     } else {
       titleText = title!;
       valueText = isEmpty(value)
-          ? (placeholderText ?? Strings.of(context).inputNotSelected)
+          ? (placeholderText ?? L10n.get.app.inputNotSelected)
           : value!;
     }
 

@@ -1,3 +1,4 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/model/gen/adair_flutter_lib.pb.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/utils/log.dart';
@@ -11,6 +12,7 @@ import 'package:mobile/body_of_water_manager.dart';
 import 'package:mobile/catch_manager.dart';
 import 'package:mobile/fishing_spot_manager.dart';
 import 'package:mobile/gear_manager.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/method_manager.dart';
 import 'package:mobile/pages/fishing_spot_list_page.dart';
 import 'package:mobile/pages/gear_list_page.dart';
@@ -34,7 +36,6 @@ import '../pages/report_list_page.dart';
 import '../report_manager.dart';
 import '../species_manager.dart';
 import '../user_preference_manager.dart';
-import '../utils/string_utils.dart';
 import '../widgets/widget.dart';
 import 'angler_list_page.dart';
 import 'bait_list_page.dart';
@@ -163,8 +164,8 @@ class StatsPageState extends State<StatsPage> {
       child = Center(
         child: EmptyListPlaceholder.static(
           icon: CustomIcons.catches,
-          title: Strings.of(context).reportViewEmptyLog,
-          description: Strings.of(context).reportViewEmptyLogDescription,
+          title: L10n.get.app.reportViewEmptyLog,
+          description: L10n.get.app.reportViewEmptyLogDescription,
           descriptionIcon: iconBottomBarAdd,
         ),
       );
@@ -279,8 +280,8 @@ class StatsPageState extends State<StatsPage> {
       ),
       emptyWidget: EmptyListPlaceholder.static(
         icon: iconAngler,
-        title: Strings.of(context).anglerListPageEmptyListTitle,
-        description: Strings.of(context).anglersSummaryEmpty,
+        title: L10n.get.app.anglerListPageEmptyListTitle,
+        description: L10n.get.app.anglersSummaryEmpty,
       ),
     );
   }
@@ -306,8 +307,8 @@ class StatsPageState extends State<StatsPage> {
       ),
       emptyWidget: EmptyListPlaceholder.static(
         icon: iconBait,
-        title: Strings.of(context).baitListPageEmptyListTitle,
-        description: Strings.of(context).baitsSummaryEmpty,
+        title: L10n.get.app.baitListPageEmptyListTitle,
+        description: L10n.get.app.baitsSummaryEmpty,
       ),
     );
   }
@@ -324,8 +325,8 @@ class StatsPageState extends State<StatsPage> {
       ),
       emptyWidget: EmptyListPlaceholder.static(
         icon: iconGear,
-        title: Strings.of(context).gearListPageEmptyListTitle,
-        description: Strings.of(context).gearSummaryEmpty,
+        title: L10n.get.app.gearListPageEmptyListTitle,
+        description: L10n.get.app.gearSummaryEmpty,
       ),
     );
   }
@@ -344,8 +345,8 @@ class StatsPageState extends State<StatsPage> {
       ),
       emptyWidget: EmptyListPlaceholder.static(
         icon: iconBodyOfWater,
-        title: Strings.of(context).bodyOfWaterListPageEmptyListTitle,
-        description: Strings.of(context).bodiesOfWaterSummaryEmpty,
+        title: L10n.get.app.bodyOfWaterListPageEmptyListTitle,
+        description: L10n.get.app.bodiesOfWaterSummaryEmpty,
       ),
     );
   }
@@ -367,8 +368,8 @@ class StatsPageState extends State<StatsPage> {
       ),
       emptyWidget: EmptyListPlaceholder.static(
         icon: iconFishingSpot,
-        title: Strings.of(context).fishingSpotListPageEmptyListTitle,
-        description: Strings.of(context).fishingSpotsSummaryEmpty,
+        title: L10n.get.app.fishingSpotListPageEmptyListTitle,
+        description: L10n.get.app.fishingSpotsSummaryEmpty,
       ),
     );
   }
@@ -386,8 +387,8 @@ class StatsPageState extends State<StatsPage> {
       ),
       emptyWidget: EmptyListPlaceholder.static(
         icon: iconMethod,
-        title: Strings.of(context).methodListPageEmptyListTitle,
-        description: Strings.of(context).methodSummaryEmpty,
+        title: L10n.get.app.methodListPageEmptyListTitle,
+        description: L10n.get.app.methodSummaryEmpty,
       ),
     );
   }
@@ -400,7 +401,7 @@ class StatsPageState extends State<StatsPage> {
         initialValue: MoonPhases.selectable().first,
         pickerBuilder: (settings) => _buildEnumPickerPage(
           settings,
-          Strings.of(context).pickerTitleMoonPhase,
+          L10n.get.app.pickerTitleMoonPhase,
           MoonPhases.pickerItems(context),
         ),
         nameBuilder: (context, moonPhase) => moonPhase.displayName(context),
@@ -416,7 +417,7 @@ class StatsPageState extends State<StatsPage> {
         initialValue: Periods.selectable().first,
         pickerBuilder: (settings) => _buildEnumPickerPage(
           settings,
-          Strings.of(context).pickerTitleTimeOfDay,
+          L10n.get.app.pickerTitleTimeOfDay,
           Periods.pickerItems(context),
         ),
         nameBuilder: (context, period) => period.displayName(context),
@@ -432,7 +433,7 @@ class StatsPageState extends State<StatsPage> {
         initialValue: Seasons.selectable().first,
         pickerBuilder: (settings) => _buildEnumPickerPage(
           settings,
-          Strings.of(context).pickerTitleSeason,
+          L10n.get.app.pickerTitleSeason,
           Seasons.pickerItems(context),
         ),
         nameBuilder: (context, season) => season.displayName(context),
@@ -448,7 +449,7 @@ class StatsPageState extends State<StatsPage> {
         initialValue: TideTypes.selectable().first,
         pickerBuilder: (settings) => _buildEnumPickerPage(
           settings,
-          Strings.of(context).pickerTitleTide,
+          L10n.get.app.pickerTitleTide,
           TideTypes.pickerItems(context),
         ),
         nameBuilder: (context, tide) => tide.displayName(context),
@@ -470,8 +471,8 @@ class StatsPageState extends State<StatsPage> {
       ),
       emptyWidget: EmptyListPlaceholder.static(
         icon: iconWaterClarity,
-        title: Strings.of(context).waterClarityListPageEmptyListTitle,
-        description: Strings.of(context).waterClaritiesSummaryEmpty,
+        title: L10n.get.app.waterClarityListPageEmptyListTitle,
+        description: L10n.get.app.waterClaritiesSummaryEmpty,
       ),
     );
   }

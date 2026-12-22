@@ -1,8 +1,9 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/widgets/atmosphere_input.dart';
 
 import '../model/gen/anglers_log.pb.dart';
-import '../utils/string_utils.dart';
 import '../widgets/field.dart';
 import '../widgets/input_controller.dart';
 import '../widgets/multi_measurement_input.dart';
@@ -36,62 +37,62 @@ List<Field> allAtmosphereFields(BuildContext context) {
   return [
     Field(
       id: atmosphereFieldIdTemperature,
-      name: (context) => Strings.of(context).atmosphereInputTemperature,
+      name: (_) => L10n.get.app.atmosphereInputTemperature,
       controller: MultiMeasurementInputSpec.airTemperature(
         context,
       ).newInputController(),
     ),
     Field(
       id: atmosphereFieldIdSkyCondition,
-      name: (context) => Strings.of(context).atmosphereInputSkyConditions,
+      name: (_) => L10n.get.app.atmosphereInputSkyConditions,
       controller: SetInputController<SkyCondition>(),
     ),
     Field(
       id: atmosphereFieldIdWindDirection,
-      name: (context) => Strings.of(context).atmosphereInputWindDirection,
+      name: (_) => L10n.get.app.atmosphereInputWindDirection,
       controller: InputController<Direction>(),
     ),
     Field(
       id: atmosphereFieldIdWindSpeed,
-      name: (context) => Strings.of(context).atmosphereInputWindSpeed,
+      name: (_) => L10n.get.app.atmosphereInputWindSpeed,
       controller: MultiMeasurementInputSpec.windSpeed(
         context,
       ).newInputController(),
     ),
     Field(
       id: atmosphereFieldIdPressure,
-      name: (context) => Strings.of(context).atmosphereInputAtmosphericPressure,
+      name: (_) => L10n.get.app.atmosphereInputAtmosphericPressure,
       controller: MultiMeasurementInputSpec.airPressure(
         context,
       ).newInputController(),
     ),
     Field(
       id: atmosphereFieldIdVisibility,
-      name: (context) => Strings.of(context).atmosphereInputAirVisibility,
+      name: (_) => L10n.get.app.atmosphereInputAirVisibility,
       controller: MultiMeasurementInputSpec.airVisibility(
         context,
       ).newInputController(),
     ),
     Field(
       id: atmosphereFieldIdHumidity,
-      name: (context) => Strings.of(context).atmosphereInputAirHumidity,
+      name: (_) => L10n.get.app.atmosphereInputAirHumidity,
       controller: MultiMeasurementInputSpec.airHumidity(
         context,
       ).newInputController(),
     ),
     Field(
       id: atmosphereFieldIdMoonPhase,
-      name: (context) => Strings.of(context).atmosphereInputMoonPhase,
+      name: (_) => L10n.get.app.atmosphereInputMoonPhase,
       controller: InputController<MoonPhase>(),
     ),
     Field(
       id: atmosphereFieldIdSunriseTimestamp,
-      name: (context) => Strings.of(context).atmosphereInputTimeOfSunrise,
+      name: (_) => L10n.get.app.atmosphereInputTimeOfSunrise,
       controller: DateTimeInputController(context),
     ),
     Field(
       id: atmosphereFieldIdSunsetTimestamp,
-      name: (context) => Strings.of(context).atmosphereInputTimeOfSunset,
+      name: (_) => L10n.get.app.atmosphereInputTimeOfSunset,
       controller: DateTimeInputController(context),
     ),
   ];

@@ -3,11 +3,11 @@ import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/widgets/button.dart';
 import 'package:adair_flutter_lib/widgets/watermark_logo.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/utils/widget_utils.dart';
 
 import '../../res/style.dart';
 import '../../utils/permission_utils.dart';
-import '../../utils/string_utils.dart';
 import 'onboarding_page.dart';
 
 class LocationPermissionPage extends StatefulWidget {
@@ -29,13 +29,13 @@ class _LocationPermissionPageState extends State<LocationPermissionPage> {
         Container(height: paddingDefault),
         WatermarkLogo(
           icon: Icons.location_on,
-          title: Strings.of(context).onboardingJourneyLocationAccessTitle,
+          title: L10n.get.app.onboardingJourneyLocationAccessTitle,
         ),
         Container(height: paddingDefault),
         Padding(
           padding: insetsHorizontalDefault,
           child: Text(
-            Strings.of(context).onboardingJourneyLocationAccessDescription,
+            L10n.get.app.onboardingJourneyLocationAccessDescription,
             overflow: TextOverflow.visible,
             textAlign: TextAlign.center,
             style: stylePrimary(context),

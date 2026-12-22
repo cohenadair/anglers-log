@@ -1,5 +1,7 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:collection/collection.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/res/style.dart';
 import 'package:mobile/utils/catch_utils.dart';
 import 'package:quiver/strings.dart';
@@ -8,7 +10,6 @@ import '../model/gen/anglers_log.pb.dart';
 import '../pages/manageable_list_page.dart';
 import '../trip_manager.dart';
 import '../utils/protobuf_utils.dart';
-import '../utils/string_utils.dart';
 import '../widgets/list_item.dart';
 import 'save_trip_page.dart';
 import 'trip_page.dart';
@@ -27,13 +28,13 @@ class TripListPage extends StatelessWidget {
 
     return ManageableListPage<Trip>(
       titleBuilder: (trips) =>
-          Text(Strings.of(context).tripListPageTitle(trips.length)),
+          Text(L10n.get.app.tripListPageTitle(trips.length)),
       forceCenterTitle: pickerSettings == null,
       searchDelegate: ManageableListPageSearchDelegate(
-        hint: Strings.of(context).tripListPageSearchHint,
+        hint: L10n.get.app.tripListPageSearchHint,
       ),
       pickerSettings: pickerSettings?.copyWith(
-        title: Text(Strings.of(context).pickerTitleTrip),
+        title: Text(L10n.get.app.pickerTitleTrip),
       ),
       itemBuilder: (context, trip) =>
           _buildListItem(context, tripManager, trip),
@@ -47,8 +48,8 @@ class TripListPage extends StatelessWidget {
         ),
         emptyItemsSettings: ManageableListPageEmptyListSettings(
           icon: Icons.public,
-          title: Strings.of(context).tripListPageEmptyListTitle,
-          description: Strings.of(context).tripListPageEmptyListDescription,
+          title: L10n.get.app.tripListPageEmptyListTitle,
+          description: L10n.get.app.tripListPageEmptyListDescription,
         ),
         deleteWidget: (context, trip) =>
             Text(tripManager.deleteMessage(context, trip)),
@@ -80,7 +81,7 @@ class TripListPage extends StatelessWidget {
     var subtitle2 = formatNumberOfCatches(context, numberOfCatches);
     var subtitle2Style = styleSuccess(context);
     if (numberOfCatches <= 0) {
-      subtitle2 = Strings.of(context).tripSkunked;
+      subtitle2 = L10n.get.app.tripSkunked;
       subtitle2Style = styleError(context);
     }
 

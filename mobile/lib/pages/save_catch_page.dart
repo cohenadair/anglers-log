@@ -1,3 +1,4 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/managers/subscription_manager.dart';
 import 'package:adair_flutter_lib/managers/time_manager.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
@@ -8,6 +9,7 @@ import 'package:adair_flutter_lib/widgets/text_input.dart';
 import 'package:collection/collection.dart' show IterableExtension;
 import 'package:fixnum/fixnum.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/widgets/entity_picker_input.dart';
 import 'package:mobile/widgets/time_zone_input.dart';
 import 'package:mobile/widgets/water_clarity_input.dart';
@@ -29,7 +31,6 @@ import '../tide_fetcher.dart';
 import '../user_preference_manager.dart';
 import '../utils/catch_utils.dart';
 import '../utils/protobuf_utils.dart';
-import '../utils/string_utils.dart';
 import '../widgets/atmosphere_input.dart';
 import '../widgets/date_time_picker.dart';
 import '../widgets/field.dart';
@@ -302,8 +303,8 @@ class SaveCatchPageState extends State<SaveCatchPage> {
       popupMenuKey: widget.popupMenuKey,
       title: Text(
         _editing && !widget.isCopy
-            ? Strings.of(context).saveCatchPageEditTitle
-            : Strings.of(context).saveCatchPageNewTitle,
+            ? L10n.get.app.saveCatchPageEditTitle
+            : L10n.get.app.saveCatchPageNewTitle,
       ),
       runSpacing: 0,
       padding: insetsZero,
@@ -376,7 +377,7 @@ class SaveCatchPageState extends State<SaveCatchPage> {
         datePicker: DatePicker(
           context,
           controller: _timestampController,
-          label: Strings.of(context).catchFieldDate,
+          label: L10n.get.app.catchFieldDate,
           onChange: (newDate) {
             _fetchDataIfNeeded();
             setState(_calculateSeasonIfNeeded);
@@ -385,7 +386,7 @@ class SaveCatchPageState extends State<SaveCatchPage> {
         timePicker: TimePicker(
           context,
           controller: _timestampController,
-          label: Strings.of(context).catchFieldTime,
+          label: L10n.get.app.catchFieldTime,
           onChange: (_) {
             _fetchDataIfNeeded();
             // Rebuild widget tree, updating any inputs that depend on time.
@@ -406,7 +407,7 @@ class SaveCatchPageState extends State<SaveCatchPage> {
   Widget _buildBaits() {
     return BaitPickerInput(
       controller: _baitsController,
-      emptyValue: (context) => Strings.of(context).catchFieldNoBaits,
+      emptyValue: (_) => L10n.get.app.catchFieldNoBaits,
     );
   }
 
@@ -414,7 +415,7 @@ class SaveCatchPageState extends State<SaveCatchPage> {
     return EntityPickerInput<Gear>.multi(
       manager: _gearManager,
       controller: _gearController,
-      emptyValue: Strings.of(context).catchFieldNoGear,
+      emptyValue: L10n.get.app.catchFieldNoGear,
       listPage: (settings) => GearListPage(pickerSettings: settings),
     );
   }
@@ -423,7 +424,7 @@ class SaveCatchPageState extends State<SaveCatchPage> {
     return EntityPickerInput<Angler>.single(
       manager: _anglerManager,
       controller: _anglerController,
-      title: Strings.of(context).catchFieldAngler,
+      title: L10n.get.app.catchFieldAngler,
       listPage: (settings) => AnglerListPage(pickerSettings: settings),
     );
   }
@@ -470,7 +471,7 @@ class SaveCatchPageState extends State<SaveCatchPage> {
       child: TextInput.number(
         context,
         controller: _quantityController,
-        label: Strings.of(context).catchFieldQuantityLabel,
+        label: L10n.get.app.catchFieldQuantityLabel,
         signed: false,
         decimal: false,
       ),
@@ -486,7 +487,7 @@ class SaveCatchPageState extends State<SaveCatchPage> {
       ),
       child: TextInput.description(
         context,
-        title: Strings.of(context).catchFieldNotesLabel,
+        title: L10n.get.app.catchFieldNotesLabel,
         controller: _notesController,
       ),
     );
@@ -517,7 +518,7 @@ class SaveCatchPageState extends State<SaveCatchPage> {
     return EntityPickerInput<Method>.multi(
       manager: _methodManager,
       controller: _methodsController,
-      emptyValue: Strings.of(context).catchFieldNoMethods,
+      emptyValue: L10n.get.app.catchFieldNoMethods,
       listPage: (settings) => MethodListPage(pickerSettings: settings),
     );
   }
@@ -526,8 +527,8 @@ class SaveCatchPageState extends State<SaveCatchPage> {
     return ListPickerInput.withSinglePickerPage<Period>(
       context: context,
       controller: _periodController,
-      title: Strings.of(context).catchFieldPeriod,
-      pickerTitle: Strings.of(context).pickerTitleTimeOfDay,
+      title: L10n.get.app.catchFieldPeriod,
+      pickerTitle: L10n.get.app.pickerTitleTimeOfDay,
       valueDisplayName: _periodController.value?.displayName(context),
       noneItem: Period.period_none,
       itemBuilder: Periods.pickerItems,
@@ -544,8 +545,8 @@ class SaveCatchPageState extends State<SaveCatchPage> {
         return ListPickerInput.withSinglePickerPage<Season>(
           context: context,
           controller: _seasonController,
-          title: Strings.of(context).catchFieldSeason,
-          pickerTitle: Strings.of(context).pickerTitleSeason,
+          title: L10n.get.app.catchFieldSeason,
+          pickerTitle: L10n.get.app.pickerTitleSeason,
           valueDisplayName: _seasonController.value?.displayName(context),
           noneItem: Season.season_none,
           itemBuilder: Seasons.pickerItems,
@@ -560,7 +561,7 @@ class SaveCatchPageState extends State<SaveCatchPage> {
 
   Widget _buildFavorite() {
     return CheckboxInput(
-      label: Strings.of(context).catchFieldFavorite,
+      label: L10n.get.app.catchFieldFavorite,
       value: _favoriteController.value,
       onChanged: (checked) => _favoriteController.value = checked,
     );
@@ -568,7 +569,7 @@ class SaveCatchPageState extends State<SaveCatchPage> {
 
   Widget _buildCatchAndRelease() {
     return CheckboxInput(
-      label: Strings.of(context).catchFieldCatchAndRelease,
+      label: L10n.get.app.catchFieldCatchAndRelease,
       value: _catchAndReleaseController.value,
       onChanged: (checked) => _catchAndReleaseController.value = checked,
     );
@@ -588,7 +589,7 @@ class SaveCatchPageState extends State<SaveCatchPage> {
 
             if (fishingSpot == null) {
               return ListItem(
-                title: Text(Strings.of(context).catchFieldFishingSpot),
+                title: Text(L10n.get.app.catchFieldFishingSpot),
                 trailing: RightChevronIcon(),
                 onTap: _pushFishingSpotPicker,
               );
@@ -609,7 +610,7 @@ class SaveCatchPageState extends State<SaveCatchPage> {
     return EntityPickerInput<Species>.multi(
       manager: _speciesManager,
       controller: _speciesController,
-      emptyValue: Strings.of(context).catchFieldNoSpecies,
+      emptyValue: L10n.get.app.catchFieldNoSpecies,
       listPage: (settings) =>
           SpeciesListPage(pickerSettings: settings.copyWith(isRequired: true)),
     );

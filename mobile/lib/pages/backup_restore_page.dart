@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/managers/time_manager.dart';
 import 'package:adair_flutter_lib/pages/scroll_page.dart';
 import 'package:adair_flutter_lib/res/anim.dart';
@@ -15,6 +16,7 @@ import 'package:adair_flutter_lib/wrappers/io_wrapper.dart';
 import 'package:adair_flutter_lib/wrappers/url_launcher_wrapper.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/backup_restore_manager.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/notification_manager.dart';
 import 'package:mobile/pages/anglers_log_pro_page.dart';
 import 'package:mobile/pages/feedback_page.dart';
@@ -28,8 +30,6 @@ import 'package:mobile/widgets/warning_container.dart';
 import 'package:mobile/widgets/widget.dart';
 import 'package:quiver/strings.dart';
 import 'package:url_launcher/url_launcher.dart';
-
-import '../utils/string_utils.dart';
 
 class BackupPage extends StatefulWidget {
   static const icon = Icons.cloud_upload;
@@ -48,10 +48,10 @@ class _BackupPageState extends State<BackupPage> {
   @override
   Widget build(BuildContext context) {
     return _BackupRestorePage(
-      title: Strings.of(context).backupPageTitle,
-      errorPageTitle: Strings.of(context).backupPageErrorTitle,
-      actionLabel: Strings.of(context).backupPageAction,
-      description: Strings.of(context).backupPageDescription,
+      title: L10n.get.app.backupPageTitle,
+      errorPageTitle: L10n.get.app.backupPageErrorTitle,
+      actionLabel: L10n.get.app.backupPageAction,
+      description: L10n.get.app.backupPageDescription,
       icon: BackupPage.icon,
       extra: _buildBackupDetails(context),
       onTapAction: _backupRestoreManager.backup,
@@ -64,7 +64,7 @@ class _BackupPageState extends State<BackupPage> {
       children: [
         ProCheckboxInput(
           padding: insetsZero,
-          label: Strings.of(context).backupPageAutoTitle,
+          label: L10n.get.app.backupPageAutoTitle,
           value: UserPreferenceManager.get.autoBackup,
           onProRequired: () => AnglersLogProPage.present(context),
           onSetValue: (checked) {
@@ -81,9 +81,9 @@ class _BackupPageState extends State<BackupPage> {
             final lastBackupAt = UserPreferenceManager.get.lastBackupAt;
             return LabelValue(
               padding: insetsZero,
-              label: Strings.of(context).backupPageLastBackupLabel,
+              label: L10n.get.app.backupPageLastBackupLabel,
               value: lastBackupAt == null
-                  ? Strings.of(context).backupPageLastBackupNever
+                  ? L10n.get.app.backupPageLastBackupNever
                   : formatTimestamp(
                       context,
                       lastBackupAt,
@@ -103,10 +103,10 @@ class RestorePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return _BackupRestorePage(
-      title: Strings.of(context).restorePageTitle,
-      errorPageTitle: Strings.of(context).restorePageErrorTitle,
-      actionLabel: Strings.of(context).restorePageAction,
-      description: Strings.of(context).restorePageDescription,
+      title: L10n.get.app.restorePageTitle,
+      errorPageTitle: L10n.get.app.restorePageErrorTitle,
+      actionLabel: L10n.get.app.restorePageAction,
+      description: L10n.get.app.restorePageDescription,
       icon: icon,
       onTapAction: () => _confirmRestore(context),
     );
@@ -115,8 +115,8 @@ class RestorePage extends StatelessWidget {
   void _confirmRestore(BuildContext context) {
     showWarningDialog(
       context: context,
-      title: Strings.of(context).restorePageConfirmTitle,
-      description: Text(Strings.of(context).restorePageConfirmDescription),
+      title: L10n.get.app.restorePageConfirmTitle,
+      description: Text(L10n.get.app.restorePageConfirmDescription),
       onContinue: BackupRestoreManager.of(context).restore,
     );
   }
@@ -235,12 +235,12 @@ class _BackupRestorePageState extends State<_BackupRestorePage> {
   Widget _buildDeprecationWarning() {
     if (IoWrapper.get.isAndroid) {
       return _buildWarningContainer(
-        Strings.of(context).backupRestorePageWarningGoogle,
+        L10n.get.app.backupRestorePageWarningGoogle,
         Future.value(_driveBackupUrl),
       );
     } else {
       return _buildWarningContainer(
-        Strings.of(context).backupRestorePageWarningApple,
+        L10n.get.app.backupRestorePageWarningApple,
         _iCloudBackupUrl(),
       );
     }
@@ -253,7 +253,7 @@ class _BackupRestorePageState extends State<_BackupRestorePage> {
     return Padding(
       padding: insetsHorizontalDefaultTopDefault,
       child: WarningContainer(
-        children: [Text(Strings.of(context).backupRestorePageSyncWarning)],
+        children: [Text(L10n.get.app.backupRestorePageSyncWarning)],
       ),
     );
   }
@@ -264,11 +264,11 @@ class _BackupRestorePageState extends State<_BackupRestorePage> {
       child: WarningContainer(
         children: [
           Text(text),
-          Text(Strings.of(context).backupRestorePageWarningOwnRisk),
+          Text(L10n.get.app.backupRestorePageWarningOwnRisk),
           Align(
             alignment: Alignment.center,
             child: Button(
-              text: Strings.of(context).backupRestorePageOpenDoc,
+              text: L10n.get.app.backupRestorePageOpenDoc,
               onPressed: () async => UrlLauncherWrapper.get.launch(
                 await docUrl,
                 mode: LaunchMode.externalApplication,
@@ -343,96 +343,86 @@ class _BackupRestorePageState extends State<_BackupRestorePage> {
       case .authClientError:
         _progressState = AsyncFeedbackState.error;
         _progressError = progress.value.toString();
-        _progressDescription = Strings.of(context).backupRestoreAuthError;
+        _progressDescription = L10n.get.app.backupRestoreAuthError;
         break;
       case .createFolderError:
         _progressState = AsyncFeedbackState.error;
         _progressError = progress.value.toString();
-        _progressDescription = Strings.of(
-          context,
-        ).backupRestoreCreateFolderError;
+        _progressDescription = L10n.get.app.backupRestoreCreateFolderError;
         break;
       case .folderNotFound:
         _progressState = AsyncFeedbackState.error;
         _progressError = progress.value.toString();
-        _progressDescription = Strings.of(context).backupRestoreFolderNotFound;
+        _progressDescription = L10n.get.app.backupRestoreFolderNotFound;
         break;
       case .apiRequestError:
         _progressState = AsyncFeedbackState.error;
         _progressError =
             progress.apiError?.toString() ?? progress.value.toString();
-        _progressDescription = Strings.of(context).backupRestoreApiRequestError;
+        _progressDescription = L10n.get.app.backupRestoreApiRequestError;
         break;
       case .databaseFileNotFound:
         _progressState = AsyncFeedbackState.error;
         _progressError = null;
-        _progressDescription = Strings.of(
-          context,
-        ).backupRestoreDatabaseNotFound;
+        _progressDescription = L10n.get.app.backupRestoreDatabaseNotFound;
         break;
       case .accessDenied:
         _progressState = AsyncFeedbackState.error;
         _progressError = null;
-        _progressDescription = Strings.of(context).backupRestoreAccessDenied;
+        _progressDescription = L10n.get.app.backupRestoreAccessDenied;
         break;
       case .authenticating:
         _progressState = AsyncFeedbackState.loading;
         _progressError = null;
-        _progressDescription = Strings.of(context).backupRestoreAuthenticating;
+        _progressDescription = L10n.get.app.backupRestoreAuthenticating;
         break;
       case .fetchingFiles:
         _progressState = AsyncFeedbackState.loading;
         _progressError = null;
-        _progressDescription = Strings.of(context).backupRestoreFetchingFiles;
+        _progressDescription = L10n.get.app.backupRestoreFetchingFiles;
         break;
       case .creatingFolder:
         _progressState = AsyncFeedbackState.loading;
         _progressError = null;
-        _progressDescription = Strings.of(context).backupRestoreCreatingFolder;
+        _progressDescription = L10n.get.app.backupRestoreCreatingFolder;
         break;
       case .backingUpData:
         _progressState = AsyncFeedbackState.loading;
         _progressError = null;
-        _progressDescription = Strings.of(
-          context,
-        ).backupRestoreBackingUpData(progress.percentageString);
+        _progressDescription = L10n.get.app.backupRestoreBackingUpData(
+          progress.percentageString,
+        );
         break;
       case .restoringDatabase:
         _progressState = AsyncFeedbackState.loading;
         _progressError = null;
-        _progressDescription = Strings.of(
-          context,
-        ).backupRestoreDownloadingDatabase;
+        _progressDescription = L10n.get.app.backupRestoreDownloadingDatabase;
         break;
       case .restoringImages:
         _progressState = AsyncFeedbackState.loading;
         _progressError = null;
-        _progressDescription = Strings.of(
-          context,
-        ).backupRestoreDownloadingImages(progress.percentageString);
+        _progressDescription = L10n.get.app.backupRestoreDownloadingImages(
+          progress.percentageString,
+        );
         break;
       case .reloadingData:
         _progressState = AsyncFeedbackState.loading;
         _progressError = null;
-        _progressDescription = Strings.of(context).backupRestoreReloadingData;
+        _progressDescription = L10n.get.app.backupRestoreReloadingData;
         break;
       case .finished:
         _progressState = AsyncFeedbackState.success;
         _progressError = null;
-        _progressDescription = Strings.of(context).backupRestoreSuccess;
+        _progressDescription = L10n.get.app.backupRestoreSuccess;
         break;
       case .networkError:
         _progressState = AsyncFeedbackState.error;
         _progressError = progress.value.toString();
-        _progressDescription = Strings.of(
-          context,
-        ).backupRestoreAutoNetworkError;
+        _progressDescription = L10n.get.app.backupRestoreAutoNetworkError;
       case .signedOut:
         _progressState = AsyncFeedbackState.error;
         _progressError = progress.value.toString();
-        _progressDescription = Strings.of(
-          context,
-        ).backupRestoreAutoSignedOutError;
+        _progressDescription = L10n.get.app.backupRestoreAutoSignedOutError;
       case .cleared:
         _progressState = AsyncFeedbackState.none;
         _progressError = null;
@@ -441,7 +431,7 @@ class _BackupRestorePageState extends State<_BackupRestorePage> {
       case .storageFull:
         _progressState = AsyncFeedbackState.error;
         _progressError = null;
-        _progressDescription = Strings.of(context).backupRestoreStorageFull;
+        _progressDescription = L10n.get.app.backupRestoreStorageFull;
     }
   }
 

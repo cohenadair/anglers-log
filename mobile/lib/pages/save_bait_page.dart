@@ -1,10 +1,12 @@
 import 'dart:async';
 
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/utils/dialog.dart';
 import 'package:adair_flutter_lib/widgets/route_autofocus.dart';
 import 'package:adair_flutter_lib/widgets/text_input.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/widgets/entity_picker_input.dart';
 
 import '../bait_category_manager.dart';
@@ -12,7 +14,6 @@ import '../bait_manager.dart';
 import '../model/gen/anglers_log.pb.dart';
 import '../pages/bait_category_list_page.dart';
 import '../utils/protobuf_utils.dart';
-import '../utils/string_utils.dart';
 import '../widgets/bait_variant_list_input.dart';
 import '../widgets/image_input.dart';
 import '../widgets/input_controller.dart';
@@ -68,8 +69,8 @@ class SaveBaitPageState extends State<SaveBaitPage> {
   Widget build(BuildContext context) {
     return FormPage.immutable(
       title: _isEditing
-          ? Text(Strings.of(context).saveBaitPageEditTitle)
-          : Text(Strings.of(context).saveBaitPageNewTitle),
+          ? Text(L10n.get.app.saveBaitPageEditTitle)
+          : Text(L10n.get.app.saveBaitPageNewTitle),
       padding: insetsZero,
       fieldBuilder: (context) => [
         _buildCategory(),
@@ -88,7 +89,7 @@ class SaveBaitPageState extends State<SaveBaitPage> {
     return EntityPickerInput<BaitCategory>.single(
       manager: _baitCategoryManager,
       controller: _baitCategoryController,
-      title: Strings.of(context).saveBaitPageCategoryLabel,
+      title: L10n.get.app.saveBaitPageCategoryLabel,
       listPage: (settings) => BaitCategoryListPage(pickerSettings: settings),
     );
   }
@@ -154,7 +155,7 @@ class SaveBaitPageState extends State<SaveBaitPage> {
     if (_baitManager.duplicate(newBait)) {
       showErrorDialog(
         context: context,
-        description: Text(Strings.of(context).saveBaitPageBaitExists),
+        description: Text(L10n.get.app.saveBaitPageBaitExists),
       );
       return false;
     }

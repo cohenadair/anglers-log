@@ -13,6 +13,7 @@ import 'package:adair_flutter_lib/widgets/month_year_picker.dart';
 import 'package:collection/collection.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/entity_manager.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/pages/trip_page.dart';
 import 'package:mobile/res/style.dart';
 import 'package:mobile/res/theme.dart';
@@ -25,7 +26,6 @@ import 'package:timezone/timezone.dart';
 import '../catch_manager.dart';
 import '../model/gen/anglers_log.pb.dart';
 import '../species_manager.dart';
-import '../utils/string_utils.dart';
 import '../widgets/button.dart';
 import 'catch_page.dart';
 
@@ -391,7 +391,7 @@ class _CatchEvent extends _Event {
     return SpeciesManager.of(context).formatDisplayNamesFromIds(
       context,
       cat.speciesIds,
-      emptyResult: Strings.of(context).unknownSpecies,
+      emptyResult: L10n.get.app.unknownSpecies,
     );
   }
 
@@ -418,9 +418,7 @@ class _TripEvent extends _Event {
 
   @override
   String title(BuildContext context) {
-    return isEmpty(trip.name)
-        ? Strings.of(context).calendarPageTripLabel
-        : trip.name;
+    return isEmpty(trip.name) ? L10n.get.app.calendarPageTripLabel : trip.name;
   }
 
   @override

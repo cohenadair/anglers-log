@@ -17,6 +17,7 @@ import 'package:mobile/body_of_water_manager.dart';
 import 'package:mobile/catch_manager.dart';
 import 'package:mobile/fishing_spot_manager.dart';
 import 'package:mobile/gps_trail_manager.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/pages/body_of_water_list_page.dart';
 import 'package:mobile/pages/catch_list_page.dart';
 import 'package:mobile/pages/editable_form_page.dart';
@@ -38,7 +39,6 @@ import '../atmosphere_fetcher.dart';
 import '../model/gen/anglers_log.pb.dart';
 import '../tide_fetcher.dart';
 import '../utils/protobuf_utils.dart';
-import '../utils/string_utils.dart';
 import '../utils/trip_utils.dart';
 import '../widgets/input_controller.dart';
 import '../widgets/multi_measurement_input.dart';
@@ -209,8 +209,8 @@ class SaveTripPageState extends State<SaveTripPage> {
     return EditableFormPage(
       title: Text(
         _isEditing && _tripManager.entityExists(_oldTrip?.id)
-            ? Strings.of(context).saveTripPageEditTitle
-            : Strings.of(context).saveTripPageNewTitle,
+            ? L10n.get.app.saveTripPageEditTitle
+            : L10n.get.app.saveTripPageNewTitle,
       ),
       header: _buildAutoPopulateFieldsHeader(),
       padding: insetsZero,
@@ -230,8 +230,8 @@ class SaveTripPageState extends State<SaveTripPage> {
     return Column(
       children: [
         CheckboxInput(
-          label: Strings.of(context).saveTripPageAutoSetTitle,
-          description: Strings.of(context).saveTripPageAutoSetDescription,
+          label: L10n.get.app.saveTripPageAutoSetTitle,
+          description: L10n.get.app.saveTripPageAutoSetDescription,
           padding: insetsHorizontalDefault.copyWith(
             top: paddingDefault,
             bottom: paddingSmall,
@@ -241,10 +241,8 @@ class SaveTripPageState extends State<SaveTripPage> {
               UserPreferenceManager.get.setAutoSetTripFields(value),
         ),
         CheckboxInput(
-          label: Strings.of(context).saveTripPageAutoAddCatchesTitle,
-          description: Strings.of(
-            context,
-          ).saveTripPageAutoAddCatchesDescription,
+          label: L10n.get.app.saveTripPageAutoAddCatchesTitle,
+          description: L10n.get.app.saveTripPageAutoAddCatchesDescription,
           value: UserPreferenceManager.get.autoAddCatchesToTrip,
           onChanged: (value) =>
               UserPreferenceManager.get.setAutoAddCatchesToTrip(value),
@@ -301,8 +299,8 @@ class SaveTripPageState extends State<SaveTripPage> {
       padding: insetsVerticalSmall,
       child: _DateTimeAllDayPicker(
         controller: _startTimestampController,
-        dateLabel: Strings.of(context).saveTripPageStartDate,
-        timeLabel: Strings.of(context).saveTripPageStartTime,
+        dateLabel: L10n.get.app.saveTripPageStartDate,
+        timeLabel: L10n.get.app.saveTripPageStartTime,
         onChange: () => setState(() {}),
       ),
     );
@@ -313,8 +311,8 @@ class SaveTripPageState extends State<SaveTripPage> {
       padding: insetsVerticalSmall,
       child: _DateTimeAllDayPicker(
         controller: _endTimestampController,
-        dateLabel: Strings.of(context).saveTripPageEndDate,
-        timeLabel: Strings.of(context).saveTripPageEndTime,
+        dateLabel: L10n.get.app.saveTripPageEndDate,
+        timeLabel: L10n.get.app.saveTripPageEndTime,
         onChange: () => setState(() {}),
       ),
     );
@@ -350,7 +348,7 @@ class SaveTripPageState extends State<SaveTripPage> {
 
   Widget _buildCatchesPerFishingSpot() {
     return QuantityPickerInput<FishingSpot, Trip_CatchesPerEntity>(
-      title: Strings.of(context).tripCatchesPerFishingSpot,
+      title: L10n.get.app.tripCatchesPerFishingSpot,
       delegate: FishingSpotQuantityPickerInputDelegate(
         manager: _fishingSpotManager,
         controller: _fishingSpotCatchesController,
@@ -360,7 +358,7 @@ class SaveTripPageState extends State<SaveTripPage> {
 
   Widget _buildCatchesPerAngler() {
     return QuantityPickerInput<Angler, Trip_CatchesPerEntity>(
-      title: Strings.of(context).tripCatchesPerAngler,
+      title: L10n.get.app.tripCatchesPerAngler,
       delegate: EntityQuantityPickerInputDelegate<Angler>(
         manager: _anglerManager,
         controller: _anglerCatchesController,
@@ -371,7 +369,7 @@ class SaveTripPageState extends State<SaveTripPage> {
 
   Widget _buildCatchesPerBait() {
     return QuantityPickerInput(
-      title: Strings.of(context).tripCatchesPerBait,
+      title: L10n.get.app.tripCatchesPerBait,
       delegate: BaitQuantityPickerInputDelegate(
         baitManager: _baitManager,
         controller: _baitCatchesController,
@@ -381,7 +379,7 @@ class SaveTripPageState extends State<SaveTripPage> {
 
   Widget _buildCatchesPerSpecies() {
     return QuantityPickerInput<Species, Trip_CatchesPerEntity>(
-      title: Strings.of(context).tripCatchesPerSpecies,
+      title: L10n.get.app.tripCatchesPerSpecies,
       delegate: EntityQuantityPickerInputDelegate<Species>(
         manager: _speciesManager,
         controller: _speciesCatchesController,
@@ -396,7 +394,7 @@ class SaveTripPageState extends State<SaveTripPage> {
       padding: insetsHorizontalDefaultBottomDefault,
       child: TextInput.description(
         context,
-        title: Strings.of(context).inputNotesLabel,
+        title: L10n.get.app.inputNotesLabel,
         controller: _notesController,
       ),
     );
@@ -424,7 +422,7 @@ class SaveTripPageState extends State<SaveTripPage> {
     return EntityPickerInput<Catch>.multi(
       manager: CatchManager.get,
       controller: _catchesController,
-      emptyValue: Strings.of(context).saveTripPageNoCatches,
+      emptyValue: L10n.get.app.saveTripPageNoCatches,
       isHidden: !_fields[_idCatches]!.isShowing,
       listPage: (pickerSettings) =>
           CatchListPage(pickerSettings: pickerSettings),
@@ -444,7 +442,7 @@ class SaveTripPageState extends State<SaveTripPage> {
     return EntityPickerInput<BodyOfWater>.multi(
       manager: _bodyOfWaterManager,
       controller: _bodiesOfWaterController,
-      emptyValue: Strings.of(context).saveTripPageNoBodiesOfWater,
+      emptyValue: L10n.get.app.saveTripPageNoBodiesOfWater,
       isHidden: !_fields[_idBodiesOfWater]!.isShowing,
       listPage: (pickerSettings) =>
           BodyOfWaterListPage(pickerSettings: pickerSettings),
@@ -472,7 +470,7 @@ class SaveTripPageState extends State<SaveTripPage> {
     return EntityPickerInput<GpsTrail>.multi(
       manager: _gpsTrailManager,
       controller: _gpsTrailsController,
-      emptyValue: Strings.of(context).saveTripPageNoGpsTrails,
+      emptyValue: L10n.get.app.saveTripPageNoGpsTrails,
       isHidden: !_fields[_idGpsTrails]!.isShowing,
       listPage: (pickerSettings) =>
           GpsTrailListPage(pickerSettings: pickerSettings),
@@ -767,8 +765,8 @@ class SaveTripPageState extends State<SaveTripPage> {
 
   Future<bool> _showAutoAddCatchesPrompt(int count) async {
     var message = count == 1
-        ? Strings.of(context).saveTripPageAutoAddCatchesPromptSingular
-        : Strings.of(context).saveTripPageAutoAddCatchesPrompt(count);
+        ? L10n.get.app.saveTripPageAutoAddCatchesPromptSingular
+        : L10n.get.app.saveTripPageAutoAddCatchesPrompt(count);
 
     return await showDialog<bool>(
           context: context,
@@ -841,7 +839,7 @@ class _DateTimeAllDayPickerState extends State<_DateTimeAllDayPicker> {
         ),
         Row(
           children: [
-            Text(Strings.of(context).saveTripPageAllDay),
+            Text(L10n.get.app.saveTripPageAllDay),
             Container(width: paddingSmall),
             PaddedCheckbox(
               isChecked: _isAllDay,

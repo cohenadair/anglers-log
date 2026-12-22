@@ -2,10 +2,10 @@ import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/widgets/watermark_logo.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/pages/onboarding/onboarding_page.dart';
 
 import '../../res/style.dart';
-import '../../utils/string_utils.dart';
 
 class TranslationWarningPage extends StatelessWidget {
   final VoidCallback onFinished;
@@ -21,14 +21,14 @@ class TranslationWarningPage extends StatelessWidget {
       onPressedNextButton: (_) => onFinished(),
       children: [
         WatermarkLogo(
-          title: Strings.of(context).translationWarningPageTitle,
+          title: L10n.get.app.translationWarningPageTitle,
           icon: Icons.translate,
         ),
         Container(height: paddingLarge),
         Padding(
           padding: insetsHorizontalDefault,
           child: Text(
-            Strings.of(context).translationWarningPageDescription,
+            L10n.get.app.translationWarningPageDescription,
             textAlign: TextAlign.center,
             style: stylePrimary(context),
           ),

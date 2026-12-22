@@ -1,8 +1,9 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 
 import '../fishing_license_manager.dart';
 import '../model/gen/anglers_log.pb.dart';
-import '../utils/string_utils.dart';
 import '../widgets/fishing_license_list_item.dart';
 import 'manageable_list_page.dart';
 import 'save_fishing_license_page.dart';
@@ -17,9 +18,8 @@ class FishingLicenseListPage extends StatelessWidget {
     var manager = FishingLicenseManager.get;
 
     return ManageableListPage<FishingLicense>(
-      titleBuilder: (licenses) => Text(
-        Strings.of(context).fishingLicenseListPageTitle(licenses.length),
-      ),
+      titleBuilder: (licenses) =>
+          Text(L10n.get.app.fishingLicenseListPageTitle(licenses.length)),
       forceCenterTitle: true,
       itemBuilder: (context, license) =>
           ManageableListPageItemModel(child: FishingLicenseListItem(license)),
@@ -28,10 +28,8 @@ class FishingLicenseListPage extends StatelessWidget {
         loadItems: (_) => manager.listSortedByDisplayName(context),
         emptyItemsSettings: ManageableListPageEmptyListSettings(
           icon: Icons.badge,
-          title: Strings.of(context).fishingLicenseListPageEmptyListTitle,
-          description: Strings.of(
-            context,
-          ).fishingLicenseListPageEmptyListDescription,
+          title: L10n.get.app.fishingLicenseListPageEmptyListTitle,
+          description: L10n.get.app.fishingLicenseListPageEmptyListDescription,
         ),
         deleteWidget: (context, license) =>
             Text(manager.deleteMessage(context, license)),

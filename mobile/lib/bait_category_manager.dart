@@ -1,10 +1,11 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/named_entity_manager.dart';
 
 import 'app_manager.dart';
 import 'bait_manager.dart';
 import 'model/gen/anglers_log.pb.dart';
-import 'utils/string_utils.dart';
 
 class BaitCategoryManager extends NamedEntityManager<BaitCategory> {
   static BaitCategoryManager of(BuildContext context) =>
@@ -36,11 +37,12 @@ class BaitCategoryManager extends NamedEntityManager<BaitCategory> {
   String deleteMessage(BuildContext context, BaitCategory baitCategory) {
     var numOfBaits = numberOfBaits(baitCategory.id);
     return numOfBaits == 1
-        ? Strings.of(
-            context,
-          ).baitCategoryListPageDeleteMessageSingular(baitCategory.name)
-        : Strings.of(
-            context,
-          ).baitCategoryListPageDeleteMessage(baitCategory.name, numOfBaits);
+        ? L10n.get.app.baitCategoryListPageDeleteMessageSingular(
+            baitCategory.name,
+          )
+        : L10n.get.app.baitCategoryListPageDeleteMessage(
+            baitCategory.name,
+            numOfBaits,
+          );
   }
 }

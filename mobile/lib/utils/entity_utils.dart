@@ -1,6 +1,8 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/managers/subscription_manager.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/pages/add_catch_journey.dart';
 import 'package:mobile/pages/angler_list_page.dart';
 import 'package:mobile/pages/anglers_log_pro_page.dart';
@@ -26,7 +28,6 @@ import 'package:mobile/user_preference_manager.dart';
 import 'package:mobile/utils/widget_utils.dart';
 import 'package:mobile/widgets/widget.dart';
 
-import '../../utils/string_utils.dart';
 import '../pages/gear_list_page.dart';
 import '../pages/gps_trail_list_page.dart';
 import '../pages/save_gear_page.dart';
@@ -68,8 +69,8 @@ var allEntitySpecs = [
 ];
 
 var anglersEntitySpec = EntitySpec(
-  singularName: (context) => Strings.of(context).entityNameAngler,
-  pluralName: (context) => Strings.of(context).entityNameAnglers,
+  singularName: (_) => L10n.get.app.entityNameAngler,
+  pluralName: (_) => L10n.get.app.entityNameAnglers,
   icon: iconAngler,
   listPageBuilder: (_) => const AnglerListPage(),
   presentSavePage: (context) =>
@@ -79,8 +80,8 @@ var anglersEntitySpec = EntitySpec(
 );
 
 var baitCategoriesEntitySpec = EntitySpec(
-  singularName: (context) => Strings.of(context).entityNameBaitCategory,
-  pluralName: (context) => Strings.of(context).entityNameBaitCategories,
+  singularName: (_) => L10n.get.app.entityNameBaitCategory,
+  pluralName: (_) => L10n.get.app.entityNameBaitCategories,
   icon: iconBaitCategories,
   listPageBuilder: (_) => const BaitCategoryListPage(),
   presentSavePage: (context) =>
@@ -90,8 +91,8 @@ var baitCategoriesEntitySpec = EntitySpec(
 );
 
 var baitsEntitySpec = EntitySpec(
-  singularName: (context) => Strings.of(context).entityNameBait,
-  pluralName: (context) => Strings.of(context).entityNameBaits,
+  singularName: (_) => L10n.get.app.entityNameBait,
+  pluralName: (_) => L10n.get.app.entityNameBaits,
   icon: iconBait,
   listPageBuilder: (_) => const BaitListPage(),
   presentSavePage: (context) =>
@@ -101,8 +102,8 @@ var baitsEntitySpec = EntitySpec(
 );
 
 var bodiesOfWaterEntitySpec = EntitySpec(
-  singularName: (context) => Strings.of(context).entityNameBodyOfWater,
-  pluralName: (context) => Strings.of(context).entityNameBodiesOfWater,
+  singularName: (_) => L10n.get.app.entityNameBodyOfWater,
+  pluralName: (_) => L10n.get.app.entityNameBodiesOfWater,
   icon: iconBodyOfWater,
   listPageBuilder: (_) => const BodyOfWaterListPage(),
   presentSavePage: (context) =>
@@ -112,8 +113,8 @@ var bodiesOfWaterEntitySpec = EntitySpec(
 );
 
 var catchesEntitySpec = EntitySpec(
-  singularName: (context) => Strings.of(context).entityNameCatch,
-  pluralName: (context) => Strings.of(context).entityNameCatches,
+  singularName: (_) => L10n.get.app.entityNameCatch,
+  pluralName: (_) => L10n.get.app.entityNameCatches,
   icon: iconCatch,
   listPageBuilder: (_) => const CatchListPage(),
   presentSavePage: (context) => presentAddCatchJourney(context),
@@ -122,8 +123,8 @@ var catchesEntitySpec = EntitySpec(
 );
 
 var customFieldsEntitySpec = EntitySpec(
-  singularName: (context) => Strings.of(context).entityNameCustomField,
-  pluralName: (context) => Strings.of(context).entityNameCustomFields,
+  singularName: (_) => L10n.get.app.entityNameCustomField,
+  pluralName: (_) => L10n.get.app.entityNameCustomFields,
   icon: iconCustomField,
   listPageBuilder: (_) => const CustomEntityListPage(),
   presentSavePage: (context) =>
@@ -133,8 +134,8 @@ var customFieldsEntitySpec = EntitySpec(
 );
 
 var fishingMethodsEntitySpec = EntitySpec(
-  singularName: (context) => Strings.of(context).entityNameFishingMethod,
-  pluralName: (context) => Strings.of(context).entityNameFishingMethods,
+  singularName: (_) => L10n.get.app.entityNameFishingMethod,
+  pluralName: (_) => L10n.get.app.entityNameFishingMethods,
   icon: iconMethod,
   listPageBuilder: (_) => const MethodListPage(),
   presentSavePage: (context) =>
@@ -144,8 +145,8 @@ var fishingMethodsEntitySpec = EntitySpec(
 );
 
 var gearEntitySpec = EntitySpec(
-  singularName: (context) => Strings.of(context).entityNameGear,
-  pluralName: (context) => Strings.of(context).entityNameGear,
+  singularName: (_) => L10n.get.app.entityNameGear,
+  pluralName: (_) => L10n.get.app.entityNameGear,
   icon: iconGear,
   listPageBuilder: (_) => const GearListPage(),
   presentSavePage: (context) =>
@@ -155,8 +156,8 @@ var gearEntitySpec = EntitySpec(
 );
 
 var gpsTrailEntitySpec = EntitySpec(
-  singularName: (context) => Strings.of(context).entityNameGpsTrail,
-  pluralName: (context) => Strings.of(context).entityNameGpsTrails,
+  singularName: (_) => L10n.get.app.entityNameGpsTrail,
+  pluralName: (_) => L10n.get.app.entityNameGpsTrails,
   icon: iconGpsTrail,
   listPageBuilder: (_) => const GpsTrailListPage(),
   presentSavePage: (context) {
@@ -167,8 +168,8 @@ var gpsTrailEntitySpec = EntitySpec(
 );
 
 var speciesEntitySpec = EntitySpec(
-  singularName: (context) => Strings.of(context).entityNameSpecies,
-  pluralName: (context) => Strings.of(context).entityNameSpecies,
+  singularName: (_) => L10n.get.app.entityNameSpecies,
+  pluralName: (_) => L10n.get.app.entityNameSpecies,
   icon: iconSpecies,
   listPageBuilder: (_) => const SpeciesListPage(),
   presentSavePage: (context) =>
@@ -178,8 +179,8 @@ var speciesEntitySpec = EntitySpec(
 );
 
 var tripsEntitySpec = EntitySpec(
-  singularName: (context) => Strings.of(context).entityNameTrip,
-  pluralName: (context) => Strings.of(context).entityNameTrips,
+  singularName: (_) => L10n.get.app.entityNameTrip,
+  pluralName: (_) => L10n.get.app.entityNameTrips,
   icon: iconTrip,
   listPageBuilder: (_) => const TripListPage(),
   presentSavePage: (context) =>
@@ -189,8 +190,8 @@ var tripsEntitySpec = EntitySpec(
 );
 
 var waterClaritiesEntitySpec = EntitySpec(
-  singularName: (context) => Strings.of(context).entityNameWaterClarity,
-  pluralName: (context) => Strings.of(context).entityNameWaterClarities,
+  singularName: (_) => L10n.get.app.entityNameWaterClarity,
+  pluralName: (_) => L10n.get.app.entityNameWaterClarities,
   icon: iconWaterClarity,
   listPageBuilder: (_) => const WaterClarityListPage(),
   presentSavePage: (context) =>

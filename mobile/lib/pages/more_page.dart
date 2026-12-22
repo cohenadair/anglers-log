@@ -1,3 +1,4 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/managers/subscription_manager.dart';
 import 'package:adair_flutter_lib/pages/scroll_page.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
@@ -5,6 +6,7 @@ import 'package:adair_flutter_lib/utils/page.dart';
 import 'package:adair_flutter_lib/wrappers/url_launcher_wrapper.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/backup_restore_manager.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/pages/species_counter_page.dart';
 import 'package:mobile/poll_manager.dart';
 import 'package:mobile/res/gen/custom_icons.dart';
@@ -18,7 +20,6 @@ import '../pages/photos_page.dart';
 import '../pages/settings_page.dart';
 import '../utils/share_utils.dart';
 import '../utils/store_utils.dart';
-import '../utils/string_utils.dart';
 import '../widgets/list_item.dart';
 import '../widgets/widget.dart';
 import 'anglers_log_pro_page.dart';
@@ -50,7 +51,7 @@ class MorePage extends StatelessWidget {
       builder: (context, snapshot) {
         return ScrollPage(
           appBar: AppBar(
-            title: Text(Strings.of(context).morePageTitle),
+            title: Text(L10n.get.app.morePageTitle),
             centerTitle: true,
           ),
           children: [
@@ -71,7 +72,7 @@ class MorePage extends StatelessWidget {
             _buildPageItem(
               context,
               icon: Icons.format_list_numbered_rtl,
-              title: Strings.of(context).speciesCounterPageTitle,
+              title: L10n.get.app.speciesCounterPageTitle,
               page: SpeciesCounterPage(),
               isProFeature: true,
             ),
@@ -79,19 +80,19 @@ class MorePage extends StatelessWidget {
             _buildPageItem(
               context,
               icon: Icons.calendar_month,
-              title: Strings.of(context).calendarPageTitle,
+              title: L10n.get.app.calendarPageTitle,
               page: CalendarPage(),
             ),
             _buildPageItem(
               context,
               icon: Icons.photo_library,
-              title: Strings.of(context).photosPageMenuLabel,
+              title: L10n.get.app.photosPageMenuLabel,
               page: PhotosPage(),
             ),
             _buildPageItem(
               context,
               icon: Icons.badge,
-              title: Strings.of(context).morePageFishingLicenses,
+              title: L10n.get.app.morePageFishingLicenses,
               page: const FishingLicenseListPage(),
               isProFeature: true,
             ),
@@ -101,7 +102,7 @@ class MorePage extends StatelessWidget {
               builder: (context, snapshot) => _buildPageItem(
                 context,
                 icon: BackupPage.icon,
-                title: Strings.of(context).backupPageTitle,
+                title: L10n.get.app.backupPageTitle,
                 showNotificationBadge: BackupRestoreManager.of(
                   context,
                 ).hasLastProgressError,
@@ -112,14 +113,14 @@ class MorePage extends StatelessWidget {
             _buildPageItem(
               context,
               icon: RestorePage.icon,
-              title: Strings.of(context).restorePageTitle,
+              title: L10n.get.app.restorePageTitle,
               page: RestorePage(),
               presentPage: true,
             ),
             _buildPageItem(
               context,
               icon: shareIconData(context),
-              title: Strings.of(context).csvPageTitle,
+              title: L10n.get.app.csvPageTitle,
               page: CsvPage(),
               presentPage: true,
             ),
@@ -127,14 +128,14 @@ class MorePage extends StatelessWidget {
             _buildPageItem(
               context,
               icon: Icons.poll,
-              title: Strings.of(context).pollsPageTitle,
+              title: L10n.get.app.pollsPageTitle,
               showNotificationBadge: PollManager.get.canVote,
               page: PollsPage(),
             ),
             _buildPageItem(
               context,
               icon: Icons.stars,
-              title: Strings.of(context).morePagePro,
+              title: L10n.get.app.morePagePro,
               page: const AnglersLogProPage(),
               presentPage: true,
             ),
@@ -150,7 +151,7 @@ class MorePage extends StatelessWidget {
             _buildPageItem(
               context,
               icon: Icons.settings,
-              title: Strings.of(context).settingsPageTitle,
+              title: L10n.get.app.settingsPageTitle,
               page: SettingsPage(),
             ),
           ],
@@ -164,14 +165,14 @@ class MorePage extends StatelessWidget {
       context,
       icon: Icons.star,
       trailing: const OpenInWebIcon(),
-      title: Strings.of(context).morePageRateApp,
+      title: L10n.get.app.morePageRateApp,
       onTap: () => launchStore(context),
     );
 
     var feedbackItem = _buildPageItem(
       context,
       icon: Icons.feedback,
-      title: Strings.of(context).feedbackPageTitle,
+      title: L10n.get.app.feedbackPageTitle,
       page: const FeedbackPage(),
       presentPage: true,
     );
@@ -199,7 +200,7 @@ class MorePage extends StatelessWidget {
     required String webUrl,
   }) {
     return ListItem(
-      title: Text(Strings.of(context).hashtag),
+      title: Text(L10n.get.app.hashtag),
       leading: Icon(icon, color: iconColor),
       trailing: const OpenInWebIcon(),
       onTap: () async {

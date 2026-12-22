@@ -1,15 +1,16 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/utils/date_time.dart';
 import 'package:adair_flutter_lib/utils/log.dart';
 import 'package:adair_flutter_lib/wrappers/http_wrapper.dart';
 import 'package:fixnum/fixnum.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/location_data_fetcher.dart';
 import 'package:mobile/utils/protobuf_utils.dart';
 import 'package:quiver/strings.dart';
 import 'package:timezone/timezone.dart';
 
-import '../../utils/string_utils.dart';
 import 'model/gen/anglers_log.pb.dart';
 import 'properties_manager.dart';
 import 'utils/network_utils.dart';
@@ -34,7 +35,7 @@ class TideFetcher extends LocationDataFetcher<Tide?> {
 
   @override
   Future<FetchInputResult<Tide?>> fetch(BuildContext context) async {
-    var strings = Strings.of(context);
+    var strings = L10n.get.app;
 
     var result = await super.fetch(context);
     if (result != null) {

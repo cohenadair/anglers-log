@@ -6,12 +6,12 @@ import 'package:adair_flutter_lib/utils/log.dart';
 import 'package:adair_flutter_lib/widgets/text_input.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/image_manager.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:quiver/strings.dart';
 
 import '../model/gen/anglers_log.pb.dart';
 import '../user_preference_manager.dart';
 import '../utils/protobuf_utils.dart';
-import '../utils/string_utils.dart';
 import '../widgets/field.dart';
 import '../widgets/image_input.dart';
 import '../widgets/input_controller.dart';
@@ -87,31 +87,31 @@ class SaveBaitVariantPageState extends State<SaveBaitVariantPage> {
 
     _fields[_idImage] = Field(
       id: _idImage,
-      name: (context) => Strings.of(context).inputPhotoLabel,
+      name: (_) => L10n.get.app.inputPhotoLabel,
       controller: ImageInputController(),
     );
 
     _fields[_idColor] = Field(
       id: _idColor,
-      name: (context) => Strings.of(context).inputColorLabel,
+      name: (_) => L10n.get.app.inputColorLabel,
       controller: TextInputController(),
     );
 
     _fields[_idModelNumber] = Field(
       id: _idModelNumber,
-      name: (context) => Strings.of(context).saveBaitVariantPageModelNumber,
+      name: (_) => L10n.get.app.saveBaitVariantPageModelNumber,
       controller: TextInputController(),
     );
 
     _fields[_idSize] = Field(
       id: _idSize,
-      name: (context) => Strings.of(context).saveBaitVariantPageSize,
+      name: (_) => L10n.get.app.saveBaitVariantPageSize,
       controller: TextInputController(),
     );
 
     _fields[_idMinDiveDepth] = Field(
       id: _idMinDiveDepth,
-      name: (context) => Strings.of(context).saveBaitVariantPageMinDiveDepth,
+      name: (_) => L10n.get.app.saveBaitVariantPageMinDiveDepth,
       controller: MultiMeasurementInputSpec.waterDepth(
         context,
       ).newInputController(),
@@ -119,7 +119,7 @@ class SaveBaitVariantPageState extends State<SaveBaitVariantPage> {
 
     _fields[_idMaxDiveDepth] = Field(
       id: _idMaxDiveDepth,
-      name: (context) => Strings.of(context).saveBaitVariantPageMaxDiveDepth,
+      name: (_) => L10n.get.app.saveBaitVariantPageMaxDiveDepth,
       controller: MultiMeasurementInputSpec.waterDepth(
         context,
       ).newInputController(),
@@ -158,8 +158,8 @@ class SaveBaitVariantPageState extends State<SaveBaitVariantPage> {
   Widget build(BuildContext context) {
     return EditableFormPage(
       title: _isEditing
-          ? Text(Strings.of(context).saveBaitVariantPageTitle)
-          : Text(Strings.of(context).saveBaitVariantPageEditTitle),
+          ? Text(L10n.get.app.saveBaitVariantPageTitle)
+          : Text(L10n.get.app.saveBaitVariantPageEditTitle),
       padding: insetsTopSmall,
       fields: _fields,
       trackedFieldIds: UserPreferenceManager.get.baitVariantFieldIds,
@@ -210,7 +210,7 @@ class SaveBaitVariantPageState extends State<SaveBaitVariantPage> {
       padding: insetsHorizontalDefault,
       child: TextInput.name(
         context,
-        label: Strings.of(context).inputColorLabel,
+        label: L10n.get.app.inputColorLabel,
         controller: _colorController,
         onChanged: (_) => _onFieldUpdated(),
       ),
@@ -222,7 +222,7 @@ class SaveBaitVariantPageState extends State<SaveBaitVariantPage> {
       padding: insetsHorizontalDefault,
       child: TextInput.name(
         context,
-        label: Strings.of(context).saveBaitVariantPageModelNumber,
+        label: L10n.get.app.saveBaitVariantPageModelNumber,
         controller: _modelNumberController,
         onChanged: (_) => _onFieldUpdated(),
       ),
@@ -234,7 +234,7 @@ class SaveBaitVariantPageState extends State<SaveBaitVariantPage> {
       padding: insetsHorizontalDefault,
       child: TextInput.name(
         context,
-        label: Strings.of(context).saveBaitVariantPageSize,
+        label: L10n.get.app.saveBaitVariantPageSize,
         controller: _sizeController,
         onChanged: (_) => _onFieldUpdated(),
       ),
@@ -254,7 +254,7 @@ class SaveBaitVariantPageState extends State<SaveBaitVariantPage> {
         _minDiveDepthController,
         spec: MultiMeasurementInputSpec.waterDepth(
           context,
-          title: Strings.of(context).saveBaitVariantPageMinDiveDepth,
+          title: L10n.get.app.saveBaitVariantPageMinDiveDepth,
         ),
         onChanged: _onFieldUpdated,
       ),
@@ -274,7 +274,7 @@ class SaveBaitVariantPageState extends State<SaveBaitVariantPage> {
         _maxDiveDepthController,
         spec: MultiMeasurementInputSpec.waterDepth(
           context,
-          title: Strings.of(context).saveBaitVariantPageMaxDiveDepth,
+          title: L10n.get.app.saveBaitVariantPageMaxDiveDepth,
         ),
         onChanged: _onFieldUpdated,
       ),
@@ -286,7 +286,7 @@ class SaveBaitVariantPageState extends State<SaveBaitVariantPage> {
       padding: insetsHorizontalDefault,
       child: TextInput.description(
         context,
-        title: Strings.of(context).saveBaitVariantPageDescription,
+        title: L10n.get.app.saveBaitVariantPageDescription,
         controller: _descriptionController,
         onChanged: (_) => _onFieldUpdated(),
       ),

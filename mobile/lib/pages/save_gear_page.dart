@@ -1,3 +1,4 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/utils/log.dart';
 import 'package:adair_flutter_lib/utils/validator.dart';
@@ -5,6 +6,7 @@ import 'package:adair_flutter_lib/widgets/route_autofocus.dart';
 import 'package:adair_flutter_lib/widgets/text_input.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/gear_manager.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/pages/editable_form_page.dart';
 import 'package:mobile/user_preference_manager.dart';
 import 'package:mobile/utils/protobuf_utils.dart';
@@ -12,7 +14,6 @@ import 'package:quiver/strings.dart';
 
 import '../model/gen/anglers_log.pb.dart';
 import '../utils/gear_utils.dart';
-import '../utils/string_utils.dart';
 import '../widgets/field.dart';
 import '../widgets/image_input.dart';
 import '../widgets/input_controller.dart';
@@ -134,8 +135,7 @@ class _SaveGearPageState extends State<SaveGearPage> {
     _nameController.validator = NameValidator(
       nameExists: (name) =>
           !_isEditing && GearManager.of(context).nameExists(name),
-      nameExistsMessage: (context) =>
-          Strings.of(context).saveGearPageNameExists,
+      nameExistsMessage: (_) => L10n.get.app.saveGearPageNameExists,
     );
 
     if (_isEditing) {
@@ -184,8 +184,8 @@ class _SaveGearPageState extends State<SaveGearPage> {
     return EditableFormPage(
       title: Text(
         _isEditing
-            ? Strings.of(context).saveGearPageEditTitle
-            : Strings.of(context).saveGearPageNewTitle,
+            ? L10n.get.app.saveGearPageEditTitle
+            : L10n.get.app.saveGearPageNewTitle,
       ),
       runSpacing: 0,
       padding: insetsZero,
@@ -274,7 +274,7 @@ class _SaveGearPageState extends State<SaveGearPage> {
       padding: insetsHorizontalDefault,
       child: TextInput.name(
         context,
-        label: Strings.of(context).gearFieldRodMakeModel,
+        label: L10n.get.app.gearFieldRodMakeModel,
         controller: _rodMakeModelController,
       ),
     );
@@ -285,7 +285,7 @@ class _SaveGearPageState extends State<SaveGearPage> {
       padding: insetsHorizontalDefault,
       child: TextInput.name(
         context,
-        label: Strings.of(context).gearFieldRodSerialNumber,
+        label: L10n.get.app.gearFieldRodSerialNumber,
         controller: _rodSerialNumberController,
       ),
     );
@@ -308,8 +308,8 @@ class _SaveGearPageState extends State<SaveGearPage> {
       child: ListPickerInput.withSinglePickerPage<RodAction>(
         context: context,
         controller: _rodActionController,
-        title: Strings.of(context).gearFieldRodAction,
-        pickerTitle: Strings.of(context).pickerTitleRodAction,
+        title: L10n.get.app.gearFieldRodAction,
+        pickerTitle: L10n.get.app.pickerTitleRodAction,
         valueDisplayName: _rodActionController.value?.displayName(context),
         noneItem: RodAction.rod_action_none,
         itemBuilder: RodActions.pickerItems,
@@ -326,8 +326,8 @@ class _SaveGearPageState extends State<SaveGearPage> {
       child: ListPickerInput.withSinglePickerPage<RodPower>(
         context: context,
         controller: _rodPowerController,
-        title: Strings.of(context).gearFieldRodPower,
-        pickerTitle: Strings.of(context).pickerTitleRodPower,
+        title: L10n.get.app.gearFieldRodPower,
+        pickerTitle: L10n.get.app.pickerTitleRodPower,
         valueDisplayName: _rodPowerController.value?.displayName(context),
         noneItem: RodPower.rod_power_none,
         itemBuilder: RodPowers.pickerItems,
@@ -341,7 +341,7 @@ class _SaveGearPageState extends State<SaveGearPage> {
       padding: insetsHorizontalDefault,
       child: TextInput.name(
         context,
-        label: Strings.of(context).gearFieldReelMakeModel,
+        label: L10n.get.app.gearFieldReelMakeModel,
         controller: _reelMakeModelController,
       ),
     );
@@ -352,7 +352,7 @@ class _SaveGearPageState extends State<SaveGearPage> {
       padding: insetsHorizontalDefault,
       child: TextInput.name(
         context,
-        label: Strings.of(context).gearFieldReelSerialNumber,
+        label: L10n.get.app.gearFieldReelSerialNumber,
         controller: _reelSerialNumberController,
       ),
     );
@@ -363,7 +363,7 @@ class _SaveGearPageState extends State<SaveGearPage> {
       padding: insetsHorizontalDefault,
       child: TextInput.name(
         context,
-        label: Strings.of(context).gearFieldReelSize,
+        label: L10n.get.app.gearFieldReelSize,
         controller: _reelSizeController,
       ),
     );
@@ -374,7 +374,7 @@ class _SaveGearPageState extends State<SaveGearPage> {
       padding: insetsHorizontalDefault,
       child: TextInput.name(
         context,
-        label: Strings.of(context).gearFieldLineMakeModel,
+        label: L10n.get.app.gearFieldLineMakeModel,
         controller: _lineMakeModelController,
       ),
     );
@@ -392,7 +392,7 @@ class _SaveGearPageState extends State<SaveGearPage> {
       padding: insetsHorizontalDefault,
       child: TextInput.name(
         context,
-        label: Strings.of(context).gearFieldLineColor,
+        label: L10n.get.app.gearFieldLineColor,
         controller: _lineColorController,
       ),
     );
@@ -431,7 +431,7 @@ class _SaveGearPageState extends State<SaveGearPage> {
       padding: insetsHorizontalDefault,
       child: TextInput.name(
         context,
-        label: Strings.of(context).gearFieldHookMakeModel,
+        label: L10n.get.app.gearFieldHookMakeModel,
         controller: _hookMakeModelController,
       ),
     );

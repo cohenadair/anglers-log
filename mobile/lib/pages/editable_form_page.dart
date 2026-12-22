@@ -1,7 +1,9 @@
 import 'dart:async';
 
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/utils/collection_utils.dart';
 import 'package:mobile/widgets/pro_overlay.dart';
 
@@ -9,7 +11,6 @@ import '../custom_entity_manager.dart';
 import '../model/gen/anglers_log.pb.dart';
 import '../pages/form_page.dart';
 import '../utils/protobuf_utils.dart';
-import '../utils/string_utils.dart';
 import '../widgets/field.dart';
 import '../widgets/input_type.dart';
 import '../widgets/widget.dart';
@@ -240,12 +241,12 @@ class EditableFormPageState extends State<EditableFormPage> {
 
       header = HeadingNoteDivider(
         hideNote: hasVisibleField,
-        title: Strings.of(context).entityNameCustomFields,
-        note: Strings.of(context).formPageManageFieldsNote,
+        title: L10n.get.app.entityNameCustomFields,
+        note: L10n.get.app.formPageManageFieldsNote,
         noteIcon: FormPage.moreMenuIcon,
       );
     } else if (_hasCustomField()) {
-      header = HeadingDivider(Strings.of(context).entityNameCustomFields);
+      header = HeadingDivider(L10n.get.app.entityNameCustomFields);
     } else {
       // The form is not editable and there are no custom fields; there's
       // nothing to show.
@@ -293,7 +294,7 @@ class EditableFormPageState extends State<EditableFormPage> {
     Widget blur = const SizedBox();
     if (children.isNotEmpty) {
       blur = ProOverlay(
-        description: Strings.of(context).formPageManageFieldsProDescription,
+        description: L10n.get.app.formPageManageFieldsProDescription,
         proWidget: Column(children: children),
       );
     }

@@ -1,6 +1,8 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/utils/string.dart';
 import 'package:collection/collection.dart' show IterableExtension;
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/user_preference_manager.dart';
 import 'package:quiver/strings.dart';
 
@@ -220,16 +222,15 @@ class FishingSpotManager extends ImageEntityManager<FishingSpot> {
 
     if (isNotEmpty(fishingSpot.name)) {
       return numOfCatches == 1
-          ? Strings.of(
-              context,
-            ).mapPageDeleteFishingSpotSingular(fishingSpot.name)
-          : Strings.of(
-              context,
-            ).mapPageDeleteFishingSpot(fishingSpot.name, numOfCatches);
+          ? L10n.get.app.mapPageDeleteFishingSpotSingular(fishingSpot.name)
+          : L10n.get.app.mapPageDeleteFishingSpot(
+              fishingSpot.name,
+              numOfCatches,
+            );
     } else if (numOfCatches == 1) {
-      return Strings.of(context).mapPageDeleteFishingSpotNoNameSingular;
+      return L10n.get.app.mapPageDeleteFishingSpotNoNameSingular;
     } else {
-      return Strings.of(context).mapPageDeleteFishingSpotNoName(numOfCatches);
+      return L10n.get.app.mapPageDeleteFishingSpotNoName(numOfCatches);
     }
   }
 }

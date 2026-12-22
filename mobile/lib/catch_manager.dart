@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/managers/time_manager.dart';
 import 'package:adair_flutter_lib/model/gen/adair_flutter_lib.pb.dart';
 import 'package:adair_flutter_lib/utils/date_range.dart';
@@ -10,6 +11,7 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/app_manager.dart';
 import 'package:mobile/gear_manager.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/trip_manager.dart';
 import 'package:mobile/utils/map_utils.dart';
 import 'package:quiver/strings.dart';
@@ -26,7 +28,6 @@ import 'species_manager.dart';
 import 'user_preference_manager.dart';
 import 'utils/catch_utils.dart';
 import 'utils/protobuf_utils.dart';
-import 'utils/string_utils.dart';
 import 'water_clarity_manager.dart';
 
 class CatchManager extends EntityManager<Catch> {
@@ -116,7 +117,7 @@ class CatchManager extends EntityManager<Catch> {
     var speciesNames = _speciesManager.formatDisplayNamesFromIds(
       context,
       entity.speciesIds,
-      emptyResult: Strings.of(context).unknownSpecies,
+      emptyResult: L10n.get.app.unknownSpecies,
     );
     return "$speciesNames (${entity.displayTimestamp(context)})";
   }
@@ -583,10 +584,8 @@ class CatchManager extends EntityManager<Catch> {
 
   String deleteMessage(BuildContext context, Catch cat) {
     return _tripManager.isCatchIdInTrip(cat.id)
-        ? Strings.of(
-            context,
-          ).catchPageDeleteWithTripMessage(displayName(context, cat))
-        : Strings.of(context).catchPageDeleteMessage(displayName(context, cat));
+        ? L10n.get.app.catchPageDeleteWithTripMessage(displayName(context, cat))
+        : L10n.get.app.catchPageDeleteMessage(displayName(context, cat));
   }
 
   /// Returns the total number of [CustomEntityValue] objects associated with

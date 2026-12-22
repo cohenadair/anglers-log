@@ -1,8 +1,9 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/utils/log.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/location_monitor.dart';
 import 'package:mobile/utils/permission_utils.dart';
-import 'package:mobile/utils/string_utils.dart';
 
 import 'app_manager.dart';
 import 'model/gen/anglers_log.pb.dart';
@@ -28,16 +29,12 @@ class LocationDataFetcher<T> {
       return null;
     }
 
-    var permissionError = Strings.of(
-      context,
-    ).locationDataFetcherPermissionError;
+    var permissionError = L10n.get.app.locationDataFetcherPermissionError;
 
     var locationPermissionResult =
         await requestLocationPermissionWithResultIfNeeded(
           context,
-          deniedMessage: Strings.of(
-            context,
-          ).locationDataFetcherErrorNoPermission,
+          deniedMessage: L10n.get.app.locationDataFetcherErrorNoPermission,
         );
 
     switch (locationPermissionResult) {

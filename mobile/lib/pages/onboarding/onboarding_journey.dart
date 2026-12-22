@@ -1,13 +1,14 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/managers/subscription_manager.dart';
 import 'package:adair_flutter_lib/utils/log.dart';
 import 'package:adair_flutter_lib/wrappers/permission_handler_wrapper.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/pages/onboarding/onboarding_pro_page.dart';
 import 'package:mobile/utils/widget_utils.dart';
 
 import '../../channels/migration_channel.dart';
 import '../../database/legacy_importer.dart';
-import '../../utils/string_utils.dart';
 import 'catch_field_picker_page.dart';
 import 'how_to_feedback_page.dart';
 import 'how_to_manage_fields_page.dart';
@@ -72,8 +73,8 @@ class OnboardingJourneyState extends State<OnboardingJourney> {
           return MaterialPageRoute(
             builder: (context) => HowToFeedbackPage(
               nextLabel: SubscriptionManager.get.isFree
-                  ? Strings.of(context).next
-                  : Strings.of(context).finish,
+                  ? L10n.get.app.next
+                  : L10n.get.app.finish,
               onNext: (context) {
                 if (SubscriptionManager.get.isFree) {
                   Navigator.of(context).pushNamed(_routePro);

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
 import 'package:adair_flutter_lib/widgets/button.dart';
 import 'package:adair_flutter_lib/widgets/loading.dart';
@@ -9,11 +10,11 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/model/gen/anglers_log.pb.dart';
 import 'package:mobile/pages/image_picker_page.dart';
 import 'package:mobile/res/dimen.dart';
 import 'package:mobile/utils/protobuf_utils.dart';
-import 'package:mobile/utils/string_utils.dart';
 import 'package:mobile/widgets/button.dart';
 import 'package:mobile/widgets/empty_list_placeholder.dart';
 import 'package:mockito/mockito.dart';
@@ -193,9 +194,7 @@ void main() {
   testWidgets("Camera permission denied shows permission error", (
     tester,
   ) async {
-    late BuildContext rootContext;
     await pumpContext(tester, (context) {
-      rootContext = context;
       return Scaffold(
         body: Button(
           text: "Test",
@@ -220,7 +219,7 @@ void main() {
 
     expect(tester.takeException(), isNull);
     expect(
-      find.text(Strings.of(rootContext).imagePickerPageCameraPermissionDenied),
+      find.text(L10n.get.app.imagePickerPageCameraPermissionDenied),
       findsOneWidget,
     );
   });
@@ -228,9 +227,7 @@ void main() {
   testWidgets("Camera error other than permission denial shows generic error", (
     tester,
   ) async {
-    late BuildContext rootContext;
     await pumpContext(tester, (context) {
-      rootContext = context;
       return Scaffold(
         body: Button(
           text: "Test",
@@ -252,7 +249,7 @@ void main() {
 
     expect(tester.takeException(), isNull);
     expect(
-      find.text(Strings.of(rootContext).imagePickerPageImagesDownloadError),
+      find.text(L10n.get.app.imagePickerPageImagesDownloadError),
       findsOneWidget,
     );
   });

@@ -8,6 +8,7 @@ import 'package:adair_flutter_lib/utils/log.dart';
 import 'package:adair_flutter_lib/utils/string.dart';
 import 'package:collection/collection.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/utils/bool_utils.dart';
 import 'package:mobile/utils/report_utils.dart';
 import 'package:protobuf/protobuf.dart';
@@ -251,25 +252,25 @@ extension Atmospheres on Atmosphere {
 
     if (hasWindDirection()) {
       searchString += " ${windDirection.filterString(context)}";
-      searchString += " ${Strings.of(context).keywordsWindDirection}";
+      searchString += " ${L10n.get.app.keywordsWindDirection}";
     }
 
     if (hasHumidity()) {
       searchString += " ${humidity.filterString(context)}";
-      searchString += " ${Strings.of(context).keywordsAirHumidity}";
+      searchString += " ${L10n.get.app.keywordsAirHumidity}";
     }
 
     if (hasMoonPhase()) {
       searchString += " ${moonPhase.displayName(context)}";
-      searchString += " ${Strings.of(context).keywordsMoon}";
+      searchString += " ${L10n.get.app.keywordsMoon}";
     }
 
     if (hasSunsetTimestamp()) {
-      searchString += " ${Strings.of(context).keywordsSunset}";
+      searchString += " ${L10n.get.app.keywordsSunset}";
     }
 
     if (hasSunriseTimestamp()) {
-      searchString += " ${Strings.of(context).keywordsSunrise}";
+      searchString += " ${L10n.get.app.keywordsSunrise}";
     }
 
     return containsTrimmedLowerCase(searchString, filter!);
@@ -370,11 +371,11 @@ extension BaitTypes on Bait_Type {
   String displayName(BuildContext context) {
     switch (this) {
       case Bait_Type.artificial:
-        return Strings.of(context).baitTypeArtificial;
+        return L10n.get.app.baitTypeArtificial;
       case Bait_Type.real:
-        return Strings.of(context).baitTypeReal;
+        return L10n.get.app.baitTypeReal;
       case Bait_Type.live:
-        return Strings.of(context).baitTypeLive;
+        return L10n.get.app.baitTypeLive;
     }
     throw ArgumentError("Invalid input: $this");
   }
@@ -438,11 +439,11 @@ extension MeasurementSystems on MeasurementSystem {
   String displayName(BuildContext context) {
     switch (this) {
       case MeasurementSystem.imperial_whole:
-        return Strings.of(context).measurementSystemImperial;
+        return L10n.get.app.measurementSystemImperial;
       case MeasurementSystem.imperial_decimal:
-        return Strings.of(context).measurementSystemImperialDecimal;
+        return L10n.get.app.measurementSystemImperialDecimal;
       case MeasurementSystem.metric:
-        return Strings.of(context).measurementSystemMetric;
+        return L10n.get.app.measurementSystemMetric;
     }
     throw ArgumentError("Invalid input: $this");
   }
@@ -766,19 +767,19 @@ extension NumberBoundaries on NumberBoundary {
   String displayName(BuildContext context) {
     switch (this) {
       case NumberBoundary.number_boundary_any:
-        return Strings.of(context).numberBoundaryAny;
+        return L10n.get.app.numberBoundaryAny;
       case NumberBoundary.less_than:
-        return Strings.of(context).numberBoundaryLessThan;
+        return L10n.get.app.numberBoundaryLessThan;
       case NumberBoundary.less_than_or_equal_to:
-        return Strings.of(context).numberBoundaryLessThanOrEqualTo;
+        return L10n.get.app.numberBoundaryLessThanOrEqualTo;
       case NumberBoundary.equal_to:
-        return Strings.of(context).numberBoundaryEqualTo;
+        return L10n.get.app.numberBoundaryEqualTo;
       case NumberBoundary.greater_than:
-        return Strings.of(context).numberBoundaryGreaterThan;
+        return L10n.get.app.numberBoundaryGreaterThan;
       case NumberBoundary.greater_than_or_equal_to:
-        return Strings.of(context).numberBoundaryGreaterThanOrEqualTo;
+        return L10n.get.app.numberBoundaryGreaterThanOrEqualTo;
       case NumberBoundary.range:
-        return Strings.of(context).numberBoundaryRange;
+        return L10n.get.app.numberBoundaryRange;
     }
     throw ArgumentError("Invalid input: $this");
   }
@@ -792,31 +793,31 @@ extension NumberFilters on NumberFilter {
     String Function(String)? callback;
     switch (boundary) {
       case NumberBoundary.number_boundary_any:
-        return Strings.of(context).numberBoundaryAny;
+        return L10n.get.app.numberBoundaryAny;
       case NumberBoundary.less_than:
-        callback = Strings.of(context).numberBoundaryLessThanValue;
+        callback = L10n.get.app.numberBoundaryLessThanValue;
         break;
       case NumberBoundary.less_than_or_equal_to:
-        callback = Strings.of(context).numberBoundaryLessThanOrEqualToValue;
+        callback = L10n.get.app.numberBoundaryLessThanOrEqualToValue;
         break;
       case NumberBoundary.equal_to:
-        callback = Strings.of(context).numberBoundaryEqualToValue;
+        callback = L10n.get.app.numberBoundaryEqualToValue;
         break;
       case NumberBoundary.greater_than:
-        callback = Strings.of(context).numberBoundaryGreaterThanValue;
+        callback = L10n.get.app.numberBoundaryGreaterThanValue;
         break;
       case NumberBoundary.greater_than_or_equal_to:
-        callback = Strings.of(context).numberBoundaryGreaterThanOrEqualToValue;
+        callback = L10n.get.app.numberBoundaryGreaterThanOrEqualToValue;
         break;
       case NumberBoundary.range:
         if (hasFrom() && hasTo()) {
-          return Strings.of(context).numberBoundaryRangeValue(
+          return L10n.get.app.numberBoundaryRangeValue(
             from.displayValue(context),
             to.displayValue(context),
           );
         } else {
           _log.w("Invalid range; missing start or end value");
-          return Strings.of(context).numberBoundaryAny;
+          return L10n.get.app.numberBoundaryAny;
         }
     }
 
@@ -824,7 +825,7 @@ extension NumberFilters on NumberFilter {
       return callback(from.displayValue(context));
     } else {
       _log.w("Invalid start value for boundary: $boundary");
-      return Strings.of(context).numberBoundaryAny;
+      return L10n.get.app.numberBoundaryAny;
     }
   }
 
@@ -905,23 +906,23 @@ extension Periods on Period {
   String displayName(BuildContext context) {
     switch (this) {
       case Period.period_all:
-        return Strings.of(context).all;
+        return L10n.get.app.all;
       case Period.period_none:
-        return Strings.of(context).none;
+        return L10n.get.app.none;
       case Period.dawn:
-        return Strings.of(context).periodDawn;
+        return L10n.get.app.periodDawn;
       case Period.morning:
-        return Strings.of(context).periodMorning;
+        return L10n.get.app.periodMorning;
       case Period.midday:
-        return Strings.of(context).periodMidday;
+        return L10n.get.app.periodMidday;
       case Period.afternoon:
-        return Strings.of(context).periodAfternoon;
+        return L10n.get.app.periodAfternoon;
       case Period.evening:
-        return Strings.of(context).periodEvening;
+        return L10n.get.app.periodEvening;
       case Period.dusk:
-        return Strings.of(context).periodDusk;
+        return L10n.get.app.periodDusk;
       case Period.night:
-        return Strings.of(context).periodNight;
+        return L10n.get.app.periodNight;
     }
     throw ArgumentError("Invalid input: $this");
   }
@@ -992,17 +993,17 @@ extension Seasons on Season {
   String displayName(BuildContext context) {
     switch (this) {
       case Season.season_all:
-        return Strings.of(context).all;
+        return L10n.get.app.all;
       case Season.season_none:
-        return Strings.of(context).none;
+        return L10n.get.app.none;
       case Season.winter:
-        return Strings.of(context).seasonWinter;
+        return L10n.get.app.seasonWinter;
       case Season.spring:
-        return Strings.of(context).seasonSpring;
+        return L10n.get.app.seasonSpring;
       case Season.summer:
-        return Strings.of(context).seasonSummer;
+        return L10n.get.app.seasonSummer;
       case Season.autumn:
-        return Strings.of(context).seasonAutumn;
+        return L10n.get.app.seasonAutumn;
     }
     throw ArgumentError("Invalid input: $this");
   }
@@ -1019,49 +1020,49 @@ extension Units on Unit {
   String shorthandDisplayName(BuildContext context) {
     switch (this) {
       case Unit.feet:
-        return Strings.of(context).unitFeet;
+        return L10n.get.app.unitFeet;
       case Unit.inches:
-        return Strings.of(context).unitInches;
+        return L10n.get.app.unitInches;
       case Unit.pounds:
-        return Strings.of(context).unitPounds;
+        return L10n.get.app.unitPounds;
       case Unit.ounces:
-        return Strings.of(context).unitOunces;
+        return L10n.get.app.unitOunces;
       case Unit.fahrenheit:
-        return Strings.of(context).unitFahrenheit;
+        return L10n.get.app.unitFahrenheit;
       case Unit.meters:
-        return Strings.of(context).unitMeters;
+        return L10n.get.app.unitMeters;
       case Unit.centimeters:
-        return Strings.of(context).unitCentimeters;
+        return L10n.get.app.unitCentimeters;
       case Unit.kilograms:
-        return Strings.of(context).unitKilograms;
+        return L10n.get.app.unitKilograms;
       case Unit.celsius:
-        return Strings.of(context).unitCelsius;
+        return L10n.get.app.unitCelsius;
       case Unit.miles_per_hour:
-        return Strings.of(context).unitMilesPerHour;
+        return L10n.get.app.unitMilesPerHour;
       case Unit.kilometers_per_hour:
-        return Strings.of(context).unitKilometersPerHour;
+        return L10n.get.app.unitKilometersPerHour;
       case Unit.meters_per_second:
-        return Strings.of(context).unitMetersPerSecond;
+        return L10n.get.app.unitMetersPerSecond;
       case Unit.millibars:
-        return Strings.of(context).unitMillibars;
+        return L10n.get.app.unitMillibars;
       case Unit.pounds_per_square_inch:
-        return Strings.of(context).unitPoundsPerSquareInch;
+        return L10n.get.app.unitPoundsPerSquareInch;
       case Unit.miles:
-        return Strings.of(context).unitMiles;
+        return L10n.get.app.unitMiles;
       case Unit.kilometers:
-        return Strings.of(context).unitKilometers;
+        return L10n.get.app.unitKilometers;
       case Unit.percent:
-        return Strings.of(context).unitPercent;
+        return L10n.get.app.unitPercent;
       case Unit.inch_of_mercury:
-        return Strings.of(context).unitInchOfMercury;
+        return L10n.get.app.unitInchOfMercury;
       case Unit.x:
-        return Strings.of(context).unitX;
+        return L10n.get.app.unitX;
       case Unit.aught:
-        return Strings.of(context).unitAught;
+        return L10n.get.app.unitAught;
       case Unit.pound_test:
-        return Strings.of(context).unitPoundTest;
+        return L10n.get.app.unitPoundTest;
       case Unit.hashtag:
-        return Strings.of(context).unitHashtag;
+        return L10n.get.app.unitHashtag;
     }
     throw ArgumentError("Invalid input: $this");
   }
@@ -1069,49 +1070,49 @@ extension Units on Unit {
   String filterString(BuildContext context) {
     switch (this) {
       case Unit.feet:
-        return Strings.of(context).keywordsDepthImperial;
+        return L10n.get.app.keywordsDepthImperial;
       case Unit.inches:
-        return Strings.of(context).keywordsLengthImperial;
+        return L10n.get.app.keywordsLengthImperial;
       case Unit.pounds:
-        return Strings.of(context).keywordsWeightImperial;
+        return L10n.get.app.keywordsWeightImperial;
       case Unit.ounces:
-        return Strings.of(context).keywordsWeightImperial;
+        return L10n.get.app.keywordsWeightImperial;
       case Unit.fahrenheit:
-        return Strings.of(context).keywordsTemperatureImperial;
+        return L10n.get.app.keywordsTemperatureImperial;
       case Unit.meters:
-        return Strings.of(context).keywordsDepthMetric;
+        return L10n.get.app.keywordsDepthMetric;
       case Unit.centimeters:
-        return Strings.of(context).keywordsLengthMetric;
+        return L10n.get.app.keywordsLengthMetric;
       case Unit.kilograms:
-        return Strings.of(context).keywordsWeightMetric;
+        return L10n.get.app.keywordsWeightMetric;
       case Unit.celsius:
-        return Strings.of(context).keywordsTemperatureMetric;
+        return L10n.get.app.keywordsTemperatureMetric;
       case Unit.miles_per_hour:
-        return Strings.of(context).keywordsSpeedImperial;
+        return L10n.get.app.keywordsSpeedImperial;
       case Unit.kilometers_per_hour:
-        return Strings.of(context).keywordsSpeedMetric;
+        return L10n.get.app.keywordsSpeedMetric;
       case Unit.meters_per_second:
-        return Strings.of(context).keywordsMetersPerSecond;
+        return L10n.get.app.keywordsMetersPerSecond;
       case Unit.millibars:
-        return Strings.of(context).keywordsAirPressureMetric;
+        return L10n.get.app.keywordsAirPressureMetric;
       case Unit.pounds_per_square_inch:
-        return Strings.of(context).keywordsAirPressureImperial;
+        return L10n.get.app.keywordsAirPressureImperial;
       case Unit.miles:
-        return Strings.of(context).keywordsAirVisibilityImperial;
+        return L10n.get.app.keywordsAirVisibilityImperial;
       case Unit.kilometers:
-        return Strings.of(context).keywordsAirVisibilityMetric;
+        return L10n.get.app.keywordsAirVisibilityMetric;
       case Unit.percent:
-        return Strings.of(context).keywordsPercent;
+        return L10n.get.app.keywordsPercent;
       case Unit.inch_of_mercury:
-        return Strings.of(context).keywordsInchOfMercury;
+        return L10n.get.app.keywordsInchOfMercury;
       case Unit.x:
-        return Strings.of(context).keywordsX;
+        return L10n.get.app.keywordsX;
       case Unit.aught:
-        return Strings.of(context).keywordsAught;
+        return L10n.get.app.keywordsAught;
       case Unit.pound_test:
-        return Strings.of(context).keywordsPoundTest;
+        return L10n.get.app.keywordsPoundTest;
       case Unit.hashtag:
-        return Strings.of(context).keywordsHashtag;
+        return L10n.get.app.keywordsHashtag;
     }
     throw ArgumentError("Invalid input: $this");
   }
@@ -1472,31 +1473,31 @@ extension MoonPhases on MoonPhase {
   String displayName(BuildContext context) {
     switch (this) {
       case MoonPhase.moon_phase_all:
-        return Strings.of(context).all;
+        return L10n.get.app.all;
       case MoonPhase.moon_phase_none:
-        return Strings.of(context).none;
+        return L10n.get.app.none;
       case MoonPhase.new_:
-        return Strings.of(context).moonPhaseNew;
+        return L10n.get.app.moonPhaseNew;
       case MoonPhase.waxing_crescent:
-        return Strings.of(context).moonPhaseWaxingCrescent;
+        return L10n.get.app.moonPhaseWaxingCrescent;
       case MoonPhase.first_quarter:
-        return Strings.of(context).moonPhaseFirstQuarter;
+        return L10n.get.app.moonPhaseFirstQuarter;
       case MoonPhase.waxing_gibbous:
-        return Strings.of(context).moonPhaseWaxingGibbous;
+        return L10n.get.app.moonPhaseWaxingGibbous;
       case MoonPhase.full:
-        return Strings.of(context).moonPhaseFull;
+        return L10n.get.app.moonPhaseFull;
       case MoonPhase.waning_gibbous:
-        return Strings.of(context).moonPhaseWaningGibbous;
+        return L10n.get.app.moonPhaseWaningGibbous;
       case MoonPhase.last_quarter:
-        return Strings.of(context).moonPhaseLastQuarter;
+        return L10n.get.app.moonPhaseLastQuarter;
       case MoonPhase.waning_crescent:
-        return Strings.of(context).moonPhaseWaningCrescent;
+        return L10n.get.app.moonPhaseWaningCrescent;
     }
     throw ArgumentError("Invalid input: $this");
   }
 
   String chipName(BuildContext context) {
-    return Strings.of(context).moonPhaseChip(displayName(context));
+    return L10n.get.app.moonPhaseChip(displayName(context));
   }
 }
 
@@ -1547,31 +1548,31 @@ extension Directions on Direction {
   String displayName(BuildContext context) {
     switch (this) {
       case Direction.direction_all:
-        return Strings.of(context).all;
+        return L10n.get.app.all;
       case Direction.direction_none:
-        return Strings.of(context).none;
+        return L10n.get.app.none;
       case Direction.north:
-        return Strings.of(context).directionNorth;
+        return L10n.get.app.directionNorth;
       case Direction.north_east:
-        return Strings.of(context).directionNorthEast;
+        return L10n.get.app.directionNorthEast;
       case Direction.east:
-        return Strings.of(context).directionEast;
+        return L10n.get.app.directionEast;
       case Direction.south_east:
-        return Strings.of(context).directionSouthEast;
+        return L10n.get.app.directionSouthEast;
       case Direction.south:
-        return Strings.of(context).directionSouth;
+        return L10n.get.app.directionSouth;
       case Direction.south_west:
-        return Strings.of(context).directionSouthWest;
+        return L10n.get.app.directionSouthWest;
       case Direction.west:
-        return Strings.of(context).directionWest;
+        return L10n.get.app.directionWest;
       case Direction.north_west:
-        return Strings.of(context).directionNorthWest;
+        return L10n.get.app.directionNorthWest;
     }
     throw ArgumentError("Invalid input: $this");
   }
 
   String chipName(BuildContext context) {
-    return Strings.of(context).directionWindChip(displayName(context));
+    return L10n.get.app.directionWindChip(displayName(context));
   }
 
   String filterString(BuildContext context) {
@@ -1580,21 +1581,21 @@ extension Directions on Direction {
       case Direction.direction_none:
         return "";
       case Direction.north:
-        return Strings.of(context).keywordsNorth;
+        return L10n.get.app.keywordsNorth;
       case Direction.north_east:
-        return Strings.of(context).keywordsNorthEast;
+        return L10n.get.app.keywordsNorthEast;
       case Direction.east:
-        return Strings.of(context).keywordsEast;
+        return L10n.get.app.keywordsEast;
       case Direction.south_east:
-        return Strings.of(context).keywordsSouthEast;
+        return L10n.get.app.keywordsSouthEast;
       case Direction.south:
-        return Strings.of(context).keywordsSouth;
+        return L10n.get.app.keywordsSouth;
       case Direction.south_west:
-        return Strings.of(context).keywordsSouthWest;
+        return L10n.get.app.keywordsSouthWest;
       case Direction.west:
-        return Strings.of(context).keywordsWest;
+        return L10n.get.app.keywordsWest;
       case Direction.north_west:
-        return Strings.of(context).keywordsNorthWest;
+        return L10n.get.app.keywordsNorthWest;
     }
     throw ArgumentError("Invalid input: $this");
   }
@@ -1628,35 +1629,35 @@ extension Directions on Direction {
 extension Reports on Report {
   String? displayName(BuildContext context) {
     if (id == reportIdCatchSummary) {
-      return Strings.of(context).statsPageCatchSummary;
+      return L10n.get.app.statsPageCatchSummary;
     } else if (id == reportIdSpeciesSummary) {
-      return Strings.of(context).statsPageSpeciesSummary;
+      return L10n.get.app.statsPageSpeciesSummary;
     } else if (id == reportIdAnglerSummary) {
-      return Strings.of(context).statsPageAnglerSummary;
+      return L10n.get.app.statsPageAnglerSummary;
     } else if (id == reportIdBaitSummary) {
-      return Strings.of(context).statsPageBaitSummary;
+      return L10n.get.app.statsPageBaitSummary;
     } else if (id == reportIdBodyOfWaterSummary) {
-      return Strings.of(context).statsPageBodyOfWaterSummary;
+      return L10n.get.app.statsPageBodyOfWaterSummary;
     } else if (id == reportIdFishingSpotSummary) {
-      return Strings.of(context).statsPageFishingSpotSummary;
+      return L10n.get.app.statsPageFishingSpotSummary;
     } else if (id == reportIdMethodSummary) {
-      return Strings.of(context).statsPageMethodSummary;
+      return L10n.get.app.statsPageMethodSummary;
     } else if (id == reportIdMoonPhaseSummary) {
-      return Strings.of(context).statsPageMoonPhaseSummary;
+      return L10n.get.app.statsPageMoonPhaseSummary;
     } else if (id == reportIdPeriodSummary) {
-      return Strings.of(context).statsPagePeriodSummary;
+      return L10n.get.app.statsPagePeriodSummary;
     } else if (id == reportIdSeasonSummary) {
-      return Strings.of(context).statsPageSeasonSummary;
+      return L10n.get.app.statsPageSeasonSummary;
     } else if (id == reportIdTideTypeSummary) {
-      return Strings.of(context).statsPageTideSummary;
+      return L10n.get.app.statsPageTideSummary;
     } else if (id == reportIdWaterClaritySummary) {
-      return Strings.of(context).statsPageWaterClaritySummary;
+      return L10n.get.app.statsPageWaterClaritySummary;
     } else if (id == reportIdPersonalBests) {
-      return Strings.of(context).statsPagePersonalBests;
+      return L10n.get.app.statsPagePersonalBests;
     } else if (id == reportIdTripSummary) {
-      return Strings.of(context).tripSummaryTitle;
+      return L10n.get.app.tripSummaryTitle;
     } else if (id == reportIdGearSummary) {
-      return Strings.of(context).statsPageGearSummary;
+      return L10n.get.app.statsPageGearSummary;
     } else {
       return null;
     }
@@ -1779,39 +1780,39 @@ extension SkyConditions on SkyCondition {
   String displayName(BuildContext context) {
     switch (this) {
       case SkyCondition.sky_condition_all:
-        return Strings.of(context).all;
+        return L10n.get.app.all;
       case SkyCondition.sky_condition_none:
-        return Strings.of(context).none;
+        return L10n.get.app.none;
       case SkyCondition.snow:
-        return Strings.of(context).skyConditionSnow;
+        return L10n.get.app.skyConditionSnow;
       case SkyCondition.drizzle:
-        return Strings.of(context).skyConditionDrizzle;
+        return L10n.get.app.skyConditionDrizzle;
       case SkyCondition.dust:
-        return Strings.of(context).skyConditionDust;
+        return L10n.get.app.skyConditionDust;
       case SkyCondition.fog:
-        return Strings.of(context).skyConditionFog;
+        return L10n.get.app.skyConditionFog;
       case SkyCondition.rain:
-        return Strings.of(context).skyConditionRain;
+        return L10n.get.app.skyConditionRain;
       case SkyCondition.tornado:
-        return Strings.of(context).skyConditionTornado;
+        return L10n.get.app.skyConditionTornado;
       case SkyCondition.hail:
-        return Strings.of(context).skyConditionHail;
+        return L10n.get.app.skyConditionHail;
       case SkyCondition.ice:
-        return Strings.of(context).skyConditionIce;
+        return L10n.get.app.skyConditionIce;
       case SkyCondition.storm:
-        return Strings.of(context).skyConditionStorm;
+        return L10n.get.app.skyConditionStorm;
       case SkyCondition.mist:
-        return Strings.of(context).skyConditionMist;
+        return L10n.get.app.skyConditionMist;
       case SkyCondition.smoke:
-        return Strings.of(context).skyConditionSmoke;
+        return L10n.get.app.skyConditionSmoke;
       case SkyCondition.overcast:
-        return Strings.of(context).skyConditionOvercast;
+        return L10n.get.app.skyConditionOvercast;
       case SkyCondition.cloudy:
-        return Strings.of(context).skyConditionCloudy;
+        return L10n.get.app.skyConditionCloudy;
       case SkyCondition.clear:
-        return Strings.of(context).skyConditionClear;
+        return L10n.get.app.skyConditionClear;
       case SkyCondition.sunny:
-        return Strings.of(context).skyConditionSunny;
+        return L10n.get.app.skyConditionSunny;
     }
     throw ArgumentError("Invalid input: $this");
   }
@@ -1849,19 +1850,19 @@ extension TideTypes on TideType {
   String displayName(BuildContext context) {
     switch (this) {
       case TideType.tide_type_none:
-        return Strings.of(context).none;
+        return L10n.get.app.none;
       case TideType.tide_type_all:
-        return Strings.of(context).all;
+        return L10n.get.app.all;
       case TideType.low:
-        return Strings.of(context).tideTypeLow;
+        return L10n.get.app.tideTypeLow;
       case TideType.outgoing:
-        return Strings.of(context).tideTypeOutgoing;
+        return L10n.get.app.tideTypeOutgoing;
       case TideType.high:
-        return Strings.of(context).tideTypeHigh;
+        return L10n.get.app.tideTypeHigh;
       case TideType.slack:
-        return Strings.of(context).tideTypeSlack;
+        return L10n.get.app.tideTypeSlack;
       case TideType.incoming:
-        return Strings.of(context).tideTypeIncoming;
+        return L10n.get.app.tideTypeIncoming;
     }
     throw ArgumentError("Invalid input: $this");
   }
@@ -1869,19 +1870,19 @@ extension TideTypes on TideType {
   String chipName(BuildContext context) {
     switch (this) {
       case TideType.tide_type_none:
-        return Strings.of(context).none;
+        return L10n.get.app.none;
       case TideType.tide_type_all:
-        return Strings.of(context).all;
+        return L10n.get.app.all;
       case TideType.low:
-        return Strings.of(context).tideLow;
+        return L10n.get.app.tideLow;
       case TideType.outgoing:
-        return Strings.of(context).tideOutgoing;
+        return L10n.get.app.tideOutgoing;
       case TideType.high:
-        return Strings.of(context).tideHigh;
+        return L10n.get.app.tideHigh;
       case TideType.slack:
-        return Strings.of(context).tideSlack;
+        return L10n.get.app.tideSlack;
       case TideType.incoming:
-        return Strings.of(context).tideIncoming;
+        return L10n.get.app.tideIncoming;
     }
     throw ArgumentError("Invalid input: $this");
   }
@@ -1945,7 +1946,7 @@ extension Tides on Tide {
       context,
       firstHeight: firstLowHeight,
       secondHeight: secondLowHeight,
-      labelCallback: Strings.of(context).tideInputLowTimeValue,
+      labelCallback: L10n.get.app.tideInputLowTimeValue,
       includeLabel: includeLabel,
     );
   }
@@ -1955,7 +1956,7 @@ extension Tides on Tide {
       context,
       firstHeight: firstHighHeight,
       secondHeight: secondHighHeight,
-      labelCallback: Strings.of(context).tideInputHighTimeValue,
+      labelCallback: L10n.get.app.tideInputHighTimeValue,
       includeLabel: includeLabel,
     );
   }
@@ -2035,7 +2036,7 @@ extension TideHeights on Tide_Height {
     }
 
     if (isNotEmpty(valueString) && isNotEmpty(timeString)) {
-      return Strings.of(context).tideTimeAndHeight(valueString, timeString);
+      return L10n.get.app.tideTimeAndHeight(valueString, timeString);
     } else if (isNotEmpty(valueString)) {
       return valueString;
     } else {
@@ -2203,19 +2204,19 @@ extension RodActions on RodAction {
   String displayName(BuildContext context) {
     switch (this) {
       case RodAction.rod_action_all:
-        return Strings.of(context).all;
+        return L10n.get.app.all;
       case RodAction.rod_action_none:
-        return Strings.of(context).none;
+        return L10n.get.app.none;
       case RodAction.fast:
-        return Strings.of(context).gearActionFast;
+        return L10n.get.app.gearActionFast;
       case RodAction.moderate:
-        return Strings.of(context).gearActionModerate;
+        return L10n.get.app.gearActionModerate;
       case RodAction.moderate_fast:
-        return Strings.of(context).gearActionModerateFast;
+        return L10n.get.app.gearActionModerateFast;
       case RodAction.slow:
-        return Strings.of(context).gearActionSlow;
+        return L10n.get.app.gearActionSlow;
       case RodAction.x_fast:
-        return Strings.of(context).gearActionXFast;
+        return L10n.get.app.gearActionXFast;
     }
     throw ArgumentError("Invalid input: $this");
   }
@@ -2235,27 +2236,27 @@ extension RodPowers on RodPower {
   String displayName(BuildContext context) {
     switch (this) {
       case RodPower.rod_power_all:
-        return Strings.of(context).all;
+        return L10n.get.app.all;
       case RodPower.rod_power_none:
-        return Strings.of(context).none;
+        return L10n.get.app.none;
       case RodPower.heavy:
-        return Strings.of(context).gearPowerHeavy;
+        return L10n.get.app.gearPowerHeavy;
       case RodPower.light:
-        return Strings.of(context).gearPowerLight;
+        return L10n.get.app.gearPowerLight;
       case RodPower.medium:
-        return Strings.of(context).gearPowerMedium;
+        return L10n.get.app.gearPowerMedium;
       case RodPower.medium_heavy:
-        return Strings.of(context).gearPowerMediumHeavy;
+        return L10n.get.app.gearPowerMediumHeavy;
       case RodPower.medium_light:
-        return Strings.of(context).gearPowerMediumLight;
+        return L10n.get.app.gearPowerMediumLight;
       case RodPower.ultralight:
-        return Strings.of(context).gearPowerUltralight;
+        return L10n.get.app.gearPowerUltralight;
       case RodPower.x_heavy:
-        return Strings.of(context).gearPowerXHeavy;
+        return L10n.get.app.gearPowerXHeavy;
       case RodPower.xx_heavy:
-        return Strings.of(context).gearPowerXxHeavy;
+        return L10n.get.app.gearPowerXxHeavy;
       case RodPower.xxx_heavy:
-        return Strings.of(context).gearPowerXxxHeavy;
+        return L10n.get.app.gearPowerXxxHeavy;
     }
     throw ArgumentError("Invalid input: $this");
   }

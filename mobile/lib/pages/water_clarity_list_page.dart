@@ -1,10 +1,11 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/widgets/widget.dart';
 
 import '../model/gen/anglers_log.pb.dart';
 import '../pages/manageable_list_page.dart';
 import '../res/style.dart';
-import '../utils/string_utils.dart';
 import '../water_clarity_manager.dart';
 import 'save_water_clarity_page.dart';
 
@@ -21,17 +22,17 @@ class WaterClarityListPage extends StatelessWidget {
 
     return ManageableListPage<WaterClarity>(
       titleBuilder: (clarities) =>
-          Text(Strings.of(context).waterClarityListPageTitle(clarities.length)),
+          Text(L10n.get.app.waterClarityListPageTitle(clarities.length)),
       forceCenterTitle: !_isPicking,
       itemBuilder: (context, clarity) => ManageableListPageItemModel(
         child: Text(clarity.name, style: stylePrimary(context)),
       ),
       searchDelegate: ManageableListPageSearchDelegate(
-        hint: Strings.of(context).waterClarityListPageSearchHint,
+        hint: L10n.get.app.waterClarityListPageSearchHint,
       ),
       pickerSettings: pickerSettings?.copyWith(
-        title: Text(Strings.of(context).pickerTitleWaterClarity),
-        multiTitle: Text(Strings.of(context).pickerTitleWaterClarities),
+        title: Text(L10n.get.app.pickerTitleWaterClarity),
+        multiTitle: Text(L10n.get.app.pickerTitleWaterClarities),
       ),
       itemManager: ManageableListPageItemManager<WaterClarity>(
         listenerManagers: [waterClarityManager],
@@ -39,10 +40,8 @@ class WaterClarityListPage extends StatelessWidget {
             waterClarityManager.listSortedByDisplayName(context, filter: query),
         emptyItemsSettings: ManageableListPageEmptyListSettings(
           icon: iconWaterClarity,
-          title: Strings.of(context).waterClarityListPageEmptyListTitle,
-          description: Strings.of(
-            context,
-          ).waterClarityListPageEmptyListDescription,
+          title: L10n.get.app.waterClarityListPageEmptyListTitle,
+          description: L10n.get.app.waterClarityListPageEmptyListDescription,
         ),
         deleteWidget: (context, clarity) =>
             Text(waterClarityManager.deleteMessage(context, clarity)),

@@ -1,3 +1,4 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/managers/subscription_manager.dart';
 import 'package:adair_flutter_lib/res/anim.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
@@ -6,9 +7,9 @@ import 'package:adair_flutter_lib/widgets/button.dart';
 import 'package:adair_flutter_lib/widgets/loading.dart';
 import 'package:adair_flutter_lib/widgets/work_result.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/pages/feedback_page.dart';
 
-import '../../utils/string_utils.dart';
 import '../pages/anglers_log_pro_page.dart';
 
 enum AsyncFeedbackState { none, loading, error, success }
@@ -86,7 +87,7 @@ class AsyncFeedback extends StatelessWidget {
         if (feedbackPage != null) {
           children.add(
             Button(
-              text: Strings.of(context).asyncFeedbackSendReport,
+              text: L10n.get.app.asyncFeedbackSendReport,
               onPressed: () => present(context, feedbackPage!),
             ),
           );

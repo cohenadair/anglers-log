@@ -1,5 +1,7 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/utils/dialog.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/widgets/widget.dart';
 
 import '../model/gen/anglers_log.pb.dart';
@@ -7,7 +9,6 @@ import '../pages/manageable_list_page.dart';
 import '../pages/save_species_page.dart';
 import '../res/style.dart';
 import '../species_manager.dart';
-import '../utils/string_utils.dart';
 
 class SpeciesListPage extends StatelessWidget {
   final ManageableListPagePickerSettings<Species>? pickerSettings;
@@ -22,20 +23,19 @@ class SpeciesListPage extends StatelessWidget {
     var speciesManager = SpeciesManager.of(context);
 
     return ManageableListPage<Species>(
-      titleBuilder: (species) => Text(
-        Strings.of(context).speciesListPageTitle(speciesManager.entityCount),
-      ),
+      titleBuilder: (species) =>
+          Text(L10n.get.app.speciesListPageTitle(speciesManager.entityCount)),
       appBarLeading: appBarLeading,
       forceCenterTitle: pickerSettings == null,
       itemBuilder: (context, species) => ManageableListPageItemModel(
         child: Text(species.name, style: stylePrimary(context)),
       ),
       searchDelegate: ManageableListPageSearchDelegate(
-        hint: Strings.of(context).speciesListPageSearchHint,
+        hint: L10n.get.app.speciesListPageSearchHint,
       ),
       pickerSettings: pickerSettings?.copyWith(
-        title: Text(Strings.of(context).pickerTitleSpecies),
-        multiTitle: Text(Strings.of(context).pickerTitleSpecies),
+        title: Text(L10n.get.app.pickerTitleSpecies),
+        multiTitle: Text(L10n.get.app.pickerTitleSpecies),
       ),
       itemManager: ManageableListPageItemManager<Species>(
         listenerManagers: [speciesManager],
@@ -43,12 +43,11 @@ class SpeciesListPage extends StatelessWidget {
             speciesManager.listSortedByDisplayName(context, filter: query),
         emptyItemsSettings: ManageableListPageEmptyListSettings(
           icon: iconSpecies,
-          title: Strings.of(context).speciesListPageEmptyListTitle,
-          description: Strings.of(context).speciesListPageEmptyListDescription,
+          title: L10n.get.app.speciesListPageEmptyListTitle,
+          description: L10n.get.app.speciesListPageEmptyListDescription,
         ),
-        deleteWidget: (context, species) => Text(
-          Strings.of(context).speciesListPageConfirmDelete(species.name),
-        ),
+        deleteWidget: (context, species) =>
+            Text(L10n.get.app.speciesListPageConfirmDelete(species.name)),
         deleteItem: (context, species) => speciesManager.delete(species.id),
         onTapDeleteButton: (species) {
           var numOfCatches = speciesManager.numberOfCatches(species.id);
@@ -58,13 +57,14 @@ class SpeciesListPage extends StatelessWidget {
 
           String message;
           if (numOfCatches == 1) {
-            message = Strings.of(
-              context,
-            ).speciesListPageCatchDeleteErrorSingular(species.name);
+            message = L10n.get.app.speciesListPageCatchDeleteErrorSingular(
+              species.name,
+            );
           } else {
-            message = Strings.of(
-              context,
-            ).speciesListPageCatchDeleteErrorPlural(species.name, numOfCatches);
+            message = L10n.get.app.speciesListPageCatchDeleteErrorPlural(
+              species.name,
+              numOfCatches,
+            );
           }
 
           showErrorDialog(context: context, description: Text(message));

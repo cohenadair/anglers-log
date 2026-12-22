@@ -1,16 +1,17 @@
 import 'dart:async';
 
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/utils/validator.dart';
 import 'package:adair_flutter_lib/widgets/route_autofocus.dart';
 import 'package:adair_flutter_lib/widgets/text_input.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:quiver/strings.dart';
 
 import '../custom_entity_manager.dart';
 import '../model/gen/anglers_log.pb.dart';
 import '../utils/protobuf_utils.dart';
-import '../utils/string_utils.dart';
 import '../widgets/input_controller.dart';
 import '../widgets/input_type.dart';
 import '../widgets/radio_input.dart';
@@ -48,8 +49,7 @@ class SaveCustomEntityPageState extends State<SaveCustomEntityPage> {
 
     _nameController = TextInputController(
       validator: NameValidator(
-        nameExistsMessage: (context) =>
-            Strings.of(context).saveCustomEntityPageNameExists,
+        nameExistsMessage: (_) => L10n.get.app.saveCustomEntityPageNameExists,
         nameExists: _customEntityManager.nameExists,
         oldName: _oldEntity?.name,
       ),
@@ -68,8 +68,8 @@ class SaveCustomEntityPageState extends State<SaveCustomEntityPage> {
   Widget build(BuildContext context) {
     return FormPage.immutable(
       title: _editing
-          ? Text(Strings.of(context).saveCustomEntityPageEditTitle)
-          : Text(Strings.of(context).saveCustomEntityPageNewTitle),
+          ? Text(L10n.get.app.saveCustomEntityPageEditTitle)
+          : Text(L10n.get.app.saveCustomEntityPageNewTitle),
       padding: insetsZero,
       fieldBuilder: (context) => [
         Padding(

@@ -1,4 +1,6 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:quiver/strings.dart';
 
 import '../body_of_water_manager.dart';
@@ -44,14 +46,14 @@ class _FishingSpotListPageState extends State<FishingSpotListPage> {
   Widget build(BuildContext context) {
     return ManageableListPage<dynamic>(
       titleBuilder: (items) => Text(
-        Strings.of(
-          context,
-        ).fishingSpotListPageTitle(items.whereType<FishingSpot>().length),
+        L10n.get.app.fishingSpotListPageTitle(
+          items.whereType<FishingSpot>().length,
+        ),
       ),
       forceCenterTitle: !_isPicking,
       itemBuilder: _model.buildItemModel,
       searchDelegate: ManageableListPageSearchDelegate(
-        hint: Strings.of(context).fishingSpotListPageSearchHint,
+        hint: L10n.get.app.fishingSpotListPageSearchHint,
       ),
       pickerSettings: _manageableListPagePickerSettings(context, _model),
       itemManager: ManageableListPageItemManager<dynamic>(
@@ -59,10 +61,8 @@ class _FishingSpotListPageState extends State<FishingSpotListPage> {
         loadItems: (query) => _model.buildModel(context, query),
         emptyItemsSettings: ManageableListPageEmptyListSettings(
           icon: iconFishingSpot,
-          title: Strings.of(context).fishingSpotListPageEmptyListTitle,
-          description: Strings.of(
-            context,
-          ).fishingSpotListPageEmptyListDescription,
+          title: L10n.get.app.fishingSpotListPageEmptyListTitle,
+          description: L10n.get.app.fishingSpotListPageEmptyListDescription,
           descriptionIcon: Icons.add,
         ),
         deleteWidget: (context, fishingSpot) =>
@@ -91,8 +91,8 @@ class _FishingSpotListPageState extends State<FishingSpotListPage> {
         );
       },
       containsAll: (fishingSpots) => fishingSpots.containsAll(model.items),
-      title: Text(Strings.of(context).pickerTitleFishingSpot),
-      multiTitle: Text(Strings.of(context).pickerTitleFishingSpots),
+      title: Text(L10n.get.app.pickerTitleFishingSpot),
+      multiTitle: Text(L10n.get.app.pickerTitleFishingSpots),
       isMulti: widget.pickerSettings!.isMulti,
       isRequired: widget.pickerSettings!.isRequired,
       initialValues: widget.pickerSettings!.initialValues,
@@ -202,7 +202,7 @@ class _FishingSpotListPageModel
   BodyOfWater noSectionHeader(BuildContext context) {
     return BodyOfWater(
       id: _noBodyOfWaterId,
-      name: Strings.of(context).fishingSpotListPageNoBodyOfWater,
+      name: L10n.get.app.fishingSpotListPageNoBodyOfWater,
     );
   }
 

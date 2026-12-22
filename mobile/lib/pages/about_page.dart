@@ -1,3 +1,4 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/pages/scroll_page.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
@@ -6,10 +7,10 @@ import 'package:adair_flutter_lib/widgets/app_version.dart';
 import 'package:adair_flutter_lib/wrappers/url_launcher_wrapper.dart';
 import 'package:flutter_linkify/flutter_linkify.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/res/style.dart';
 import 'package:mobile/widgets/list_item.dart';
 
-import '../utils/string_utils.dart';
 import '../widgets/widget.dart';
 
 class AboutPage extends StatelessWidget {
@@ -25,7 +26,7 @@ class AboutPage extends StatelessWidget {
       children: [
         AppVersion(inListTile: true, style: styleSecondary(context)),
         ListItem(
-          title: Text(Strings.of(context).aboutPagePrivacy),
+          title: Text(L10n.get.app.aboutPagePrivacy),
           trailing: const OpenInWebIcon(),
           onTap: () {
             var languageCode = Localizations.localeOf(context).languageCode;
@@ -43,7 +44,7 @@ class AboutPage extends StatelessWidget {
 
   Widget _buildWorldTides(BuildContext context) {
     return ListItem(
-      title: Text(Strings.of(context).aboutPageWorldTides),
+      title: Text(L10n.get.app.aboutPageWorldTides),
       trailing: RightChevronIcon(),
       onTap: () => push(
         context,
@@ -52,7 +53,7 @@ class AboutPage extends StatelessWidget {
           padding: insetsDefault,
           children: [
             Linkify(
-              text: Strings.of(context).aboutPageWorldTidePrivacy,
+              text: L10n.get.app.aboutPageWorldTidePrivacy,
               style: stylePrimary(context),
               linkStyle: styleHyperlink(context),
               onOpen: (link) => UrlLauncherWrapper.get.launch(link.url),

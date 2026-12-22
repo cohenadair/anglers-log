@@ -1,3 +1,4 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/utils/log.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
@@ -5,6 +6,7 @@ import 'package:adair_flutter_lib/widgets/text_input.dart';
 import 'package:collection/collection.dart' show IterableExtension;
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/fishing_spot_manager.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/model/gen/anglers_log.pb.dart';
 import 'package:mobile/pages/bait_list_page.dart';
 import 'package:mobile/pages/fishing_spot_list_page.dart';
@@ -15,7 +17,6 @@ import 'package:mobile/widgets/list_item.dart';
 import 'package:protobuf/protobuf.dart';
 import 'package:quiver/strings.dart';
 
-import '../../utils/string_utils.dart';
 import '../bait_manager.dart';
 import '../entity_manager.dart';
 import 'widget.dart';
@@ -165,7 +166,7 @@ class _QuantityPickerInputState<PickerType extends GeneratedMessage, InputType>
 
   String? _buildInputLabel(BuildContext context, InputType item) {
     if (!delegate.inputTypeEntityExists(item)) {
-      return Strings.of(context).unknown;
+      return L10n.get.app.unknown;
     }
     return delegate.inputTypeEntityDisplayName(context, item);
   }

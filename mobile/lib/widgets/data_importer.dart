@@ -1,14 +1,15 @@
 import 'dart:io';
 
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/widgets/watermark_logo.dart';
 import 'package:adair_flutter_lib/wrappers/file_picker_wrapper.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 
 import '../database/legacy_importer.dart';
 import '../pages/feedback_page.dart';
-import '../utils/string_utils.dart';
 import 'async_feedback.dart';
 
 /// A widget that manages importing legacy data. This widget should be embedded
@@ -107,13 +108,13 @@ class DataImporterState extends State<DataImporter> {
         state: _progressState,
         description: description,
         actionText: widget.importer == null
-            ? Strings.of(context).dataImporterChooseFile
-            : Strings.of(context).dataImporterStart,
+            ? L10n.get.app.dataImporterChooseFile
+            : L10n.get.app.dataImporterStart,
         action: action,
         feedbackPage: FeedbackPage(
           title: widget.feedbackPageTitle,
           error: _importError.toString(),
-          warningMessage: Strings.of(context).importPageErrorWarningMessage,
+          warningMessage: L10n.get.app.importPageErrorWarningMessage,
           errorDetails: _importErrorDescription,
         ),
       ),

@@ -1,4 +1,6 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/utils/catch_utils.dart';
 
 import '../bait_category_manager.dart';
@@ -10,7 +12,6 @@ import '../pages/manageable_list_page.dart';
 import '../pages/save_catch_page.dart';
 import '../res/gen/custom_icons.dart';
 import '../user_preference_manager.dart';
-import '../utils/string_utils.dart';
 import '../widgets/list_item.dart';
 
 class CatchListPage extends StatelessWidget {
@@ -39,13 +40,13 @@ class CatchListPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return ManageableListPage<Catch>(
       titleBuilder: (catches) =>
-          Text(Strings.of(context).catchListPageTitle(catches.length)),
+          Text(L10n.get.app.catchListPageTitle(catches.length)),
       forceCenterTitle: pickerSettings == null,
       searchDelegate: ManageableListPageSearchDelegate(
-        hint: Strings.of(context).catchListPageSearchHint,
+        hint: L10n.get.app.catchListPageSearchHint,
       ),
       pickerSettings: pickerSettings?.copyWith(
-        multiTitle: Text(Strings.of(context).pickerTitleCatches),
+        multiTitle: Text(L10n.get.app.pickerTitleCatches),
       ),
       itemBuilder: _buildListItem,
       itemsHaveThumbnail: true,
@@ -67,8 +68,8 @@ class CatchListPage extends StatelessWidget {
             : catches,
         emptyItemsSettings: ManageableListPageEmptyListSettings(
           icon: CustomIcons.catches,
-          title: Strings.of(context).catchListPageEmptyListTitle,
-          description: Strings.of(context).catchListPageEmptyListDescription,
+          title: L10n.get.app.catchListPageEmptyListTitle,
+          description: L10n.get.app.catchListPageEmptyListDescription,
         ),
         deleteWidget: (context, cat) =>
             Text(CatchManager.get.deleteMessage(context, cat)),

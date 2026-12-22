@@ -1,11 +1,12 @@
 import 'dart:io';
 
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 
 import 'app_manager.dart';
 import 'model/gen/anglers_log.pb.dart';
 import 'named_entity_manager.dart';
-import 'utils/string_utils.dart';
 
 class FishingLicenseManager extends NamedEntityManager<FishingLicense> {
   static var _instance = FishingLicenseManager._();
@@ -83,8 +84,8 @@ class FishingLicenseManager extends NamedEntityManager<FishingLicense> {
     if (license.hasBackImageName()) license.backImageName,
   ];
 
-  String deleteMessage(BuildContext context, FishingLicense license) =>
-      Strings.of(
-        context,
-      ).fishingLicenseListPageDeleteMessage(displayName(context, license));
+  String deleteMessage(BuildContext context, FishingLicense license) => L10n
+      .get
+      .app
+      .fishingLicenseListPageDeleteMessage(displayName(context, license));
 }

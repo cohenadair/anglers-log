@@ -1,6 +1,7 @@
 import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/gear_manager.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/pages/save_gear_page.dart';
 import 'package:mobile/utils/catch_utils.dart';
 import 'package:mobile/widgets/input_controller.dart';
@@ -8,7 +9,6 @@ import 'package:mobile/widgets/multi_measurement_input.dart';
 
 import '../model/gen/anglers_log.pb.dart';
 import '../pages/image_picker_page.dart';
-import '../utils/string_utils.dart';
 import '../widgets/field.dart';
 
 // Unique IDs for each gear field. These are stored in the database and
@@ -53,7 +53,7 @@ List<Field> allGearFields(BuildContext context) {
   return [
     Field(
       id: gearFieldIdImage,
-      name: (context) => Strings.of(context).gearFieldImage,
+      name: (_) => L10n.get.app.gearFieldImage,
       controller: InputController<PickedImage>(),
     ),
     Field(
@@ -64,99 +64,99 @@ List<Field> allGearFields(BuildContext context) {
     ),
     Field(
       id: gearFieldIdRodMakeModel,
-      name: (context) => Strings.of(context).gearFieldRodMakeModel,
+      name: (_) => L10n.get.app.gearFieldRodMakeModel,
       controller: TextInputController(),
     ),
     Field(
       id: gearFieldIdRodSerialNumber,
-      name: (context) => Strings.of(context).gearFieldRodSerialNumber,
+      name: (_) => L10n.get.app.gearFieldRodSerialNumber,
       controller: TextInputController(),
     ),
     Field(
       id: gearFieldIdRodLength,
-      name: (context) => Strings.of(context).gearFieldRodLength,
+      name: (_) => L10n.get.app.gearFieldRodLength,
       controller: MultiMeasurementInputSpec.rodLength(
         context,
       ).newInputController(),
     ),
     Field(
       id: gearFieldIdRodAction,
-      name: (context) => Strings.of(context).gearFieldRodAction,
+      name: (_) => L10n.get.app.gearFieldRodAction,
       controller: InputController<RodAction>(),
     ),
     Field(
       id: gearFieldIdRodPower,
-      name: (context) => Strings.of(context).gearFieldRodPower,
+      name: (_) => L10n.get.app.gearFieldRodPower,
       controller: InputController<RodPower>(),
     ),
     Field(
       id: gearFieldIdReelMakeModel,
-      name: (context) => Strings.of(context).gearFieldReelMakeModel,
+      name: (_) => L10n.get.app.gearFieldReelMakeModel,
       controller: TextInputController(),
     ),
     Field(
       id: gearFieldIdReelSerialNumber,
-      name: (context) => Strings.of(context).gearFieldReelSerialNumber,
+      name: (_) => L10n.get.app.gearFieldReelSerialNumber,
       controller: TextInputController(),
     ),
     Field(
       id: gearFieldIdReelSize,
-      name: (context) => Strings.of(context).gearFieldReelSize,
+      name: (_) => L10n.get.app.gearFieldReelSize,
       controller: TextInputController(),
     ),
     Field(
       id: gearFieldIdLineMakeModel,
-      name: (context) => Strings.of(context).gearFieldLineMakeModel,
+      name: (_) => L10n.get.app.gearFieldLineMakeModel,
       controller: TextInputController(),
     ),
     Field(
       id: gearFieldIdLineRating,
-      name: (context) => Strings.of(context).gearFieldLineRating,
+      name: (_) => L10n.get.app.gearFieldLineRating,
       controller: MultiMeasurementInputSpec.lineRating(
         context,
       ).newInputController(),
     ),
     Field(
       id: gearFieldIdLineColor,
-      name: (context) => Strings.of(context).gearFieldLineColor,
+      name: (_) => L10n.get.app.gearFieldLineColor,
       controller: TextInputController(),
     ),
     Field(
       id: gearFieldIdLeaderLength,
-      name: (context) => Strings.of(context).gearFieldLeaderLength,
+      name: (_) => L10n.get.app.gearFieldLeaderLength,
       controller: MultiMeasurementInputSpec.leaderLength(
         context,
       ).newInputController(),
     ),
     Field(
       id: gearFieldIdLeaderRating,
-      name: (context) => Strings.of(context).gearFieldLeaderRating,
+      name: (_) => L10n.get.app.gearFieldLeaderRating,
       controller: MultiMeasurementInputSpec.leaderRating(
         context,
       ).newInputController(),
     ),
     Field(
       id: gearFieldIdTippetLength,
-      name: (context) => Strings.of(context).gearFieldTippetLength,
+      name: (_) => L10n.get.app.gearFieldTippetLength,
       controller: MultiMeasurementInputSpec.tippetLength(
         context,
       ).newInputController(),
     ),
     Field(
       id: gearFieldIdTippetRating,
-      name: (context) => Strings.of(context).gearFieldTippetRating,
+      name: (_) => L10n.get.app.gearFieldTippetRating,
       controller: MultiMeasurementInputSpec.tippetRating(
         context,
       ).newInputController(),
     ),
     Field(
       id: gearFieldIdHookMakeModel,
-      name: (context) => Strings.of(context).gearFieldHookMakeModel,
+      name: (_) => L10n.get.app.gearFieldHookMakeModel,
       controller: TextInputController(),
     ),
     Field(
       id: gearFieldIdHookSize,
-      name: (context) => Strings.of(context).gearFieldHookSize,
+      name: (_) => L10n.get.app.gearFieldHookSize,
       controller: MultiMeasurementInputSpec.hookSize(
         context,
       ).newInputController(),

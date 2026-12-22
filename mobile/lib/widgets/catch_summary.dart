@@ -15,6 +15,7 @@ import 'package:fixnum/fixnum.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/entity_manager.dart';
 import 'package:mobile/gear_manager.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/model/gen/anglers_log.pb.dart';
 import 'package:mobile/pages/catch_list_page.dart';
 import 'package:mobile/pages/catch_page.dart';
@@ -34,7 +35,6 @@ import '../species_manager.dart';
 import '../user_preference_manager.dart';
 import '../utils/collection_utils.dart';
 import '../utils/protobuf_utils.dart';
-import '../utils/string_utils.dart';
 import '../water_clarity_manager.dart';
 import 'chart.dart';
 import 'date_range_picker_input.dart';
@@ -224,8 +224,8 @@ class _CatchSummaryState<T> extends State<CatchSummary<T>> {
     return TileItem(
       title: quantity.toString(),
       subtitle: quantity == 1
-          ? Strings.of(context).entityNameCatch
-          : Strings.of(context).entityNameCatches,
+          ? L10n.get.app.entityNameCatch
+          : L10n.get.app.entityNameCatches,
       subtitle2: model.dateRange.displayName,
       onTap: quantity <= 0
           ? null
@@ -247,7 +247,7 @@ class _CatchSummaryState<T> extends State<CatchSummary<T>> {
       return TileItem.duration(
         context,
         msDuration: _report.msSinceLastCatch.toInt(),
-        subtitle: Strings.of(context).reportSummarySinceLastCatch,
+        subtitle: L10n.get.app.reportSummarySinceLastCatch,
         onTap: _report.hasLastCatch()
             ? () => push(context, CatchPage(_report.lastCatch))
             : null,
@@ -299,8 +299,8 @@ class _CatchSummaryState<T> extends State<CatchSummary<T>> {
       padding: insetsHorizontalDefaultBottomSmall,
       child: Text(
         _report.isComparing
-            ? Strings.of(context).reportSummaryNoComparisonDifference
-            : Strings.of(context).reportViewNoCatchesDescription,
+            ? L10n.get.app.reportSummaryNoComparisonDifference
+            : L10n.get.app.reportViewNoCatchesDescription,
         style: stylePrimary(context),
       ),
     );
@@ -308,11 +308,9 @@ class _CatchSummaryState<T> extends State<CatchSummary<T>> {
 
   Widget _buildCatchesPerHour() {
     return _buildCatchesPerEntity<int>(
-      title: Strings.of(context).reportSummaryPerHour,
-      viewAllTitle: Strings.of(context).reportSummaryViewAllHours,
-      viewAllDescription: Strings.of(
-        context,
-      ).reportSummaryViewAllHoursDescription,
+      title: L10n.get.app.reportSummaryPerHour,
+      viewAllTitle: L10n.get.app.reportSummaryViewAllHours,
+      viewAllDescription: L10n.get.app.reportSummaryViewAllHoursDescription,
       series: _report.toSeries<int>((model) => model.perHour),
       fullPageSeries: _report.toSeries<int>(
         (model) => sortedMapByIntKey(model.perHour),
@@ -325,11 +323,9 @@ class _CatchSummaryState<T> extends State<CatchSummary<T>> {
 
   Widget _buildCatchesPerMonth() {
     return _buildCatchesPerEntity<int>(
-      title: Strings.of(context).reportSummaryPerMonth,
-      viewAllTitle: Strings.of(context).reportSummaryViewAllMonths,
-      viewAllDescription: Strings.of(
-        context,
-      ).reportSummaryViewAllMonthsDescription,
+      title: L10n.get.app.reportSummaryPerMonth,
+      viewAllTitle: L10n.get.app.reportSummaryViewAllMonths,
+      viewAllDescription: L10n.get.app.reportSummaryViewAllMonthsDescription,
       series: _report.toSeries<int>((model) => model.perMonth),
       fullPageSeries: _report.toSeries<int>(
         (model) => sortedMapByIntKey(model.perMonth),
@@ -348,11 +344,9 @@ class _CatchSummaryState<T> extends State<CatchSummary<T>> {
     }
 
     return _buildCatchesPerEntity<Species>(
-      title: Strings.of(context).reportSummaryPerSpecies,
-      viewAllTitle: Strings.of(context).reportSummaryViewSpecies,
-      viewAllDescription: Strings.of(
-        context,
-      ).reportSummaryPerSpeciesDescription,
+      title: L10n.get.app.reportSummaryPerSpecies,
+      viewAllTitle: L10n.get.app.reportSummaryViewSpecies,
+      viewAllDescription: L10n.get.app.reportSummaryPerSpeciesDescription,
       series: _entitySeries((model) => model.perSpecies, _speciesManager),
       labelBuilder: (entity) => _speciesManager.displayName(context, entity),
       catchListBuilder: (entity, dateRange) =>
@@ -366,11 +360,9 @@ class _CatchSummaryState<T> extends State<CatchSummary<T>> {
     }
 
     return _buildCatchesPerEntity<FishingSpot>(
-      title: Strings.of(context).reportSummaryPerFishingSpot,
-      viewAllTitle: Strings.of(context).reportSummaryViewFishingSpots,
-      viewAllDescription: Strings.of(
-        context,
-      ).reportSummaryPerFishingSpotDescription,
+      title: L10n.get.app.reportSummaryPerFishingSpot,
+      viewAllTitle: L10n.get.app.reportSummaryViewFishingSpots,
+      viewAllDescription: L10n.get.app.reportSummaryPerFishingSpotDescription,
       series: _entitySeries(
         (model) => model.perFishingSpot,
         _fishingSpotManager,
@@ -391,9 +383,9 @@ class _CatchSummaryState<T> extends State<CatchSummary<T>> {
     }
 
     return _buildCatchesPerEntity<BaitAttachment>(
-      title: Strings.of(context).reportSummaryPerBait,
-      viewAllTitle: Strings.of(context).reportSummaryViewBaits,
-      viewAllDescription: Strings.of(context).reportSummaryPerBaitDescription,
+      title: L10n.get.app.reportSummaryPerBait,
+      viewAllTitle: L10n.get.app.reportSummaryViewBaits,
+      viewAllDescription: L10n.get.app.reportSummaryPerBaitDescription,
       series: _report.toSeries<BaitAttachment>(
         (model) => {
           for (var id
@@ -419,11 +411,9 @@ class _CatchSummaryState<T> extends State<CatchSummary<T>> {
     }
 
     return _buildCatchesPerEntity<MoonPhase>(
-      title: Strings.of(context).reportSummaryPerMoonPhase,
-      viewAllTitle: Strings.of(context).reportSummaryViewMoonPhases,
-      viewAllDescription: Strings.of(
-        context,
-      ).reportSummaryPerMoonPhaseDescription,
+      title: L10n.get.app.reportSummaryPerMoonPhase,
+      viewAllTitle: L10n.get.app.reportSummaryViewMoonPhases,
+      viewAllDescription: L10n.get.app.reportSummaryPerMoonPhaseDescription,
       series: _report.toSeries<MoonPhase>(
         (model) => {
           for (var index in model.perMoonPhase.keys)
@@ -442,9 +432,9 @@ class _CatchSummaryState<T> extends State<CatchSummary<T>> {
     }
 
     return _buildCatchesPerEntity<TideType>(
-      title: Strings.of(context).reportSummaryPerTideType,
-      viewAllTitle: Strings.of(context).reportSummaryViewTides,
-      viewAllDescription: Strings.of(context).reportSummaryPerTideDescription,
+      title: L10n.get.app.reportSummaryPerTideType,
+      viewAllTitle: L10n.get.app.reportSummaryViewTides,
+      viewAllDescription: L10n.get.app.reportSummaryPerTideDescription,
       series: _report.toSeries<TideType>(
         (model) => {
           for (var index in model.perTideType.keys)
@@ -463,9 +453,9 @@ class _CatchSummaryState<T> extends State<CatchSummary<T>> {
     }
 
     return _buildCatchesPerEntity<Angler>(
-      title: Strings.of(context).reportSummaryPerAngler,
-      viewAllTitle: Strings.of(context).reportSummaryViewAnglers,
-      viewAllDescription: Strings.of(context).reportSummaryPerAnglerDescription,
+      title: L10n.get.app.reportSummaryPerAngler,
+      viewAllTitle: L10n.get.app.reportSummaryViewAnglers,
+      viewAllDescription: L10n.get.app.reportSummaryPerAnglerDescription,
       series: _entitySeries((model) => model.perAngler, _anglerManager),
       labelBuilder: (entity) => _anglerManager.displayName(context, entity),
       catchListBuilder: (entity, dateRange) =>
@@ -479,11 +469,9 @@ class _CatchSummaryState<T> extends State<CatchSummary<T>> {
     }
 
     return _buildCatchesPerEntity<BodyOfWater>(
-      title: Strings.of(context).reportSummaryPerBodyOfWater,
-      viewAllTitle: Strings.of(context).reportSummaryViewBodiesOfWater,
-      viewAllDescription: Strings.of(
-        context,
-      ).reportSummaryPerBodyOfWaterDescription,
+      title: L10n.get.app.reportSummaryPerBodyOfWater,
+      viewAllTitle: L10n.get.app.reportSummaryViewBodiesOfWater,
+      viewAllDescription: L10n.get.app.reportSummaryPerBodyOfWaterDescription,
       series: _entitySeries(
         (model) => model.perBodyOfWater,
         _bodyOfWaterManager,
@@ -501,9 +489,9 @@ class _CatchSummaryState<T> extends State<CatchSummary<T>> {
     }
 
     return _buildCatchesPerEntity<Method>(
-      title: Strings.of(context).reportSummaryPerMethod,
-      viewAllTitle: Strings.of(context).reportSummaryViewMethods,
-      viewAllDescription: Strings.of(context).reportSummaryPerMethodDescription,
+      title: L10n.get.app.reportSummaryPerMethod,
+      viewAllTitle: L10n.get.app.reportSummaryViewMethods,
+      viewAllDescription: L10n.get.app.reportSummaryPerMethodDescription,
       series: _entitySeries((model) => model.perMethod, _methodManager),
       labelBuilder: (entity) => _methodManager.displayName(context, entity),
       catchListBuilder: (entity, dateRange) =>
@@ -517,9 +505,9 @@ class _CatchSummaryState<T> extends State<CatchSummary<T>> {
     }
 
     return _buildCatchesPerEntity<Period>(
-      title: Strings.of(context).reportSummaryPerPeriod,
-      viewAllTitle: Strings.of(context).reportSummaryViewPeriods,
-      viewAllDescription: Strings.of(context).reportSummaryPerPeriodDescription,
+      title: L10n.get.app.reportSummaryPerPeriod,
+      viewAllTitle: L10n.get.app.reportSummaryViewPeriods,
+      viewAllDescription: L10n.get.app.reportSummaryPerPeriodDescription,
       series: _report.toSeries<Period>(
         (model) => {
           for (var index in model.perPeriod.keys)
@@ -538,9 +526,9 @@ class _CatchSummaryState<T> extends State<CatchSummary<T>> {
     }
 
     return _buildCatchesPerEntity<Season>(
-      title: Strings.of(context).reportSummaryPerSeason,
-      viewAllTitle: Strings.of(context).reportSummaryViewSeasons,
-      viewAllDescription: Strings.of(context).reportSummaryPerSeasonDescription,
+      title: L10n.get.app.reportSummaryPerSeason,
+      viewAllTitle: L10n.get.app.reportSummaryViewSeasons,
+      viewAllDescription: L10n.get.app.reportSummaryPerSeasonDescription,
       series: _report.toSeries<Season>(
         (model) => {
           for (var index in model.perSeason.keys)
@@ -559,11 +547,9 @@ class _CatchSummaryState<T> extends State<CatchSummary<T>> {
     }
 
     return _buildCatchesPerEntity<WaterClarity>(
-      title: Strings.of(context).reportSummaryPerWaterClarity,
-      viewAllTitle: Strings.of(context).reportSummaryViewWaterClarities,
-      viewAllDescription: Strings.of(
-        context,
-      ).reportSummaryPerWaterClarityDescription,
+      title: L10n.get.app.reportSummaryPerWaterClarity,
+      viewAllTitle: L10n.get.app.reportSummaryViewWaterClarities,
+      viewAllDescription: L10n.get.app.reportSummaryPerWaterClarityDescription,
       series: _entitySeries(
         (model) => model.perWaterClarity,
         _waterClarityManager,
@@ -581,9 +567,9 @@ class _CatchSummaryState<T> extends State<CatchSummary<T>> {
     }
 
     return _buildCatchesPerEntity<Gear>(
-      title: Strings.of(context).reportSummaryPerGear,
-      viewAllTitle: Strings.of(context).reportSummaryViewGear,
-      viewAllDescription: Strings.of(context).reportSummaryPerGearDescription,
+      title: L10n.get.app.reportSummaryPerGear,
+      viewAllTitle: L10n.get.app.reportSummaryViewGear,
+      viewAllDescription: L10n.get.app.reportSummaryPerGearDescription,
       series: _entitySeries((model) => model.perGear, _gearManager),
       labelBuilder: (entity) => _gearManager.displayName(context, entity),
       catchListBuilder: (entity, dateRange) =>
@@ -912,11 +898,11 @@ extension CatchFilterOptionsExt on CatchFilterOptions {
     }
 
     if (isCatchAndReleaseOnly) {
-      result.add(Strings.of(context).saveReportPageCatchAndReleaseFilter);
+      result.add(L10n.get.app.saveReportPageCatchAndReleaseFilter);
     }
 
     if (isFavoritesOnly) {
-      result.add(Strings.of(context).saveReportPageFavoritesFilter);
+      result.add(L10n.get.app.saveReportPageFavoritesFilter);
     }
 
     result.addAll(
@@ -954,61 +940,61 @@ extension CatchFilterOptionsExt on CatchFilterOptions {
     _addNumberFilterIfNeeded(
       context,
       result,
-      Strings.of(context).filterValueWaterDepth,
+      L10n.get.app.filterValueWaterDepth,
       waterDepthFilter,
     );
     _addNumberFilterIfNeeded(
       context,
       result,
-      Strings.of(context).filterValueWaterTemperature,
+      L10n.get.app.filterValueWaterTemperature,
       waterTemperatureFilter,
     );
     _addNumberFilterIfNeeded(
       context,
       result,
-      Strings.of(context).filterValueLength,
+      L10n.get.app.filterValueLength,
       lengthFilter,
     );
     _addNumberFilterIfNeeded(
       context,
       result,
-      Strings.of(context).filterValueWeight,
+      L10n.get.app.filterValueWeight,
       weightFilter,
     );
     _addNumberFilterIfNeeded(
       context,
       result,
-      Strings.of(context).filterValueQuantity,
+      L10n.get.app.filterValueQuantity,
       quantityFilter,
     );
     _addNumberFilterIfNeeded(
       context,
       result,
-      Strings.of(context).filterValueAirTemperature,
+      L10n.get.app.filterValueAirTemperature,
       airTemperatureFilter,
     );
     _addNumberFilterIfNeeded(
       context,
       result,
-      Strings.of(context).filterValueAirPressure,
+      L10n.get.app.filterValueAirPressure,
       airPressureFilter,
     );
     _addNumberFilterIfNeeded(
       context,
       result,
-      Strings.of(context).filterValueAirHumidity,
+      L10n.get.app.filterValueAirHumidity,
       airHumidityFilter,
     );
     _addNumberFilterIfNeeded(
       context,
       result,
-      Strings.of(context).filterValueAirVisibility,
+      L10n.get.app.filterValueAirVisibility,
       airVisibilityFilter,
     );
     _addNumberFilterIfNeeded(
       context,
       result,
-      Strings.of(context).filterValueWindSpeed,
+      L10n.get.app.filterValueWindSpeed,
       windSpeedFilter,
     );
 

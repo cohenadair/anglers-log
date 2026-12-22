@@ -1,9 +1,9 @@
 import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/pages/save_trip_page.dart';
 
 import '../model/gen/anglers_log.pb.dart';
-import '../utils/string_utils.dart';
 import '../widgets/field.dart';
 import '../widgets/input_controller.dart';
 import '../widgets/multi_measurement_input.dart';
@@ -53,31 +53,31 @@ List<Field> allTripFields(BuildContext context) {
   return [
     Field(
       id: tripFieldIdCatches,
-      name: (context) => Strings.of(context).entityNameCatches,
-      description: (context) => Strings.of(context).saveTripPageCatchesDesc,
+      name: (_) => L10n.get.app.entityNameCatches,
+      description: (_) => L10n.get.app.saveTripPageCatchesDesc,
       controller: SetInputController<Id>(),
     ),
     Field(
       id: tripFieldIdBodiesOfWater,
-      name: (context) => Strings.of(context).entityNameBodiesOfWater,
+      name: (_) => L10n.get.app.entityNameBodiesOfWater,
       controller: SetInputController<Id>(),
     ),
     Field(
       id: tripFieldIdStartTimestamp,
       isRemovable: false,
-      name: (context) => Strings.of(context).saveTripPageStartDateTime,
+      name: (_) => L10n.get.app.saveTripPageStartDateTime,
       controller: CurrentDateTimeInputController(context),
     ),
     Field(
       id: tripFieldIdEndTimestamp,
       isRemovable: false,
-      name: (context) => Strings.of(context).saveTripPageEndDateTime,
+      name: (_) => L10n.get.app.saveTripPageEndDateTime,
       controller: CurrentDateTimeInputController(context),
     ),
     Field(
       id: tripFieldIdTimeZone,
-      name: (context) => Strings.of(context).timeZoneInputLabel,
-      description: (context) => Strings.of(context).timeZoneInputDescription,
+      name: (_) => L10n.get.app.timeZoneInputLabel,
+      description: (_) => L10n.get.app.timeZoneInputDescription,
       controller: TimeZoneInputController(context),
     ),
     Field(
@@ -87,66 +87,66 @@ List<Field> allTripFields(BuildContext context) {
     ),
     Field(
       id: tripFieldIdNotes,
-      name: (context) => Strings.of(context).inputNotesLabel,
+      name: (_) => L10n.get.app.inputNotesLabel,
       controller: TextInputController(),
     ),
     Field(
       id: tripFieldIdWaterClarity,
-      name: (context) => Strings.of(context).fieldWaterClarityLabel,
+      name: (_) => L10n.get.app.fieldWaterClarityLabel,
       controller: IdInputController(),
     ),
     Field(
       id: tripFieldIdWaterDepth,
-      name: (context) => Strings.of(context).fieldWaterDepthLabel,
+      name: (_) => L10n.get.app.fieldWaterDepthLabel,
       controller: MultiMeasurementInputSpec.waterDepth(
         context,
       ).newInputController(),
     ),
     Field(
       id: tripFieldIdWaterTemperature,
-      name: (context) => Strings.of(context).fieldWaterTemperatureLabel,
+      name: (_) => L10n.get.app.fieldWaterTemperatureLabel,
       controller: MultiMeasurementInputSpec.waterTemperature(
         context,
       ).newInputController(),
     ),
     Field(
       id: tripFieldIdImages,
-      name: (context) => Strings.of(context).tripFieldPhotos,
+      name: (_) => L10n.get.app.tripFieldPhotos,
       controller: ImagesInputController(),
     ),
     Field(
       id: tripFieldIdAtmosphere,
-      name: (context) => Strings.of(context).inputAtmosphere,
+      name: (_) => L10n.get.app.inputAtmosphere,
       controller: InputController<Atmosphere>(),
     ),
     Field(
       id: tripFieldIdTide,
-      name: (context) => Strings.of(context).tideInputTitle,
+      name: (_) => L10n.get.app.tideInputTitle,
       controller: InputController<Tide>(),
     ),
     Field(
       id: tripFieldIdCatchesPerAngler,
-      name: (context) => Strings.of(context).tripCatchesPerAngler,
+      name: (_) => L10n.get.app.tripCatchesPerAngler,
       controller: SetInputController<Trip_CatchesPerEntity>(),
     ),
     Field(
       id: tripFieldIdCatchesPerBait,
-      name: (context) => Strings.of(context).tripCatchesPerBait,
+      name: (_) => L10n.get.app.tripCatchesPerBait,
       controller: SetInputController<Trip_CatchesPerBait>(),
     ),
     Field(
       id: tripFieldIdCatchesPerFishingSpot,
-      name: (context) => Strings.of(context).tripCatchesPerFishingSpot,
+      name: (_) => L10n.get.app.tripCatchesPerFishingSpot,
       controller: SetInputController<Trip_CatchesPerEntity>(),
     ),
     Field(
       id: tripFieldIdCatchesPerSpecies,
-      name: (context) => Strings.of(context).tripCatchesPerSpecies,
+      name: (_) => L10n.get.app.tripCatchesPerSpecies,
       controller: SetInputController<Trip_CatchesPerEntity>(),
     ),
     Field(
       id: tripFieldIdGpsTrails,
-      name: (context) => Strings.of(context).entityNameGpsTrails,
+      name: (_) => L10n.get.app.entityNameGpsTrails,
       controller: SetInputController<Id>(),
     ),
   ];

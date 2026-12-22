@@ -1,11 +1,12 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/utils/validator.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 
 import '../method_manager.dart';
 import '../model/gen/anglers_log.pb.dart';
 import '../pages/save_name_page.dart';
 import '../utils/protobuf_utils.dart';
-import '../utils/string_utils.dart';
 
 class SaveMethodPage extends StatelessWidget {
   final Method? oldMethod;
@@ -20,8 +21,8 @@ class SaveMethodPage extends StatelessWidget {
 
     return SaveNamePage(
       title: oldMethod == null
-          ? Text(Strings.of(context).saveMethodPageNewTitle)
-          : Text(Strings.of(context).saveMethodPageEditTitle),
+          ? Text(L10n.get.app.saveMethodPageNewTitle)
+          : Text(L10n.get.app.saveMethodPageEditTitle),
       oldName: oldMethod?.name,
       onSave: (newName) {
         methodManager.addOrUpdate(
@@ -32,8 +33,7 @@ class SaveMethodPage extends StatelessWidget {
         return true;
       },
       validator: NameValidator(
-        nameExistsMessage: (context) =>
-            Strings.of(context).saveMethodPageExistsMessage,
+        nameExistsMessage: (_) => L10n.get.app.saveMethodPageExistsMessage,
         nameExists: (name) => methodManager.nameExists(name),
       ),
     );

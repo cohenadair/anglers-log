@@ -1,14 +1,15 @@
 import 'dart:math';
 
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/pages/scroll_page.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 
 import '../model/gen/anglers_log.pb.dart';
 import '../res/style.dart';
 import '../user_preference_manager.dart';
 import '../utils/protobuf_utils.dart';
-import '../utils/string_utils.dart';
 import '../widgets/radio_input.dart';
 import '../widgets/widget.dart';
 
@@ -16,7 +17,7 @@ class UnitsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ScrollPage(
-      appBar: AppBar(title: Text(Strings.of(context).unitsPageTitle)),
+      appBar: AppBar(title: Text(L10n.get.app.unitsPageTitle)),
       children: [
         _buildCatchLength(context),
         const MinDivider(),
@@ -49,7 +50,7 @@ class UnitsPage extends StatelessWidget {
 
   Widget _buildCatchLength(BuildContext context) {
     return _UnitSelector(
-      title: Strings.of(context).catchFieldLengthLabel,
+      title: L10n.get.app.catchFieldLengthLabel,
       initialSystem: UserPreferenceManager.get.catchLengthSystem,
       options: [
         _UnitSelectorOption(
@@ -58,21 +59,21 @@ class UnitsPage extends StatelessWidget {
             mainValue: Measurement(unit: Unit.inches, value: 26),
             fractionValue: Measurement(value: 0.75),
           ),
-          displayValue: Strings.of(context).unitsPageFractionalInches,
+          displayValue: L10n.get.app.unitsPageFractionalInches,
         ),
         _UnitSelectorOption(
           value: MultiMeasurement(
             system: MeasurementSystem.imperial_decimal,
             mainValue: Measurement(unit: Unit.inches, value: 26.75),
           ),
-          displayValue: Strings.of(context).unitsPageInches,
+          displayValue: L10n.get.app.unitsPageInches,
         ),
         _UnitSelectorOption(
           value: MultiMeasurement(
             system: MeasurementSystem.metric,
             mainValue: Measurement(unit: Unit.centimeters, value: 68),
           ),
-          displayValue: Strings.of(context).unitsPageCentimeters,
+          displayValue: L10n.get.app.unitsPageCentimeters,
         ),
       ],
       onSelect: (system, _) =>
@@ -82,7 +83,7 @@ class UnitsPage extends StatelessWidget {
 
   Widget _buildCatchWeight(BuildContext context) {
     return _UnitSelector(
-      title: Strings.of(context).unitsPageCatchWeight,
+      title: L10n.get.app.unitsPageCatchWeight,
       initialSystem: UserPreferenceManager.get.catchWeightSystem,
       options: [
         _UnitSelectorOption(
@@ -91,21 +92,21 @@ class UnitsPage extends StatelessWidget {
             mainValue: Measurement(unit: Unit.pounds, value: 5),
             fractionValue: Measurement(unit: Unit.ounces, value: 4),
           ),
-          displayValue: Strings.of(context).unitsPageCatchWeightPoundsOunces,
+          displayValue: L10n.get.app.unitsPageCatchWeightPoundsOunces,
         ),
         _UnitSelectorOption(
           value: MultiMeasurement(
             system: MeasurementSystem.imperial_decimal,
             mainValue: Measurement(unit: Unit.pounds, value: 5.25),
           ),
-          displayValue: Strings.of(context).unitsPageCatchWeightPounds,
+          displayValue: L10n.get.app.unitsPageCatchWeightPounds,
         ),
         _UnitSelectorOption(
           value: MultiMeasurement(
             system: MeasurementSystem.metric,
             mainValue: Measurement(unit: Unit.kilograms, value: 2.38),
           ),
-          displayValue: Strings.of(context).unitsPageCatchWeightKilograms,
+          displayValue: L10n.get.app.unitsPageCatchWeightKilograms,
         ),
       ],
       onSelect: (system, _) =>
@@ -115,7 +116,7 @@ class UnitsPage extends StatelessWidget {
 
   Widget _buildWaterTemperature(BuildContext context) {
     return _UnitSelector(
-      title: Strings.of(context).fieldWaterTemperatureLabel,
+      title: L10n.get.app.fieldWaterTemperatureLabel,
       initialSystem: UserPreferenceManager.get.waterTemperatureSystem,
       options: [
         _UnitSelectorOption(
@@ -123,14 +124,14 @@ class UnitsPage extends StatelessWidget {
             system: MeasurementSystem.imperial_decimal,
             mainValue: Measurement(unit: Unit.fahrenheit, value: 72),
           ),
-          displayValue: Strings.of(context).unitsPageWaterTemperatureFahrenheit,
+          displayValue: L10n.get.app.unitsPageWaterTemperatureFahrenheit,
         ),
         _UnitSelectorOption(
           value: MultiMeasurement(
             system: MeasurementSystem.metric,
             mainValue: Measurement(unit: Unit.celsius, value: 22),
           ),
-          displayValue: Strings.of(context).unitsPageWaterTemperatureCelsius,
+          displayValue: L10n.get.app.unitsPageWaterTemperatureCelsius,
         ),
       ],
       onSelect: (system, _) =>
@@ -141,7 +142,7 @@ class UnitsPage extends StatelessWidget {
   Widget _buildWaterDepth(BuildContext context) {
     return _buildFeetInchesMetersSelector(
       context: context,
-      title: Strings.of(context).fieldWaterDepthLabel,
+      title: L10n.get.app.fieldWaterDepthLabel,
       initialSystem: UserPreferenceManager.get.waterDepthSystem,
       feetMainValue: 35,
       feetInchesValue: 6,
@@ -155,7 +156,7 @@ class UnitsPage extends StatelessWidget {
   Widget _buildTideHeight(BuildContext context) {
     return _buildFeetInchesMetersSelector(
       context: context,
-      title: Strings.of(context).catchFieldTideHeightLabel,
+      title: L10n.get.app.catchFieldTideHeightLabel,
       initialSystem: UserPreferenceManager.get.tideHeightSystem,
       decimalPlaces: TideHeights.displayDecimalPlaces,
       feetMainValue: 0,
@@ -169,7 +170,7 @@ class UnitsPage extends StatelessWidget {
 
   Widget _buildAirTemperature(BuildContext context) {
     return _UnitSelector(
-      title: Strings.of(context).atmosphereInputAirTemperature,
+      title: L10n.get.app.atmosphereInputAirTemperature,
       initialSystem: UserPreferenceManager.get.airTemperatureSystem,
       options: [
         _UnitSelectorOption(
@@ -177,14 +178,14 @@ class UnitsPage extends StatelessWidget {
             system: MeasurementSystem.imperial_decimal,
             mainValue: Measurement(unit: Unit.fahrenheit, value: 59),
           ),
-          displayValue: Strings.of(context).unitsPageAirTemperatureFahrenheit,
+          displayValue: L10n.get.app.unitsPageAirTemperatureFahrenheit,
         ),
         _UnitSelectorOption(
           value: MultiMeasurement(
             system: MeasurementSystem.metric,
             mainValue: Measurement(unit: Unit.celsius, value: 15),
           ),
-          displayValue: Strings.of(context).unitsPageAirTemperatureCelsius,
+          displayValue: L10n.get.app.unitsPageAirTemperatureCelsius,
         ),
       ],
       onSelect: (system, _) =>
@@ -194,7 +195,7 @@ class UnitsPage extends StatelessWidget {
 
   Widget _buildAirPressure(BuildContext context) {
     return _UnitSelector(
-      title: Strings.of(context).atmosphereInputAtmosphericPressure,
+      title: L10n.get.app.atmosphereInputAtmosphericPressure,
       initialSystem: UserPreferenceManager.get.airPressureSystem,
       initialUnit: UserPreferenceManager.get.airPressureImperialUnit,
       options: [
@@ -203,7 +204,7 @@ class UnitsPage extends StatelessWidget {
             system: MeasurementSystem.imperial_decimal,
             mainValue: Measurement(unit: Unit.inch_of_mercury, value: 29.5),
           ),
-          displayValue: Strings.of(context).unitsPageAirPressureInHg,
+          displayValue: L10n.get.app.unitsPageAirPressureInHg,
         ),
         _UnitSelectorOption(
           value: MultiMeasurement(
@@ -213,14 +214,14 @@ class UnitsPage extends StatelessWidget {
               value: 14.5,
             ),
           ),
-          displayValue: Strings.of(context).unitsPageAirPressurePsi,
+          displayValue: L10n.get.app.unitsPageAirPressurePsi,
         ),
         _UnitSelectorOption(
           value: MultiMeasurement(
             system: MeasurementSystem.metric,
             mainValue: Measurement(unit: Unit.millibars, value: 1000),
           ),
-          displayValue: Strings.of(context).unitsPageAirPressureMillibars,
+          displayValue: L10n.get.app.unitsPageAirPressureMillibars,
         ),
       ],
       onSelect: (system, imperialUnit) {
@@ -232,7 +233,7 @@ class UnitsPage extends StatelessWidget {
 
   Widget _buildAirVisibility(BuildContext context) {
     return _UnitSelector(
-      title: Strings.of(context).atmosphereInputAirVisibility,
+      title: L10n.get.app.atmosphereInputAirVisibility,
       initialSystem: UserPreferenceManager.get.airVisibilitySystem,
       options: [
         _UnitSelectorOption(
@@ -240,14 +241,14 @@ class UnitsPage extends StatelessWidget {
             system: MeasurementSystem.imperial_decimal,
             mainValue: Measurement(unit: Unit.miles, value: 6.5),
           ),
-          displayValue: Strings.of(context).unitsPageAirVisibilityMiles,
+          displayValue: L10n.get.app.unitsPageAirVisibilityMiles,
         ),
         _UnitSelectorOption(
           value: MultiMeasurement(
             system: MeasurementSystem.metric,
             mainValue: Measurement(unit: Unit.kilometers, value: 10.5),
           ),
-          displayValue: Strings.of(context).unitsPageAirVisibilityKilometers,
+          displayValue: L10n.get.app.unitsPageAirVisibilityKilometers,
         ),
       ],
       onSelect: (system, _) =>
@@ -257,7 +258,7 @@ class UnitsPage extends StatelessWidget {
 
   Widget _buildWindSpeed(BuildContext context) {
     return _UnitSelector(
-      title: Strings.of(context).atmosphereInputWindSpeed,
+      title: L10n.get.app.atmosphereInputWindSpeed,
       initialSystem: UserPreferenceManager.get.windSpeedSystem,
       initialUnit: UserPreferenceManager.get.windSpeedMetricUnit,
       options: [
@@ -266,21 +267,21 @@ class UnitsPage extends StatelessWidget {
             system: MeasurementSystem.imperial_decimal,
             mainValue: Measurement(unit: Unit.miles_per_hour, value: 2),
           ),
-          displayValue: Strings.of(context).unitsPageWindSpeedMiles,
+          displayValue: L10n.get.app.unitsPageWindSpeedMiles,
         ),
         _UnitSelectorOption(
           value: MultiMeasurement(
             system: MeasurementSystem.metric,
             mainValue: Measurement(unit: Unit.kilometers_per_hour, value: 3.2),
           ),
-          displayValue: Strings.of(context).unitsPageWindSpeedKilometers,
+          displayValue: L10n.get.app.unitsPageWindSpeedKilometers,
         ),
         _UnitSelectorOption(
           value: MultiMeasurement(
             system: MeasurementSystem.metric,
             mainValue: Measurement(unit: Unit.meters_per_second, value: 7.5),
           ),
-          displayValue: Strings.of(context).unitsPageWindSpeedMeters,
+          displayValue: L10n.get.app.unitsPageWindSpeedMeters,
         ),
       ],
       onSelect: (system, unit) {
@@ -294,7 +295,7 @@ class UnitsPage extends StatelessWidget {
 
   Widget _buildDistance(BuildContext context) {
     return _UnitSelector(
-      title: Strings.of(context).unitsPageDistanceTitle,
+      title: L10n.get.app.unitsPageDistanceTitle,
       initialSystem:
           // Doesn't matter which distance preference is used here since they
           // are all the same.
@@ -305,14 +306,14 @@ class UnitsPage extends StatelessWidget {
             system: MeasurementSystem.imperial_whole,
             mainValue: Measurement(unit: Unit.feet, value: 100),
           ),
-          displayValue: Strings.of(context).unitsPageFeet,
+          displayValue: L10n.get.app.unitsPageFeet,
         ),
         _UnitSelectorOption(
           value: MultiMeasurement(
             system: MeasurementSystem.metric,
             mainValue: Measurement(unit: Unit.meters, value: 30),
           ),
-          displayValue: Strings.of(context).unitsPageMeters,
+          displayValue: L10n.get.app.unitsPageMeters,
         ),
       ],
       onSelect: (system, unit) {
@@ -341,7 +342,7 @@ class UnitsPage extends StatelessWidget {
   Widget _buildRodLength(BuildContext context) {
     return _buildFeetInchesMetersSelector(
       context: context,
-      title: Strings.of(context).gearFieldRodLength,
+      title: L10n.get.app.gearFieldRodLength,
       initialSystem: UserPreferenceManager.get.rodLengthSystem,
       feetMainValue: 9,
       feetInchesValue: 6,
@@ -355,7 +356,7 @@ class UnitsPage extends StatelessWidget {
   Widget _buildLeaderLength(context) {
     return _buildFeetInchesMetersSelector(
       context: context,
-      title: Strings.of(context).gearFieldLeaderLength,
+      title: L10n.get.app.gearFieldLeaderLength,
       initialSystem: UserPreferenceManager.get.leaderLengthSystem,
       feetMainValue: 3,
       feetInchesValue: 6,
@@ -368,7 +369,7 @@ class UnitsPage extends StatelessWidget {
 
   Widget _buildTippetLength(context) {
     return _UnitSelector(
-      title: Strings.of(context).unitsPageTippetLengthTitle,
+      title: L10n.get.app.unitsPageTippetLengthTitle,
       initialSystem: UserPreferenceManager.get.tippetLengthSystem,
       options: [
         _UnitSelectorOption(
@@ -376,14 +377,14 @@ class UnitsPage extends StatelessWidget {
             system: MeasurementSystem.imperial_whole,
             mainValue: Measurement(unit: Unit.inches, value: 18),
           ),
-          displayValue: Strings.of(context).unitsPageInches,
+          displayValue: L10n.get.app.unitsPageInches,
         ),
         _UnitSelectorOption(
           value: MultiMeasurement(
             system: MeasurementSystem.metric,
             mainValue: Measurement(unit: Unit.centimeters, value: 46),
           ),
-          displayValue: Strings.of(context).unitsPageCentimeters,
+          displayValue: L10n.get.app.unitsPageCentimeters,
         ),
       ],
       onSelect: (system, _) =>
@@ -416,21 +417,21 @@ class UnitsPage extends StatelessWidget {
               value: feetInchesValue,
             ),
           ),
-          displayValue: Strings.of(context).unitsPageFeetInches,
+          displayValue: L10n.get.app.unitsPageFeetInches,
         ),
         _UnitSelectorOption(
           value: MultiMeasurement(
             system: MeasurementSystem.imperial_decimal,
             mainValue: Measurement(unit: Unit.feet, value: feetDecimalValue),
           ),
-          displayValue: Strings.of(context).unitsPageFeet,
+          displayValue: L10n.get.app.unitsPageFeet,
         ),
         _UnitSelectorOption(
           value: MultiMeasurement(
             system: MeasurementSystem.metric,
             mainValue: Measurement(unit: Unit.meters, value: metersValue),
           ),
-          displayValue: Strings.of(context).unitsPageMeters,
+          displayValue: L10n.get.app.unitsPageMeters,
         ),
       ],
       onSelect: onSelect,

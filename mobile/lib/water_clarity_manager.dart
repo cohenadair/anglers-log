@@ -1,10 +1,11 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/named_entity_manager.dart';
 
 import 'app_manager.dart';
 import 'catch_manager.dart';
 import 'model/gen/anglers_log.pb.dart';
-import 'utils/string_utils.dart';
 
 class WaterClarityManager extends NamedEntityManager<WaterClarity> {
   static WaterClarityManager of(BuildContext context) =>
@@ -34,11 +35,10 @@ class WaterClarityManager extends NamedEntityManager<WaterClarity> {
   String deleteMessage(BuildContext context, WaterClarity clarity) {
     var numOfCatches = numberOfCatches(clarity.id);
     return numOfCatches == 1
-        ? Strings.of(
-            context,
-          ).waterClarityListPageDeleteMessageSingular(clarity.name)
-        : Strings.of(
-            context,
-          ).waterClarityListPageDeleteMessage(clarity.name, numOfCatches);
+        ? L10n.get.app.waterClarityListPageDeleteMessageSingular(clarity.name)
+        : L10n.get.app.waterClarityListPageDeleteMessage(
+            clarity.name,
+            numOfCatches,
+          );
   }
 }

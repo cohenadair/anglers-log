@@ -1,15 +1,16 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/managers/subscription_manager.dart';
 import 'package:adair_flutter_lib/utils/date_time.dart';
 import 'package:adair_flutter_lib/utils/snack_bar.dart';
 import 'package:adair_flutter_lib/widgets/loading.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:timezone/timezone.dart';
 
 import '../fishing_spot_manager.dart';
 import '../model/gen/anglers_log.pb.dart';
 import '../pages/anglers_log_pro_page.dart';
 import '../res/style.dart';
-import '../utils/string_utils.dart';
 import 'input_controller.dart';
 import 'list_item.dart';
 import 'widget.dart';
@@ -58,7 +59,7 @@ class _FetchInputHeaderState<T> extends State<FetchInputHeader<T>> {
 
   @override
   Widget build(BuildContext context) {
-    var location = Strings.of(context).inputCurrentLocation;
+    var location = L10n.get.app.inputCurrentLocation;
     if (widget.fishingSpot != null) {
       location = _fishingSpotManager.displayName(
         context,
@@ -90,7 +91,7 @@ class _FetchInputHeaderState<T> extends State<FetchInputHeader<T>> {
       onPressed: _fetch,
       child: _isLoading
           ? const Loading(isCentered: false, isAppBar: true)
-          : Text(Strings.of(context).inputFetch.toUpperCase()),
+          : Text(L10n.get.app.inputFetch.toUpperCase()),
     );
   }
 

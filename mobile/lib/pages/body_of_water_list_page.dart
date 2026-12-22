@@ -1,11 +1,12 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/widgets/widget.dart';
 
 import '../body_of_water_manager.dart';
 import '../model/gen/anglers_log.pb.dart';
 import '../pages/manageable_list_page.dart';
 import '../res/style.dart';
-import '../utils/string_utils.dart';
 import 'save_body_of_water_page.dart';
 
 class BodyOfWaterListPage extends StatelessWidget {
@@ -21,17 +22,17 @@ class BodyOfWaterListPage extends StatelessWidget {
 
     return ManageableListPage<BodyOfWater>(
       titleBuilder: (bodies) =>
-          Text(Strings.of(context).bodyOfWaterListPageTitle(bodies.length)),
+          Text(L10n.get.app.bodyOfWaterListPageTitle(bodies.length)),
       forceCenterTitle: !_isPicking,
       itemBuilder: (context, body) => ManageableListPageItemModel(
         child: Text(body.name, style: stylePrimary(context)),
       ),
       searchDelegate: ManageableListPageSearchDelegate(
-        hint: Strings.of(context).bodyOfWaterListPageSearchHint,
+        hint: L10n.get.app.bodyOfWaterListPageSearchHint,
       ),
       pickerSettings: pickerSettings?.copyWith(
-        title: Text(Strings.of(context).pickerTitleBodyOfWater),
-        multiTitle: Text(Strings.of(context).pickerTitleBodiesOfWater),
+        title: Text(L10n.get.app.pickerTitleBodyOfWater),
+        multiTitle: Text(L10n.get.app.pickerTitleBodiesOfWater),
       ),
       itemManager: ManageableListPageItemManager<BodyOfWater>(
         listenerManagers: [bodyOfWaterManager],
@@ -39,10 +40,8 @@ class BodyOfWaterListPage extends StatelessWidget {
             bodyOfWaterManager.listSortedByDisplayName(context, filter: query),
         emptyItemsSettings: ManageableListPageEmptyListSettings(
           icon: iconBodyOfWater,
-          title: Strings.of(context).bodyOfWaterListPageEmptyListTitle,
-          description: Strings.of(
-            context,
-          ).bodyOfWaterListPageEmptyListDescription,
+          title: L10n.get.app.bodyOfWaterListPageEmptyListTitle,
+          description: L10n.get.app.bodyOfWaterListPageEmptyListDescription,
         ),
         deleteWidget: (context, body) =>
             Text(bodyOfWaterManager.deleteMessage(context, body)),

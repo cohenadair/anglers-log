@@ -1,3 +1,4 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/anim.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/utils/log.dart';
@@ -5,6 +6,7 @@ import 'package:adair_flutter_lib/utils/page.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:fixnum/fixnum.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/widgets/fetch_input_header.dart';
 
 import '../atmosphere_fetcher.dart';
@@ -16,7 +18,6 @@ import '../res/style.dart';
 import '../user_preference_manager.dart';
 import '../utils/atmosphere_utils.dart';
 import '../utils/protobuf_utils.dart';
-import '../utils/string_utils.dart';
 import 'atmosphere_wrap.dart';
 import 'date_time_picker.dart';
 import 'detail_input.dart';
@@ -64,7 +65,7 @@ class AtmosphereInput extends StatelessWidget {
         }
 
         var firstChild = Text(
-          Strings.of(context).inputAtmosphere,
+          L10n.get.app.inputAtmosphere,
           style: stylePrimary(context),
         );
 
@@ -167,7 +168,7 @@ class __AtmosphereInputPageState extends State<_AtmosphereInputPage> {
   @override
   Widget build(BuildContext context) {
     return EditableFormPage(
-      title: Text(Strings.of(context).inputAtmosphere),
+      title: Text(L10n.get.app.inputAtmosphere),
       header: _buildHeader(),
       showSaveButton: false,
       allowCustomEntities: false,
@@ -196,7 +197,7 @@ class __AtmosphereInputPageState extends State<_AtmosphereInputPage> {
   Widget _buildHeader() {
     return FetchInputHeader<Atmosphere>(
       fishingSpot: widget.fishingSpot,
-      defaultErrorMessage: Strings.of(context).inputGenericFetchError,
+      defaultErrorMessage: L10n.get.app.inputGenericFetchError,
       dateTime: widget.fetcher.dateTime,
       onFetch: () => widget.fetcher.fetch(context),
       onFetchSuccess: (atmosphere) =>
@@ -248,17 +249,16 @@ class __AtmosphereInputPageState extends State<_AtmosphereInputPage> {
       values: _skyConditionController.value
           .map((c) => c.displayName(context))
           .toSet(),
-      emptyValue: (context) =>
-          Strings.of(context).atmosphereInputNoSkyConditions,
+      emptyValue: (_) => L10n.get.app.atmosphereInputNoSkyConditions,
       onTap: () {
         push(
           context,
           PickerPage<SkyCondition>(
             itemBuilder: () => SkyConditions.pickerItems(context),
             initialValues: _skyConditionController.value,
-            title: Text(Strings.of(context).pickerTitleSkyConditions),
+            title: Text(L10n.get.app.pickerTitleSkyConditions),
             allItem: PickerPageItem<SkyCondition>(
-              title: Strings.of(context).all,
+              title: L10n.get.app.all,
               value: SkyCondition.sky_condition_all,
               isMultiNone: true,
             ),
@@ -288,8 +288,8 @@ class __AtmosphereInputPageState extends State<_AtmosphereInputPage> {
     return ListPickerInput.withSinglePickerPage<Direction>(
       context: context,
       controller: _directionController,
-      title: Strings.of(context).atmosphereInputWindDirection,
-      pickerTitle: Strings.of(context).pickerTitleWindDirection,
+      title: L10n.get.app.atmosphereInputWindDirection,
+      pickerTitle: L10n.get.app.pickerTitleWindDirection,
       valueDisplayName: _directionController.value?.displayName(context),
       noneItem: Direction.direction_none,
       itemBuilder: Directions.pickerItems,
@@ -334,8 +334,8 @@ class __AtmosphereInputPageState extends State<_AtmosphereInputPage> {
     return ListPickerInput.withSinglePickerPage<MoonPhase>(
       context: context,
       controller: _moonPhaseController,
-      title: Strings.of(context).atmosphereInputMoonPhase,
-      pickerTitle: Strings.of(context).pickerTitleMoonPhase,
+      title: L10n.get.app.atmosphereInputMoonPhase,
+      pickerTitle: L10n.get.app.pickerTitleMoonPhase,
       valueDisplayName: _moonPhaseController.value?.displayName(context),
       noneItem: MoonPhase.moon_phase_none,
       itemBuilder: MoonPhases.pickerItems,
@@ -354,7 +354,7 @@ class __AtmosphereInputPageState extends State<_AtmosphereInputPage> {
         right: paddingDefault,
         bottom: paddingDefault,
       ),
-      label: Strings.of(context).atmosphereInputTimeOfSunrise,
+      label: L10n.get.app.atmosphereInputTimeOfSunrise,
       controller: _sunriseController,
       onChange: (_) => _updateFromControllers(),
     );
@@ -368,7 +368,7 @@ class __AtmosphereInputPageState extends State<_AtmosphereInputPage> {
         right: paddingDefault,
         bottom: paddingDefault,
       ),
-      label: Strings.of(context).atmosphereInputTimeOfSunset,
+      label: L10n.get.app.atmosphereInputTimeOfSunset,
       controller: _sunsetController,
       onChange: (_) => _updateFromControllers(),
     );

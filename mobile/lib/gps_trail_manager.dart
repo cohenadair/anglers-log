@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/managers/time_manager.dart';
 import 'package:adair_flutter_lib/utils/log.dart';
 import 'package:collection/collection.dart';
@@ -7,6 +8,7 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:fixnum/fixnum.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/app_manager.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/location_monitor.dart';
 import 'package:mobile/trip_manager.dart';
 import 'package:mobile/user_preference_manager.dart';
@@ -17,7 +19,6 @@ import 'package:quiver/strings.dart';
 import 'body_of_water_manager.dart';
 import 'entity_manager.dart';
 import 'model/gen/anglers_log.pb.dart';
-import 'utils/string_utils.dart';
 
 extension GpsTrailEventType on EntityEventType {
   static const startTracking = EntityEventType("start_tracking");
@@ -90,9 +91,8 @@ class GpsTrailManager extends EntityManager<GpsTrail> {
     }
 
     var currentTimestamp = TimeManager.get.currentTimestamp;
-    var notificationDescription = Strings.of(
-      context,
-    ).permissionLocationNotificationDescription;
+    var notificationDescription =
+        L10n.get.app.permissionLocationNotificationDescription;
 
     _activeTrail = GpsTrail(
       id: randomId(),
@@ -149,8 +149,8 @@ class GpsTrailManager extends EntityManager<GpsTrail> {
   String deleteMessage(BuildContext context, GpsTrail trail) {
     var numOfTrips = numberOfTrips(trail.id);
     return numOfTrips == 1
-        ? Strings.of(context).gpsTrailListPageDeleteMessageSingular
-        : Strings.of(context).gpsTrailListPageDeleteMessage(numOfTrips);
+        ? L10n.get.app.gpsTrailListPageDeleteMessageSingular
+        : L10n.get.app.gpsTrailListPageDeleteMessage(numOfTrips);
   }
 
   void _onLocationUpdate(LocationPoint loc) {

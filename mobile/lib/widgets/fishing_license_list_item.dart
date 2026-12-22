@@ -1,11 +1,12 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 
 import '../fishing_license_manager.dart';
 import '../model/gen/anglers_log.pb.dart';
 import '../pages/manageable_list_page.dart';
 import '../res/dimen.dart';
-import '../utils/string_utils.dart';
 import 'photo.dart';
 
 /// The content of a list item showing the name and the front and back photos of
@@ -56,7 +57,7 @@ class FishingLicenseListItem extends StatelessWidget {
             _buildPhoto(
               context,
               fileName: license.frontImageName,
-              label: Strings.of(context).fishingLicenseCardFront,
+              label: L10n.get.app.fishingLicenseCardFront,
               width: width,
               height: height,
             ),
@@ -64,7 +65,7 @@ class FishingLicenseListItem extends StatelessWidget {
             _buildPhoto(
               context,
               fileName: license.backImageName,
-              label: Strings.of(context).fishingLicenseCardBack,
+              label: L10n.get.app.fishingLicenseCardBack,
               width: width,
               height: height,
             ),
@@ -130,7 +131,7 @@ class FishingLicenseListItem extends StatelessWidget {
       ),
       alignment: Alignment.center,
       child: Text(
-        Strings.of(context).fishingLicenseCardNoPhoto,
+        L10n.get.app.fishingLicenseCardNoPhoto,
         style: Theme.of(context).textTheme.bodySmall,
       ),
     );

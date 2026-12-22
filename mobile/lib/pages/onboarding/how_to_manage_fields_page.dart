@@ -1,13 +1,14 @@
 import 'dart:async';
 
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/widgets/title_text.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/utils/widget_utils.dart';
 
 import '../../res/style.dart';
 import '../../utils/protobuf_utils.dart';
-import '../../utils/string_utils.dart';
 import '../save_catch_page.dart';
 import 'embedded_page.dart';
 import 'onboarding_page.dart';
@@ -64,7 +65,7 @@ class HowToManageFieldsPageState extends State<HowToManageFieldsPage> {
       children: <Widget>[
         Container(height: paddingDefault),
         TitleText.style1(
-          Strings.of(context).onboardingJourneyManageFieldsTitle,
+          L10n.get.app.onboardingJourneyManageFieldsTitle,
           overflow: TextOverflow.visible,
           align: TextAlign.center,
         ),
@@ -79,7 +80,7 @@ class HowToManageFieldsPageState extends State<HowToManageFieldsPage> {
         Padding(
           padding: insetsHorizontalDefault,
           child: Text(
-            Strings.of(context).onboardingJourneyManageFieldsDescription,
+            L10n.get.app.onboardingJourneyManageFieldsDescription,
             overflow: TextOverflow.visible,
             textAlign: TextAlign.center,
             style: stylePrimary(context),

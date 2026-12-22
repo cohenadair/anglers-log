@@ -1,11 +1,12 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/utils/validator.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 
 import '../model/gen/anglers_log.pb.dart';
 import '../pages/save_name_page.dart';
 import '../species_manager.dart';
 import '../utils/protobuf_utils.dart';
-import '../utils/string_utils.dart';
 
 class SaveSpeciesPage extends StatelessWidget {
   final Species? oldSpecies;
@@ -20,8 +21,8 @@ class SaveSpeciesPage extends StatelessWidget {
 
     return SaveNamePage(
       title: oldSpecies == null
-          ? Text(Strings.of(context).saveSpeciesPageNewTitle)
-          : Text(Strings.of(context).saveSpeciesPageEditTitle),
+          ? Text(L10n.get.app.saveSpeciesPageNewTitle)
+          : Text(L10n.get.app.saveSpeciesPageEditTitle),
       oldName: oldSpecies?.name,
       onSave: (newName) {
         var newSpecies = Species()
@@ -32,8 +33,7 @@ class SaveSpeciesPage extends StatelessWidget {
         return true;
       },
       validator: NameValidator(
-        nameExistsMessage: (context) =>
-            Strings.of(context).saveSpeciesPageExistsError,
+        nameExistsMessage: (_) => L10n.get.app.saveSpeciesPageExistsError,
         nameExists: (name) => speciesManager.nameExists(name),
       ),
     );

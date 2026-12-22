@@ -6,9 +6,9 @@ import 'package:adair_flutter_lib/model/gen/adair_flutter_lib.pb.dart';
 import 'package:adair_flutter_lib/utils/date_range.dart';
 import 'package:fixnum/fixnum.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 
 import '../pages/picker_page.dart';
-import '../utils/string_utils.dart';
 
 /// A [ListPicker] wrapper widget for selecting a date range, such as the
 /// "Last 7 days" or "This week" from a list.
@@ -40,7 +40,7 @@ class DateRangePickerPageState extends State<DateRangePickerPage> {
   @override
   Widget build(BuildContext context) {
     return PickerPage<DateRange>.single(
-      title: Text(Strings.of(context).pickerTitleDateRange),
+      title: Text(L10n.get.app.pickerTitleDateRange),
       initialValue: widget.initialValue,
       onFinishedPicking: (_, dateRange) => widget.onDateRangePicked(dateRange),
       allItem: _buildItem(DateRange_Period.allDates),

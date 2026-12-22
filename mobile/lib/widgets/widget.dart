@@ -1,17 +1,18 @@
 import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/anim.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/widgets/animated_visibility.dart';
 import 'package:adair_flutter_lib/widgets/app_color_icon.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/res/gen/custom_icons.dart';
 import 'package:mobile/res/theme.dart';
 import 'package:quiver/strings.dart';
 
 import '../model/gen/anglers_log.pb.dart';
 import '../res/style.dart';
-import '../utils/string_utils.dart';
 import '../widgets/text.dart';
 import 'button.dart';
 import 'input_controller.dart';
@@ -363,7 +364,7 @@ class NoneFormHeader extends StatelessWidget {
           children: [
             PickerListItem(
               padding: insetsDefault,
-              title: Strings.of(context).none,
+              title: L10n.get.app.none,
               isSelected: !controller.hasValue,
               onTap: () {
                 controller.clear();
