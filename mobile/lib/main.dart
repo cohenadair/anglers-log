@@ -125,8 +125,8 @@ class AnglersLogState extends State<AnglersLog> {
     super.initState();
 
     AdairFlutterLibAppConfig.get.init(
-      appName: () => "Anglers' Log",
-      companyName: () => "Cohen Adair",
+      appName: "Anglers' Log",
+      companyName: "Cohen Adair",
       landingLogo: "assets/catches.svg",
       proLogo: "assets/catches.svg",
       colorAppTheme: Colors.lightBlue,
@@ -174,7 +174,7 @@ class AnglersLogState extends State<AnglersLog> {
           debugShowCheckedModeBanner: false,
           onGenerateTitle: (context) {
             Root.get.buildContext = context;
-            return AdairFlutterLibAppConfig.get.appName();
+            return AdairFlutterLibAppConfig.get.appName;
           },
           theme: themeLight(),
           darkTheme: themeDark(),
