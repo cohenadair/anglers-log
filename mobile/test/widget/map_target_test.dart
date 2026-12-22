@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mobile/utils/map_utils.dart';
+import 'package:mobile/map/map_type.dart';
 import 'package:mobile/widgets/map_target.dart';
 import 'package:mockito/mockito.dart';
 

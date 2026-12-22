@@ -2123,4 +2123,26 @@ void main() {
       expect(printed.where((line) => line.contains("Can't convert")), isEmpty);
     },
   );
+
+  test("LatLng.distanceTo", () {
+    expect(
+      LatLng(lat: -45.0, lng: -75.0).distanceTo(LatLng(lat: 89, lng: 150)),
+      29105052.801043,
+    );
+  });
+
+  test("LatLngBoundsExt.fromLatLngs is null for empty input", () {
+    expect(LatLngBoundsExt.fromLatLngs({}), isNull);
+  });
+
+  test("FishingSpots.mapBounds", () {
+    var bounds = FishingSpots.mapBounds({
+      FishingSpot(lat: 50, lng: 1),
+      FishingSpot(lat: -45, lng: 150),
+      FishingSpot(lat: -10, lng: 35),
+      FishingSpot(lat: 89, lng: -75),
+    })!;
+    expect(bounds.southwest, LatLng(lat: -45.0, lng: -75.0));
+    expect(bounds.northeast, LatLng(lat: 89, lng: 150));
+  });
 }

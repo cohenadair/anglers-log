@@ -2,9 +2,10 @@ import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
+import 'package:mobile/map/map_type.dart';
 import 'package:mobile/map/mapbox_map_controller.dart';
+import 'package:mobile/map/mapbox_style.dart';
 import 'package:mobile/model/gen/anglers_log.pb.dart';
-import 'package:mobile/utils/map_utils.dart';
 import 'package:mobile/utils/protobuf_utils.dart';
 import 'package:mockito/mockito.dart';
 
@@ -535,7 +536,7 @@ void main() {
 
     await mapController.setMapType(MapType.satellite);
 
-    verify(mapboxMap.loadStyleURI(MapType.satellite.url)).called(1);
+    verify(mapboxMap.loadStyleURI(MapType.satellite.mapboxUrl)).called(1);
   });
 
   test("setMapType swallows a map disposal error", () async {

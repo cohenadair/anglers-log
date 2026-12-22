@@ -11,7 +11,6 @@ import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/location_monitor.dart';
 import 'package:mobile/trip_manager.dart';
 import 'package:mobile/user_preference_manager.dart';
-import 'package:mobile/utils/map_utils.dart';
 import 'package:mobile/utils/protobuf_utils.dart';
 import 'package:quiver/strings.dart';
 
@@ -161,8 +160,7 @@ class GpsTrailManager extends EntityManager<GpsTrail> {
 
   void _onLocationUpdate(LatLng loc) {
     if (!hasActiveTrail ||
-        distanceBetween(loc, _activeTrail!.points.last.latLng) <
-            _minPointDist) {
+        loc.distanceTo(_activeTrail!.points.last.latLng) < _minPointDist) {
       return;
     }
 

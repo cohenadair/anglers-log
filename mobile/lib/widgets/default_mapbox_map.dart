@@ -3,11 +3,13 @@ import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/location_monitor.dart';
 import 'package:mobile/map/map_controller.dart';
+import 'package:mobile/map/map_type.dart';
+import 'package:mobile/map/map_utils.dart';
+import 'package:mobile/map/mapbox_style.dart';
 import 'package:mobile/widgets/static_fishing_spot_map.dart';
 
 import '../map/mapbox_map_controller.dart';
 import '../model/gen/anglers_log.pb.dart';
-import '../utils/map_utils.dart';
 import '../utils/protobuf_utils.dart';
 
 /// A [MapboxMap] wrapper with default values/functionality set for this app.
@@ -69,7 +71,7 @@ class _DefaultMapboxMapState extends State<DefaultMapboxMap> {
       errorReason: "Loading map",
       builder: (context, _) {
         return MapWidget(
-          styleUri: widget.style ?? MapType.of(context).url,
+          styleUri: widget.style ?? MapType.of(context).mapboxUrl,
           cameraOptions: CameraOptions(
             center: start.point,
             zoom: start.lat == 0 ? 0 : widget.startZoom ?? mapZoomDefault,

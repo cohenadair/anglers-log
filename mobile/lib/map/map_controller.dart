@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/map/map_type.dart';
 import 'package:mobile/model/gen/anglers_log.pb.dart';
-
-import '../utils/map_utils.dart';
 
 typedef OnSymbolTappedCallback = void Function(Symbol);
 typedef OnMapCreatedCallback = void Function(MapController);

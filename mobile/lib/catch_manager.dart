@@ -12,7 +12,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mobile/gear_manager.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/trip_manager.dart';
-import 'package:mobile/utils/map_utils.dart';
 import 'package:quiver/strings.dart';
 
 import 'angler_manager.dart';
@@ -197,7 +196,7 @@ class CatchManager extends EntityManager<Catch> {
 
   /// Returns a list of catches that occurred within the given [GpsTrail].
   Iterable<Catch> catchesForGpsTrail(GpsTrail trail) {
-    var trailBounds = latLngsToBounds(
+    var trailBounds = LatLngBoundsExt.fromLatLngs(
       trail.points.map((e) => e.latLng),
     )?.grow(_gpsTrailCatchTolerance);
     if (trailBounds == null) {

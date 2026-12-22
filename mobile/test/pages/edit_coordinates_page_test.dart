@@ -1,10 +1,10 @@
 import 'package:adair_flutter_lib/widgets/animated_visibility.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mobile/map/map_type.dart';
 import 'package:mobile/model/gen/anglers_log.pb.dart';
 import 'package:mobile/pages/edit_coordinates_page.dart';
 import 'package:mobile/res/gen/custom_icons.dart';
-import 'package:mobile/utils/map_utils.dart';
 import 'package:mobile/utils/protobuf_utils.dart';
 import 'package:mobile/widgets/input_controller.dart';
 import 'package:mockito/mockito.dart';
