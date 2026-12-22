@@ -8,7 +8,6 @@ import 'package:adair_flutter_lib/managers/time_manager.dart';
 import 'package:adair_flutter_lib/utils/date_time.dart';
 import 'package:adair_flutter_lib/utils/log.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
-import 'package:adair_flutter_lib/utils/string.dart';
 import 'package:adair_flutter_lib/wrappers/permission_handler_wrapper.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:material_ui/material_ui.dart';
@@ -82,7 +81,7 @@ class MainPageState extends State<MainPage> {
           builder: (context) => FishingSpotMap(showGpsTrailButton: true),
         ),
         iconBuilder: _buildMapIcon,
-        titleBuilder: (_) => L10n.get.app.mapPageMenuLabel,
+        titleBuilder: () => L10n.get.app.mapPageMenuLabel,
       ),
       _BarItemModel(
         page: _NavigatorPage(
@@ -90,11 +89,11 @@ class MainPageState extends State<MainPage> {
           builder: (context) => const CatchListPage(),
         ),
         iconBuilder: () => const Icon(iconCatch),
-        titleBuilder: (_) => L10n.get.app.entityNameCatches,
+        titleBuilder: () => L10n.get.app.entityNameCatches,
       ),
       _BarItemModel(
         iconBuilder: () => const Icon(iconBottomBarAdd),
-        titleBuilder: (_) => L10n.get.app.add,
+        titleBuilder: () => L10n.get.app.add,
         onTapOverride: () => showAddAnythingBottomSheet(context).then((spec) {
           if (!mounted) {
             return;
@@ -108,7 +107,7 @@ class MainPageState extends State<MainPage> {
           builder: (context) => StatsPage(),
         ),
         iconBuilder: () => const Icon(Icons.show_chart),
-        titleBuilder: (_) => L10n.get.app.statsPageMenuTitle,
+        titleBuilder: () => L10n.get.app.statsPageMenuTitle,
       ),
       _BarItemModel(
         page: _NavigatorPage(
@@ -116,7 +115,7 @@ class MainPageState extends State<MainPage> {
           builder: (context) => const MorePage(),
         ),
         iconBuilder: _buildMoreIcon,
-        titleBuilder: (_) => L10n.get.app.morePageTitle,
+        titleBuilder: () => L10n.get.app.morePageTitle,
       ),
     ];
 
@@ -195,7 +194,7 @@ class MainPageState extends State<MainPage> {
                 .map(
                   (data) => BottomNavigationBarItem(
                     icon: data.iconBuilder(),
-                    label: data.titleBuilder(context),
+                    label: data.titleBuilder(),
                   ),
                 )
                 .toList(),
@@ -308,7 +307,7 @@ class MainPageState extends State<MainPage> {
 
 class _BarItemModel {
   final _NavigatorPage? page;
-  final StringCallback titleBuilder;
+  final String Function() titleBuilder;
   final Widget Function() iconBuilder;
 
   /// If set, overrides the default behaviour of showing the associated

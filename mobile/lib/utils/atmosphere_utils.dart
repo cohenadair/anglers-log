@@ -37,62 +37,62 @@ List<Field> allAtmosphereFields(BuildContext context) {
   return [
     Field(
       id: atmosphereFieldIdTemperature,
-      name: (_) => L10n.get.app.atmosphereInputTemperature,
+      name: L10n.get.app.atmosphereInputTemperature,
       controller: MultiMeasurementInputSpec.airTemperature(
         context,
       ).newInputController(),
     ),
     Field(
       id: atmosphereFieldIdSkyCondition,
-      name: (_) => L10n.get.app.atmosphereInputSkyConditions,
+      name: L10n.get.app.atmosphereInputSkyConditions,
       controller: SetInputController<SkyCondition>(),
     ),
     Field(
       id: atmosphereFieldIdWindDirection,
-      name: (_) => L10n.get.app.atmosphereInputWindDirection,
+      name: L10n.get.app.atmosphereInputWindDirection,
       controller: InputController<Direction>(),
     ),
     Field(
       id: atmosphereFieldIdWindSpeed,
-      name: (_) => L10n.get.app.atmosphereInputWindSpeed,
+      name: L10n.get.app.atmosphereInputWindSpeed,
       controller: MultiMeasurementInputSpec.windSpeed(
         context,
       ).newInputController(),
     ),
     Field(
       id: atmosphereFieldIdPressure,
-      name: (_) => L10n.get.app.atmosphereInputAtmosphericPressure,
+      name: L10n.get.app.atmosphereInputAtmosphericPressure,
       controller: MultiMeasurementInputSpec.airPressure(
         context,
       ).newInputController(),
     ),
     Field(
       id: atmosphereFieldIdVisibility,
-      name: (_) => L10n.get.app.atmosphereInputAirVisibility,
+      name: L10n.get.app.atmosphereInputAirVisibility,
       controller: MultiMeasurementInputSpec.airVisibility(
         context,
       ).newInputController(),
     ),
     Field(
       id: atmosphereFieldIdHumidity,
-      name: (_) => L10n.get.app.atmosphereInputAirHumidity,
+      name: L10n.get.app.atmosphereInputAirHumidity,
       controller: MultiMeasurementInputSpec.airHumidity(
         context,
       ).newInputController(),
     ),
     Field(
       id: atmosphereFieldIdMoonPhase,
-      name: (_) => L10n.get.app.atmosphereInputMoonPhase,
+      name: L10n.get.app.atmosphereInputMoonPhase,
       controller: InputController<MoonPhase>(),
     ),
     Field(
       id: atmosphereFieldIdSunriseTimestamp,
-      name: (_) => L10n.get.app.atmosphereInputTimeOfSunrise,
+      name: L10n.get.app.atmosphereInputTimeOfSunrise,
       controller: DateTimeInputController(context),
     ),
     Field(
       id: atmosphereFieldIdSunsetTimestamp,
-      name: (_) => L10n.get.app.atmosphereInputTimeOfSunset,
+      name: L10n.get.app.atmosphereInputTimeOfSunset,
       controller: DateTimeInputController(context),
     ),
   ];

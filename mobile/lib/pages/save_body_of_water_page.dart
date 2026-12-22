@@ -33,7 +33,7 @@ class SaveBodyOfWaterPage extends StatelessWidget {
         return true;
       },
       validator: NameValidator(
-        nameExistsMessage: (_) => L10n.get.app.saveBodyOfWaterPageExistsMessage,
+        nameExistsMessage: L10n.get.app.saveBodyOfWaterPageExistsMessage,
         nameExists: (name) => bodyOfWaterManager.nameExists(name),
       ),
     );

@@ -249,7 +249,7 @@ class __AtmosphereInputPageState extends State<_AtmosphereInputPage> {
       values: _skyConditionController.value
           .map((c) => c.displayName(context))
           .toSet(),
-      emptyValue: (_) => L10n.get.app.atmosphereInputNoSkyConditions,
+      emptyValue: L10n.get.app.atmosphereInputNoSkyConditions,
       onTap: () {
         push(
           context,

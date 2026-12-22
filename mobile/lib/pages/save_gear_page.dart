@@ -135,7 +135,7 @@ class _SaveGearPageState extends State<SaveGearPage> {
     _nameController.validator = NameValidator(
       nameExists: (name) =>
           !_isEditing && GearManager.of(context).nameExists(name),
-      nameExistsMessage: (_) => L10n.get.app.saveGearPageNameExists,
+      nameExistsMessage: L10n.get.app.saveGearPageNameExists,
     );
 
     if (_isEditing) {

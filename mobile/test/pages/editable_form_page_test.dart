@@ -123,13 +123,13 @@ void main() {
             id1: Field(
               id: id1,
               controller: TextInputController(),
-              name: (_) => "Input 1",
+              name: "Input 1",
               isShowing: false,
             ),
             id2: Field(
               id: id2,
               controller: TextInputController(),
-              name: (_) => "Input 2",
+              name: "Input 2",
               isShowing: true,
             ),
           },
@@ -152,13 +152,13 @@ void main() {
             id1: Field(
               id: id1,
               controller: TextInputController(),
-              name: (_) => "Input 1",
+              name: "Input 1",
               isShowing: true,
             ),
             id2: Field(
               id: id2,
               controller: TextInputController(),
-              name: (_) => "Input 2",
+              name: "Input 2",
               isShowing: true,
             ),
           },
@@ -194,13 +194,13 @@ void main() {
             id1: Field(
               id: id1,
               controller: TextInputController(),
-              name: (_) => "Input 1",
+              name: "Input 1",
               isShowing: false,
             ),
             id2: Field(
               id: id2,
               controller: TextInputController(),
-              name: (_) => "Input 2",
+              name: "Input 2",
               isShowing: true,
             ),
           },
@@ -373,22 +373,22 @@ void main() {
           id1: Field(
             id: id1,
             controller: TextInputController(),
-            name: (_) => "Input 1",
+            name: "Input 1",
             isRemovable: false,
           ),
           // Shows "Input 2 description" subtitle.
           id2: Field(
             id: id2,
             controller: TextInputController(),
-            name: (_) => "Input 2",
-            description: (_) => "Input 2 description.",
+            name: "Input 2",
+            description: "Input 2 description.",
             isRemovable: true,
           ),
           // Shows no subtitle.
           id3: Field(
             id: id3,
             controller: TextInputController(),
-            name: (_) => "Input 3",
+            name: "Input 3",
           ),
         },
         onBuildField: (id) => Text(id.toString()),

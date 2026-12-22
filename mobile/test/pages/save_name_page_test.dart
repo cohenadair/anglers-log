@@ -98,7 +98,7 @@ void main() {
           title: const Text("Title"),
           validator: NameValidator(
             nameExists: (_) => true,
-            nameExistsMessage: (_) => "Name exists",
+            nameExistsMessage: "Name exists",
           ),
         ),
       ),

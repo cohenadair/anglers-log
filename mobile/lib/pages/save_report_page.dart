@@ -130,7 +130,7 @@ class SaveReportPageState extends State<SaveReportPage> {
 
     _nameController = TextInputController(
       validator: NameValidator(
-        nameExistsMessage: (_) => L10n.get.app.saveReportPageNameExists,
+        nameExistsMessage: L10n.get.app.saveReportPageNameExists,
         nameExists: (newName) => _reportManager.nameExists(newName),
         oldName: _oldReport?.name,
       ),
@@ -515,7 +515,7 @@ class SaveReportPageState extends State<SaveReportPage> {
 
     return BaitPickerInput(
       controller: _baitsController,
-      emptyValue: (_) => L10n.get.app.saveReportPageAllBaits,
+      emptyValue: L10n.get.app.saveReportPageAllBaits,
       isAllEmpty: true,
     );
   }
@@ -731,7 +731,7 @@ class SaveReportPageState extends State<SaveReportPage> {
       values: controller.value
           .map((item) => nameForItem(context, item))
           .toSet(),
-      emptyValue: (context) => emptyValue,
+      emptyValue: emptyValue,
       onTap: () {
         push(
           context,

@@ -1,4 +1,3 @@
-import 'package:adair_flutter_lib/utils/string.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:quiver/strings.dart';
 
@@ -18,7 +17,7 @@ class MultiListPickerInput extends StatelessWidget {
   final EdgeInsets? padding;
 
   /// The text that is displayed when no items are selected.
-  final StringCallback emptyValue;
+  final String emptyValue;
 
   const MultiListPickerInput({
     required this.values,
@@ -31,7 +30,7 @@ class MultiListPickerInput extends StatelessWidget {
   Widget build(BuildContext context) {
     var items = <String>{};
     if (values.isEmpty) {
-      items.add(emptyValue(context));
+      items.add(emptyValue);
     } else {
       for (var value in values) {
         if (isEmpty(value)) {

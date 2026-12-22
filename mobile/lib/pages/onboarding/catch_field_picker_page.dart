@@ -64,13 +64,13 @@ class CatchFieldPickerPageState extends State<CatchFieldPickerPage> {
     return allCatchFieldsSorted(context).map((field) {
       var isEnabled = field.isRemovable;
 
-      var subtitle = field.description?.call(context);
+      var subtitle = field.description;
       if (subtitle == null && !isEnabled) {
         subtitle = L10n.get.lib.inputGenericRequired;
       }
 
       return PickerListItem(
-        title: field.name!(context),
+        title: field.name!,
         subtitle: subtitle,
         isEnabled: isEnabled,
         isMulti: true,

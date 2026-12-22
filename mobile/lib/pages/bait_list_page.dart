@@ -272,7 +272,7 @@ class BaitListPagePickerSettings {
 
 class BaitPickerInput extends StatelessWidget {
   final SetInputController<BaitAttachment> controller;
-  final String Function(BuildContext) emptyValue;
+  final String emptyValue;
 
   /// If true, treats an empty controller value as "all" baits and variants
   /// being selected.

@@ -1,6 +1,5 @@
 import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
-import 'package:adair_flutter_lib/utils/string.dart';
 import 'package:adair_flutter_lib/widgets/chip_button.dart';
 import 'package:adair_flutter_lib/widgets/text_input.dart';
 import 'package:material_ui/material_ui.dart';
@@ -79,7 +78,7 @@ class MultiMeasurementInput extends StatelessWidget {
 
     var wholeInput = TextInput.number(
       context,
-      label: title ?? spec.title?.call(context),
+      label: title ?? spec.title,
       suffixText: _isImperialWhole || _isImperialDecimal
           ? imperialWholeSuffix
           : metricSuffix,
@@ -255,7 +254,7 @@ class MultiMeasurementInputSpec {
   final MeasurementSystem? Function(BuildContext)? system;
 
   /// The title of the input. Renders as the title of the "main" [TextInput].
-  final StringCallback? title;
+  final String? title;
 
   /// The number of decimal places to show to the user for the main value. Note
   /// that regardless of this value, the main value will be rounded if the main
@@ -287,10 +286,8 @@ class MultiMeasurementInputSpec {
     );
   }
 
-  MultiMeasurementInputSpec._lineRating(
-    BuildContext context,
-    StringCallback title,
-  ) : this._(context, availableUnits: [Unit.pound_test, Unit.x], title: title);
+  MultiMeasurementInputSpec._lineRating(BuildContext context, String title)
+    : this._(context, availableUnits: [Unit.pound_test, Unit.x], title: title);
 
   MultiMeasurementInputSpec.length(BuildContext context)
     : this._(
@@ -298,7 +295,7 @@ class MultiMeasurementInputSpec {
         imperialUnit: (_) => Unit.inches,
         metricUnit: (_) => Unit.centimeters,
         system: (context) => UserPreferenceManager.get.catchLengthSystem,
-        title: (_) => L10n.get.app.catchFieldLengthLabel,
+        title: L10n.get.app.catchFieldLengthLabel,
       );
 
   MultiMeasurementInputSpec.weight(BuildContext context)
@@ -308,7 +305,7 @@ class MultiMeasurementInputSpec {
         metricUnit: (_) => Unit.kilograms,
         fractionUnit: Unit.ounces,
         system: (context) => UserPreferenceManager.get.catchWeightSystem,
-        title: (_) => L10n.get.app.catchFieldWeightLabel,
+        title: L10n.get.app.catchFieldWeightLabel,
       );
 
   MultiMeasurementInputSpec.waterDepth(BuildContext context, {String? title})
@@ -318,7 +315,7 @@ class MultiMeasurementInputSpec {
         metricUnit: (_) => Unit.meters,
         fractionUnit: Unit.inches,
         system: (context) => UserPreferenceManager.get.waterDepthSystem,
-        title: (context) => title ?? L10n.get.app.fieldWaterDepthLabel,
+        title: title ?? L10n.get.app.fieldWaterDepthLabel,
       );
 
   MultiMeasurementInputSpec.tideHeight(BuildContext context)
@@ -328,7 +325,7 @@ class MultiMeasurementInputSpec {
         metricUnit: (_) => Unit.meters,
         fractionUnit: Unit.inches,
         system: (context) => UserPreferenceManager.get.tideHeightSystem,
-        title: (_) => L10n.get.app.catchFieldTideHeightLabel,
+        title: L10n.get.app.catchFieldTideHeightLabel,
       );
 
   MultiMeasurementInputSpec.waterTemperature(BuildContext context)
@@ -337,7 +334,7 @@ class MultiMeasurementInputSpec {
         imperialUnit: (_) => Unit.fahrenheit,
         metricUnit: (_) => Unit.celsius,
         system: (context) => UserPreferenceManager.get.waterTemperatureSystem,
-        title: (_) => L10n.get.app.fieldWaterTemperatureLabel,
+        title: L10n.get.app.fieldWaterTemperatureLabel,
         allowsNegative: true,
       );
 
@@ -347,7 +344,7 @@ class MultiMeasurementInputSpec {
         imperialUnit: (_) => Unit.miles_per_hour,
         metricUnit: (context) => UserPreferenceManager.get.windSpeedMetricUnit,
         system: (context) => UserPreferenceManager.get.windSpeedSystem,
-        title: (_) => L10n.get.app.atmosphereInputWindSpeed,
+        title: L10n.get.app.atmosphereInputWindSpeed,
         mainValueDecimalPlaces: (_) => 0,
       );
 
@@ -357,7 +354,7 @@ class MultiMeasurementInputSpec {
         imperialUnit: (_) => Unit.fahrenheit,
         metricUnit: (_) => Unit.celsius,
         system: (context) => UserPreferenceManager.get.airTemperatureSystem,
-        title: (_) => L10n.get.app.atmosphereInputAirTemperature,
+        title: L10n.get.app.atmosphereInputAirTemperature,
         mainValueDecimalPlaces: (_) => 0,
         allowsNegative: true,
       );
@@ -369,7 +366,7 @@ class MultiMeasurementInputSpec {
             UserPreferenceManager.get.airPressureImperialUnit,
         metricUnit: (_) => Unit.millibars,
         system: (context) => UserPreferenceManager.get.airPressureSystem,
-        title: (_) => L10n.get.app.atmosphereInputAtmosphericPressure,
+        title: L10n.get.app.atmosphereInputAtmosphericPressure,
         mainValueDecimalPlaces: (context) =>
             UserPreferenceManager.get.airPressureImperialUnit ==
                 Unit.inch_of_mercury
@@ -383,7 +380,7 @@ class MultiMeasurementInputSpec {
         imperialUnit: (_) => Unit.miles,
         metricUnit: (_) => Unit.kilometers,
         system: (context) => UserPreferenceManager.get.airVisibilitySystem,
-        title: (_) => L10n.get.app.atmosphereInputAirVisibility,
+        title: L10n.get.app.atmosphereInputAirVisibility,
         mainValueDecimalPlaces: (_) => 0,
       );
 
@@ -392,7 +389,7 @@ class MultiMeasurementInputSpec {
         context,
         imperialUnit: (_) => Unit.percent,
         metricUnit: (_) => Unit.percent,
-        title: (_) => L10n.get.app.atmosphereInputAirHumidity,
+        title: L10n.get.app.atmosphereInputAirHumidity,
         mainValueDecimalPlaces: (_) => 0,
       );
 
@@ -403,7 +400,7 @@ class MultiMeasurementInputSpec {
         metricUnit: (_) => Unit.meters,
         system: (context) =>
             UserPreferenceManager.get.fishingSpotDistance.system,
-        title: (_) => L10n.get.app.settingsPageFishingSpotDistanceTitle,
+        title: L10n.get.app.settingsPageFishingSpotDistanceTitle,
         mainValueDecimalPlaces: (_) => 0,
       );
 
@@ -414,7 +411,7 @@ class MultiMeasurementInputSpec {
         metricUnit: (_) => Unit.meters,
         system: (context) =>
             UserPreferenceManager.get.minGpsTrailDistance.system,
-        title: (_) => L10n.get.app.settingsPageMinGpsTrailDistanceTitle,
+        title: L10n.get.app.settingsPageMinGpsTrailDistanceTitle,
         mainValueDecimalPlaces: (_) => 0,
       );
 
@@ -425,7 +422,7 @@ class MultiMeasurementInputSpec {
         metricUnit: (_) => Unit.meters,
         fractionUnit: Unit.inches,
         system: (context) => UserPreferenceManager.get.rodLengthSystem,
-        title: (_) => L10n.get.app.gearFieldRodLength,
+        title: L10n.get.app.gearFieldRodLength,
       );
 
   MultiMeasurementInputSpec.leaderLength(BuildContext context)
@@ -435,7 +432,7 @@ class MultiMeasurementInputSpec {
         metricUnit: (_) => Unit.meters,
         fractionUnit: Unit.inches,
         system: (context) => UserPreferenceManager.get.leaderLengthSystem,
-        title: (_) => L10n.get.app.gearFieldLeaderLength,
+        title: L10n.get.app.gearFieldLeaderLength,
       );
 
   MultiMeasurementInputSpec.tippetLength(BuildContext context)
@@ -445,23 +442,23 @@ class MultiMeasurementInputSpec {
         includeFractionalInches: false,
         metricUnit: (_) => Unit.centimeters,
         system: (context) => UserPreferenceManager.get.tippetLengthSystem,
-        title: (_) => L10n.get.app.gearFieldTippetLength,
+        title: L10n.get.app.gearFieldTippetLength,
       );
 
   MultiMeasurementInputSpec.lineRating(BuildContext context)
-    : this._lineRating(context, (_) => L10n.get.app.gearFieldLineRating);
+    : this._lineRating(context, L10n.get.app.gearFieldLineRating);
 
   MultiMeasurementInputSpec.leaderRating(BuildContext context)
-    : this._lineRating(context, (_) => L10n.get.app.gearFieldLeaderRating);
+    : this._lineRating(context, L10n.get.app.gearFieldLeaderRating);
 
   MultiMeasurementInputSpec.tippetRating(BuildContext context)
-    : this._lineRating(context, (_) => L10n.get.app.gearFieldTippetRating);
+    : this._lineRating(context, L10n.get.app.gearFieldTippetRating);
 
   MultiMeasurementInputSpec.hookSize(BuildContext context)
     : this._(
         context,
         availableUnits: [Unit.hashtag, Unit.aught],
-        title: (_) => L10n.get.app.gearFieldHookSize,
+        title: L10n.get.app.gearFieldHookSize,
       );
 
   MultiMeasurementInputController newInputController({

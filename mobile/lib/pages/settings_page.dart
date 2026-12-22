@@ -165,7 +165,7 @@ class SettingsPageState extends State<SettingsPage> {
       title: L10n.get.app.settingsPageCatchListSubtitleTitle,
       value: _catchListItemSubtitleFields
           .firstWhereOrNull((e) => e.id == currentId)
-          ?.name!(context),
+          ?.name!,
       onProRequired: () => AnglersLogProPage.present(context),
       onTap: () => push(
         context,
@@ -174,10 +174,8 @@ class SettingsPageState extends State<SettingsPage> {
           initialValue: currentId,
           itemBuilder: () => _catchListItemSubtitleFields
               .map(
-                (field) => PickerPageItem<Id>(
-                  title: field.name!(context),
-                  value: field.id,
-                ),
+                (field) =>
+                    PickerPageItem<Id>(title: field.name!, value: field.id),
               )
               .toList(),
           onFinishedPicking: (context, pickedId) {

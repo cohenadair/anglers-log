@@ -87,31 +87,31 @@ class SaveBaitVariantPageState extends State<SaveBaitVariantPage> {
 
     _fields[_idImage] = Field(
       id: _idImage,
-      name: (_) => L10n.get.app.inputPhotoLabel,
+      name: L10n.get.app.inputPhotoLabel,
       controller: ImageInputController(),
     );
 
     _fields[_idColor] = Field(
       id: _idColor,
-      name: (_) => L10n.get.app.inputColorLabel,
+      name: L10n.get.app.inputColorLabel,
       controller: TextInputController(),
     );
 
     _fields[_idModelNumber] = Field(
       id: _idModelNumber,
-      name: (_) => L10n.get.app.saveBaitVariantPageModelNumber,
+      name: L10n.get.app.saveBaitVariantPageModelNumber,
       controller: TextInputController(),
     );
 
     _fields[_idSize] = Field(
       id: _idSize,
-      name: (_) => L10n.get.app.saveBaitVariantPageSize,
+      name: L10n.get.app.saveBaitVariantPageSize,
       controller: TextInputController(),
     );
 
     _fields[_idMinDiveDepth] = Field(
       id: _idMinDiveDepth,
-      name: (_) => L10n.get.app.saveBaitVariantPageMinDiveDepth,
+      name: L10n.get.app.saveBaitVariantPageMinDiveDepth,
       controller: MultiMeasurementInputSpec.waterDepth(
         context,
       ).newInputController(),
@@ -119,7 +119,7 @@ class SaveBaitVariantPageState extends State<SaveBaitVariantPage> {
 
     _fields[_idMaxDiveDepth] = Field(
       id: _idMaxDiveDepth,
-      name: (_) => L10n.get.app.saveBaitVariantPageMaxDiveDepth,
+      name: L10n.get.app.saveBaitVariantPageMaxDiveDepth,
       controller: MultiMeasurementInputSpec.waterDepth(
         context,
       ).newInputController(),
@@ -127,7 +127,7 @@ class SaveBaitVariantPageState extends State<SaveBaitVariantPage> {
 
     _fields[_idDescription] = Field(
       id: _idDescription,
-      name: (_) => L10n.get.lib.inputDescriptionLabel,
+      name: L10n.get.lib.inputDescriptionLabel,
       controller: TextInputController(),
     );
 

@@ -232,7 +232,7 @@ class _CsvPageState extends State<CsvPage> {
         : <Field>[];
 
     // Add lat and lon columns.
-    var catchColumns = catchFields.map((e) => e.name!(context)).toList();
+    var catchColumns = catchFields.map((e) => e.name!).toList();
     var fishingSpotIndex = catchFields.indexWhere(
       (e) => e.id == catchFieldIdFishingSpot,
     );
@@ -250,7 +250,7 @@ class _CsvPageState extends State<CsvPage> {
       L10n.get.app.catchFieldTime,
       ...catchColumns,
       ...catchCustomEntityIds.map((e) => _customEntityManager.entity(e)!.name),
-      ...atmosphereFields.map((e) => e.name!(context)),
+      ...atmosphereFields.map((e) => e.name!),
     ]);
 
     var catches = CatchManager.get.catches(context);
@@ -342,9 +342,9 @@ class _CsvPageState extends State<CsvPage> {
       L10n.get.app.tripFieldStartTime,
       L10n.get.app.tripFieldEndDate,
       L10n.get.app.tripFieldEndTime,
-      ...tripFields.map((e) => e.name!(context)),
+      ...tripFields.map((e) => e.name!),
       ...tripCustomEntityIds.map((e) => _customEntityManager.entity(e)!.name),
-      ...atmosphereFields.map((e) => e.name!(context)),
+      ...atmosphereFields.map((e) => e.name!),
     ]);
 
     var trips = _tripManager.list();

@@ -397,15 +397,10 @@ void main() {
   ) async {
     var context = await buildContext(tester);
     expect(
-      MultiMeasurementInputSpec.waterDepth(context, title: "Test").title!(
-        context,
-      ),
+      MultiMeasurementInputSpec.waterDepth(context, title: "Test").title,
       "Test",
     );
-    expect(
-      MultiMeasurementInputSpec.waterDepth(context).title!(context),
-      "Water Depth",
-    );
+    expect(MultiMeasurementInputSpec.waterDepth(context).title, "Water Depth");
   });
 
   testWidgets("Conversion chips hidden for same system", (tester) async {

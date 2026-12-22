@@ -53,110 +53,110 @@ List<Field> allGearFields(BuildContext context) {
   return [
     Field(
       id: gearFieldIdImage,
-      name: (_) => L10n.get.app.gearFieldImage,
+      name: L10n.get.app.gearFieldImage,
       controller: InputController<PickedImage>(),
     ),
     Field(
       id: gearFieldIdName,
-      name: (_) => L10n.get.lib.inputNameLabel,
+      name: L10n.get.lib.inputNameLabel,
       controller: TextInputController.name(),
       isRemovable: false,
     ),
     Field(
       id: gearFieldIdRodMakeModel,
-      name: (_) => L10n.get.app.gearFieldRodMakeModel,
+      name: L10n.get.app.gearFieldRodMakeModel,
       controller: TextInputController(),
     ),
     Field(
       id: gearFieldIdRodSerialNumber,
-      name: (_) => L10n.get.app.gearFieldRodSerialNumber,
+      name: L10n.get.app.gearFieldRodSerialNumber,
       controller: TextInputController(),
     ),
     Field(
       id: gearFieldIdRodLength,
-      name: (_) => L10n.get.app.gearFieldRodLength,
+      name: L10n.get.app.gearFieldRodLength,
       controller: MultiMeasurementInputSpec.rodLength(
         context,
       ).newInputController(),
     ),
     Field(
       id: gearFieldIdRodAction,
-      name: (_) => L10n.get.app.gearFieldRodAction,
+      name: L10n.get.app.gearFieldRodAction,
       controller: InputController<RodAction>(),
     ),
     Field(
       id: gearFieldIdRodPower,
-      name: (_) => L10n.get.app.gearFieldRodPower,
+      name: L10n.get.app.gearFieldRodPower,
       controller: InputController<RodPower>(),
     ),
     Field(
       id: gearFieldIdReelMakeModel,
-      name: (_) => L10n.get.app.gearFieldReelMakeModel,
+      name: L10n.get.app.gearFieldReelMakeModel,
       controller: TextInputController(),
     ),
     Field(
       id: gearFieldIdReelSerialNumber,
-      name: (_) => L10n.get.app.gearFieldReelSerialNumber,
+      name: L10n.get.app.gearFieldReelSerialNumber,
       controller: TextInputController(),
     ),
     Field(
       id: gearFieldIdReelSize,
-      name: (_) => L10n.get.app.gearFieldReelSize,
+      name: L10n.get.app.gearFieldReelSize,
       controller: TextInputController(),
     ),
     Field(
       id: gearFieldIdLineMakeModel,
-      name: (_) => L10n.get.app.gearFieldLineMakeModel,
+      name: L10n.get.app.gearFieldLineMakeModel,
       controller: TextInputController(),
     ),
     Field(
       id: gearFieldIdLineRating,
-      name: (_) => L10n.get.app.gearFieldLineRating,
+      name: L10n.get.app.gearFieldLineRating,
       controller: MultiMeasurementInputSpec.lineRating(
         context,
       ).newInputController(),
     ),
     Field(
       id: gearFieldIdLineColor,
-      name: (_) => L10n.get.app.gearFieldLineColor,
+      name: L10n.get.app.gearFieldLineColor,
       controller: TextInputController(),
     ),
     Field(
       id: gearFieldIdLeaderLength,
-      name: (_) => L10n.get.app.gearFieldLeaderLength,
+      name: L10n.get.app.gearFieldLeaderLength,
       controller: MultiMeasurementInputSpec.leaderLength(
         context,
       ).newInputController(),
     ),
     Field(
       id: gearFieldIdLeaderRating,
-      name: (_) => L10n.get.app.gearFieldLeaderRating,
+      name: L10n.get.app.gearFieldLeaderRating,
       controller: MultiMeasurementInputSpec.leaderRating(
         context,
       ).newInputController(),
     ),
     Field(
       id: gearFieldIdTippetLength,
-      name: (_) => L10n.get.app.gearFieldTippetLength,
+      name: L10n.get.app.gearFieldTippetLength,
       controller: MultiMeasurementInputSpec.tippetLength(
         context,
       ).newInputController(),
     ),
     Field(
       id: gearFieldIdTippetRating,
-      name: (_) => L10n.get.app.gearFieldTippetRating,
+      name: L10n.get.app.gearFieldTippetRating,
       controller: MultiMeasurementInputSpec.tippetRating(
         context,
       ).newInputController(),
     ),
     Field(
       id: gearFieldIdHookMakeModel,
-      name: (_) => L10n.get.app.gearFieldHookMakeModel,
+      name: L10n.get.app.gearFieldHookMakeModel,
       controller: TextInputController(),
     ),
     Field(
       id: gearFieldIdHookSize,
-      name: (_) => L10n.get.app.gearFieldHookSize,
+      name: L10n.get.app.gearFieldHookSize,
       controller: MultiMeasurementInputSpec.hookSize(
         context,
       ).newInputController(),
