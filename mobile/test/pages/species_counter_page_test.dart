@@ -29,8 +29,8 @@ void main() {
     ];
   }
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
     species = defaultSpecies();
 
     when(managers.userPreferenceManager.speciesCounter).thenReturn({});

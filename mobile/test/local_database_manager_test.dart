@@ -16,7 +16,7 @@ void main() {
   late LocalDatabaseManager databaseManager;
 
   setUp(() async {
-    managers = await StubbedManagers.create();
+    managers = StubbedManagers.create();
     database = MockDatabase();
 
     databaseManager = LocalDatabaseManager();

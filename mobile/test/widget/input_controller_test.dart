@@ -17,8 +17,8 @@ import '../test_utils.dart';
 void main() {
   late StubbedManagers managers;
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
 
     when(
       managers.userPreferenceManager.catchWeightSystem,
@@ -184,7 +184,7 @@ void main() {
 
   group("CurrentDateTimeInputController", () {
     testWidgets("Always returns non-null values", (tester) async {
-      var managers = await StubbedManagers.create();
+      var managers = StubbedManagers.create();
       when(managers.lib.timeManager.currentDateTime).thenReturn(now());
       var controller = CurrentDateTimeInputController(
         await buildContext(tester),

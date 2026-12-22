@@ -139,8 +139,8 @@ void main() {
     );
   }
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
     resetCatches();
     resetTrips();
 

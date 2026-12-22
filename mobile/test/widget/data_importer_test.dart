@@ -25,8 +25,8 @@ void main() {
   var tmpPath = "test/resources/data_importer/tmp";
   late Directory tmpDir;
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
 
     when(
       managers.baitCategoryManager.addOrUpdate(any),

@@ -11,8 +11,8 @@ void main() {
   late StubbedManagers managers;
   late CustomEntityManager customEntityManager;
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
 
     when(
       managers.localDatabaseManager.insertOrReplace(any, any),

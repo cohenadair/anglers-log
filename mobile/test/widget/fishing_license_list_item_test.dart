@@ -13,8 +13,8 @@ import '../test_utils.dart';
 void main() {
   late StubbedManagers managers;
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
 
     when(managers.lib.ioWrapper.isAndroid).thenReturn(false);
     when(managers.fishingLicenseManager.imageNames(any)).thenReturn([]);

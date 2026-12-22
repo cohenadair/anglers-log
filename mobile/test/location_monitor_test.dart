@@ -12,8 +12,8 @@ void main() {
   late StubbedManagers managers;
   late LocationMonitor locationMonitor;
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
 
     when(managers.lib.ioWrapper.isIOS).thenReturn(true);
     when(

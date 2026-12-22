@@ -14,8 +14,8 @@ import '../test_utils.dart';
 void main() {
   late StubbedManagers managers;
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
 
     var bodyOfWater = BodyOfWater(id: randomId(), name: "Lake Huron");
     when(

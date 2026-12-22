@@ -19,8 +19,8 @@ void main() {
     );
   }
 
-  setUp(() async {
-    await StubbedManagers.create();
+  setUp(() {
+    StubbedManagers.create();
   });
 
   testWidgets("Current item has icon", (tester) async {

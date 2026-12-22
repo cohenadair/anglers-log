@@ -26,8 +26,8 @@ void main() {
   late BaitManager baitManager;
   late CatchManager catchManager;
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
 
     when(managers.anglerManager.matchesFilter(any, any, any)).thenReturn(false);
 

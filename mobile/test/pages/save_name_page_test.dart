@@ -10,8 +10,8 @@ import '../../../../adair-flutter-lib/test/test_utils/widget.dart';
 import '../mocks/stubbed_managers.dart';
 
 void main() {
-  setUp(() async {
-    await StubbedManagers.create();
+  setUp(() {
+    StubbedManagers.create();
   });
 
   testWidgets("Editing a name renders old name", (tester) async {

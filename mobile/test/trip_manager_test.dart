@@ -50,8 +50,8 @@ void main() {
     }
   }
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
 
     when(
       managers.imageManager.save(any, compress: anyNamed("compress")),

@@ -16,8 +16,8 @@ void main() {
   late StubbedManagers managers;
   late GpsTrailManager gpsTrailManager;
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
 
     when(
       managers.localDatabaseManager.insertOrReplace(any, any, any),

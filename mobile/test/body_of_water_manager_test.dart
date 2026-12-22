@@ -14,8 +14,8 @@ void main() {
 
   late BodyOfWaterManager bodyOfWaterManager;
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
 
     fishingSpotManager = managers.fishingSpotManager;
 

@@ -23,8 +23,8 @@ void main() {
     Species(id: randomId(), name: "Bass"),
   ];
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
 
     when(
       managers.speciesManager.listSortedByDisplayName(

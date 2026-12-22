@@ -14,8 +14,8 @@ void main() {
     return buildContext(tester);
   }
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
 
     when(
       managers.lib.shareWrapper.share(any),

@@ -17,8 +17,8 @@ void main() {
   late StubbedManagers managers;
   late InputController<Atmosphere> controller;
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
     controller = InputController<Atmosphere>();
   });
 

@@ -29,8 +29,8 @@ void main() {
   late MockLocalDatabaseManager dataManager;
   late TestNamedEntityManager entityManager;
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
 
     dataManager = managers.localDatabaseManager;
     when(

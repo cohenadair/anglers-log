@@ -18,8 +18,8 @@ void main() {
   late StubbedManagers managers;
   late MockLog log;
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
     log = MockLog();
 
     when(

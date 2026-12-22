@@ -20,8 +20,8 @@ void main() {
     FishingLicense(id: randomId(), name: "Ontario"),
   ];
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
 
     when(managers.lib.ioWrapper.isAndroid).thenReturn(false);
     when(

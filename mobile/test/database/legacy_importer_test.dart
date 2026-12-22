@@ -49,8 +49,8 @@ void main() {
   var tmpPath = "test/resources/legacy_importer/tmp";
   late Directory tmpDir;
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
 
     dataManager = managers.localDatabaseManager;
     when(

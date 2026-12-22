@@ -43,8 +43,8 @@ void main() {
     when(managers.userPreferenceManager.isTrackingGear).thenReturn(isTracking);
   }
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
 
     when(
       managers.localDatabaseManager.insertOrReplace(any, any),

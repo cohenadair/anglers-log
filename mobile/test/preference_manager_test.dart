@@ -44,8 +44,8 @@ void main() {
 
   late TestPreferenceManager preferenceManager;
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
 
     when(
       managers.localDatabaseManager.insertOrReplace(any, any),

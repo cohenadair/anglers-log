@@ -29,8 +29,8 @@ void main() {
       ..type = CustomEntity_Type.boolean,
   ];
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
 
     when(
       managers.customEntityManager.listSortedByDisplayName(

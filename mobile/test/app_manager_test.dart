@@ -64,8 +64,8 @@ void main() {
   late TestAppManager appManager;
   late MockPollManager pollManager;
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
     when(managers.mapboxWrapper.setAccessToken(any)).thenAnswer((_) {});
     when(managers.propertiesManager.mapboxApiKey).thenReturn("test-api-key");
 

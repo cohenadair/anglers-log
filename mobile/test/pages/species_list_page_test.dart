@@ -36,7 +36,7 @@ void main() {
   ];
 
   setUp(() async {
-    managers = await StubbedManagers.create();
+    managers = StubbedManagers.create();
 
     when(
       managers.catchManager.existsWith(speciesId: anyNamed("speciesId")),

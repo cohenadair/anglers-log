@@ -19,8 +19,8 @@ void main() {
   late BaitManager baitManager;
   late BaitCategoryManager baitCategoryManager;
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
 
     catchManager = managers.catchManager;
 

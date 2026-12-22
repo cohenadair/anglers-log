@@ -36,8 +36,8 @@ void main() {
 
   late List<MockAssetEntity> mockAssets;
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
 
     mockAssets = [
       createMockAssetEntity(fileName: "android_logo.png"),

@@ -122,8 +122,8 @@ void main() {
       ..name = "Tennessee River",
   ];
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
 
     when(
       managers.anglerManager.displayName(any, any),

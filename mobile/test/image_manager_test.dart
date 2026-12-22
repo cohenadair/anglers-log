@@ -19,7 +19,7 @@ void main() {
   late ImageManager imageManager;
 
   setUp(() async {
-    managers = await StubbedManagers.create();
+    managers = StubbedManagers.create();
 
     when(managers.catchManager.list()).thenReturn([]);
 

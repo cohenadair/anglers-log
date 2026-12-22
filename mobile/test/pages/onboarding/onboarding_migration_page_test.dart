@@ -11,8 +11,8 @@ import '../../mocks/mocks.mocks.dart';
 import '../../mocks/stubbed_managers.dart';
 
 void main() {
-  setUp(() async {
-    await StubbedManagers.create();
+  setUp(() {
+    StubbedManagers.create();
   });
 
   testWidgets("Next button is enabled when migration finishes", (tester) async {

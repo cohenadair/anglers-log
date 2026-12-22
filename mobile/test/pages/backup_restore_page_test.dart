@@ -18,8 +18,8 @@ void main() {
   late StubbedManagers managers;
   late MockGoogleSignInAccount account;
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
 
     account = MockGoogleSignInAccount();
     when(account.email).thenReturn("test@test.com");

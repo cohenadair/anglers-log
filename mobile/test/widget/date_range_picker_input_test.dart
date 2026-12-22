@@ -6,8 +6,8 @@ import '../../../../adair-flutter-lib/test/test_utils/testable.dart';
 import '../mocks/stubbed_managers.dart';
 
 void main() {
-  setUp(() async {
-    await StubbedManagers.create(); // For TimeManager.
+  setUp(() {
+    StubbedManagers.create(); // For TimeManager.
   });
 
   testWidgets("onPicked is called", (tester) async {

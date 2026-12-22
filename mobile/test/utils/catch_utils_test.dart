@@ -40,7 +40,7 @@ void main() {
   }
 
   testWidgets("allCatchFieldsSorted", (tester) async {
-    var managers = await StubbedManagers.create();
+    var managers = StubbedManagers.create();
     stubAllCatchFieldDependencies(managers);
 
     var fields = allCatchFieldsSorted(await buildContext(tester));
@@ -356,7 +356,7 @@ void main() {
   });
 
   testWidgets("Fishing spot as second subtitle", (tester) async {
-    var managers = await StubbedManagers.create();
+    var managers = StubbedManagers.create();
     stubFormatDisplayNamesFromIds(managers.speciesManager, (_) => []);
     when(managers.lib.subscriptionManager.isFree).thenReturn(true);
     when(
@@ -381,7 +381,7 @@ void main() {
   });
 
   testWidgets("Bait as second subtitle", (tester) async {
-    var managers = await StubbedManagers.create();
+    var managers = StubbedManagers.create();
     stubFormatDisplayNamesFromIds(managers.speciesManager, (_) => []);
     when(managers.lib.subscriptionManager.isFree).thenReturn(true);
     when(managers.fishingSpotManager.entity(any)).thenReturn(null);
@@ -399,7 +399,7 @@ void main() {
   });
 
   testWidgets("No second subtitle", (tester) async {
-    var managers = await StubbedManagers.create();
+    var managers = StubbedManagers.create();
     stubFormatDisplayNamesFromIds(managers.speciesManager, (_) => []);
     when(managers.lib.subscriptionManager.isFree).thenReturn(true);
     when(managers.fishingSpotManager.entity(any)).thenReturn(null);
@@ -415,7 +415,7 @@ void main() {
   });
 
   testWidgets("Null image name", (tester) async {
-    var managers = await StubbedManagers.create();
+    var managers = StubbedManagers.create();
     stubFormatDisplayNamesFromIds(managers.speciesManager, (_) => []);
     when(managers.lib.subscriptionManager.isFree).thenReturn(true);
     when(managers.fishingSpotManager.entity(any)).thenReturn(null);
@@ -431,7 +431,7 @@ void main() {
   });
 
   testWidgets("Non-null image name", (tester) async {
-    var managers = await StubbedManagers.create();
+    var managers = StubbedManagers.create();
     stubFormatDisplayNamesFromIds(managers.speciesManager, (_) => []);
     when(managers.lib.subscriptionManager.isFree).thenReturn(true);
     when(managers.fishingSpotManager.entity(any)).thenReturn(null);
@@ -447,7 +447,7 @@ void main() {
   });
 
   testWidgets("Valid species", (tester) async {
-    var managers = await StubbedManagers.create();
+    var managers = StubbedManagers.create();
     when(managers.lib.subscriptionManager.isFree).thenReturn(true);
     when(managers.fishingSpotManager.entity(any)).thenReturn(null);
     when(managers.baitManager.formatNameWithCategory(any)).thenReturn(null);
@@ -466,7 +466,7 @@ void main() {
   });
 
   testWidgets("Unknown species", (tester) async {
-    var managers = await StubbedManagers.create();
+    var managers = StubbedManagers.create();
     when(managers.lib.subscriptionManager.isFree).thenReturn(true);
     when(managers.fishingSpotManager.entity(any)).thenReturn(null);
     when(managers.baitManager.formatNameWithCategory(any)).thenReturn(null);
@@ -483,7 +483,7 @@ void main() {
   });
 
   testWidgets("Time zone subtitle", (tester) async {
-    await StubbedManagers.create();
+    StubbedManagers.create();
     expect(
       await subtitle2(
         tester,
@@ -495,7 +495,7 @@ void main() {
   });
 
   testWidgets("Time zone subtitle not set", (tester) async {
-    await StubbedManagers.create();
+    StubbedManagers.create();
     expect(
       await subtitle2(tester, Catch(), catchFieldIdTimeZone),
       "Time Zone: -",
@@ -505,7 +505,7 @@ void main() {
   testWidgets("catchFieldDisplayValue time zone with unknown name", (
     tester,
   ) async {
-    await StubbedManagers.create();
+    StubbedManagers.create();
     expect(
       catchFieldDisplayValue(
         await buildContext(tester),
@@ -517,7 +517,7 @@ void main() {
   });
 
   testWidgets("Period subtitle", (tester) async {
-    await StubbedManagers.create();
+    StubbedManagers.create();
     expect(
       await subtitle2(
         tester,
@@ -529,7 +529,7 @@ void main() {
   });
 
   testWidgets("Period subtitle not set", (tester) async {
-    await StubbedManagers.create();
+    StubbedManagers.create();
     expect(
       await subtitle2(tester, Catch(), catchFieldIdPeriod),
       "Time of Day: -",
@@ -537,7 +537,7 @@ void main() {
   });
 
   testWidgets("Season subtitle", (tester) async {
-    await StubbedManagers.create();
+    StubbedManagers.create();
     expect(
       await subtitle2(tester, Catch(season: Season.winter), catchFieldIdSeason),
       "Winter",
@@ -545,12 +545,12 @@ void main() {
   });
 
   testWidgets("Season subtitle not set", (tester) async {
-    await StubbedManagers.create();
+    StubbedManagers.create();
     expect(await subtitle2(tester, Catch(), catchFieldIdSeason), "Season: -");
   });
 
   testWidgets("Bait subtitle", (tester) async {
-    var managers = await StubbedManagers.create();
+    var managers = StubbedManagers.create();
     when(
       managers.baitManager.attachmentsDisplayValues(any, any),
     ).thenReturn(["Stone Fly", "Bugger"]);
@@ -562,7 +562,7 @@ void main() {
   });
 
   testWidgets("Bait subtitle not set", (tester) async {
-    var managers = await StubbedManagers.create();
+    var managers = StubbedManagers.create();
     when(
       managers.baitManager.attachmentsDisplayValues(any, any),
     ).thenReturn([]);
@@ -570,7 +570,7 @@ void main() {
   });
 
   testWidgets("Gear subtitle", (tester) async {
-    var managers = await StubbedManagers.create();
+    var managers = StubbedManagers.create();
     stubFormatDisplayNamesFromIds(
       managers.gearManager,
       (_) => ["Gear A", "Gear B"],
@@ -583,13 +583,13 @@ void main() {
   });
 
   testWidgets("Gear subtitle not set", (tester) async {
-    var managers = await StubbedManagers.create();
+    var managers = StubbedManagers.create();
     stubFormatDisplayNamesFromIds(managers.gearManager, (_) => []);
     expect(await subtitle2(tester, Catch(), catchFieldIdGear), "Gear: -");
   });
 
   testWidgets("Fishing spot subtitle falls back on bait", (tester) async {
-    var managers = await StubbedManagers.create();
+    var managers = StubbedManagers.create();
     when(managers.fishingSpotManager.entity(any)).thenReturn(null);
     when(
       managers.baitManager.attachmentDisplayValue(any, any),
@@ -606,7 +606,7 @@ void main() {
   });
 
   testWidgets("Angler subtitle", (tester) async {
-    var managers = await StubbedManagers.create();
+    var managers = StubbedManagers.create();
     when(
       managers.anglerManager.displayNameFromId(any, any),
     ).thenReturn("Cohen");
@@ -615,14 +615,14 @@ void main() {
   });
 
   testWidgets("Angler subtitle not set", (tester) async {
-    var managers = await StubbedManagers.create();
+    var managers = StubbedManagers.create();
     when(managers.anglerManager.displayNameFromId(any, any)).thenReturn(null);
 
     expect(await subtitle2(tester, Catch(), catchFieldIdAngler), "Angler: -");
   });
 
   testWidgets("Catch and release subtitle", (tester) async {
-    await StubbedManagers.create();
+    StubbedManagers.create();
     expect(
       await subtitle2(
         tester,
@@ -634,7 +634,7 @@ void main() {
   });
 
   testWidgets("Catch and release subtitle not set", (tester) async {
-    await StubbedManagers.create();
+    StubbedManagers.create();
     expect(
       await subtitle2(tester, Catch(), catchFieldIdCatchAndRelease),
       "Catch and Release: -",
@@ -642,7 +642,7 @@ void main() {
   });
 
   testWidgets("Methods subtitle", (tester) async {
-    var managers = await StubbedManagers.create();
+    var managers = StubbedManagers.create();
     stubFormatDisplayNamesFromIds(
       managers.methodManager,
       (_) => ["Shore", "Cast"],
@@ -655,7 +655,7 @@ void main() {
   });
 
   testWidgets("Methods subtitle not set", (tester) async {
-    var managers = await StubbedManagers.create();
+    var managers = StubbedManagers.create();
     stubFormatDisplayNamesFromIds(managers.methodManager, (_) => []);
     expect(
       await subtitle2(tester, Catch(), catchFieldIdMethods),
@@ -666,7 +666,7 @@ void main() {
   testWidgets("Atmosphere subtitle with temperature and sky conditions", (
     tester,
   ) async {
-    await StubbedManagers.create();
+    StubbedManagers.create();
     expect(
       await subtitle2(
         tester,
@@ -686,7 +686,7 @@ void main() {
   });
 
   testWidgets("Atmosphere subtitle with temperature only", (tester) async {
-    await StubbedManagers.create();
+    StubbedManagers.create();
     expect(
       await subtitle2(
         tester,
@@ -705,7 +705,7 @@ void main() {
   });
 
   testWidgets("Atmosphere subtitle with sky conditions only", (tester) async {
-    await StubbedManagers.create();
+    StubbedManagers.create();
     expect(
       await subtitle2(
         tester,
@@ -719,7 +719,7 @@ void main() {
   testWidgets("Atmosphere subtitle without temperature or sky conditions", (
     tester,
   ) async {
-    await StubbedManagers.create();
+    StubbedManagers.create();
     expect(
       await subtitle2(
         tester,
@@ -738,7 +738,7 @@ void main() {
   });
 
   testWidgets("Atmosphere subtitle not set", (tester) async {
-    await StubbedManagers.create();
+    StubbedManagers.create();
     expect(
       await subtitle2(tester, Catch(), catchFieldIdAtmosphere),
       "Atmosphere and Weather: -",
@@ -746,7 +746,7 @@ void main() {
   });
 
   testWidgets("Tide subtitle", (tester) async {
-    await StubbedManagers.create();
+    StubbedManagers.create();
     expect(
       await subtitle2(
         tester,
@@ -758,12 +758,12 @@ void main() {
   });
 
   testWidgets("Tide subtitle not set", (tester) async {
-    await StubbedManagers.create();
+    StubbedManagers.create();
     expect(await subtitle2(tester, Catch(), catchFieldIdTide), "Tide: -");
   });
 
   testWidgets("Water clarity subtitle", (tester) async {
-    var managers = await StubbedManagers.create();
+    var managers = StubbedManagers.create();
     when(
       managers.waterClarityManager.displayNameFromId(any, any),
     ).thenReturn("Clear");
@@ -775,7 +775,7 @@ void main() {
   });
 
   testWidgets("Water clarity subtitle not set", (tester) async {
-    var managers = await StubbedManagers.create();
+    var managers = StubbedManagers.create();
     when(
       managers.waterClarityManager.displayNameFromId(any, any),
     ).thenReturn(null);
@@ -786,7 +786,7 @@ void main() {
   });
 
   testWidgets("Water depth subtitle", (tester) async {
-    await StubbedManagers.create();
+    StubbedManagers.create();
     expect(
       await subtitle2(
         tester,
@@ -803,7 +803,7 @@ void main() {
   });
 
   testWidgets("Water depth subtitle not set", (tester) async {
-    await StubbedManagers.create();
+    StubbedManagers.create();
     expect(
       await subtitle2(tester, Catch(), catchFieldIdWaterDepth),
       "Depth: -",
@@ -811,7 +811,7 @@ void main() {
   });
 
   testWidgets("Water temperature subtitle", (tester) async {
-    await StubbedManagers.create();
+    StubbedManagers.create();
     expect(
       await subtitle2(
         tester,
@@ -828,7 +828,7 @@ void main() {
   });
 
   testWidgets("Water temperature subtitle not set", (tester) async {
-    await StubbedManagers.create();
+    StubbedManagers.create();
     expect(
       await subtitle2(tester, Catch(), catchFieldIdWaterTemperature),
       "Water Temperature: -",
@@ -836,7 +836,7 @@ void main() {
   });
 
   testWidgets("Length subtitle", (tester) async {
-    await StubbedManagers.create();
+    StubbedManagers.create();
     expect(
       await subtitle2(
         tester,
@@ -853,12 +853,12 @@ void main() {
   });
 
   testWidgets("Length subtitle not set", (tester) async {
-    await StubbedManagers.create();
+    StubbedManagers.create();
     expect(await subtitle2(tester, Catch(), catchFieldIdLength), "Length: -");
   });
 
   testWidgets("Weight subtitle", (tester) async {
-    await StubbedManagers.create();
+    StubbedManagers.create();
     expect(
       await subtitle2(
         tester,
@@ -875,12 +875,12 @@ void main() {
   });
 
   testWidgets("Weight subtitle not set", (tester) async {
-    await StubbedManagers.create();
+    StubbedManagers.create();
     expect(await subtitle2(tester, Catch(), catchFieldIdWeight), "Weight: -");
   });
 
   testWidgets("Quantity subtitle", (tester) async {
-    await StubbedManagers.create();
+    StubbedManagers.create();
     expect(
       await subtitle2(tester, Catch(quantity: 4), catchFieldIdQuantity),
       "Quantity: 4",
@@ -888,7 +888,7 @@ void main() {
   });
 
   testWidgets("Quantity subtitle not set", (tester) async {
-    await StubbedManagers.create();
+    StubbedManagers.create();
     expect(
       await subtitle2(tester, Catch(), catchFieldIdQuantity),
       "Quantity: -",
@@ -896,7 +896,7 @@ void main() {
   });
 
   testWidgets("Notes subtitle", (tester) async {
-    await StubbedManagers.create();
+    StubbedManagers.create();
     expect(
       await subtitle2(tester, Catch(notes: "Good fight"), catchFieldIdNotes),
       "Good fight",
@@ -904,12 +904,12 @@ void main() {
   });
 
   testWidgets("Notes subtitle not set", (tester) async {
-    await StubbedManagers.create();
+    StubbedManagers.create();
     expect(await subtitle2(tester, Catch(), catchFieldIdNotes), "Notes: -");
   });
 
   testWidgets("Unsupported subtitle field shows no subtitle", (tester) async {
-    await StubbedManagers.create();
+    StubbedManagers.create();
     expect(
       await subtitle2(tester, Catch(isFavorite: true), catchFieldIdFavorite),
       isNull,
@@ -919,7 +919,7 @@ void main() {
   testWidgets("catchListItemSubtitleFields excludes fields already shown", (
     tester,
   ) async {
-    var managers = await StubbedManagers.create();
+    var managers = StubbedManagers.create();
     stubAllCatchFieldDependencies(managers);
 
     var ids = catchListItemSubtitleFields(
@@ -934,7 +934,7 @@ void main() {
   testWidgets("catchListItemSubtitleFields are sorted alphabetically", (
     tester,
   ) async {
-    var managers = await StubbedManagers.create();
+    var managers = StubbedManagers.create();
     stubAllCatchFieldDependencies(managers);
 
     var context = await buildContext(tester);
@@ -947,7 +947,7 @@ void main() {
   });
 
   testWidgets("catchFieldDisplayValue species", (tester) async {
-    var managers = await StubbedManagers.create();
+    var managers = StubbedManagers.create();
     stubFormatDisplayNamesFromIds(
       managers.speciesManager,
       (_) => ["Steelhead", "Trout"],
@@ -963,7 +963,7 @@ void main() {
   });
 
   testWidgets("catchFieldDisplayValue favorite", (tester) async {
-    await StubbedManagers.create();
+    StubbedManagers.create();
     expect(
       catchFieldDisplayValue(
         await buildContext(tester),
@@ -975,7 +975,7 @@ void main() {
   });
 
   testWidgets("catchFieldDisplayValue favorite not set", (tester) async {
-    await StubbedManagers.create();
+    StubbedManagers.create();
     expect(
       catchFieldDisplayValue(
         await buildContext(tester),
@@ -987,7 +987,7 @@ void main() {
   });
 
   testWidgets("catchFieldDisplayValue unsupported field", (tester) async {
-    await StubbedManagers.create();
+    StubbedManagers.create();
     expect(
       catchFieldDisplayValue(
         await buildContext(tester),
@@ -1004,7 +1004,7 @@ void main() {
   });
 
   testWidgets("CatchListItemModel.listenerManagers", (tester) async {
-    var managers = await StubbedManagers.create();
+    var managers = StubbedManagers.create();
     expect(CatchListItemModel.listenerManagers(await buildContext(tester)), [
       managers.anglerManager,
       managers.baitManager,

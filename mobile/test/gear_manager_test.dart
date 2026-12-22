@@ -13,8 +13,8 @@ void main() {
   late StubbedManagers managers;
   late GearManager gearManager;
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
 
     gearManager = GearManager(managers.app);
 

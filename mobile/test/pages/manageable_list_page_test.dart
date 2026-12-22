@@ -35,7 +35,7 @@ void main() {
 
   late List<String> items;
 
-  setUp(() async {
+  setUp(() {
     items = <String>[
       "Smallmouth Bass",
       "Largemouth Bass",
@@ -45,7 +45,7 @@ void main() {
 
     // Use a real use of ManageableListPage for this test because an
     // EntityManagerListener is needed.
-    managers = await StubbedManagers.create();
+    managers = StubbedManagers.create();
 
     when(managers.catchManager.list()).thenReturn([]);
     when(

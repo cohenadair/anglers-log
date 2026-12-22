@@ -43,8 +43,8 @@ void main() {
   late StubbedManagers managers;
   late StubbedMapController mapController;
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
     mapController = StubbedMapController(managers);
 
     when(managers.anglerManager.entityExists(any)).thenReturn(false);

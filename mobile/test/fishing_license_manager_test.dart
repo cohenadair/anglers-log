@@ -13,8 +13,8 @@ void main() {
   late StubbedManagers managers;
   late FishingLicenseManager fishingLicenseManager;
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
 
     when(
       managers.localDatabaseManager.insertOrReplace(any, any),
