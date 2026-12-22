@@ -293,7 +293,6 @@ class AnglersLogState extends State<AnglersLog> {
       // If the user hasn't yet onboarded, see if there is any legacy data to
       // migrate. We do this here to allow for a smoother transition between the
       // login page and onboarding journey.
-      // TODO: Can probably remove legacy data importing at this point.
       _legacyJsonResult = await legacyJson(_servicesWrapper);
       _startPageState = _StartPageState.onboarding;
     }
@@ -324,7 +323,6 @@ class AnglersLogState extends State<AnglersLog> {
     // Sometimes we need to setup defaults values after the app is updated.
     // Do it here.
     if (didUpdate) {
-      // TODO: Remove when there are no more 2.7.0 users.
       // Ensure bait variant photo field is shown.
       if (oldVersion == "2.6.0" &&
           UserPreferenceManager.get.baitVariantFieldIds.isNotEmpty) {
@@ -334,7 +332,6 @@ class AnglersLogState extends State<AnglersLog> {
         );
       }
 
-      // TODO: Remove when there are no more 2.7.0 users.
       // Ensure new trip fields are shown by default.
       if (oldVersion == "2.6.0" &&
           UserPreferenceManager.get.tripFieldIds.isNotEmpty) {
@@ -347,7 +344,6 @@ class AnglersLogState extends State<AnglersLog> {
         );
       }
 
-      // TODO: Remove when there are no more 2.8.5 users.
       // Ensure the new trip tide field is shown by default. An empty list
       // means all fields are shown, so only customized lists need updating.
       if (isNotEmpty(oldVersion) &&
@@ -359,7 +355,6 @@ class AnglersLogState extends State<AnglersLog> {
         );
       }
 
-      // TODO: Remove when there are no more 2.7.0 users.
       // Migrate tide deprecations.
       // ignore_for_file: deprecated_member_use_from_same_package
       for (var cat in CatchManager.get.list()) {
@@ -406,7 +401,6 @@ class AnglersLogState extends State<AnglersLog> {
         }
       }
 
-      // TODO: Remove when there are no more 2.7.5 users.
       await _fixWaterTemperatureSystem();
     }
 

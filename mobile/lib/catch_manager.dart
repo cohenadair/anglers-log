@@ -81,7 +81,6 @@ class CatchManager extends EntityManager<Catch> {
     );
     _log.d("Added time zones to $numberOfChanges catches");
 
-    // TODO: Remove (#696)
     numberOfChanges = await updateAll(
       where: (cat) => cat.hasAtmosphere() && cat.atmosphere.hasDeprecations(),
       apply: (cat) async =>
@@ -89,7 +88,6 @@ class CatchManager extends EntityManager<Catch> {
     );
     _log.d("Updated $numberOfChanges deprecated atmosphere objects");
 
-    // TODO: Remove when there are no more 2.7.20 users.
     // Migrate the deprecated single species ID to the species IDs list.
     numberOfChanges = await updateAll(
       where: (cat) => cat.hasSpeciesIdDeprecated(),

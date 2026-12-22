@@ -65,7 +65,6 @@ class TripManager extends NamedEntityManager<Trip> {
     );
     _log.d("Added time zones to $numberOfChanges trips");
 
-    // TODO: Remove (#696)
     numberOfChanges = await updateAll(
       where: (trip) =>
           trip.hasAtmosphere() && trip.atmosphere.hasDeprecations(),
