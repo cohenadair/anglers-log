@@ -159,9 +159,9 @@ class GpsTrailManager extends EntityManager<GpsTrail> {
         : L10n.get.app.gpsTrailListPageDeleteMessage(numOfTrips);
   }
 
-  void _onLocationUpdate(LocationPoint loc) {
+  void _onLocationUpdate(LatLng loc) {
     if (!hasActiveTrail ||
-        distanceBetween(loc.latLng, _activeTrail!.points.last.latLng) <
+        distanceBetween(loc, _activeTrail!.points.last.latLng) <
             _minPointDist) {
       return;
     }

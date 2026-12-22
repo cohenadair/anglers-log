@@ -5296,10 +5296,12 @@ class LatLng extends $pb.GeneratedMessage {
   factory LatLng({
     $core.double? lat,
     $core.double? lng,
+    $core.double? heading,
   }) {
     final result = create();
     if (lat != null) result.lat = lat;
     if (lng != null) result.lng = lng;
+    if (heading != null) result.heading = heading;
     return result;
   }
 
@@ -5318,6 +5320,7 @@ class LatLng extends $pb.GeneratedMessage {
       createEmptyInstance: create)
     ..a<$core.double>(1, _omitFieldNames ? '' : 'lat', $pb.PbFieldType.OD)
     ..a<$core.double>(2, _omitFieldNames ? '' : 'lng', $pb.PbFieldType.OD)
+    ..a<$core.double>(3, _omitFieldNames ? '' : 'heading', $pb.PbFieldType.OD)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -5356,6 +5359,16 @@ class LatLng extends $pb.GeneratedMessage {
   $core.bool hasLng() => $_has(1);
   @$pb.TagNumber(2)
   void clearLng() => $_clearField(2);
+
+  /// Only set for the device's location; never saved.
+  @$pb.TagNumber(3)
+  $core.double get heading => $_getN(2);
+  @$pb.TagNumber(3)
+  set heading($core.double value) => $_setDouble(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasHeading() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearHeading() => $_clearField(3);
 }
 
 class LatLngBounds extends $pb.GeneratedMessage {

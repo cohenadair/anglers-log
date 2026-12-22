@@ -7020,12 +7020,12 @@ class MockLocationMonitor extends _i1.Mock implements _i53.LocationMonitor {
   }
 
   @override
-  _i2.Stream<_i53.LocationPoint> get stream =>
+  _i2.Stream<_i3.LatLng> get stream =>
       (super.noSuchMethod(
             Invocation.getter(#stream),
-            returnValue: _i2.Stream<_i53.LocationPoint>.empty(),
+            returnValue: _i2.Stream<_i3.LatLng>.empty(),
           )
-          as _i2.Stream<_i53.LocationPoint>);
+          as _i2.Stream<_i3.LatLng>);
 
   @override
   _i2.Future<void> initialize() =>
