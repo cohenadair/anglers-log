@@ -193,8 +193,8 @@ void main() {
     );
   });
 
-  // TODO: Behaviour will be removed once GitHub issue is fixed:
-  //  https://github.com/Baseflow/flutter-permission-handler/issues/1152.
+  // This behaviour is a workaround for a bug in permission_handler:
+  // https://github.com/Baseflow/flutter-permission-handler/issues/1152.
   testWidgets("Location denied dialog not shown on iOS", (tester) async {
     when(
       managers.lib.permissionHandlerWrapper.isLocationAlwaysGranted,

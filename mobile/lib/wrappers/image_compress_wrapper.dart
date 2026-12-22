@@ -17,8 +17,6 @@ class ImageCompressWrapper {
   ImageCompressWrapper._();
 
   Future<Uint8List?> compress(String path, int quality, int? size) async {
-    // TODO: Compression freezes UI until finished.
-    // https://github.com/OpenFlutter/flutter_image_compress/issues/131
     if (size == null) {
       // Note that passing null minWidth/minHeight will not use the
       // default values in compressWithFile, so we have to explicitly
