@@ -520,3 +520,30 @@ class CatchListItemModel {
 }
 
 int catchQuantity(Catch cat) => cat.hasQuantity() ? cat.quantity : 1;
+
+/// Returns a copy of [catches], sorted by the order set in [opt]. This doesn't
+/// depend on [BuildContext], so can be run inside [compute] (Isolate). It is
+/// not, however, _required_ to be run in an isolate.
+List<Catch> sortedCatches(Iterable<Catch> catches, CatchFilterOptions opt) {
+  var result = List.of(catches);
+  var sortOrder = opt.hasOrder()
+      ? opt.order
+      : CatchFilterOptions_Order.newest_to_oldest;
+
+  switch (sortOrder) {
+    case CatchFilterOptions_Order.heaviest_to_lightest:
+      result.sort((lhs, rhs) => rhs.weight.compareTo(lhs.weight));
+      break;
+    case CatchFilterOptions_Order.longest_to_shortest:
+      result.sort((lhs, rhs) => rhs.length.compareTo(lhs.length));
+      break;
+    case CatchFilterOptions_Order.newest_to_oldest:
+      result.sort((lhs, rhs) => rhs.timestamp.compareTo(lhs.timestamp));
+      break;
+    case CatchFilterOptions_Order.unknown:
+      // Can't happen.
+      break;
+  }
+
+  return result;
+}

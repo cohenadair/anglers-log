@@ -276,7 +276,7 @@ class CatchManager extends EntityManager<Catch> {
         !opt.hasWindSpeedFilter() &&
         !opt.hasHour() &&
         !opt.hasMonth()) {
-      return isolatedSortedCatches(opt.allCatches.values, opt);
+      return sortedCatches(opt.allCatches.values, opt);
     }
 
     bool isSetValid<T>(List<T> items, T? value, {required bool hasValue}) {
@@ -474,38 +474,7 @@ class CatchManager extends EntityManager<Catch> {
       return valid;
     }).toList();
 
-    return isolatedSortedCatches(result, opt);
-  }
-
-  /// A method that sorts a list of given catches. This method is static, and
-  /// cannot depend on [BuildContext] so it can be run inside [compute] (Isolate).
-  /// It is not, however, _required_ to be run in an isolate.
-  // TODO: Move to catch_utils.dart
-  static Iterable<Catch> isolatedSortedCatches(
-    Iterable<Catch> catches,
-    CatchFilterOptions opt,
-  ) {
-    var result = List.of(catches);
-    var sortOrder = opt.hasOrder()
-        ? opt.order
-        : CatchFilterOptions_Order.newest_to_oldest;
-
-    switch (sortOrder) {
-      case CatchFilterOptions_Order.heaviest_to_lightest:
-        result.sort((lhs, rhs) => rhs.weight.compareTo(lhs.weight));
-        break;
-      case CatchFilterOptions_Order.longest_to_shortest:
-        result.sort((lhs, rhs) => rhs.length.compareTo(lhs.length));
-        break;
-      case CatchFilterOptions_Order.newest_to_oldest:
-        result.sort((lhs, rhs) => rhs.timestamp.compareTo(lhs.timestamp));
-        break;
-      case CatchFilterOptions_Order.unknown:
-        // Can't happen.
-        break;
-    }
-
-    return result;
+    return sortedCatches(result, opt);
   }
 
   /// Returns all image names from [Catch] objects, where the [Catch] objects
