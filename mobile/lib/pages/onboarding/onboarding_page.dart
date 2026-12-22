@@ -1,4 +1,4 @@
-import 'package:adair_flutter_lib/app_config.dart';
+import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
 import 'package:adair_flutter_lib/pages/scroll_page.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/widgets/transparent_app_bar.dart';
@@ -51,7 +51,7 @@ class OnboardingPage extends StatelessWidget {
         onPressed: nextButtonEnabled
             ? () => onPressedNextButton?.call(context)
             : null,
-        textColor: AppConfig.get.colorAppTheme,
+        textColor: AdairFlutterLibAppConfig.get.colorAppTheme,
       ),
     ];
   }
@@ -63,7 +63,7 @@ class OnboardingPage extends StatelessWidget {
 
     return IconButton(
       icon: const BackButtonIcon(),
-      color: AppConfig.get.colorAppTheme,
+      color: AdairFlutterLibAppConfig.get.colorAppTheme,
       onPressed: () => Navigator.of(context).pop(),
     );
   }

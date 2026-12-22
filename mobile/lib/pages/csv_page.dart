@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:adair_flutter_lib/app_config.dart';
+import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
 import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/managers/time_manager.dart';
 import 'package:adair_flutter_lib/pages/scroll_page.dart';
@@ -92,7 +92,7 @@ class _CsvPageState extends State<CsvPage> {
     return ScrollPage(
       appBar: TransparentAppBar(
         context,
-        leading: CloseButton(color: AppConfig.get.colorAppTheme),
+        leading: CloseButton(color: AdairFlutterLibAppConfig.get.colorAppTheme),
       ),
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

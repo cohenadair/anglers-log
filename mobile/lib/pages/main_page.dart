@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:adair_flutter_lib/app_config.dart';
+import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
 import 'package:adair_flutter_lib/managers/app_review_manager.dart';
 import 'package:adair_flutter_lib/managers/subscription_manager.dart';
 import 'package:adair_flutter_lib/managers/time_manager.dart';
@@ -187,7 +187,7 @@ class MainPageState extends State<MainPage> {
         bottomNavigationBar: Container(
           decoration: BoxDecoration(boxShadow: boxShadowDefault(context)),
           child: BottomNavigationBar(
-            selectedItemColor: AppConfig.get.colorAppTheme,
+            selectedItemColor: AdairFlutterLibAppConfig.get.colorAppTheme,
             currentIndex: _currentBarItem,
             type: BottomNavigationBarType.fixed,
             items: _navItems

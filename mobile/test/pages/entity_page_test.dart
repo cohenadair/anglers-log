@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:adair_flutter_lib/app_config.dart';
+import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/model/gen/anglers_log.pb.dart';
@@ -72,7 +72,7 @@ void main() {
       expect(carouselDots.length, 4);
       expect(
         ((carouselDots[0] as Container).decoration as BoxDecoration).color,
-        AppConfig.get.colorAppTheme,
+        AdairFlutterLibAppConfig.get.colorAppTheme,
       );
       expect(
         ((carouselDots[1] as Container).decoration as BoxDecoration).color,
@@ -114,7 +114,7 @@ void main() {
       );
       expect(
         ((carouselDots[1] as Container).decoration as BoxDecoration).color,
-        AppConfig.get.colorAppTheme,
+        AdairFlutterLibAppConfig.get.colorAppTheme,
       );
       expect(
         ((carouselDots[2] as Container).decoration as BoxDecoration).color,

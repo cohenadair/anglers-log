@@ -1,4 +1,4 @@
-import 'package:adair_flutter_lib/app_config.dart';
+import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
 import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/anim.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
@@ -180,7 +180,7 @@ class EntityPageState extends State<EntityPage> {
             height: _carouselDotSize,
             decoration: BoxDecoration(
               color: imageNames.indexOf(imageNames[i]) == _imageIndex
-                  ? AppConfig.get.colorAppTheme
+                  ? AdairFlutterLibAppConfig.get.colorAppTheme
                   : Colors.white.withValues(alpha: _carouselAlpha),
               shape: BoxShape.circle,
             ),

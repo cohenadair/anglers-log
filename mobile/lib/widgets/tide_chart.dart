@@ -1,4 +1,4 @@
-import 'package:adair_flutter_lib/app_config.dart';
+import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/utils/date_time.dart';
 import 'package:fixnum/fixnum.dart';
@@ -58,7 +58,7 @@ class TideChart extends StatelessWidget {
     var heights = tide.daysHeights.map((e) => e.value).toList();
 
     var barData = LineChartBarData(
-      color: AppConfig.get.colorAppTheme,
+      color: AdairFlutterLibAppConfig.get.colorAppTheme,
       spots: spots,
       isCurved: true,
       isStrokeCapRound: true,
@@ -67,7 +67,7 @@ class TideChart extends StatelessWidget {
         checkToShowDot: (spot, barData) => spot == currentSpot,
         getDotPainter: (spot, value, barData, index) {
           return FlDotCirclePainter(
-            color: AppConfig.get.colorAppTheme,
+            color: AdairFlutterLibAppConfig.get.colorAppTheme,
             strokeWidth: _currentStroke,
             radius: _currentRadius,
           );
@@ -86,7 +86,9 @@ class TideChart extends StatelessWidget {
       extremesDecoration = BoxDecoration(
         border: Border(
           bottom: BorderSide(
-            color: AppConfig.get.colorAppTheme.withValues(alpha: _borderAlpha),
+            color: AdairFlutterLibAppConfig.get.colorAppTheme.withValues(
+              alpha: _borderAlpha,
+            ),
           ),
         ),
       );
@@ -119,7 +121,9 @@ class TideChart extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: defaultBorderRadius,
         border: Border.all(
-          color: AppConfig.get.colorAppTheme.withValues(alpha: _borderAlpha),
+          color: AdairFlutterLibAppConfig.get.colorAppTheme.withValues(
+            alpha: _borderAlpha,
+          ),
         ),
       ),
       child: Column(
@@ -206,9 +210,11 @@ class TideChart extends StatelessWidget {
     return LineTouchData(
       enabled: false,
       touchTooltipData: LineTouchTooltipData(
-        getTooltipColor: (_) =>
-            AppConfig.get.colorAppTheme.withValues(alpha: _tooltipAlpha),
-        tooltipBorder: BorderSide(color: AppConfig.get.colorAppTheme),
+        getTooltipColor: (_) => AdairFlutterLibAppConfig.get.colorAppTheme
+            .withValues(alpha: _tooltipAlpha),
+        tooltipBorder: BorderSide(
+          color: AdairFlutterLibAppConfig.get.colorAppTheme,
+        ),
         getTooltipItems: (_) => [
           LineTooltipItem(tide.currentDisplayValue(context), styleHeadingSmall),
         ],

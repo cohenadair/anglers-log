@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:adair_flutter_lib/app_config.dart';
+import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
 import 'package:adair_flutter_lib/managers/time_manager.dart';
 import 'package:adair_flutter_lib/pages/scroll_page.dart';
 import 'package:adair_flutter_lib/res/anim.dart';
@@ -215,7 +215,7 @@ class _BackupRestorePageState extends State<_BackupRestorePage> {
         // not disable the button.
         leading: IconButton(
           icon: const Icon(Icons.close),
-          color: AppConfig.get.colorAppTheme,
+          color: AdairFlutterLibAppConfig.get.colorAppTheme,
           onPressed: _backupRestoreManager.isInProgress ? null : _pop,
         ),
       ),

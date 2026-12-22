@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:adair_flutter_lib/app_config.dart';
+import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
 import 'package:adair_flutter_lib/managers/subscription_manager.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/utils/log.dart';
@@ -370,7 +370,7 @@ class FishingSpotMapState extends State<FishingSpotMap> {
     return ActionButton(
       condensed: true,
       text: label,
-      textColor: AppConfig.get.colorAppTheme,
+      textColor: AdairFlutterLibAppConfig.get.colorAppTheme,
       onPressed: () {
         _pickerSettings!.controller.value = pickedSpot;
         _pickerSettings!.onNext!.call();

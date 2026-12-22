@@ -1,4 +1,4 @@
-import 'package:adair_flutter_lib/app_config.dart';
+import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
 import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -10,7 +10,7 @@ const colorFloatingContainerBackgroundDark = Color(0xFF616161);
 
 ThemeData themeLight() {
   return AdairFlutterLibTheme.light().copyWith(
-    iconTheme: IconThemeData(color: AppConfig.get.colorAppTheme),
+    iconTheme: IconThemeData(color: AdairFlutterLibAppConfig.get.colorAppTheme),
     extensions: _themeExtensions(),
   );
 }
@@ -32,25 +32,30 @@ InputDecorationTheme _inputTheme() {
         color:
             (states.contains(WidgetState.focused) &&
                 !states.contains(WidgetState.error))
-            ? AppConfig.get.colorAppTheme
+            ? AdairFlutterLibAppConfig.get.colorAppTheme
             : null,
       );
     }),
     focusedBorder: UnderlineInputBorder(
-      borderSide: BorderSide(color: AppConfig.get.colorAppTheme, width: 2.0),
+      borderSide: BorderSide(
+        color: AdairFlutterLibAppConfig.get.colorAppTheme,
+        width: 2.0,
+      ),
     ),
   );
 }
 
 TextSelectionThemeData _textSelectionTheme() {
-  return TextSelectionThemeData(cursorColor: AppConfig.get.colorAppTheme);
+  return TextSelectionThemeData(
+    cursorColor: AdairFlutterLibAppConfig.get.colorAppTheme,
+  );
 }
 
 TextButtonThemeData _textButtonTheme() {
   return TextButtonThemeData(
     style: ButtonStyle(
       foregroundColor: WidgetStateColor.resolveWith(
-        (_) => AppConfig.get.colorAppTheme,
+        (_) => AdairFlutterLibAppConfig.get.colorAppTheme,
       ),
     ),
   );
@@ -72,7 +77,7 @@ TooltipThemeData _tooltipThemeDark() {
 
 List<ThemeExtension> _themeExtensions() => [
   AdairFlutterLibThemeExtension(
-    app: AppConfig.get.colorAppTheme,
+    app: AdairFlutterLibAppConfig.get.colorAppTheme,
     onApp: Colors.black,
     onAppSecondary: Colors.black45,
   ),
@@ -97,8 +102,9 @@ extension BuildContexts on BuildContext {
     }
   }
 
-  @Deprecated("Use AppConfig.colorAppBarContent instead")
-  Color get colorAppBarContent => AppConfig.get.colorAppBarContent(isDarkTheme);
+  @Deprecated("Use AdairFlutterLibAppConfig.colorAppBarContent instead")
+  Color get colorAppBarContent =>
+      AdairFlutterLibAppConfig.get.colorAppBarContent(isDarkTheme);
 
   Color get colorIconFloatingButton =>
       isDarkTheme ? Colors.white : Colors.black;

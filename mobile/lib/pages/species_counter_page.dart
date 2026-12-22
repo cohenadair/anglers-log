@@ -1,4 +1,4 @@
-import 'package:adair_flutter_lib/app_config.dart';
+import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
 import 'package:adair_flutter_lib/pages/scroll_page.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
@@ -149,7 +149,7 @@ class _SpeciesCounterPageState extends State<SpeciesCounterPage> {
         children: [
           IconButton(
             icon: const Icon(Icons.remove),
-            color: AppConfig.get.colorAppTheme,
+            color: AdairFlutterLibAppConfig.get.colorAppTheme,
             onPressed: _counts[species.id] == 0
                 ? null
                 : () => _incCount(species.id, -1),
@@ -165,7 +165,7 @@ class _SpeciesCounterPageState extends State<SpeciesCounterPage> {
           ),
           IconButton(
             icon: const Icon(Icons.add),
-            color: AppConfig.get.colorAppTheme,
+            color: AdairFlutterLibAppConfig.get.colorAppTheme,
             onPressed: () => _incCount(species.id, 1),
           ),
         ],

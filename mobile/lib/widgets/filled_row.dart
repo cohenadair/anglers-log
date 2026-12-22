@@ -1,4 +1,4 @@
-import 'package:adair_flutter_lib/app_config.dart';
+import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -96,7 +96,9 @@ class FilledRow extends StatelessWidget {
     return AnimatedContainer(
       duration: animDurationSlow,
       width: showValue ? filledWidth : 0,
-      child: Container(color: fillColor ?? AppConfig.get.colorAppTheme),
+      child: Container(
+        color: fillColor ?? AdairFlutterLibAppConfig.get.colorAppTheme,
+      ),
     );
   }
 
