@@ -4,7 +4,6 @@ import 'package:fixnum/fixnum.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mobile/entity_manager.dart';
 import 'package:mobile/gps_trail_manager.dart';
-import 'package:mobile/location_monitor.dart';
 import 'package:mobile/model/gen/anglers_log.pb.dart';
 import 'package:mobile/utils/protobuf_utils.dart';
 import 'package:mockito/mockito.dart';
@@ -82,7 +81,7 @@ void main() {
   ) async {
     when(
       managers.locationMonitor.currentLocation,
-    ).thenReturn(LocationPoint(lat: 1, lng: 2, heading: 3));
+    ).thenReturn(LatLng(lat: 1, lng: 2, heading: 3));
 
     var context = await buildContext(tester);
 
@@ -251,7 +250,7 @@ void main() {
   });
 
   test("_onLocationUpdate exits early if trail isn't active", () async {
-    var testStreamController = StreamController<LocationPoint>.broadcast();
+    var testStreamController = StreamController<LatLng>.broadcast();
     when(
       managers.locationMonitor.stream,
     ).thenAnswer((_) => testStreamController.stream);
@@ -261,7 +260,7 @@ void main() {
     gpsTrailManager = GpsTrailManager.get;
 
     testStreamController.add(
-      LocationPoint(lat: 35.75919, lng: 105.88602, heading: 100),
+      LatLng(lat: 35.75919, lng: 105.88602, heading: 100),
     );
     expect(gpsTrailManager.hasActiveTrail, isFalse);
   });
@@ -269,13 +268,13 @@ void main() {
   testWidgets("_onLocationUpdate exits early if point is too close to last", (
     tester,
   ) async {
-    var testStreamController = StreamController<LocationPoint>.broadcast();
+    var testStreamController = StreamController<LatLng>.broadcast();
     when(
       managers.locationMonitor.stream,
     ).thenAnswer((_) => testStreamController.stream);
     when(
       managers.locationMonitor.currentLocation,
-    ).thenReturn(LocationPoint(lat: 35.75919, lng: 105.88602, heading: 3));
+    ).thenReturn(LatLng(lat: 35.75919, lng: 105.88602, heading: 3));
 
     // Reset GpsTrailManager to listen to the updated location stream.
     GpsTrailManager.reset();
@@ -290,19 +289,19 @@ void main() {
 
     // Add LatLng that's too close to the first and verify it wasn't added.
     testStreamController.add(
-      LocationPoint(lat: 35.75919, lng: 105.88602, heading: 100),
+      LatLng(lat: 35.75919, lng: 105.88602, heading: 100),
     );
     expect(gpsTrailManager.activeTrial!.points.length, 1);
   });
 
   testWidgets("_onLocationUpdate adds point to active trail", (tester) async {
-    var testStreamController = StreamController<LocationPoint>.broadcast();
+    var testStreamController = StreamController<LatLng>.broadcast();
     when(
       managers.locationMonitor.stream,
     ).thenAnswer((_) => testStreamController.stream);
     when(
       managers.locationMonitor.currentLocation,
-    ).thenReturn(LocationPoint(lat: 35.75919, lng: 105.88602, heading: 3));
+    ).thenReturn(LatLng(lat: 35.75919, lng: 105.88602, heading: 3));
 
     // Reset GpsTrailManager to listen to the updated location stream.
     GpsTrailManager.reset();
@@ -324,13 +323,13 @@ void main() {
     );
 
     testStreamController.add(
-      LocationPoint(lat: -19.96447, lng: 112.55213, heading: 100),
+      LatLng(lat: -19.96447, lng: 112.55213, heading: 100),
     );
     testStreamController.add(
-      LocationPoint(lat: -11.66778, lng: -161.35861, heading: 100),
+      LatLng(lat: -11.66778, lng: -161.35861, heading: 100),
     );
     testStreamController.add(
-      LocationPoint(lat: 10.86326, lng: -81.34905, heading: 100),
+      LatLng(lat: 10.86326, lng: -81.34905, heading: 100),
     );
   });
 }

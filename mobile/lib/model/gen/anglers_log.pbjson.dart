@@ -3074,12 +3074,25 @@ const LatLng$json = {
   '2': [
     {'1': 'lat', '3': 1, '4': 1, '5': 1, '10': 'lat'},
     {'1': 'lng', '3': 2, '4': 1, '5': 1, '10': 'lng'},
+    {
+      '1': 'heading',
+      '3': 3,
+      '4': 1,
+      '5': 1,
+      '9': 0,
+      '10': 'heading',
+      '17': true
+    },
+  ],
+  '8': [
+    {'1': '_heading'},
   ],
 };
 
 /// Descriptor for `LatLng`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List latLngDescriptor = $convert.base64Decode(
-    'CgZMYXRMbmcSEAoDbGF0GAEgASgBUgNsYXQSEAoDbG5nGAIgASgBUgNsbmc=');
+    'CgZMYXRMbmcSEAoDbGF0GAEgASgBUgNsYXQSEAoDbG5nGAIgASgBUgNsbmcSHQoHaGVhZGluZx'
+    'gDIAEoAUgAUgdoZWFkaW5niAEBQgoKCF9oZWFkaW5n');
 
 @$core.Deprecated('Use latLngBoundsDescriptor instead')
 const LatLngBounds$json = {

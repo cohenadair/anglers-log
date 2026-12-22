@@ -4,12 +4,12 @@ import 'package:adair_flutter_lib/managers/permissions_manager.dart';
 import 'package:adair_flutter_lib/utils/log.dart';
 import 'package:adair_flutter_lib/wrappers/io_wrapper.dart';
 import 'package:adair_flutter_lib/wrappers/permission_handler_wrapper.dart';
-import 'package:fixnum/fixnum.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/model/gen/anglers_log.pb.dart';
 import 'package:quiver/strings.dart';
 
+import 'utils/protobuf_utils.dart';
 import 'wrappers/geolocator_wrapper.dart';
 
 class LocationMonitor {
@@ -27,10 +27,10 @@ class LocationMonitor {
 
   final _log = const Log("LocationMonitor");
   final _distanceFilterMeters = 10;
-  final _controller = StreamController<LocationPoint>.broadcast();
+  final _controller = StreamController<LatLng>.broadcast();
 
   StreamSubscription<Position>? _positionUpdateSub;
-  LocationPoint? _lastKnownLocation;
+  LatLng? _lastKnownLocation;
   bool _initialized = false;
 
   GeolocatorWrapper get _geolocatorWrapper => GeolocatorWrapper.get;
@@ -53,18 +53,24 @@ class LocationMonitor {
       _log.w("Failed to get last known position: $e");
     }
     if (pos != null) {
-      _onLocationChanged(LocationPoint.fromPosition(pos));
+      _onLocationChanged(_latLngFromPosition(pos));
     }
 
     _updatePositionStream();
     _initialized = true;
   }
 
-  Stream<LocationPoint> get stream => _controller.stream;
+  Stream<LatLng> get stream => _controller.stream;
 
-  LatLng? get currentLatLng => _lastKnownLocation?.latLng;
+  /// The device's last known coordinates, without a heading. See
+  /// [currentLocation].
+  LatLng? get currentLatLng {
+    var loc = _lastKnownLocation;
+    return loc == null ? null : LatLng(lat: loc.lat, lng: loc.lng);
+  }
 
-  LocationPoint? get currentLocation => _lastKnownLocation;
+  /// The device's last known coordinates and heading.
+  LatLng? get currentLocation => _lastKnownLocation;
 
   void _updatePositionStream([String? notificationDescription]) {
     bool isBackgroundMode = isNotEmpty(notificationDescription);
@@ -100,7 +106,7 @@ class LocationMonitor {
     _positionUpdateSub = _geolocatorWrapper
         .getPositionStream(locationSettings: settings)
         .listen(
-          (pos) => _onLocationChanged(LocationPoint.fromPosition(pos)),
+          (pos) => _onLocationChanged(_latLngFromPosition(pos)),
           onError: (e) => _log.w(
             "Device location disabled or insufficient permission for updates",
           ),
@@ -118,7 +124,11 @@ class LocationMonitor {
 
   void disableBackgroundMode() => _updatePositionStream();
 
-  void _onLocationChanged(LocationPoint loc) {
+  LatLng _latLngFromPosition(Position pos) {
+    return LatLng(lat: pos.latitude, lng: pos.longitude, heading: pos.heading);
+  }
+
+  void _onLocationChanged(LatLng loc) {
     if (!loc.isValid) {
       _log.w("Location ($loc) not valid, nothing to do...");
       return;
@@ -128,39 +138,4 @@ class LocationMonitor {
     _lastKnownLocation = loc;
     _controller.add(_lastKnownLocation!);
   }
-}
-
-// TODO: Should be replaced with LatLng by adding a "heading" field.
-class LocationPoint {
-  static LocationPoint fromPosition(Position pos) {
-    return LocationPoint(
-      lat: pos.latitude,
-      lng: pos.longitude,
-      heading: pos.heading,
-    );
-  }
-
-  double lat;
-  double lng;
-  double? heading;
-
-  LocationPoint({required this.lat, required this.lng, required this.heading});
-
-  LocationPoint.invalid() : lat = 0, lng = 0, heading = null;
-
-  LatLng get latLng => LatLng(lat: lat, lng: lng);
-
-  bool get isValid => lat != 0 && lng != 0;
-
-  GpsTrailPoint toGpsTrailPoint(int timestamp) {
-    return GpsTrailPoint(
-      timestamp: Int64(timestamp),
-      lat: lat,
-      lng: lng,
-      heading: heading,
-    );
-  }
-
-  @override
-  String toString() => "{lat=$lat, lng=$lng, heading=$heading}";
 }

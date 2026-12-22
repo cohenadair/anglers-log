@@ -8,6 +8,7 @@ import 'package:adair_flutter_lib/utils/log.dart';
 import 'package:adair_flutter_lib/utils/string.dart';
 import 'package:collection/collection.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:fixnum/fixnum.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/utils/bool_utils.dart';
 import 'package:mobile/utils/report_utils.dart';
@@ -2300,6 +2301,8 @@ extension Symbols on Symbol {
 extension LatLngs on LatLng {
   static LatLng get zero => LatLng(lat: 0, lng: 0);
 
+  bool get isValid => lat != 0 && lng != 0;
+
   String get latitudeString => formatCoordinate(lat);
 
   String get longitudeString => formatCoordinate(lng);
@@ -2310,6 +2313,15 @@ extension LatLngs on LatLng {
       other != null &&
       (other.lat - lat).abs() < 1e-6 &&
       (other.lng - lng).abs() < 1e-6;
+
+  GpsTrailPoint toGpsTrailPoint(int timestamp) {
+    return GpsTrailPoint(
+      timestamp: Int64(timestamp),
+      lat: lat,
+      lng: lng,
+      heading: hasHeading() ? heading : null,
+    );
+  }
 }
 
 extension LatLngBoundsExt on LatLngBounds {

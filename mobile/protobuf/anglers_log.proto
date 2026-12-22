@@ -620,6 +620,9 @@ message Gear {
 message LatLng {
   double lat = 1;
   double lng = 2;
+
+  // Only set for the device's location; never saved.
+  optional double heading = 3;
 }
 
 message LatLngBounds {

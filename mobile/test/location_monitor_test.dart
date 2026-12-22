@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:mobile/location_monitor.dart';
+import 'package:mobile/model/gen/anglers_log.pb.dart';
 import 'package:mockito/mockito.dart';
 
 import 'mocks/stubbed_managers.dart';
@@ -111,6 +112,24 @@ void main() {
     controller.add(
       Position.fromMap({"latitude": 5.0, "longitude": 8.0, "heading": 1.0}),
     );
+  });
+
+  test("Current location includes the heading", () async {
+    when(
+      managers.lib.permissionHandlerWrapper.isLocationAlwaysGranted,
+    ).thenAnswer((_) => Future.value(true));
+    when(managers.geolocatorWrapper.getLastKnownPosition()).thenAnswer(
+      (_) => Future.value(
+        Position.fromMap({"latitude": 5.0, "longitude": 8.0, "heading": 1.0}),
+      ),
+    );
+
+    expect(locationMonitor.currentLocation, isNull);
+    expect(locationMonitor.currentLatLng, isNull);
+
+    await locationMonitor.initialize();
+    expect(locationMonitor.currentLocation, LatLng(lat: 5, lng: 8, heading: 1));
+    expect(locationMonitor.currentLatLng, LatLng(lat: 5, lng: 8));
   });
 
   test("Geocoder exceptions are handled", () async {
