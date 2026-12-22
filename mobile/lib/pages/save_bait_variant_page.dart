@@ -31,7 +31,6 @@ class SaveBaitVariantPage extends StatefulWidget {
 }
 
 class SaveBaitVariantPageState extends State<SaveBaitVariantPage> {
-  // TODO: Remove when no more 2.7.0 users.
   static Id get imageFieldId => _idImage;
 
   // Unique IDs for each field. These are stored in the database and should not
