@@ -11,11 +11,20 @@ import 'package:path/path.dart';
 import 'package:quiver/collection.dart';
 import 'package:quiver/strings.dart';
 
-import 'app_manager.dart';
 import 'wrappers/image_compress_wrapper.dart';
 
 class ImageManager {
-  static ImageManager of(BuildContext context) => AppManager.get.imageManager;
+  static var _instance = ImageManager._();
+
+  static ImageManager get get => _instance;
+
+  @visibleForTesting
+  static void set(ImageManager manager) => _instance = manager;
+
+  @visibleForTesting
+  static void reset() => _instance = ImageManager._();
+
+  ImageManager._();
 
   static const imgExtension = ".jpg";
 
@@ -34,15 +43,10 @@ class ImageManager {
     maximumSize: _memoryCacheCapacity,
   );
 
-  final AppManager _appManager;
-
   late String _imagePath;
   late String _cachePath;
 
-  ImageCompressWrapper get _imageCompressWrapper =>
-      _appManager.imageCompressWrapper;
-
-  ImageManager(this._appManager);
+  ImageCompressWrapper get _imageCompressWrapper => ImageCompressWrapper.get;
 
   Future<void> initialize() async {
     var imagesPath = await PathProviderWrapper.get.appDocumentsPath;

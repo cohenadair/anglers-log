@@ -52,14 +52,13 @@ class MainPageState extends State<MainPage> {
   late final StreamSubscription<EntityEvent<Trip>> _tripManagerSub;
   late final StreamSubscription<LocalNotificationType> _notificationManagerSub;
 
-  BackupRestoreManager get _backupRestoreManager =>
-      BackupRestoreManager.of(context);
+  BackupRestoreManager get _backupRestoreManager => BackupRestoreManager.get;
 
-  GpsTrailManager get _gpsTrailManager => GpsTrailManager.of(context);
+  GpsTrailManager get _gpsTrailManager => GpsTrailManager.get;
 
   late final NotificationManager _notificationManager;
 
-  TripManager get _tripManager => TripManager.of(context);
+  TripManager get _tripManager => TripManager.get;
 
   NavigatorState get _currentNavState {
     assert(_navItems[_currentBarItem].page?.navigatorKey.currentState != null);
@@ -72,7 +71,7 @@ class MainPageState extends State<MainPage> {
 
     // Store in an instance variable so state can be reset when
     // context is no longer available.
-    _notificationManager = NotificationManager.of(context);
+    _notificationManager = NotificationManager.get;
 
     _navItems = [
       _BarItemModel(

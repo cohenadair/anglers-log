@@ -72,7 +72,7 @@ class _CalendarPageState extends State<CalendarPage> {
   // onViewChanged call is ignored.
   var _suppressNextViewChanged = false;
 
-  TripManager get _tripManager => TripManager.of(context);
+  TripManager get _tripManager => TripManager.get;
 
   @override
   void initState() {
@@ -388,7 +388,7 @@ class _CatchEvent extends _Event {
 
   @override
   String title(BuildContext context) {
-    return SpeciesManager.of(context).formatDisplayNamesFromIds(
+    return SpeciesManager.get.formatDisplayNamesFromIds(
       context,
       cat.speciesIds,
       emptyResult: L10n.get.app.unknownSpecies,

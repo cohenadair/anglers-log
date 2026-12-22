@@ -20,7 +20,7 @@ class GpsTrailListPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var gpsTrailManager = GpsTrailManager.of(context);
+    var gpsTrailManager = GpsTrailManager.get;
 
     return ManageableListPage<GpsTrail>(
       titleBuilder: (trails) =>

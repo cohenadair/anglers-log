@@ -113,7 +113,8 @@ void main() {
       ),
     ).thenAnswer((_) => Future.value());
 
-    backupRestoreManager = BackupRestoreManager();
+    BackupRestoreManager.reset();
+    backupRestoreManager = BackupRestoreManager.get;
   });
 
   /// Verifies events of [BackupRestoreManager.progressStream], in the order of

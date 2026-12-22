@@ -47,8 +47,8 @@ class TripPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var bodyOfWaterManager = BodyOfWaterManager.of(context);
-    var tripManager = TripManager.of(context);
+    var bodyOfWaterManager = BodyOfWaterManager.get;
+    var tripManager = TripManager.get;
 
     return EntityListenerBuilder(
       managers: [bodyOfWaterManager, CatchManager.get, tripManager],
@@ -120,7 +120,7 @@ class TripPage extends StatelessWidget {
       return const SizedBox();
     }
 
-    var bodyOfWaterManager = BodyOfWaterManager.of(context);
+    var bodyOfWaterManager = BodyOfWaterManager.get;
     return Padding(
       padding: insetsHorizontalDefaultBottomDefault,
       child: ChipWrap(
@@ -167,7 +167,7 @@ class TripPage extends StatelessWidget {
 
     return Column(
       children: trip.gpsTrailIds.map((e) {
-        var gpsTrailManager = GpsTrailManager.of(context);
+        var gpsTrailManager = GpsTrailManager.get;
 
         var trail = gpsTrailManager.entity(e);
         if (trail == null) {
@@ -215,7 +215,7 @@ class TripPage extends StatelessWidget {
       padding: insetsBottomSmall,
       items: _defaultLabelValueListItems(
         context,
-        AnglerManager.of(context),
+        AnglerManager.get,
         trip.catchesPerAngler,
       ),
     );
@@ -227,7 +227,7 @@ class TripPage extends StatelessWidget {
       padding: insetsBottomSmall,
       items: _defaultLabelValueListItems(
         context,
-        SpeciesManager.of(context),
+        SpeciesManager.get,
         trip.catchesPerSpecies,
       ),
     );
@@ -236,9 +236,10 @@ class TripPage extends StatelessWidget {
   Widget _buildCatchesPerBait(BuildContext context, Trip trip) {
     var items = <LabelValueListItem>[];
     for (var catches in trip.catchesPerBait) {
-      var displayName = BaitManager.of(
+      var displayName = BaitManager.get.attachmentDisplayValue(
         context,
-      ).attachmentDisplayValue(context, catches.attachment);
+        catches.attachment,
+      );
       if (isEmpty(displayName)) {
         continue;
       }
@@ -272,7 +273,7 @@ class TripPage extends StatelessWidget {
   }
 
   Widget _buildSkunked(BuildContext context, Trip trip) {
-    if (TripManager.of(context).numberOfCatches(trip) > 0) {
+    if (TripManager.get.numberOfCatches(trip) > 0) {
       return const SizedBox();
     }
 
@@ -317,7 +318,7 @@ class TripPage extends StatelessWidget {
   }
 
   void _onShare(BuildContext context, Trip trip) {
-    var tripManager = TripManager.of(context);
+    var tripManager = TripManager.get;
     var shareText = "";
 
     if (trip.hasName()) {

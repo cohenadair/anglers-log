@@ -20,10 +20,10 @@ class CustomEntityListPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var baitManager = BaitManager.of(context);
-    var customEntityManager = CustomEntityManager.of(context);
-    var gearManager = GearManager.of(context);
-    var tripManager = TripManager.of(context);
+    var baitManager = BaitManager.get;
+    var customEntityManager = CustomEntityManager.get;
+    var gearManager = GearManager.get;
+    var tripManager = TripManager.get;
 
     return ManageableListPage<CustomEntity>(
       titleBuilder: (entities) =>

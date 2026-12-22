@@ -28,7 +28,7 @@ class CustomEntityValues extends StatelessWidget {
       return const SizedBox();
     }
 
-    var entityManager = CustomEntityManager.of(context);
+    var entityManager = CustomEntityManager.get;
 
     if (isSingleLine) {
       return _buildCondensed(context, entityManager);

@@ -137,7 +137,7 @@ Future<List<PickedImage>?> pickImagesOnAndroid(
 
   Future<PickedImage> toPickedImage(XFile xFile) async {
     var file = File(xFile.path);
-    var exif = await _Exif.fromFile(file, ExifWrapper.of(context));
+    var exif = await _Exif.fromFile(file, ExifWrapper.get);
     return PickedImage(
       originalFile: file,
       latLng: exif.latLng,
@@ -152,17 +152,13 @@ Future<List<PickedImage>?> pickImagesOnAndroid(
       return [];
     case _ImagePickerSource.gallery:
       if (allowMultiple) {
-        xFiles = await ImagePickerWrapper.of(context).pickMultiImage();
+        xFiles = await ImagePickerWrapper.get.pickMultiImage();
       } else {
-        var xFile = await ImagePickerWrapper.of(
-          context,
-        ).pickImage(ImageSource.gallery);
+        var xFile = await ImagePickerWrapper.get.pickImage(ImageSource.gallery);
         xFiles = xFile == null ? [] : [xFile];
       }
     case _ImagePickerSource.camera:
-      var xFile = await ImagePickerWrapper.of(
-        context,
-      ).pickImage(ImageSource.camera);
+      var xFile = await ImagePickerWrapper.get.pickImage(ImageSource.camera);
 
       xFiles = xFile == null ? [] : [xFile];
     case _ImagePickerSource.browse:
@@ -327,9 +323,9 @@ class ImagePickerPageState extends State<ImagePickerPage> {
 
   FilePickerWrapper get _filePicker => FilePickerWrapper.get;
 
-  ImagePickerWrapper get _imagePicker => ImagePickerWrapper.of(context);
+  ImagePickerWrapper get _imagePicker => ImagePickerWrapper.get;
 
-  PhotoManagerWrapper get _photoManager => PhotoManagerWrapper.of(context);
+  PhotoManagerWrapper get _photoManager => PhotoManagerWrapper.get;
 
   @override
   void initState() {
@@ -949,7 +945,7 @@ class ImagePickerPageState extends State<ImagePickerPage> {
       return _Exif._(null, null);
     }
 
-    return _Exif.fromFile(file, ExifWrapper.of(context));
+    return _Exif.fromFile(file, ExifWrapper.get);
   }
 
   /// Converts a single [XFile] (returned by the native picker or camera) to a

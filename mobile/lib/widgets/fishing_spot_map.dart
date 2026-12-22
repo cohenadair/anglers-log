@@ -146,9 +146,9 @@ class FishingSpotMapState extends State<FishingSpotMap> {
 
   FishingSpotManager get _fishingSpotManager => FishingSpotManager.get;
 
-  GpsTrailManager get _gpsTrailManager => GpsTrailManager.of(context);
+  GpsTrailManager get _gpsTrailManager => GpsTrailManager.get;
 
-  LocationMonitor get _locationMonitor => LocationMonitor.of(context);
+  LocationMonitor get _locationMonitor => LocationMonitor.get;
 
   FishingSpotMapPickerSettings? get _pickerSettings => widget.pickerSettings;
 

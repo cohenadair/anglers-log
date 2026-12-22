@@ -59,7 +59,7 @@ class _SaveGearPageState extends State<SaveGearPage> {
 
   List<CustomEntityValue> _customEntityValues = [];
 
-  GearManager get _gearManager => GearManager.of(context);
+  GearManager get _gearManager => GearManager.get;
 
   TextInputController get _nameController =>
       _fields[_idName]!.controller as TextInputController;
@@ -133,8 +133,7 @@ class _SaveGearPageState extends State<SaveGearPage> {
     // Override the name validator so editing doesn't trigger a duplicate name
     // error message.
     _nameController.validator = NameValidator(
-      nameExists: (name) =>
-          !_isEditing && GearManager.of(context).nameExists(name),
+      nameExists: (name) => !_isEditing && GearManager.get.nameExists(name),
       nameExistsMessage: L10n.get.app.saveGearPageNameExists,
     );
 

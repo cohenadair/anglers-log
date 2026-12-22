@@ -5,7 +5,6 @@ import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/location_monitor.dart';
 import 'package:mobile/utils/permission_utils.dart';
 
-import 'app_manager.dart';
 import 'model/gen/anglers_log.pb.dart';
 import 'widgets/fetch_input_header.dart';
 
@@ -14,7 +13,7 @@ class LocationDataFetcher<T> {
 
   LatLng? _latLng;
 
-  LocationMonitor get _locationMonitor => AppManager.get.locationMonitor;
+  LocationMonitor get _locationMonitor => LocationMonitor.get;
 
   LocationDataFetcher(this._latLng);
 

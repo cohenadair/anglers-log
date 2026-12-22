@@ -36,8 +36,7 @@ class SaveCustomEntityPageState extends State<SaveCustomEntityPage> {
   final _descriptionController = TextInputController();
   final _dataTypeController = InputController<CustomEntity_Type>();
 
-  CustomEntityManager get _customEntityManager =>
-      CustomEntityManager.of(context);
+  CustomEntityManager get _customEntityManager => CustomEntityManager.get;
 
   CustomEntity? get _oldEntity => widget.oldEntity;
 

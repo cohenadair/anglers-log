@@ -21,7 +21,7 @@ class GearListPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var gearManager = GearManager.of(context);
+    var gearManager = GearManager.get;
 
     return ManageableListPage<Gear>(
       titleBuilder: (gear) => Text(L10n.get.app.gearListPageTitle(gear.length)),

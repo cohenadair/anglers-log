@@ -42,10 +42,9 @@ class SaveBaitPageState extends State<SaveBaitPage> {
 
   bool get _isEditing => _oldBait != null;
 
-  BaitCategoryManager get _baitCategoryManager =>
-      BaitCategoryManager.of(context);
+  BaitCategoryManager get _baitCategoryManager => BaitCategoryManager.get;
 
-  BaitManager get _baitManager => BaitManager.of(context);
+  BaitManager get _baitManager => BaitManager.get;
 
   @override
   void initState() {

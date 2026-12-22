@@ -1,11 +1,18 @@
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../app_manager.dart';
-
 class GoogleSignInWrapper {
-  static GoogleSignInWrapper of(BuildContext context) =>
-      AppManager.get.googleSignInWrapper;
+  static var _instance = GoogleSignInWrapper._();
+
+  static GoogleSignInWrapper get get => _instance;
+
+  @visibleForTesting
+  static void set(GoogleSignInWrapper wrapper) => _instance = wrapper;
+
+  @visibleForTesting
+  static void reset() => _instance = GoogleSignInWrapper._();
+
+  GoogleSignInWrapper._();
 
   Future<void> initialize({String? serverClientId}) =>
       GoogleSignIn.instance.initialize(serverClientId: serverClientId);

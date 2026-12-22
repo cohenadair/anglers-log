@@ -23,7 +23,8 @@ void main() {
       managers.lib.subscriptionManager.stream,
     ).thenAnswer((_) => const Stream.empty());
 
-    baitCategoryManager = BaitCategoryManager(managers.app);
+    BaitCategoryManager.reset();
+    baitCategoryManager = BaitCategoryManager.get;
   });
 
   test("Number of baits", () {

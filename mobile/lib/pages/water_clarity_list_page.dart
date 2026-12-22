@@ -18,7 +18,7 @@ class WaterClarityListPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var waterClarityManager = WaterClarityManager.of(context);
+    var waterClarityManager = WaterClarityManager.get;
 
     return ManageableListPage<WaterClarity>(
       titleBuilder: (clarities) =>

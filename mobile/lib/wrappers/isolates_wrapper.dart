@@ -1,11 +1,17 @@
 import 'package:flutter/foundation.dart';
-import 'package:material_ui/material_ui.dart';
-
-import '../app_manager.dart';
 
 class IsolatesWrapper {
-  static IsolatesWrapper of(BuildContext context) =>
-      AppManager.get.isolatesWrapper;
+  static var _instance = IsolatesWrapper._();
+
+  static IsolatesWrapper get get => _instance;
+
+  @visibleForTesting
+  static void set(IsolatesWrapper wrapper) => _instance = wrapper;
+
+  @visibleForTesting
+  static void reset() => _instance = IsolatesWrapper._();
+
+  IsolatesWrapper._();
 
   Future<List<int>> computeIntList(
     List<int> Function(List<int>) callback,

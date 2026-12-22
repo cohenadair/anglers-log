@@ -37,7 +37,7 @@ class BaitVariantPageState extends State<BaitVariantPage> {
   Bait? _bait;
   late BaitVariant _variant;
 
-  BaitManager get _baitManager => BaitManager.of(context);
+  BaitManager get _baitManager => BaitManager.get;
 
   @override
   Widget build(BuildContext context) {

@@ -17,7 +17,7 @@ class SaveSpeciesPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var speciesManager = SpeciesManager.of(context);
+    var speciesManager = SpeciesManager.get;
 
     return SaveNamePage(
       title: oldSpecies == null

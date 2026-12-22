@@ -23,8 +23,6 @@ class TestEntityManager extends EntityManager<Species> {
 
   var subs = <StreamSubscription<EntityEvent<Species>>>[];
 
-  TestEntityManager(super.app);
-
   @override
   Species entityFromBytes(List<int> bytes) => Species.fromBuffer(bytes);
 
@@ -105,7 +103,7 @@ void main() {
     ).thenAnswer((_) => const Stream.empty());
     when(managers.lib.subscriptionManager.isPro).thenReturn(false);
 
-    entityManager = TestEntityManager(managers.app);
+    entityManager = TestEntityManager();
   });
 
   test("Test initialize local data", () async {

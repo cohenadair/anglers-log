@@ -25,7 +25,7 @@ class FishingSpotListPage extends StatefulWidget {
 class _FishingSpotListPageState extends State<FishingSpotListPage> {
   late _FishingSpotListPageModel _model;
 
-  BodyOfWaterManager get _bodyOfWaterManager => BodyOfWaterManager.of(context);
+  BodyOfWaterManager get _bodyOfWaterManager => BodyOfWaterManager.get;
 
   FishingSpotManager get _fishingSpotManager => FishingSpotManager.get;
 

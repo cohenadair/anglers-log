@@ -17,7 +17,7 @@ class SaveBaitCategoryPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var baitCategoryManager = BaitCategoryManager.of(context);
+    var baitCategoryManager = BaitCategoryManager.get;
 
     return SaveNamePage(
       title: oldBaitCategory == null

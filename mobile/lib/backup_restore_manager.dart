@@ -74,8 +74,17 @@ class BackupRestoreProgress {
 }
 
 class BackupRestoreManager {
-  static BackupRestoreManager of(BuildContext context) =>
-      AppManager.get.backupRestoreManager;
+  static var _instance = BackupRestoreManager._();
+
+  static BackupRestoreManager get get => _instance;
+
+  @visibleForTesting
+  static void set(BackupRestoreManager manager) => _instance = manager;
+
+  @visibleForTesting
+  static void reset() => _instance = BackupRestoreManager._();
+
+  BackupRestoreManager._();
 
   static const _databaseName = "anglerslog.db";
   static const _appDataFolderName = "appDataFolder";
@@ -137,22 +146,19 @@ class BackupRestoreManager {
   /// taps the backup error notification.
   bool isBackupRestorePageShowing = false;
 
-  BaitManager get _baitManager => AppManager.get.baitManager;
+  BaitManager get _baitManager => BaitManager.get;
 
-  DriveApiWrapper get _driveApiWrapper => AppManager.get.driveApiWrapper;
+  DriveApiWrapper get _driveApiWrapper => DriveApiWrapper.get;
 
   FishingSpotManager get _fishingSpotManager => FishingSpotManager.get;
 
-  GoogleSignInWrapper get _googleSignInWrapper =>
-      AppManager.get.googleSignInWrapper;
+  GoogleSignInWrapper get _googleSignInWrapper => GoogleSignInWrapper.get;
 
   HttpWrapper get _httpWrapper => HttpWrapper.get;
 
-  ImageManager get _imageManager => AppManager.get.imageManager;
+  ImageManager get _imageManager => ImageManager.get;
 
-  TripManager get _tripManager => AppManager.get.tripManager;
-
-  BackupRestoreManager();
+  TripManager get _tripManager => TripManager.get;
 
   /// A [Stream] that fires events when a user's authentication changes.
   Stream<BackupRestoreAuthState> get authStream => _authController.stream;

@@ -23,7 +23,8 @@ void main() {
 
   setUp(() {
     managers = StubbedManagers.create();
-    notificationManager = NotificationManager(managers.app);
+    NotificationManager.reset();
+    notificationManager = NotificationManager.get;
 
     progressController = StreamController<BackupRestoreProgress>.broadcast();
     when(

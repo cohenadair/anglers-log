@@ -57,24 +57,23 @@ class StatsPageState extends State<StatsPage> {
   /// The currently selected report from the app bar dropdown menu.
   late Report _report;
 
-  ReportManager get _reportManager => ReportManager.of(context);
+  ReportManager get _reportManager => ReportManager.get;
 
-  AnglerManager get _anglerManager => AnglerManager.of(context);
+  AnglerManager get _anglerManager => AnglerManager.get;
 
-  BaitManager get _baitManager => BaitManager.of(context);
+  BaitManager get _baitManager => BaitManager.get;
 
-  BodyOfWaterManager get _bodyOfWaterManager => BodyOfWaterManager.of(context);
+  BodyOfWaterManager get _bodyOfWaterManager => BodyOfWaterManager.get;
 
   FishingSpotManager get _fishingSpotManager => FishingSpotManager.get;
 
-  GearManager get _gearManager => GearManager.of(context);
+  GearManager get _gearManager => GearManager.get;
 
-  MethodManager get _methodManager => MethodManager.of(context);
+  MethodManager get _methodManager => MethodManager.get;
 
-  SpeciesManager get _speciesManager => SpeciesManager.of(context);
+  SpeciesManager get _speciesManager => SpeciesManager.get;
 
-  WaterClarityManager get _waterClarityManager =>
-      WaterClarityManager.of(context);
+  WaterClarityManager get _waterClarityManager => WaterClarityManager.get;
 
   @override
   void initState() {

@@ -127,15 +127,15 @@ class SaveCatchPageState extends State<SaveCatchPage> {
 
   List<CustomEntityValue> _customEntityValues = [];
 
-  AnglerManager get _anglerManager => AnglerManager.of(context);
+  AnglerManager get _anglerManager => AnglerManager.get;
 
   FishingSpotManager get _fishingSpotManager => FishingSpotManager.get;
 
-  GearManager get _gearManager => GearManager.of(context);
+  GearManager get _gearManager => GearManager.get;
 
-  MethodManager get _methodManager => MethodManager.of(context);
+  MethodManager get _methodManager => MethodManager.get;
 
-  SpeciesManager get _speciesManager => SpeciesManager.of(context);
+  SpeciesManager get _speciesManager => SpeciesManager.get;
 
   Catch? get _oldCatch => widget.oldCatch;
 

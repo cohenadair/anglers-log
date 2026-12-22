@@ -23,7 +23,8 @@ void main() {
       managers.lib.subscriptionManager.stream,
     ).thenAnswer((_) => const Stream.empty());
 
-    waterClarityManager = WaterClarityManager(managers.app);
+    WaterClarityManager.reset();
+    waterClarityManager = WaterClarityManager.get;
   });
 
   test("Number of catches", () {

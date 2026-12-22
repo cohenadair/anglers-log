@@ -74,24 +74,23 @@ class _CatchSummaryState<T> extends State<CatchSummary<T>> {
   late DateRange _dateRange;
   T? _entity;
 
-  AnglerManager get _anglerManager => AnglerManager.of(context);
+  AnglerManager get _anglerManager => AnglerManager.get;
 
-  BaitManager get _baitManager => BaitManager.of(context);
+  BaitManager get _baitManager => BaitManager.get;
 
-  BodyOfWaterManager get _bodyOfWaterManager => BodyOfWaterManager.of(context);
+  BodyOfWaterManager get _bodyOfWaterManager => BodyOfWaterManager.get;
 
   FishingSpotManager get _fishingSpotManager => FishingSpotManager.get;
 
-  GearManager get _gearManager => GearManager.of(context);
+  GearManager get _gearManager => GearManager.get;
 
-  IsolatesWrapper get _isolatesWrapper => IsolatesWrapper.of(context);
+  IsolatesWrapper get _isolatesWrapper => IsolatesWrapper.get;
 
-  MethodManager get _methodManager => MethodManager.of(context);
+  MethodManager get _methodManager => MethodManager.get;
 
-  SpeciesManager get _speciesManager => SpeciesManager.of(context);
+  SpeciesManager get _speciesManager => SpeciesManager.get;
 
-  WaterClarityManager get _waterClarityManager =>
-      WaterClarityManager.of(context);
+  WaterClarityManager get _waterClarityManager => WaterClarityManager.get;
 
   @override
   void initState() {
@@ -889,12 +888,7 @@ extension CatchFilterOptionsExt on CatchFilterOptions {
     }
 
     if (includeSpecies) {
-      _addFilters<Species>(
-        context,
-        SpeciesManager.of(context),
-        speciesIds,
-        result,
-      );
+      _addFilters<Species>(context, SpeciesManager.get, speciesIds, result);
     }
 
     if (isCatchAndReleaseOnly) {
@@ -905,9 +899,7 @@ extension CatchFilterOptionsExt on CatchFilterOptions {
       result.add(L10n.get.app.saveReportPageFavoritesFilter);
     }
 
-    result.addAll(
-      BaitManager.of(context).attachmentsDisplayValues(context, baits),
-    );
+    result.addAll(BaitManager.get.attachmentsDisplayValues(context, baits));
     _addFilters<FishingSpot>(
       context,
       FishingSpotManager.get,
@@ -916,19 +908,19 @@ extension CatchFilterOptionsExt on CatchFilterOptions {
     );
     _addFilters<BodyOfWater>(
       context,
-      BodyOfWaterManager.of(context),
+      BodyOfWaterManager.get,
       bodyOfWaterIds,
       result,
     );
-    _addFilters<Angler>(context, AnglerManager.of(context), anglerIds, result);
-    _addFilters<Method>(context, MethodManager.of(context), methodIds, result);
+    _addFilters<Angler>(context, AnglerManager.get, anglerIds, result);
+    _addFilters<Method>(context, MethodManager.get, methodIds, result);
     _addFilters<WaterClarity>(
       context,
-      WaterClarityManager.of(context),
+      WaterClarityManager.get,
       waterClarityIds,
       result,
     );
-    _addFilters<Gear>(context, GearManager.of(context), gearIds, result);
+    _addFilters<Gear>(context, GearManager.get, gearIds, result);
 
     result.addAll(periods.map((e) => e.displayName(context)));
     result.addAll(seasons.map((e) => e.displayName(context)));

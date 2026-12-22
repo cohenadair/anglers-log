@@ -25,8 +25,8 @@ void main() {
   });
 
   testWidgets("Widget is updated when gear changes", (tester) async {
-    var gearManager = GearManager(managers.app);
-    when(managers.app.gearManager).thenReturn(gearManager);
+    GearManager.reset();
+    var gearManager = GearManager.get;
     when(
       managers.localDatabaseManager.insertOrReplace(any, any, any),
     ).thenAnswer((_) => Future.value(true));

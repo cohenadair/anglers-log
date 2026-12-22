@@ -47,7 +47,7 @@ Future<RequestLocationResult> _safeRequestLocationPermissionWithResultIfNeeded(
   required String deniedMessage,
   String? requestAlwaysMessage,
 }) async {
-  var locationMonitor = LocationMonitor.of(context);
+  var locationMonitor = LocationMonitor.get;
   var permissionWrapper = PermissionHandlerWrapper.get;
   var requestAlways = requestAlwaysMessage != null;
 

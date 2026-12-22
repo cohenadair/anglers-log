@@ -58,11 +58,11 @@ class _PersonalBestsReportState extends State<PersonalBestsReport> {
   late _PersonalBestsReportModel _model;
   Angler? _selectedAngler;
 
-  AnglerManager get _anglerManager => AnglerManager.of(context);
+  AnglerManager get _anglerManager => AnglerManager.get;
 
-  SpeciesManager get _speciesManager => SpeciesManager.of(context);
+  SpeciesManager get _speciesManager => SpeciesManager.get;
 
-  TripManager get _tripManager => TripManager.of(context);
+  TripManager get _tripManager => TripManager.get;
 
   @override
   void initState() {
@@ -293,8 +293,8 @@ class _PersonalBestsReportModel {
     DateRange range,
     Angler? angler,
   ) {
-    var speciesManager = SpeciesManager.of(context);
-    var tripManager = TripManager.of(context);
+    var speciesManager = SpeciesManager.get;
+    var tripManager = TripManager.get;
 
     var lengthSystem = UserPreferenceManager.get.catchLengthSystem;
     var weightSystem = UserPreferenceManager.get.catchWeightSystem;
@@ -509,7 +509,7 @@ class _BiggestCatch extends StatelessWidget {
     return _PersonalBest(
       title: title,
       chipText: chipText,
-      subtitle: SpeciesManager.of(context).formatDisplayNamesFromIds(
+      subtitle: SpeciesManager.get.formatDisplayNamesFromIds(
         context,
         cat.speciesIds,
         emptyResult: L10n.get.app.unknownSpecies,
@@ -584,7 +584,7 @@ class _MeasurementPerSpecies extends StatelessWidget {
 
   List<TableRow> _buildSpeciesRows(BuildContext context) {
     var result = <TableRow>[];
-    var speciesManager = SpeciesManager.of(context);
+    var speciesManager = SpeciesManager.get;
 
     for (var entry in map.entries) {
       var species = entry.key;

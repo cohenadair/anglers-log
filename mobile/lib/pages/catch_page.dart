@@ -53,23 +53,21 @@ class CatchPage extends StatefulWidget {
 class CatchPageState extends State<CatchPage> {
   final _shareButtonKey = GlobalKey();
 
-  AnglerManager get _anglerManager => AnglerManager.of(context);
+  AnglerManager get _anglerManager => AnglerManager.get;
 
-  BaitManager get _baitManager => BaitManager.of(context);
+  BaitManager get _baitManager => BaitManager.get;
 
-  BaitCategoryManager get _baitCategoryManager =>
-      BaitCategoryManager.of(context);
+  BaitCategoryManager get _baitCategoryManager => BaitCategoryManager.get;
 
-  BodyOfWaterManager get _bodyOfWaterManager => BodyOfWaterManager.of(context);
+  BodyOfWaterManager get _bodyOfWaterManager => BodyOfWaterManager.get;
 
   FishingSpotManager get _fishingSpotManager => FishingSpotManager.get;
 
-  MethodManager get _methodManager => MethodManager.of(context);
+  MethodManager get _methodManager => MethodManager.get;
 
-  SpeciesManager get _speciesManager => SpeciesManager.of(context);
+  SpeciesManager get _speciesManager => SpeciesManager.get;
 
-  WaterClarityManager get _waterClarityManager =>
-      WaterClarityManager.of(context);
+  WaterClarityManager get _waterClarityManager => WaterClarityManager.get;
 
   late Catch _catch;
 
@@ -413,7 +411,7 @@ class _BaitAttachmentListItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var baitManager = BaitManager.of(context);
+    var baitManager = BaitManager.get;
 
     var bait = baitManager.entity(attachment.baitId);
     if (bait == null) {
@@ -463,7 +461,7 @@ class _GearListItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var gear = GearManager.of(context).entity(gearId);
+    var gear = GearManager.get.entity(gearId);
     if (gear == null) {
       return const SizedBox();
     }

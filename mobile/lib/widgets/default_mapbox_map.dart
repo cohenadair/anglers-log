@@ -51,7 +51,7 @@ class _DefaultMapboxMapState extends State<DefaultMapboxMap> {
   // TODO: This may not be needed with Mapbox v10.
   late final Future<bool> _mapFuture;
 
-  LocationMonitor get _locationMonitor => LocationMonitor.of(context);
+  LocationMonitor get _locationMonitor => LocationMonitor.get;
 
   @override
   void initState() {

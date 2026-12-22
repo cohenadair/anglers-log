@@ -170,7 +170,7 @@ class GearListItemModel {
   late final String? imageName;
 
   GearListItemModel(BuildContext context, Gear gear) {
-    var gearManager = GearManager.of(context);
+    var gearManager = GearManager.get;
     title = gearManager.displayName(context, gear);
     subtitle = formatNumberOfCatches(
       context,

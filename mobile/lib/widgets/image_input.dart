@@ -35,7 +35,7 @@ class ImageInputState extends State<ImageInput> {
 
   SetInputController<PickedImage> get _controller => widget.controller;
 
-  ImageManager get _imageManager => ImageManager.of(context);
+  ImageManager get _imageManager => ImageManager.get;
 
   MediaQueryData get _mediaQuery => MediaQuery.of(context);
 

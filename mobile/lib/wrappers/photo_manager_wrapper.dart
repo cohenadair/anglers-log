@@ -1,11 +1,18 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:photo_manager/photo_manager.dart';
 
-import '../app_manager.dart';
-
 class PhotoManagerWrapper {
-  static PhotoManagerWrapper of(BuildContext context) =>
-      AppManager.get.photoManagerWrapper;
+  static var _instance = PhotoManagerWrapper._();
+
+  static PhotoManagerWrapper get get => _instance;
+
+  @visibleForTesting
+  static void set(PhotoManagerWrapper wrapper) => _instance = wrapper;
+
+  @visibleForTesting
+  static void reset() => _instance = PhotoManagerWrapper._();
+
+  PhotoManagerWrapper._();
 
   Future<AssetPathEntity?> getAllAssetPathEntity(RequestType type) async {
     var paths = await PhotoManager.getAssetPathList(

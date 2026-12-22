@@ -52,7 +52,7 @@ class _StaticFishingSpotMapState extends State<StaticFishingSpotMap> {
 
   HttpWrapper get _httpWrapper => HttpWrapper.get;
 
-  ImageManager get _imageManager => ImageManager.of(context);
+  ImageManager get _imageManager => ImageManager.get;
 
   MediaQueryData get _mediaQuery => MediaQuery.of(context);
 

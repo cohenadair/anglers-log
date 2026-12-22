@@ -1317,9 +1317,9 @@ void main() {
       ..name = "Bass";
 
     // Use real SpeciesManager to test listener notifications.
-    var speciesManager = SpeciesManager(managers.app);
+    SpeciesManager.reset();
+    var speciesManager = SpeciesManager.get;
     speciesManager.addOrUpdate(species);
-    when(managers.app.speciesManager).thenReturn(speciesManager);
 
     await tester.pumpWidget(
       Testable((_) => SaveCatchPage(speciesIds: {species.id})),
@@ -1346,9 +1346,9 @@ void main() {
       ..name = "Minnow";
 
     // Use real BaitManager to test listener notifications.
-    var baitManager = BaitManager(managers.app);
+    BaitManager.reset();
+    var baitManager = BaitManager.get;
     baitManager.addOrUpdate(bait);
-    when(managers.app.baitManager).thenReturn(baitManager);
 
     when(managers.catchManager.list()).thenReturn([]);
 
@@ -1430,9 +1430,9 @@ void main() {
       ..name = "Cohen";
 
     // Use real AnglerManager to test listener notifications.
-    var anglerManager = AnglerManager(managers.app);
+    AnglerManager.reset();
+    var anglerManager = AnglerManager.get;
     anglerManager.addOrUpdate(angler);
-    when(managers.app.anglerManager).thenReturn(anglerManager);
 
     await tester.pumpWidget(
       Testable(
@@ -1467,9 +1467,9 @@ void main() {
       ..name = "Clear";
 
     // Use real AnglerManager to test listener notifications.
-    var clarityManager = WaterClarityManager(managers.app);
+    WaterClarityManager.reset();
+    var clarityManager = WaterClarityManager.get;
     clarityManager.addOrUpdate(clarity);
-    when(managers.app.waterClarityManager).thenReturn(clarityManager);
 
     await tester.pumpWidget(
       Testable(
@@ -1505,9 +1505,9 @@ void main() {
       ..name = "Casting";
 
     // Use real AnglerManager to test listener notifications.
-    var methodManager = MethodManager(managers.app);
+    MethodManager.reset();
+    var methodManager = MethodManager.get;
     methodManager.addOrUpdate(method);
-    when(managers.app.methodManager).thenReturn(methodManager);
 
     await tester.pumpWidget(
       Testable(

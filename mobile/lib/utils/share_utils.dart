@@ -17,7 +17,7 @@ Future<void> share(
   Rect? buttonPos, {
   String? text,
 }) {
-  var imageManager = ImageManager.of(context);
+  var imageManager = ImageManager.get;
 
   var hashtag = IoWrapper.get.isAndroid
       ? L10n.get.app.shareTextAndroid

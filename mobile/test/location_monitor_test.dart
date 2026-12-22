@@ -42,7 +42,8 @@ void main() {
       ),
     ).thenAnswer((_) => const Stream.empty());
 
-    locationMonitor = LocationMonitor(managers.app);
+    LocationMonitor.reset();
+    locationMonitor = LocationMonitor.get;
   });
 
   test("initialize exists early if already initialized", () async {

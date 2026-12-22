@@ -22,7 +22,7 @@ class MigrationPage extends StatefulWidget {
 class _MigrationPageState extends State<MigrationPage> {
   late Future<LegacyJsonResult?> _legacyJsonResult;
 
-  ServicesWrapper get _servicesWrapper => ServicesWrapper.of(context);
+  ServicesWrapper get _servicesWrapper => ServicesWrapper.get;
 
   @override
   void initState() {

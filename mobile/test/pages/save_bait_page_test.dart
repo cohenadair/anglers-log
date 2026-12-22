@@ -272,9 +272,9 @@ void main() {
       ..name = "Spoon";
 
     // Use real BaitManager to test listener notifications.
-    var baitCategoryManager = BaitCategoryManager(managers.app);
+    BaitCategoryManager.reset();
+    var baitCategoryManager = BaitCategoryManager.get;
     baitCategoryManager.addOrUpdate(baitCategory);
-    when(managers.app.baitCategoryManager).thenReturn(baitCategoryManager);
 
     await tester.pumpWidget(
       Testable(

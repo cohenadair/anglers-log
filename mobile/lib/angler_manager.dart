@@ -3,14 +3,21 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/named_entity_manager.dart';
 
-import 'app_manager.dart';
 import 'catch_manager.dart';
 import 'model/gen/anglers_log.pb.dart';
 
 class AnglerManager extends NamedEntityManager<Angler> {
-  static AnglerManager of(BuildContext context) => AppManager.get.anglerManager;
+  static var _instance = AnglerManager._();
 
-  AnglerManager(super.app);
+  static AnglerManager get get => _instance;
+
+  @visibleForTesting
+  static void set(AnglerManager manager) => _instance = manager;
+
+  @visibleForTesting
+  static void reset() => _instance = AnglerManager._();
+
+  AnglerManager._();
 
   @override
   Angler entityFromBytes(List<int> bytes) => Angler.fromBuffer(bytes);

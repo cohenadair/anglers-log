@@ -3,15 +3,21 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/named_entity_manager.dart';
 
-import 'app_manager.dart';
 import 'catch_manager.dart';
 import 'model/gen/anglers_log.pb.dart';
 
 class WaterClarityManager extends NamedEntityManager<WaterClarity> {
-  static WaterClarityManager of(BuildContext context) =>
-      AppManager.get.waterClarityManager;
+  static var _instance = WaterClarityManager._();
 
-  WaterClarityManager(super.app);
+  static WaterClarityManager get get => _instance;
+
+  @visibleForTesting
+  static void set(WaterClarityManager manager) => _instance = manager;
+
+  @visibleForTesting
+  static void reset() => _instance = WaterClarityManager._();
+
+  WaterClarityManager._();
 
   @override
   WaterClarity entityFromBytes(List<int> bytes) =>

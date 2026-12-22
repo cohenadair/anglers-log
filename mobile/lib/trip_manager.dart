@@ -13,7 +13,6 @@ import 'package:mobile/catch_manager.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:quiver/strings.dart';
 
-import 'app_manager.dart';
 import 'custom_entity_manager.dart';
 import 'fishing_spot_manager.dart';
 import 'image_manager.dart';
@@ -25,27 +24,33 @@ import 'utils/protobuf_utils.dart';
 import 'water_clarity_manager.dart';
 
 class TripManager extends NamedEntityManager<Trip> {
-  static TripManager of(BuildContext context) => AppManager.get.tripManager;
+  static var _instance = TripManager._();
+
+  static TripManager get get => _instance;
+
+  @visibleForTesting
+  static void set(TripManager manager) => _instance = manager;
+
+  @visibleForTesting
+  static void reset() => _instance = TripManager._();
+
+  TripManager._();
 
   final _log = const Log("TripManager");
 
-  TripManager(super.app);
+  AnglerManager get _anglerManager => AnglerManager.get;
 
-  AnglerManager get _anglerManager => appManager.anglerManager;
+  BaitManager get _baitManager => BaitManager.get;
 
-  BaitManager get _baitManager => appManager.baitManager;
-
-  CustomEntityManager get _customEntityManager =>
-      appManager.customEntityManager;
+  CustomEntityManager get _customEntityManager => CustomEntityManager.get;
 
   FishingSpotManager get _fishingSpotManager => FishingSpotManager.get;
 
-  ImageManager get _imageManager => appManager.imageManager;
+  ImageManager get _imageManager => ImageManager.get;
 
-  SpeciesManager get _speciesManager => appManager.speciesManager;
+  SpeciesManager get _speciesManager => SpeciesManager.get;
 
-  WaterClarityManager get _waterClarityManager =>
-      appManager.waterClarityManager;
+  WaterClarityManager get _waterClarityManager => WaterClarityManager.get;
 
   @override
   Future<void> init() async {

@@ -5,7 +5,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:quiver/strings.dart';
 
-import 'app_manager.dart';
 import 'bait_category_manager.dart';
 import 'catch_manager.dart';
 import 'custom_entity_manager.dart';
@@ -15,19 +14,25 @@ import 'model/gen/anglers_log.pb.dart';
 import 'utils/protobuf_utils.dart';
 
 class BaitManager extends ImageEntityManager<Bait> {
-  static BaitManager of(BuildContext context) => AppManager.get.baitManager;
+  static var _instance = BaitManager._();
 
-  BaitCategoryManager get _baitCategoryManager =>
-      appManager.baitCategoryManager;
+  static BaitManager get get => _instance;
 
-  CustomEntityManager get _customEntityManager =>
-      appManager.customEntityManager;
+  @visibleForTesting
+  static void set(BaitManager manager) => _instance = manager;
 
-  BaitManager(super.app) {
+  @visibleForTesting
+  static void reset() => _instance = BaitManager._();
+
+  BaitManager._() {
     _baitCategoryManager.listen(
       EntityListener(onDelete: _onDeleteBaitCategory),
     );
   }
+
+  BaitCategoryManager get _baitCategoryManager => BaitCategoryManager.get;
+
+  CustomEntityManager get _customEntityManager => CustomEntityManager.get;
 
   @override
   Bait entityFromBytes(List<int> bytes) => Bait.fromBuffer(bytes);

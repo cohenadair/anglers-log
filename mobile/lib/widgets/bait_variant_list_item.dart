@@ -31,8 +31,8 @@ class BaitVariantListItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var customEntityManager = CustomEntityManager.of(context);
-    var baitManager = BaitManager.of(context);
+    var customEntityManager = CustomEntityManager.get;
+    var baitManager = BaitManager.get;
 
     VoidCallback onTap;
     if (isEditing) {

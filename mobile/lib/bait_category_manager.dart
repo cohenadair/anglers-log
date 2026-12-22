@@ -3,17 +3,23 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/named_entity_manager.dart';
 
-import 'app_manager.dart';
 import 'bait_manager.dart';
 import 'model/gen/anglers_log.pb.dart';
 
 class BaitCategoryManager extends NamedEntityManager<BaitCategory> {
-  static BaitCategoryManager of(BuildContext context) =>
-      AppManager.get.baitCategoryManager;
+  static var _instance = BaitCategoryManager._();
 
-  BaitManager get _baitManager => appManager.baitManager;
+  static BaitCategoryManager get get => _instance;
 
-  BaitCategoryManager(super.app);
+  @visibleForTesting
+  static void set(BaitCategoryManager manager) => _instance = manager;
+
+  @visibleForTesting
+  static void reset() => _instance = BaitCategoryManager._();
+
+  BaitCategoryManager._();
+
+  BaitManager get _baitManager => BaitManager.get;
 
   @override
   BaitCategory entityFromBytes(List<int> bytes) =>

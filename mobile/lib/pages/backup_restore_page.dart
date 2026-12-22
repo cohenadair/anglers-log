@@ -39,11 +39,9 @@ class BackupPage extends StatefulWidget {
 }
 
 class _BackupPageState extends State<BackupPage> {
-  BackupRestoreManager get _backupRestoreManager =>
-      BackupRestoreManager.of(context);
+  BackupRestoreManager get _backupRestoreManager => BackupRestoreManager.get;
 
-  NotificationManager get _notificationManager =>
-      NotificationManager.of(context);
+  NotificationManager get _notificationManager => NotificationManager.get;
 
   @override
   Widget build(BuildContext context) {
@@ -117,7 +115,7 @@ class RestorePage extends StatelessWidget {
       context: context,
       title: L10n.get.app.restorePageConfirmTitle,
       description: Text(L10n.get.app.restorePageConfirmDescription),
-      onContinue: BackupRestoreManager.of(context).restore,
+      onContinue: BackupRestoreManager.get.restore,
     );
   }
 }
@@ -165,8 +163,7 @@ class _BackupRestorePageState extends State<_BackupRestorePage> {
   String? _progressDescription;
   String? _progressError;
 
-  BackupRestoreManager get _backupRestoreManager =>
-      BackupRestoreManager.of(context);
+  BackupRestoreManager get _backupRestoreManager => BackupRestoreManager.get;
 
   @override
   void initState() {

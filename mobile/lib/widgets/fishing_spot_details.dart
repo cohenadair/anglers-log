@@ -78,9 +78,7 @@ class FishingSpotDetails extends StatelessWidget {
     // Always fetch latest fishing spot, if it exists; fallback on what was
     // passed in.
     var spot = FishingSpotManager.get.entity(fishingSpot.id) ?? fishingSpot;
-    var bodyOfWater = BodyOfWaterManager.of(
-      context,
-    ).entity(spot.bodyOfWaterId)?.name;
+    var bodyOfWater = BodyOfWaterManager.get.entity(spot.bodyOfWaterId)?.name;
 
     String? title;
     String? subtitle;

@@ -39,7 +39,7 @@ class SaveFishingSpotPageState extends State<SaveFishingSpotPage> {
   final _notesController = TextInputController();
   final _coordinatesController = InputController<FishingSpot>();
 
-  BodyOfWaterManager get _bodyOfWaterManager => BodyOfWaterManager.of(context);
+  BodyOfWaterManager get _bodyOfWaterManager => BodyOfWaterManager.get;
 
   FishingSpotManager get _fishingSpotManager => FishingSpotManager.get;
 

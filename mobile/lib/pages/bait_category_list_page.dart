@@ -18,7 +18,7 @@ class BaitCategoryListPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var baitCategoryManager = BaitCategoryManager.of(context);
+    var baitCategoryManager = BaitCategoryManager.get;
 
     return ManageableListPage<BaitCategory>(
       titleBuilder: (categories) =>

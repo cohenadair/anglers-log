@@ -17,7 +17,7 @@ class SaveBodyOfWaterPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var bodyOfWaterManager = BodyOfWaterManager.of(context);
+    var bodyOfWaterManager = BodyOfWaterManager.get;
 
     return SaveNamePage(
       title: oldBodyOfWater == null

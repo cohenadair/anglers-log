@@ -17,7 +17,7 @@ class SaveAnglerPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var anglerManager = AnglerManager.of(context);
+    var anglerManager = AnglerManager.get;
 
     return SaveNamePage(
       title: oldAngler == null

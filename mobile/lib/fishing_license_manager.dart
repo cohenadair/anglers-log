@@ -2,9 +2,9 @@ import 'dart:io';
 
 import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/image_manager.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
 
-import 'app_manager.dart';
 import 'model/gen/anglers_log.pb.dart';
 import 'named_entity_manager.dart';
 
@@ -19,7 +19,7 @@ class FishingLicenseManager extends NamedEntityManager<FishingLicense> {
   @visibleForTesting
   static void reset() => _instance = FishingLicenseManager._();
 
-  FishingLicenseManager._() : super(AppManager.get);
+  FishingLicenseManager._();
 
   @override
   FishingLicense entityFromBytes(List<int> bytes) =>
@@ -69,9 +69,7 @@ class FishingLicenseManager extends NamedEntityManager<FishingLicense> {
       return null;
     }
 
-    var names = await appManager.imageManager.save([
-      file,
-    ], compress: isCompressed);
+    var names = await ImageManager.get.save([file], compress: isCompressed);
     if (names.isEmpty) {
       return null;
     }

@@ -38,10 +38,11 @@ void main() {
     ).thenAnswer((_) => const Stream.empty());
     when(managers.lib.subscriptionManager.isPro).thenReturn(false);
 
-    baitCategoryManager = BaitCategoryManager(managers.app);
-    when(managers.app.baitCategoryManager).thenReturn(baitCategoryManager);
+    BaitCategoryManager.reset();
+    baitCategoryManager = BaitCategoryManager.get;
 
-    baitManager = BaitManager(managers.app);
+    BaitManager.reset();
+    baitManager = BaitManager.get;
   });
 
   test("When a bait category is deleted, existing baits are updated", () async {

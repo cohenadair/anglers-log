@@ -1,15 +1,21 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/named_entity_manager.dart';
 
-import 'app_manager.dart';
 import 'catch_manager.dart';
 import 'model/gen/anglers_log.pb.dart';
 
 class SpeciesManager extends NamedEntityManager<Species> {
-  static SpeciesManager of(BuildContext context) =>
-      AppManager.get.speciesManager;
+  static var _instance = SpeciesManager._();
 
-  SpeciesManager(super.app);
+  static SpeciesManager get get => _instance;
+
+  @visibleForTesting
+  static void set(SpeciesManager manager) => _instance = manager;
+
+  @visibleForTesting
+  static void reset() => _instance = SpeciesManager._();
+
+  SpeciesManager._();
 
   @override
   Species entityFromBytes(List<int> bytes) => Species.fromBuffer(bytes);

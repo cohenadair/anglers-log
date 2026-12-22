@@ -317,14 +317,14 @@ List<Field> catchListItemSubtitleFields(BuildContext context) {
 String? catchFieldDisplayValue(BuildContext context, Catch cat, Id fieldId) {
   String? value;
   if (fieldId == catchFieldIdAngler) {
-    value = AnglerManager.of(context).displayNameFromId(context, cat.anglerId);
+    value = AnglerManager.get.displayNameFromId(context, cat.anglerId);
   } else if (fieldId == catchFieldIdAtmosphere) {
     value = cat.hasAtmosphere()
         ? _atmosphereDisplayValue(context, cat.atmosphere)
         : null;
   } else if (fieldId == catchFieldIdBait) {
     value = formatList(
-      BaitManager.of(context).attachmentsDisplayValues(context, cat.baits),
+      BaitManager.get.attachmentsDisplayValues(context, cat.baits),
     );
   } else if (fieldId == catchFieldIdCatchAndRelease) {
     value = cat.hasWasCatchAndRelease()
@@ -340,15 +340,11 @@ String? catchFieldDisplayValue(BuildContext context, Catch cat, Id fieldId) {
       useLatLngFallback: false,
     );
   } else if (fieldId == catchFieldIdGear) {
-    value = GearManager.of(
-      context,
-    ).formatDisplayNamesFromIds(context, cat.gearIds);
+    value = GearManager.get.formatDisplayNamesFromIds(context, cat.gearIds);
   } else if (fieldId == catchFieldIdLength) {
     value = cat.hasLength() ? cat.length.displayValue(context) : null;
   } else if (fieldId == catchFieldIdMethods) {
-    value = MethodManager.of(
-      context,
-    ).formatDisplayNamesFromIds(context, cat.methodIds);
+    value = MethodManager.get.formatDisplayNamesFromIds(context, cat.methodIds);
   } else if (fieldId == catchFieldIdNotes) {
     value = cat.notes;
   } else if (fieldId == catchFieldIdPeriod) {
@@ -358,17 +354,19 @@ String? catchFieldDisplayValue(BuildContext context, Catch cat, Id fieldId) {
   } else if (fieldId == catchFieldIdSeason) {
     value = cat.hasSeason() ? cat.season.displayName(context) : null;
   } else if (fieldId == catchFieldIdSpecies) {
-    value = SpeciesManager.of(
+    value = SpeciesManager.get.formatDisplayNamesFromIds(
       context,
-    ).formatDisplayNamesFromIds(context, cat.speciesIds);
+      cat.speciesIds,
+    );
   } else if (fieldId == catchFieldIdTide) {
     value = cat.hasTide() ? cat.tide.currentDisplayValue(context) : null;
   } else if (fieldId == catchFieldIdTimeZone) {
     value = cat.displayTimeZone;
   } else if (fieldId == catchFieldIdWaterClarity) {
-    value = WaterClarityManager.of(
+    value = WaterClarityManager.get.displayNameFromId(
       context,
-    ).displayNameFromId(context, cat.waterClarityId);
+      cat.waterClarityId,
+    );
   } else if (fieldId == catchFieldIdWaterDepth) {
     value = cat.hasWaterDepth() ? cat.waterDepth.displayValue(context) : null;
   } else if (fieldId == catchFieldIdWaterTemperature) {
@@ -408,14 +406,14 @@ class CatchListItemModel {
   /// (title, fishing spot subtitle, or subtitle field). Lists of catches
   /// should listen to these so items update when those names change.
   static List<EntityManager> listenerManagers(BuildContext context) => [
-    AnglerManager.of(context),
-    BaitManager.of(context),
-    BodyOfWaterManager.of(context),
+    AnglerManager.get,
+    BaitManager.get,
+    BodyOfWaterManager.get,
     FishingSpotManager.get,
-    GearManager.of(context),
-    MethodManager.of(context),
-    SpeciesManager.of(context),
-    WaterClarityManager.of(context),
+    GearManager.get,
+    MethodManager.get,
+    SpeciesManager.get,
+    WaterClarityManager.get,
   ];
 
   /// Creates a model for [cat]. [subtitleFieldId] is the catch field shown as
@@ -428,7 +426,7 @@ class CatchListItemModel {
         : _fieldSubtitle(context, cat, subtitleFieldId);
 
     imageName = cat.imageNames.isNotEmpty ? cat.imageNames.first : null;
-    title = SpeciesManager.of(context).formatDisplayNamesFromIds(
+    title = SpeciesManager.get.formatDisplayNamesFromIds(
       context,
       cat.speciesIds,
       emptyResult: L10n.get.app.unknownSpecies,
@@ -455,9 +453,10 @@ class CatchListItemModel {
 
     if (isEmpty(result) && cat.baits.isNotEmpty) {
       // Fallback on bait as a subtitle.
-      var formattedName = BaitManager.of(
+      var formattedName = BaitManager.get.attachmentDisplayValue(
         context,
-      ).attachmentDisplayValue(context, cat.baits.first);
+        cat.baits.first,
+      );
       if (isNotEmpty(formattedName)) {
         result = formattedName;
       }

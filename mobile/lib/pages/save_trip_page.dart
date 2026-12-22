@@ -88,19 +88,19 @@ class SaveTripPageState extends State<SaveTripPage> {
 
   bool get _isEditing => _oldTrip != null;
 
-  AnglerManager get _anglerManager => AnglerManager.of(context);
+  AnglerManager get _anglerManager => AnglerManager.get;
 
-  BaitManager get _baitManager => BaitManager.of(context);
+  BaitManager get _baitManager => BaitManager.get;
 
-  BodyOfWaterManager get _bodyOfWaterManager => BodyOfWaterManager.of(context);
+  BodyOfWaterManager get _bodyOfWaterManager => BodyOfWaterManager.get;
 
   FishingSpotManager get _fishingSpotManager => FishingSpotManager.get;
 
-  GpsTrailManager get _gpsTrailManager => GpsTrailManager.of(context);
+  GpsTrailManager get _gpsTrailManager => GpsTrailManager.get;
 
-  SpeciesManager get _speciesManager => SpeciesManager.of(context);
+  SpeciesManager get _speciesManager => SpeciesManager.get;
 
-  TripManager get _tripManager => TripManager.of(context);
+  TripManager get _tripManager => TripManager.get;
 
   CurrentDateTimeInputController get _startTimestampController =>
       _fields[_idStartTimestamp]!.controller as CurrentDateTimeInputController;

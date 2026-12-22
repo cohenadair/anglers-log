@@ -56,7 +56,8 @@ void main() {
     when(managers.lib.subscriptionManager.isPro).thenReturn(false);
 
     stubTrackingEntities(false);
-    reportManager = ReportManager(managers.app);
+    ReportManager.reset();
+    reportManager = ReportManager.get;
   });
 
   testWidgets("displayName for default reports", (tester) async {

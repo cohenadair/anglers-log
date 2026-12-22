@@ -8,7 +8,6 @@ import 'package:protobuf/protobuf.dart';
 import 'package:quiver/strings.dart';
 import 'package:sqflite/sqflite.dart';
 
-import 'app_manager.dart';
 import 'local_database_manager.dart';
 import 'model/gen/anglers_log.pb.dart';
 import 'utils/protobuf_utils.dart';
@@ -100,11 +99,6 @@ abstract class EntityManager<T extends GeneratedMessage> {
   /// confirmation) joins the first instead of deleting a row that's already
   /// gone.
   final Map<Id, Future<void>> _deletesInProgress = {};
-
-  @protected
-  final AppManager appManager;
-
-  EntityManager(this.appManager);
 
   Future<void> init() async {
     entities.clear();
