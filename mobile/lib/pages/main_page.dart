@@ -6,10 +6,7 @@ import 'package:adair_flutter_lib/managers/app_review_manager.dart';
 import 'package:adair_flutter_lib/managers/subscription_manager.dart';
 import 'package:adair_flutter_lib/managers/time_manager.dart';
 import 'package:adair_flutter_lib/utils/date_time.dart';
-import 'package:adair_flutter_lib/utils/log.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
-import 'package:adair_flutter_lib/wrappers/permission_handler_wrapper.dart';
-import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/backup_restore_manager.dart';
 import 'package:mobile/catch_manager.dart';
@@ -43,14 +40,11 @@ class MainPageState extends State<MainPage> {
   // request — see _showFeedbackDialogIfNeeded.
   static const _rateDialogEntityThreshold = 3;
 
-  final _log = const Log("MainPage");
-
   int _currentBarItem = 1; // Default to the "Catches" tab.
   late List<_BarItemModel> _navItems;
 
   late final StreamSubscription<EntityEvent<Catch>> _catchManagerSub;
   late final StreamSubscription<EntityEvent<Trip>> _tripManagerSub;
-  late final StreamSubscription<LocalNotificationType> _notificationManagerSub;
 
   BackupRestoreManager get _backupRestoreManager => BackupRestoreManager.get;
 
@@ -134,10 +128,6 @@ class MainPageState extends State<MainPage> {
         ),
       ),
     );
-    _notificationManagerSub = _notificationManager.stream.listen(
-      _onLocalNotification,
-    );
-
     _notificationManager.onDidReceiveNotificationResponse = () {
       if (_backupRestoreManager.isBackupRestorePageShowing) {
         return;
@@ -163,7 +153,6 @@ class MainPageState extends State<MainPage> {
   void dispose() {
     _catchManagerSub.cancel();
     _tripManagerSub.cancel();
-    _notificationManagerSub.cancel();
     _notificationManager.onDidReceiveNotificationResponse = null;
     super.dispose();
   }
@@ -267,40 +256,6 @@ class MainPageState extends State<MainPage> {
     // qualifying events and decides internally when enough have occurred,
     // so every add must be reported for that count to be accurate.
     AppReviewManager.get.onQualifyingEventOccurred(skip: didShowProUpsell);
-  }
-
-  // TODO: Why isn't this done in NotificationManager? For BuildContext (that's no longer needed) maybe?
-  Future<void> _onLocalNotification(_) async {
-    // iOS throws (UNErrorDomain 2003) when showing a notification the user
-    // hasn't authorized. The backup error is still surfaced in-app via
-    // BackupRestoreManager.hasLastProgressError, so skipping is safe.
-    if (!(await PermissionHandlerWrapper.get.isNotificationGranted)) {
-      _log.d("Notification permission not granted; skipping notification");
-      return;
-    }
-
-    if (!mounted) {
-      return;
-    }
-
-    try {
-      await _notificationManager.show(
-        id: NotificationManager.idBackup,
-        title: L10n.get.app.notificationErrorBackupTitle,
-        body: L10n.get.app.notificationErrorBackupBody,
-        details: NotificationDetails(
-          android: AndroidNotificationDetails(
-            NotificationManager.androidChannelIdBackup,
-            L10n.get.app.notificationChannelNameBackup,
-            importance: Importance.max,
-            priority: Priority.high,
-          ),
-          // Note that the default values for iOS are sufficient for now.
-        ),
-      );
-    } catch (e) {
-      _log.e(e, reason: "Showing backup error notification");
-    }
   }
 }
 

@@ -7427,22 +7427,6 @@ class MockNotificationManager extends _i1.Mock
   }
 
   @override
-  List<_i55.LocalNotificationType> get activeNotifications =>
-      (super.noSuchMethod(
-            Invocation.getter(#activeNotifications),
-            returnValue: <_i55.LocalNotificationType>[],
-          )
-          as List<_i55.LocalNotificationType>);
-
-  @override
-  _i2.Stream<_i55.LocalNotificationType> get stream =>
-      (super.noSuchMethod(
-            Invocation.getter(#stream),
-            returnValue: _i2.Stream<_i55.LocalNotificationType>.empty(),
-          )
-          as _i2.Stream<_i55.LocalNotificationType>);
-
-  @override
   List<_i15.DarwinNotificationCategory> get iosCategories =>
       (super.noSuchMethod(
             Invocation.getter(#iosCategories),
