@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:adair_flutter_lib/managers/time_manager.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/intl.dart';
 import 'package:mobile/angler_manager.dart';
@@ -26,7 +27,6 @@ import '../../../../adair-flutter-lib/test/test_utils/testable.dart';
 import '../mocks/mocks.dart';
 import '../mocks/mocks.mocks.dart';
 import '../mocks/stubbed_managers.dart';
-import '../test_utils.dart';
 
 void main() {
   late StubbedManagers managers;
@@ -675,7 +675,7 @@ void main() {
     expect(catchManager.entityCount, greaterThan(0));
     expect(
       catchManager.catches(context).first.dateTime(context),
-      TZDateTime(getLocation(defaultTimeZone), 2022, 5, 10, 17, 7),
+      TZDateTime(TimeManager.get.currentLocation.value, 2022, 5, 10, 17, 7),
     );
   });
 
@@ -687,7 +687,7 @@ void main() {
     expect(catchManager.entityCount, greaterThan(0));
     expect(
       catchManager.catches(context).first.dateTime(context),
-      TZDateTime(getLocation(defaultTimeZone), 2020, 8, 18, 8, 39),
+      TZDateTime(TimeManager.get.currentLocation.value, 2020, 8, 18, 8, 39),
     );
   });
 

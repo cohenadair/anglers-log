@@ -1,3 +1,4 @@
+import 'package:adair_flutter_lib/managers/time_manager.dart';
 import 'package:adair_flutter_lib/model/gen/adair_flutter_lib.pb.dart';
 import 'package:fixnum/fixnum.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -706,7 +707,10 @@ void main() {
         {"id": tripId1.uint8List, "bytes": Trip(id: tripId1).writeToBuffer()},
         {
           "id": tripId2.uint8List,
-          "bytes": Trip(id: tripId2, timeZone: defaultTimeZone).writeToBuffer(),
+          "bytes": Trip(
+            id: tripId2,
+            timeZone: "America/New_York",
+          ).writeToBuffer(),
         },
         {"id": tripId3.uint8List, "bytes": Trip(id: tripId3).writeToBuffer()},
       ]);
@@ -738,7 +742,7 @@ void main() {
           "id": tripId1.uint8List,
           "bytes": Trip(
             id: tripId1,
-            timeZone: defaultTimeZone,
+            timeZone: TimeManager.get.currentTimeZone,
             atmosphere: Atmosphere(
               temperatureDeprecated: Measurement(unit: Unit.celsius, value: 15),
             ),
@@ -746,13 +750,16 @@ void main() {
         },
         {
           "id": tripId2.uint8List,
-          "bytes": Trip(id: tripId2, timeZone: defaultTimeZone).writeToBuffer(),
+          "bytes": Trip(
+            id: tripId2,
+            timeZone: TimeManager.get.currentTimeZone,
+          ).writeToBuffer(),
         },
         {
           "id": tripId3.uint8List,
           "bytes": Trip(
             id: tripId3,
-            timeZone: defaultTimeZone,
+            timeZone: TimeManager.get.currentTimeZone,
             atmosphere: Atmosphere(
               windSpeedDeprecated: Measurement(
                 unit: Unit.kilometers_per_hour,

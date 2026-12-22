@@ -7,7 +7,6 @@ import 'package:mockito/mockito.dart';
 
 import '../../../adair-flutter-lib/test/test_utils/testable.dart';
 import 'mocks/stubbed_managers.dart';
-import 'test_utils.dart';
 
 void main() {
   late StubbedManagers managers;
@@ -118,7 +117,7 @@ void main() {
           "id": reportId2.uint8List,
           "bytes": Report(
             id: reportId2,
-            timeZone: defaultTimeZone,
+            timeZone: "America/New_York",
           ).writeToBuffer(),
         },
         {
