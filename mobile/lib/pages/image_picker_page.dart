@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:math';
 
 import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/managers/permissions_manager.dart';
 import 'package:adair_flutter_lib/managers/time_manager.dart';
 import 'package:adair_flutter_lib/res/anim.dart';
@@ -19,6 +20,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/wrappers/exif_wrapper.dart';
 import 'package:path/path.dart' as path;
 import 'package:photo_manager/photo_manager.dart' as pm;
@@ -30,7 +32,6 @@ import '../model/gen/anglers_log.pb.dart';
 import '../res/dimen.dart';
 import '../res/gen/custom_icons.dart';
 import '../res/style.dart';
-import '../utils/string_utils.dart';
 import '../widgets/button.dart';
 import '../widgets/empty_list_placeholder.dart';
 import '../widgets/our_bottom_sheet.dart';
@@ -95,27 +96,27 @@ Future<List<PickedImage>?> pickImagesOnAndroid(
   var source = await showOurBottomSheet<_ImagePickerSource>(
     context,
     (context) => OurBottomSheet(
-      title: Strings.of(context).imagePickerPageChooseSourceTitle,
+      title: L10n.get.app.imagePickerPageChooseSourceTitle,
       children: [
         ListTile(
           leading: const Icon(Icons.photo_library),
-          title: Text(Strings.of(context).imagePickerPageGalleryLabel),
+          title: Text(L10n.get.app.imagePickerPageGalleryLabel),
           onTap: () => Navigator.pop(context, _ImagePickerSource.gallery),
         ),
         ListTile(
           leading: const Icon(Icons.camera_alt),
-          title: Text(Strings.of(context).imagePickerPageCameraLabel),
+          title: Text(L10n.get.app.imagePickerPageCameraLabel),
           onTap: () => Navigator.pop(context, _ImagePickerSource.camera),
         ),
         ListTile(
           leading: const Icon(Icons.folder_open),
-          title: Text(Strings.of(context).imagePickerPageBrowseLabel),
+          title: Text(L10n.get.app.imagePickerPageBrowseLabel),
           onTap: () => Navigator.pop(context, _ImagePickerSource.browse),
         ),
         if (showNoPhotoOption)
           ListTile(
             leading: const Icon(Icons.hide_image),
-            title: Text(Strings.of(context).imagePickerPageNoPhotoLabel),
+            title: Text(L10n.get.app.imagePickerPageNoPhotoLabel),
             onTap: () => Navigator.pop(context, _ImagePickerSource.skip),
           ),
       ],
@@ -441,17 +442,17 @@ class ImagePickerPageState extends State<ImagePickerPage> {
       items: [
         AppBarDropdownItem<_ImagePickerSource>(
           context: context,
-          text: Strings.of(context).imagePickerPageGalleryLabel,
+          text: L10n.get.app.imagePickerPageGalleryLabel,
           value: _ImagePickerSource.gallery,
         ),
         AppBarDropdownItem<_ImagePickerSource>(
           context: context,
-          text: Strings.of(context).imagePickerPageCameraLabel,
+          text: L10n.get.app.imagePickerPageCameraLabel,
           value: _ImagePickerSource.camera,
         ),
         AppBarDropdownItem<_ImagePickerSource>(
           context: context,
-          text: Strings.of(context).imagePickerPageBrowseLabel,
+          text: L10n.get.app.imagePickerPageBrowseLabel,
           value: _ImagePickerSource.browse,
         ),
       ],
@@ -530,7 +531,7 @@ class ImagePickerPageState extends State<ImagePickerPage> {
                     ? _buildSelectedText()
                     : const SizedBox(),
                 ActionButton(
-                  text: Strings.of(context).clear,
+                  text: L10n.get.app.clear,
                   onPressed: () {
                     setState(() {
                       _isLoadingGalleryImages = false;
@@ -555,7 +556,7 @@ class ImagePickerPageState extends State<ImagePickerPage> {
       child: FutureBuilder<int>(
         future: _galleryAsset?.assetCountAsync ?? Future.value(0),
         builder: (context, snapshot) => Text(
-          Strings.of(context).imagePickerPageSelectedLabel(
+          L10n.get.app.imagePickerPageSelectedLabel(
             _selectedIndexes.length,
             snapshot.hasData ? snapshot.data! : 0,
           ),
@@ -687,8 +688,8 @@ class ImagePickerPageState extends State<ImagePickerPage> {
   Widget _buildNoResults() {
     return EmptyListPlaceholder(
       icon: Icons.image_search,
-      title: Strings.of(context).imagePickerPageNoPhotosFoundTitle,
-      description: Strings.of(context).imagePickerPageNoPhotosFound,
+      title: L10n.get.app.imagePickerPageNoPhotosFoundTitle,
+      description: L10n.get.app.imagePickerPageNoPhotosFound,
     );
   }
 
@@ -700,15 +701,13 @@ class ImagePickerPageState extends State<ImagePickerPage> {
             children: [
               EmptyListPlaceholder(
                 icon: Icons.image_not_supported,
-                title: Strings.of(context).imagePickerPageNoPermissionTitle,
-                description: Strings.of(
-                  context,
-                ).imagePickerPageNoPermissionMessage,
+                title: L10n.get.app.imagePickerPageNoPermissionTitle,
+                description: L10n.get.app.imagePickerPageNoPermissionMessage,
                 scrollable: false,
               ),
               Container(height: paddingDefault),
               Button(
-                text: Strings.of(context).imagePickerPageOpenSettings,
+                text: L10n.get.app.imagePickerPageOpenSettings,
                 onPressed: () => PermissionHandlerWrapper.get.openSettings(),
               ),
             ],
@@ -719,9 +718,7 @@ class ImagePickerPageState extends State<ImagePickerPage> {
   }
 
   Future<void> _openCamera() async {
-    var deniedMessage = Strings.of(
-      context,
-    ).imagePickerPageCameraPermissionDenied;
+    var deniedMessage = L10n.get.app.imagePickerPageCameraPermissionDenied;
 
     XFile? xFile;
     try {
@@ -857,8 +854,8 @@ class ImagePickerPageState extends State<ImagePickerPage> {
           context,
           errorMessage ??
               (widget.allowsMultipleSelection
-                  ? Strings.of(context).imagePickerPageImagesDownloadError
-                  : Strings.of(context).imagePickerPageImageDownloadError),
+                  ? L10n.get.app.imagePickerPageImagesDownloadError
+                  : L10n.get.app.imagePickerPageImageDownloadError),
         );
       });
     }

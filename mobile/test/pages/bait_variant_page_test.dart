@@ -1,10 +1,10 @@
 import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/model/gen/anglers_log.pb.dart';
 import 'package:mobile/pages/bait_page.dart';
 import 'package:mobile/pages/bait_variant_page.dart';
 import 'package:mobile/pages/entity_page.dart';
-import 'package:mobile/utils/string_utils.dart';
 import 'package:mobile/widgets/list_item.dart';
 import 'package:mobile/widgets/widget.dart';
 import 'package:mockito/mockito.dart';
@@ -99,15 +99,15 @@ void main() {
   testWidgets("Any property not set renders empty", (tester) async {
     when(managers.baitManager.entity(any)).thenReturn(null);
 
-    var context = await pumpContext(
+    await pumpContext(
       tester,
       (_) => BaitVariantPage(BaitVariant(), allowBaseViewing: false),
     );
 
-    expect(find.text(Strings.of(context).inputColorLabel), findsNothing);
-    expect(find.text(Strings.of(context).baitVariantPageModel), findsNothing);
-    expect(find.text(Strings.of(context).baitVariantPageSize), findsNothing);
-    expect(find.text(Strings.of(context).baitVariantPageModel), findsNothing);
+    expect(find.text(L10n.get.app.inputColorLabel), findsNothing);
+    expect(find.text(L10n.get.app.baitVariantPageModel), findsNothing);
+    expect(find.text(L10n.get.app.baitVariantPageSize), findsNothing);
+    expect(find.text(L10n.get.app.baitVariantPageModel), findsNothing);
     expect(find.text(L10n.get.lib.inputDescriptionLabel), findsNothing);
   });
 

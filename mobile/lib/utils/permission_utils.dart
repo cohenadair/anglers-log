@@ -1,3 +1,4 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/managers/permissions_manager.dart';
 import 'package:adair_flutter_lib/utils/dialog.dart';
 import 'package:adair_flutter_lib/utils/log.dart';
@@ -5,9 +6,8 @@ import 'package:adair_flutter_lib/wrappers/io_wrapper.dart';
 import 'package:adair_flutter_lib/wrappers/permission_handler_wrapper.dart';
 import 'package:adair_flutter_lib/wrappers/shared_preferences_wrapper.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/location_monitor.dart';
-
-import '../utils/string_utils.dart';
 
 const _log = Log("PermissionUtils");
 
@@ -31,10 +31,9 @@ Future<RequestLocationResult> requestLocationPermissionWithResultIfNeeded(
     return await _safeRequestLocationPermissionWithResultIfNeeded(
       context,
       deniedMessage:
-          deniedMessage ??
-          Strings.of(context).permissionCurrentLocationDescription,
+          deniedMessage ?? L10n.get.app.permissionCurrentLocationDescription,
       requestAlwaysMessage: requestAlways
-          ? Strings.of(context).permissionGpsTrailDescription
+          ? L10n.get.app.permissionGpsTrailDescription
           : null,
     );
   } catch (e) {
@@ -131,7 +130,7 @@ Future<bool> requestLocationPermissionIfNeeded(
 }) async {
   var result = await requestLocationPermissionWithResultIfNeeded(
     context,
-    deniedMessage: Strings.of(context).permissionCurrentLocationDescription,
+    deniedMessage: L10n.get.app.permissionCurrentLocationDescription,
     requestAlways: requestAlways,
   );
   return result == RequestLocationResult.granted;
@@ -144,9 +143,9 @@ Future<void> _showLocationDialog(
 }) {
   return showCancelDialog(
     context,
-    title: Strings.of(context).permissionLocationTitle,
+    title: L10n.get.app.permissionLocationTitle,
     description: msg,
-    actionText: Strings.of(context).permissionOpenSettings,
+    actionText: L10n.get.app.permissionOpenSettings,
     onTapAction:
         openSettingsAction ?? PermissionHandlerWrapper.get.openSettings,
   );

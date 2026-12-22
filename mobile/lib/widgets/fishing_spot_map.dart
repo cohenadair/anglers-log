@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/managers/subscription_manager.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/utils/log.dart';
@@ -12,6 +13,7 @@ import 'package:adair_flutter_lib/wrappers/io_wrapper.dart';
 import 'package:collection/collection.dart' show IterableExtension;
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/gps_trail_manager.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/pages/anglers_log_pro_page.dart';
 import 'package:mobile/pages/gps_trail_page.dart';
 import 'package:mobile/user_preference_manager.dart';
@@ -28,7 +30,6 @@ import '../model/gen/anglers_log.pb.dart';
 import '../pages/fishing_spot_list_page.dart';
 import '../utils/map_utils.dart';
 import '../utils/protobuf_utils.dart';
-import '../utils/string_utils.dart';
 import '../widgets/button.dart';
 import '../widgets/our_search_bar.dart';
 import '../widgets/widget.dart';
@@ -296,7 +297,7 @@ class FishingSpotMapState extends State<FishingSpotMap> {
         );
       } else {
         // A pin was dropped.
-        name = Strings.of(context).mapPageDroppedPin;
+        name = L10n.get.app.mapPageDroppedPin;
       }
     }
 
@@ -313,11 +314,8 @@ class FishingSpotMapState extends State<FishingSpotMap> {
           padding: insetsRightSmall,
           child: Row(
             children: [
-              _buildPickerActionButton(Strings.of(context).skip, null),
-              _buildPickerActionButton(
-                Strings.of(context).next,
-                _activeFishingSpot,
-              ),
+              _buildPickerActionButton(L10n.get.app.skip, null),
+              _buildPickerActionButton(L10n.get.app.next, _activeFishingSpot),
             ],
           ),
         );
@@ -334,7 +332,7 @@ class FishingSpotMapState extends State<FishingSpotMap> {
       leading: leading,
       trailing: trailing,
       text: isEmpty(name) ? null : name,
-      hint: Strings.of(context).mapPageSearchHint,
+      hint: L10n.get.app.mapPageSearchHint,
       margin: EdgeInsets.only(
         // iOS "safe area" includes some padding, so keep the additional padding
         // small.
@@ -385,16 +383,16 @@ class FishingSpotMapState extends State<FishingSpotMap> {
 
     return FloatingButton.icon(
       icon: Icons.layers,
-      tooltip: Strings.of(context).mapPageMapTypeTooltip,
+      tooltip: L10n.get.app.mapPageMapTypeTooltip,
       onPressed: () {
         showOurBottomSheet(
           context,
           (context) => BottomSheetPicker<MapType>(
             currentValue: _mapType,
             items: {
-              Strings.of(context).mapPageMapTypeLight: MapType.light,
-              Strings.of(context).mapPageMapTypeDark: MapType.dark,
-              Strings.of(context).mapPageMapTypeSatellite: MapType.satellite,
+              L10n.get.app.mapPageMapTypeLight: MapType.light,
+              L10n.get.app.mapPageMapTypeDark: MapType.dark,
+              L10n.get.app.mapPageMapTypeSatellite: MapType.satellite,
             },
             onPicked: (newType) {
               if (newType == _mapType) {
@@ -423,7 +421,7 @@ class FishingSpotMapState extends State<FishingSpotMap> {
         right: paddingDefault,
         bottom: paddingDefault,
       ),
-      tooltip: Strings.of(context).mapPageMyLocationTooltip,
+      tooltip: L10n.get.app.mapPageMyLocationTooltip,
       icon: Icons.my_location,
       onPressed: () async {
         var isGranted = await requestLocationPermissionIfNeeded(
@@ -436,10 +434,7 @@ class FishingSpotMapState extends State<FishingSpotMap> {
 
         var currentLocation = _locationMonitor.currentLatLng;
         if (currentLocation == null) {
-          showErrorSnackBar(
-            context,
-            Strings.of(context).mapPageErrorGettingLocation,
-          );
+          showErrorSnackBar(context, L10n.get.app.mapPageErrorGettingLocation);
         } else {
           setState(() => _myLocationEnabled = true);
 
@@ -470,7 +465,7 @@ class FishingSpotMapState extends State<FishingSpotMap> {
         right: paddingDefault,
         bottom: paddingDefault,
       ),
-      tooltip: Strings.of(context).mapPageShowAllTooltip,
+      tooltip: L10n.get.app.mapPageShowAllTooltip,
       icon: Icons.zoom_out_map,
       onPressed: () async {
         var bounds = fishingSpotMapBounds(_fishingSpotManager.list());
@@ -506,9 +501,9 @@ class FishingSpotMapState extends State<FishingSpotMap> {
       }
     };
 
-    var tooltip = Strings.of(context).mapPageStartTrackingTooltip;
+    var tooltip = L10n.get.app.mapPageStartTrackingTooltip;
     if (_gpsTrailManager.hasActiveTrail) {
-      tooltip = Strings.of(context).mapPageStopTrackingTooltip;
+      tooltip = L10n.get.app.mapPageStopTrackingTooltip;
       onPressed = () => _gpsTrailManager.stopTracking();
     }
 
@@ -551,7 +546,7 @@ class FishingSpotMapState extends State<FishingSpotMap> {
         right: paddingDefault,
         bottom: paddingDefault,
       ),
-      tooltip: Strings.of(context).mapPageAddTooltip,
+      tooltip: L10n.get.app.mapPageAddTooltip,
       icon: Icons.add,
       onPressed: () async {
         _didAddFishingSpot = true;

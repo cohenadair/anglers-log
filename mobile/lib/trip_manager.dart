@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/managers/time_manager.dart';
 import 'package:adair_flutter_lib/utils/date_range.dart';
 import 'package:adair_flutter_lib/utils/log.dart';
@@ -9,6 +10,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mobile/angler_manager.dart';
 import 'package:mobile/bait_manager.dart';
 import 'package:mobile/catch_manager.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:quiver/strings.dart';
 
 import 'app_manager.dart';
@@ -20,7 +22,6 @@ import 'named_entity_manager.dart';
 import 'species_manager.dart';
 import 'utils/catch_utils.dart';
 import 'utils/protobuf_utils.dart';
-import 'utils/string_utils.dart';
 import 'water_clarity_manager.dart';
 
 class TripManager extends NamedEntityManager<Trip> {
@@ -224,9 +225,7 @@ class TripManager extends NamedEntityManager<Trip> {
   }
 
   String deleteMessage(BuildContext context, Trip trip) {
-    return Strings.of(
-      context,
-    ).tripListPageDeleteMessage(displayName(context, trip));
+    return L10n.get.app.tripListPageDeleteMessage(displayName(context, trip));
   }
 
   /// Returns the total number of [CustomEntityValue] objects associated with

@@ -1,12 +1,13 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/managers/time_manager.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/widgets/input_controller.dart';
 import 'package:mobile/widgets/list_picker_input.dart';
 import 'package:timezone/timezone.dart';
 
 import '../pages/manageable_list_page.dart';
-import '../utils/string_utils.dart';
 import 'widget.dart';
 
 class TimeZoneInput extends StatelessWidget {
@@ -20,7 +21,7 @@ class TimeZoneInput extends StatelessWidget {
     return ValueListenableBuilder<String?>(
       valueListenable: controller,
       builder: (context, timeZone, _) => ListPickerInput(
-        title: Strings.of(context).timeZoneInputLabel,
+        title: L10n.get.app.timeZoneInputLabel,
         value: TimeZoneLocation.fromName(timeZone!).displayName,
         onTap: () => push(
           context,
@@ -58,7 +59,7 @@ class _TimeZonePickerPageState extends State<_TimeZonePickerPage> {
       ),
       itemBuilder: _buildItem,
       pickerSettings: ManageableListPagePickerSettings<dynamic>.single(
-        title: Text(Strings.of(context).pickerTitleTimeZone),
+        title: Text(L10n.get.app.pickerTitleTimeZone),
         initialValue: _initialValue,
         isRequired: true,
         onPicked: (context, loc) {
@@ -70,7 +71,7 @@ class _TimeZonePickerPageState extends State<_TimeZonePickerPage> {
         },
       ),
       searchDelegate: ManageableListPageSearchDelegate(
-        hint: Strings.of(context).timeZoneInputSearchHint,
+        hint: L10n.get.app.timeZoneInputSearchHint,
       ),
     );
   }

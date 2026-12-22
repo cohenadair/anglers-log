@@ -1,3 +1,4 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/managers/subscription_manager.dart';
 import 'package:adair_flutter_lib/managers/time_manager.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
@@ -7,6 +8,7 @@ import 'package:adair_flutter_lib/utils/widget.dart';
 import 'package:adair_flutter_lib/widgets/title_text.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/gear_manager.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/pages/gear_page.dart';
 import 'package:mobile/utils/share_utils.dart';
 import 'package:mobile/widgets/static_fishing_spot_map.dart';
@@ -31,7 +33,6 @@ import '../res/style.dart';
 import '../species_manager.dart';
 import '../utils/gear_utils.dart';
 import '../utils/protobuf_utils.dart';
-import '../utils/string_utils.dart';
 import '../water_clarity_manager.dart';
 import '../widgets/atmosphere_wrap.dart';
 import '../widgets/icon_list.dart';
@@ -153,7 +154,7 @@ class CatchPageState extends State<CatchPage> {
       _speciesManager.formatDisplayNamesFromIds(
         context,
         _catch.speciesIds,
-        emptyResult: Strings.of(context).unknownSpecies,
+        emptyResult: L10n.get.app.unknownSpecies,
       ),
       overflow: TextOverflow.visible,
     );
@@ -271,12 +272,12 @@ class CatchPageState extends State<CatchPage> {
     if (_catch.wasCatchAndRelease) {
       return ListItem(
         leading: const GreyAccentIcon(Icons.check_circle),
-        title: Text(Strings.of(context).catchPageReleased),
+        title: Text(L10n.get.app.catchPageReleased),
       );
     } else {
       return ListItem(
         leading: const GreyAccentIcon(Icons.error),
-        title: Text(Strings.of(context).catchPageKept),
+        title: Text(L10n.get.app.catchPageKept),
       );
     }
   }
@@ -310,7 +311,7 @@ class CatchPageState extends State<CatchPage> {
     var values = <String>[];
 
     if (_catch.hasQuantity() && _catch.quantity > 0) {
-      values.add(Strings.of(context).catchPageQuantityLabel(_catch.quantity));
+      values.add(L10n.get.app.catchPageQuantityLabel(_catch.quantity));
     }
 
     if (_catch.hasNotes() && isNotEmpty(_catch.notes)) {
@@ -351,27 +352,27 @@ class CatchPageState extends State<CatchPage> {
 
     if (_catch.hasLength()) {
       shareText += newLineOrEmpty(shareText);
-      shareText += Strings.of(
-        context,
-      ).shareLength(_catch.length.displayValue(context));
+      shareText += L10n.get.app.shareLength(
+        _catch.length.displayValue(context),
+      );
     }
 
     if (_catch.hasWeight()) {
       shareText += newLineOrEmpty(shareText);
-      shareText += Strings.of(
-        context,
-      ).shareWeight(_catch.weight.displayValue(context));
+      shareText += L10n.get.app.shareWeight(
+        _catch.weight.displayValue(context),
+      );
     }
 
     if (_catch.baits.isNotEmpty) {
       if (_catch.baits.length == 1) {
         shareText += newLineOrEmpty(shareText);
-        shareText += Strings.of(context).shareBait(
+        shareText += L10n.get.app.shareBait(
           _baitManager.attachmentDisplayValue(context, _catch.baits[0]),
         );
       } else {
         shareText += newLineOrEmpty(shareText);
-        shareText += Strings.of(context).shareBaits(
+        shareText += L10n.get.app.shareBaits(
           _baitManager
               .attachmentsDisplayValues(context, _catch.baits)
               .join(", "),

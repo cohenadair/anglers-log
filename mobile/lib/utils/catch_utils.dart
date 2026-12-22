@@ -1,5 +1,7 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/utils/string.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/widgets/widget.dart';
 import 'package:quiver/strings.dart';
 
@@ -18,7 +20,6 @@ import '../widgets/input_controller.dart';
 import '../widgets/multi_measurement_input.dart';
 import 'bool_utils.dart';
 import 'protobuf_utils.dart';
-import 'string_utils.dart';
 
 // Unique IDs for each catch field. These are stored in the database and
 // should not be changed.
@@ -62,134 +63,129 @@ List<Field> allCatchFields(BuildContext context) {
     Field(
       id: catchFieldIdTimestamp,
       isRemovable: false,
-      name: (context) => Strings.of(context).catchFieldDateTime,
+      name: (_) => L10n.get.app.catchFieldDateTime,
       controller: CurrentDateTimeInputController(context),
     ),
     Field(
       id: catchFieldIdTimeZone,
-      name: (context) => Strings.of(context).timeZoneInputLabel,
-      description: (context) => Strings.of(context).timeZoneInputDescription,
+      name: (_) => L10n.get.app.timeZoneInputLabel,
+      description: (_) => L10n.get.app.timeZoneInputDescription,
       controller: TimeZoneInputController(context),
     ),
     Field(
       id: catchFieldIdPeriod,
-      name: (context) => Strings.of(context).catchFieldPeriod,
-      description: (context) => Strings.of(context).catchFieldPeriodDescription,
+      name: (_) => L10n.get.app.catchFieldPeriod,
+      description: (_) => L10n.get.app.catchFieldPeriodDescription,
       controller: InputController<Period>(),
     ),
     Field(
       id: catchFieldIdSeason,
-      name: (context) => Strings.of(context).catchFieldSeason,
-      description: (context) => Strings.of(context).catchFieldSeasonDescription,
+      name: (_) => L10n.get.app.catchFieldSeason,
+      description: (_) => L10n.get.app.catchFieldSeasonDescription,
       controller: InputController<Season>(),
     ),
     Field(
       id: catchFieldIdSpecies,
       isRemovable: false,
-      name: (context) => Strings.of(context).entityNameSpecies,
+      name: (_) => L10n.get.app.entityNameSpecies,
       controller: SetInputController<Id>(),
     ),
     Field(
       id: catchFieldIdBait,
-      name: (context) => Strings.of(context).catchFieldBait,
+      name: (_) => L10n.get.app.catchFieldBait,
       controller: SetInputController<BaitAttachment>(),
     ),
     Field(
       id: catchFieldIdGear,
-      name: (context) => Strings.of(context).catchFieldGear,
+      name: (_) => L10n.get.app.catchFieldGear,
       controller: SetInputController<Id>(),
     ),
     Field(
       id: catchFieldIdImages,
-      name: (context) => Strings.of(context).catchFieldImages,
+      name: (_) => L10n.get.app.catchFieldImages,
       controller: ImagesInputController(),
     ),
     Field(
       id: catchFieldIdFishingSpot,
-      name: (context) => Strings.of(context).catchFieldFishingSpot,
-      description: (context) =>
-          Strings.of(context).catchFieldFishingSpotDescription,
+      name: (_) => L10n.get.app.catchFieldFishingSpot,
+      description: (_) => L10n.get.app.catchFieldFishingSpotDescription,
       controller: InputController<FishingSpot>(),
     ),
     Field(
       id: catchFieldIdAngler,
-      name: (context) => Strings.of(context).catchFieldAngler,
+      name: (_) => L10n.get.app.catchFieldAngler,
       controller: IdInputController(),
     ),
     Field(
       id: catchFieldIdCatchAndRelease,
-      name: (context) => Strings.of(context).catchFieldCatchAndRelease,
-      description: (context) =>
-          Strings.of(context).catchFieldCatchAndReleaseDescription,
+      name: (_) => L10n.get.app.catchFieldCatchAndRelease,
+      description: (_) => L10n.get.app.catchFieldCatchAndReleaseDescription,
       controller: BoolInputController(),
     ),
     Field(
       id: catchFieldIdFavorite,
-      name: (context) => Strings.of(context).catchFieldFavorite,
-      description: (context) =>
-          Strings.of(context).catchFieldFavoriteDescription,
+      name: (_) => L10n.get.app.catchFieldFavorite,
+      description: (_) => L10n.get.app.catchFieldFavoriteDescription,
       controller: BoolInputController(),
     ),
     Field(
       id: catchFieldIdMethods,
-      name: (context) => Strings.of(context).entityNameFishingMethods,
-      description: (context) =>
-          Strings.of(context).catchFieldMethodsDescription,
+      name: (_) => L10n.get.app.entityNameFishingMethods,
+      description: (_) => L10n.get.app.catchFieldMethodsDescription,
       controller: SetInputController<Id>(),
     ),
     Field(
       id: catchFieldIdAtmosphere,
-      name: (context) => Strings.of(context).inputAtmosphere,
+      name: (_) => L10n.get.app.inputAtmosphere,
       controller: InputController<Atmosphere>(),
     ),
     Field(
       id: catchFieldIdTide,
-      name: (context) => Strings.of(context).catchFieldTide,
+      name: (_) => L10n.get.app.catchFieldTide,
       controller: InputController<Tide>(),
     ),
     Field(
       id: catchFieldIdWaterClarity,
-      name: (context) => Strings.of(context).fieldWaterClarityLabel,
+      name: (_) => L10n.get.app.fieldWaterClarityLabel,
       controller: IdInputController(),
     ),
     Field(
       id: catchFieldIdWaterDepth,
-      name: (context) => Strings.of(context).fieldWaterDepthLabel,
+      name: (_) => L10n.get.app.fieldWaterDepthLabel,
       controller: MultiMeasurementInputSpec.waterDepth(
         context,
       ).newInputController(),
     ),
     Field(
       id: catchFieldIdWaterTemperature,
-      name: (context) => Strings.of(context).fieldWaterTemperatureLabel,
+      name: (_) => L10n.get.app.fieldWaterTemperatureLabel,
       controller: MultiMeasurementInputSpec.waterTemperature(
         context,
       ).newInputController(),
     ),
     Field(
       id: catchFieldIdLength,
-      name: (context) => Strings.of(context).catchFieldLengthLabel,
+      name: (_) => L10n.get.app.catchFieldLengthLabel,
       controller: MultiMeasurementInputSpec.length(
         context,
       ).newInputController(),
     ),
     Field(
       id: catchFieldIdWeight,
-      name: (context) => Strings.of(context).catchFieldWeightLabel,
+      name: (_) => L10n.get.app.catchFieldWeightLabel,
       controller: MultiMeasurementInputSpec.weight(
         context,
       ).newInputController(),
     ),
     Field(
       id: catchFieldIdQuantity,
-      name: (context) => Strings.of(context).catchFieldQuantityLabel,
-      description: (context) =>
-          Strings.of(context).catchFieldQuantityDescription,
+      name: (_) => L10n.get.app.catchFieldQuantityLabel,
+      description: (_) => L10n.get.app.catchFieldQuantityDescription,
       controller: NumberInputController(),
     ),
     Field(
       id: catchFieldIdNotes,
-      name: (context) => Strings.of(context).catchFieldNotesLabel,
+      name: (_) => L10n.get.app.catchFieldNotesLabel,
       controller: TextInputController(),
     ),
   ];
@@ -219,7 +215,7 @@ bool catchFilterMatchesFavorite(
 ) {
   return cat.hasIsFavorite() &&
       cat.isFavorite &&
-      containsTrimmedLowerCase(Strings.of(context).keywordsFavorite, filter);
+      containsTrimmedLowerCase(L10n.get.app.keywordsFavorite, filter);
 }
 
 bool catchFilterMatchesCatchAndRelease(
@@ -229,10 +225,7 @@ bool catchFilterMatchesCatchAndRelease(
 ) {
   return cat.hasWasCatchAndRelease() &&
       cat.wasCatchAndRelease &&
-      containsTrimmedLowerCase(
-        Strings.of(context).keywordsCatchAndRelease,
-        filter,
-      );
+      containsTrimmedLowerCase(L10n.get.app.keywordsCatchAndRelease, filter);
 }
 
 bool catchFilterMatchesTimestamp(
@@ -302,8 +295,8 @@ bool catchFilterMatchesTide(BuildContext context, String filter, Catch cat) {
 
 String formatNumberOfCatches(BuildContext context, int numberOfCatches) {
   return numberOfCatches == 1
-      ? Strings.of(context).numberOfCatchesSingular
-      : Strings.of(context).numberOfCatches(numberOfCatches);
+      ? L10n.get.app.numberOfCatchesSingular
+      : L10n.get.app.numberOfCatches(numberOfCatches);
 }
 
 /// Returns the catch fields that can be shown as a [CatchListItemModel]
@@ -438,7 +431,7 @@ class CatchListItemModel {
     title = SpeciesManager.of(context).formatDisplayNamesFromIds(
       context,
       cat.speciesIds,
-      emptyResult: Strings.of(context).unknownSpecies,
+      emptyResult: L10n.get.app.unknownSpecies,
     );
     subtitle = cat.displayTimestamp(context);
     trailing = CatchFavoriteStar(cat);
@@ -485,12 +478,13 @@ class CatchListItemModel {
     var (name, showsName) = label;
     var value = catchFieldDisplayValue(context, cat, fieldId);
     if (value == null) {
-      return Strings.of(
-        context,
-      ).catchListItemFieldValue(name, Strings.of(context).catchListItemNotSet);
+      return L10n.get.app.catchListItemFieldValue(
+        name,
+        L10n.get.app.catchListItemNotSet,
+      );
     }
     return showsName
-        ? Strings.of(context).catchListItemFieldValue(name, value)
+        ? L10n.get.app.catchListItemFieldValue(name, value)
         : value;
   }
 
@@ -499,38 +493,29 @@ class CatchListItemModel {
   /// (e.g. "Yes" or "4").
   static Map<Id, (String, bool)> _subtitleLabels(BuildContext context) {
     return {
-      catchFieldIdAngler: (Strings.of(context).catchFieldAngler, false),
-      catchFieldIdAtmosphere: (Strings.of(context).inputAtmosphere, false),
-      catchFieldIdBait: (Strings.of(context).catchFieldBait, false),
+      catchFieldIdAngler: (L10n.get.app.catchFieldAngler, false),
+      catchFieldIdAtmosphere: (L10n.get.app.inputAtmosphere, false),
+      catchFieldIdBait: (L10n.get.app.catchFieldBait, false),
       catchFieldIdCatchAndRelease: (
-        Strings.of(context).catchFieldCatchAndRelease,
+        L10n.get.app.catchFieldCatchAndRelease,
         true,
       ),
-      catchFieldIdGear: (Strings.of(context).catchFieldGear, false),
-      catchFieldIdLength: (Strings.of(context).catchFieldLengthLabel, false),
-      catchFieldIdMethods: (
-        Strings.of(context).entityNameFishingMethods,
-        false,
-      ),
-      catchFieldIdNotes: (Strings.of(context).catchFieldNotesLabel, false),
-      catchFieldIdPeriod: (Strings.of(context).catchFieldPeriod, false),
-      catchFieldIdQuantity: (Strings.of(context).catchFieldQuantityLabel, true),
-      catchFieldIdSeason: (Strings.of(context).catchFieldSeason, false),
-      catchFieldIdTide: (Strings.of(context).catchFieldTide, false),
-      catchFieldIdTimeZone: (Strings.of(context).timeZoneInputLabel, false),
-      catchFieldIdWaterClarity: (
-        Strings.of(context).catchListItemWaterClarity,
-        true,
-      ),
-      catchFieldIdWaterDepth: (
-        Strings.of(context).catchListItemWaterDepth,
-        true,
-      ),
+      catchFieldIdGear: (L10n.get.app.catchFieldGear, false),
+      catchFieldIdLength: (L10n.get.app.catchFieldLengthLabel, false),
+      catchFieldIdMethods: (L10n.get.app.entityNameFishingMethods, false),
+      catchFieldIdNotes: (L10n.get.app.catchFieldNotesLabel, false),
+      catchFieldIdPeriod: (L10n.get.app.catchFieldPeriod, false),
+      catchFieldIdQuantity: (L10n.get.app.catchFieldQuantityLabel, true),
+      catchFieldIdSeason: (L10n.get.app.catchFieldSeason, false),
+      catchFieldIdTide: (L10n.get.app.catchFieldTide, false),
+      catchFieldIdTimeZone: (L10n.get.app.timeZoneInputLabel, false),
+      catchFieldIdWaterClarity: (L10n.get.app.catchListItemWaterClarity, true),
+      catchFieldIdWaterDepth: (L10n.get.app.catchListItemWaterDepth, true),
       catchFieldIdWaterTemperature: (
-        Strings.of(context).fieldWaterTemperatureLabel,
+        L10n.get.app.fieldWaterTemperatureLabel,
         true,
       ),
-      catchFieldIdWeight: (Strings.of(context).catchFieldWeightLabel, false),
+      catchFieldIdWeight: (L10n.get.app.catchFieldWeightLabel, false),
     };
   }
 }

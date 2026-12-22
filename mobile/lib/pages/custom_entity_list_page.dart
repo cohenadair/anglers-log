@@ -1,5 +1,7 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/managers/subscription_manager.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:quiver/strings.dart';
 
 import '../bait_manager.dart';
@@ -11,7 +13,6 @@ import '../pages/manageable_list_page.dart';
 import '../pages/save_custom_entity_page.dart';
 import '../res/style.dart';
 import '../trip_manager.dart';
-import '../utils/string_utils.dart';
 import 'anglers_log_pro_page.dart';
 
 class CustomEntityListPage extends StatelessWidget {
@@ -26,7 +27,7 @@ class CustomEntityListPage extends StatelessWidget {
 
     return ManageableListPage<CustomEntity>(
       titleBuilder: (entities) =>
-          Text(Strings.of(context).customEntityListPageTitle(entities.length)),
+          Text(L10n.get.app.customEntityListPageTitle(entities.length)),
       forceCenterTitle: true,
       itemBuilder: (context, entity) => ManageableListPageItemModel(
         child: Column(
@@ -40,7 +41,7 @@ class CustomEntityListPage extends StatelessWidget {
         ),
       ),
       searchDelegate: ManageableListPageSearchDelegate(
-        hint: Strings.of(context).customEntityListPageSearchHint,
+        hint: L10n.get.app.customEntityListPageSearchHint,
       ),
       itemManager: ManageableListPageItemManager<CustomEntity>(
         listenerManagers: [customEntityManager],
@@ -48,13 +49,11 @@ class CustomEntityListPage extends StatelessWidget {
             customEntityManager.listSortedByDisplayName(context, filter: query),
         emptyItemsSettings: ManageableListPageEmptyListSettings(
           icon: Icons.build,
-          title: Strings.of(context).customEntityListPageEmptyListTitle,
-          description: Strings.of(
-            context,
-          ).customEntityListPageEmptyListDescription,
+          title: L10n.get.app.customEntityListPageEmptyListTitle,
+          description: L10n.get.app.customEntityListPageEmptyListDescription,
         ),
         deleteWidget: (context, entity) => Text(
-          Strings.of(context).customEntityListPageDelete(
+          L10n.get.app.customEntityListPageDelete(
             entity.name,
             CatchManager.get.numberOfCustomEntityValues(entity.id),
             baitManager.numberOfCustomEntityValues(entity.id),

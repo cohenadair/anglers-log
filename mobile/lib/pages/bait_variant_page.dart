@@ -3,6 +3,7 @@ import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
 import 'package:adair_flutter_lib/widgets/title_text.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:quiver/strings.dart';
 
 import '../bait_manager.dart';
@@ -10,7 +11,6 @@ import '../entity_manager.dart';
 import '../model/gen/anglers_log.pb.dart';
 import '../res/style.dart';
 import '../utils/protobuf_utils.dart';
-import '../utils/string_utils.dart';
 import '../widgets/custom_entity_values.dart';
 import '../widgets/label_value.dart';
 import '../widgets/list_item.dart';
@@ -90,7 +90,7 @@ class BaitVariantPageState extends State<BaitVariantPage> {
       title: Padding(
         padding: insetsHorizontalDefault,
         child: Text(
-          Strings.of(context).baitVariantPageVariantLabel,
+          L10n.get.app.baitVariantPageVariantLabel,
           style: styleListHeading(context),
         ),
       ),
@@ -109,29 +109,23 @@ class BaitVariantPageState extends State<BaitVariantPage> {
   }
 
   Widget _buildColor() {
-    return _buildLabelValue(
-      Strings.of(context).inputColorLabel,
-      _variant.color,
-    );
+    return _buildLabelValue(L10n.get.app.inputColorLabel, _variant.color);
   }
 
   Widget _buildModel() {
     return _buildLabelValue(
-      Strings.of(context).baitVariantPageModel,
+      L10n.get.app.baitVariantPageModel,
       _variant.modelNumber,
     );
   }
 
   Widget _buildSize() {
-    return _buildLabelValue(
-      Strings.of(context).baitVariantPageSize,
-      _variant.size,
-    );
+    return _buildLabelValue(L10n.get.app.baitVariantPageSize, _variant.size);
   }
 
   Widget _buildDiveDepth() {
     return _buildLabelValue(
-      Strings.of(context).baitVariantPageDiveDepth,
+      L10n.get.app.baitVariantPageDiveDepth,
       _variant.diveDepthDisplayValue(context),
     );
   }

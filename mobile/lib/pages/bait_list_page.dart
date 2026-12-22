@@ -1,6 +1,8 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/res/theme.dart';
 import 'package:mobile/utils/catch_utils.dart';
 import 'package:mobile/utils/collection_utils.dart';
@@ -15,7 +17,6 @@ import '../pages/manageable_list_page.dart';
 import '../pages/save_bait_page.dart';
 import '../utils/protobuf_utils.dart';
 import '../utils/sectioned_list_model.dart';
-import '../utils/string_utils.dart';
 import '../widgets/bait_variant_list_input.dart';
 import '../widgets/input_controller.dart';
 import '../widgets/list_item.dart';
@@ -68,12 +69,11 @@ class BaitListPageState extends State<BaitListPage> {
   @override
   Widget build(BuildContext context) {
     return ManageableListPage<dynamic>(
-      titleBuilder: (baits) => Text(
-        Strings.of(context).baitListPageTitle(baits.whereType<Bait>().length),
-      ),
+      titleBuilder: (baits) =>
+          Text(L10n.get.app.baitListPageTitle(baits.whereType<Bait>().length)),
       forceCenterTitle: !_isPicking,
       searchDelegate: ManageableListPageSearchDelegate(
-        hint: Strings.of(context).baitListPageSearchHint,
+        hint: L10n.get.app.baitListPageSearchHint,
       ),
       pickerSettings: _manageableListPagePickerSettings,
       itemBuilder: _model.buildItemModel,
@@ -86,8 +86,8 @@ class BaitListPageState extends State<BaitListPage> {
         loadItems: (filter) => _model.buildModel(context, filter),
         emptyItemsSettings: ManageableListPageEmptyListSettings(
           icon: iconBait,
-          title: Strings.of(context).baitListPageEmptyListTitle,
-          description: Strings.of(context).baitListPageEmptyListDescription,
+          title: L10n.get.app.baitListPageEmptyListTitle,
+          description: L10n.get.app.baitListPageEmptyListDescription,
         ),
         deleteWidget: (context, bait) =>
             Text(_baitManager.deleteMessage(context, bait)),
@@ -118,8 +118,8 @@ class BaitListPageState extends State<BaitListPage> {
     }
 
     var variantLabel = bait.variants.length == 1
-        ? Strings.of(context).baitListPageVariantLabel
-        : Strings.of(context).baitListPageVariantsLabel(bait.variants.length);
+        ? L10n.get.app.baitListPageVariantLabel
+        : L10n.get.app.baitListPageVariantsLabel(bait.variants.length);
 
     // For people who use larger text and smaller screens, the variant label,
     // as a chip, takes up too much of the screen, cutting off the bait's
@@ -230,8 +230,8 @@ class BaitListPageState extends State<BaitListPage> {
         var all = _baitManager.attachmentList();
         return baits.length + _selectedVariants.length == all.length;
       },
-      title: Text(Strings.of(context).pickerTitleBait),
-      multiTitle: Text(Strings.of(context).pickerTitleBaits),
+      title: Text(L10n.get.app.pickerTitleBait),
+      multiTitle: Text(L10n.get.app.pickerTitleBaits),
       initialValues: initialValues,
       isRequired: _pickerSettings.isRequired,
       isMulti: _pickerSettings.isMulti,
@@ -371,7 +371,7 @@ class _BaitListPageModel extends SectionedListModel<BaitCategory, Bait> {
   BaitCategory noSectionHeader(BuildContext context) {
     return BaitCategory(
       id: _noCategoryId,
-      name: Strings.of(context).baitListPageOtherCategory,
+      name: L10n.get.app.baitListPageOtherCategory,
     );
   }
 

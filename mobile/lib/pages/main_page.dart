@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/managers/app_review_manager.dart';
 import 'package:adair_flutter_lib/managers/subscription_manager.dart';
 import 'package:adair_flutter_lib/managers/time_manager.dart';
@@ -14,6 +15,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mobile/backup_restore_manager.dart';
 import 'package:mobile/catch_manager.dart';
 import 'package:mobile/gps_trail_manager.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/notification_manager.dart';
 import 'package:mobile/poll_manager.dart';
 import 'package:mobile/res/style.dart';
@@ -25,7 +27,6 @@ import '../pages/catch_list_page.dart';
 import '../pages/more_page.dart';
 import '../pages/stats_page.dart';
 import '../user_preference_manager.dart';
-import '../utils/string_utils.dart';
 import '../widgets/add_anything_bottom_sheet.dart';
 import '../widgets/fishing_spot_map.dart';
 import '../widgets/widget.dart';
@@ -81,7 +82,7 @@ class MainPageState extends State<MainPage> {
           builder: (context) => FishingSpotMap(showGpsTrailButton: true),
         ),
         iconBuilder: _buildMapIcon,
-        titleBuilder: (context) => Strings.of(context).mapPageMenuLabel,
+        titleBuilder: (_) => L10n.get.app.mapPageMenuLabel,
       ),
       _BarItemModel(
         page: _NavigatorPage(
@@ -89,11 +90,11 @@ class MainPageState extends State<MainPage> {
           builder: (context) => const CatchListPage(),
         ),
         iconBuilder: () => const Icon(iconCatch),
-        titleBuilder: (context) => Strings.of(context).entityNameCatches,
+        titleBuilder: (_) => L10n.get.app.entityNameCatches,
       ),
       _BarItemModel(
         iconBuilder: () => const Icon(iconBottomBarAdd),
-        titleBuilder: (context) => Strings.of(context).add,
+        titleBuilder: (_) => L10n.get.app.add,
         onTapOverride: () => showAddAnythingBottomSheet(context).then((spec) {
           if (!mounted) {
             return;
@@ -107,7 +108,7 @@ class MainPageState extends State<MainPage> {
           builder: (context) => StatsPage(),
         ),
         iconBuilder: () => const Icon(Icons.show_chart),
-        titleBuilder: (context) => Strings.of(context).statsPageMenuTitle,
+        titleBuilder: (_) => L10n.get.app.statsPageMenuTitle,
       ),
       _BarItemModel(
         page: _NavigatorPage(
@@ -115,7 +116,7 @@ class MainPageState extends State<MainPage> {
           builder: (context) => const MorePage(),
         ),
         iconBuilder: _buildMoreIcon,
-        titleBuilder: (context) => Strings.of(context).morePageTitle,
+        titleBuilder: (_) => L10n.get.app.morePageTitle,
       ),
     ];
 
@@ -287,12 +288,12 @@ class MainPageState extends State<MainPage> {
     try {
       await _notificationManager.show(
         id: NotificationManager.idBackup,
-        title: Strings.of(context).notificationErrorBackupTitle,
-        body: Strings.of(context).notificationErrorBackupBody,
+        title: L10n.get.app.notificationErrorBackupTitle,
+        body: L10n.get.app.notificationErrorBackupBody,
         details: NotificationDetails(
           android: AndroidNotificationDetails(
             NotificationManager.androidChannelIdBackup,
-            Strings.of(context).notificationChannelNameBackup,
+            L10n.get.app.notificationChannelNameBackup,
             importance: Importance.max,
             priority: Priority.high,
           ),

@@ -1,5 +1,7 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/location_monitor.dart';
 import 'package:mobile/pages/details_map_page.dart';
 import 'package:mobile/res/style.dart';
@@ -86,7 +88,7 @@ class _EditCoordinatesPageState extends State<EditCoordinatesPage> {
         ),
         Container(height: paddingDefault),
         Text(
-          Strings.of(context).editCoordinatesHint,
+          L10n.get.app.editCoordinatesHint,
           style: styleSubtitle(context),
           textAlign: TextAlign.center,
         ),

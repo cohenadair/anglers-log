@@ -1,12 +1,13 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/gps_trail_manager.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/utils/gps_trail_utils.dart';
 import 'package:mobile/widgets/list_item.dart';
 import 'package:mobile/widgets/widget.dart';
 
 import '../model/gen/anglers_log.pb.dart';
 import '../pages/manageable_list_page.dart';
-import '../utils/string_utils.dart';
 import 'gps_trail_page.dart';
 import 'save_gps_trail_page.dart';
 
@@ -23,15 +24,15 @@ class GpsTrailListPage extends StatelessWidget {
 
     return ManageableListPage<GpsTrail>(
       titleBuilder: (trails) =>
-          Text(Strings.of(context).gpsTrailListPageTitle(trails.length)),
+          Text(L10n.get.app.gpsTrailListPageTitle(trails.length)),
       forceCenterTitle: !_isPicking,
       itemBuilder: (context, trail) =>
           ManageableListPageItemModel(child: _buildListItem(context, trail)),
       searchDelegate: ManageableListPageSearchDelegate(
-        hint: Strings.of(context).gpsTrailListPageSearchHint,
+        hint: L10n.get.app.gpsTrailListPageSearchHint,
       ),
       pickerSettings: pickerSettings?.copyWith(
-        multiTitle: Text(Strings.of(context).pickerTitleGpsTrails),
+        multiTitle: Text(L10n.get.app.pickerTitleGpsTrails),
       ),
       itemManager: ManageableListPageItemManager<GpsTrail>(
         listenerManagers: [gpsTrailManager],
@@ -39,8 +40,8 @@ class GpsTrailListPage extends StatelessWidget {
         emptyItemsSettings: ManageableListPageEmptyListSettings(
           icon: iconGpsTrail,
           descriptionIcon: iconGpsTrail,
-          title: Strings.of(context).gpsTrailListPageEmptyListTitle,
-          description: Strings.of(context).gpsTrailListPageEmptyListDescription,
+          title: L10n.get.app.gpsTrailListPageEmptyListTitle,
+          description: L10n.get.app.gpsTrailListPageEmptyListDescription,
         ),
         deleteWidget: (context, trail) =>
             Text(gpsTrailManager.deleteMessage(context, trail)),

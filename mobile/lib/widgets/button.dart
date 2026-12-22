@@ -3,13 +3,13 @@ import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/wrappers/io_wrapper.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/res/theme.dart';
 import 'package:mobile/widgets/floating_container.dart';
 import 'package:quiver/strings.dart';
 
 import '../res/style.dart';
 import '../utils/share_utils.dart';
-import '../utils/string_utils.dart';
 import '../widgets/widget.dart';
 
 /// A button wrapper meant to be used as an action in an [AppBar]. If this
@@ -35,14 +35,14 @@ class ActionButton extends StatelessWidget {
     this.onPressed,
     this.condensed = false,
     this.textColor,
-  }) : text = Strings.of(context).done;
+  }) : text = L10n.get.app.done;
 
   ActionButton.save(
     BuildContext context, {
     this.onPressed,
     this.condensed = false,
     this.textColor,
-  }) : text = Strings.of(context).save;
+  }) : text = L10n.get.app.save;
 
   ActionButton.cancel(
     BuildContext context, {
@@ -56,7 +56,7 @@ class ActionButton extends StatelessWidget {
     this.onPressed,
     this.condensed = false,
     this.textColor,
-  }) : text = Strings.of(context).edit;
+  }) : text = L10n.get.app.edit;
 
   @override
   Widget build(BuildContext context) {
@@ -267,7 +267,7 @@ class FloatingButton extends StatelessWidget {
        icon = shareIconData(context),
        iconOffsetX = IoWrapper.get.isAndroid ? _androidShareOffset : 0,
        iconOffsetY = IoWrapper.get.isAndroid ? 0 : _iosShareOffset,
-       tooltip = Strings.of(context).share,
+       tooltip = L10n.get.app.share,
        iconSize = null,
        size = null,
        label = null,
@@ -353,9 +353,9 @@ class FloatingButton extends StatelessWidget {
 
   String _tooltipText(BuildContext context) {
     if (_isBackButton) {
-      return Strings.of(context).back;
+      return L10n.get.app.back;
     } else if (_isCloseButton) {
-      return Strings.of(context).close;
+      return L10n.get.app.close;
     } else {
       return tooltip ?? "";
     }

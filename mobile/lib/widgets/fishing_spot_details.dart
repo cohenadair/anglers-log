@@ -9,6 +9,7 @@ import 'package:adair_flutter_lib/wrappers/io_wrapper.dart';
 import 'package:adair_flutter_lib/wrappers/url_launcher_wrapper.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/catch_manager.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/pages/catch_list_page.dart';
 import 'package:mobile/widgets/our_bottom_sheet.dart';
 import 'package:quiver/strings.dart';
@@ -89,7 +90,7 @@ class FishingSpotDetails extends StatelessWidget {
     } else if (isNotEmpty(bodyOfWater)) {
       title = bodyOfWater;
     } else if (isNewFishingSpot) {
-      title = Strings.of(context).mapPageDroppedPin;
+      title = L10n.get.app.mapPageDroppedPin;
     }
 
     var latLng = formatLatLng(context: context, lat: spot.lat, lng: spot.lng);
@@ -215,8 +216,8 @@ class _FishingSpotActionsState extends State<_FishingSpotActions> {
 
     return ChipButton(
       label: numOfCatches == 1
-          ? Strings.of(context).fishingSpotDetailsCatch
-          : Strings.of(context).fishingSpotDetailsCatches(numOfCatches),
+          ? L10n.get.app.fishingSpotDetailsCatch
+          : L10n.get.app.fishingSpotDetailsCatches(numOfCatches),
       icon: iconCatch,
       onPressed: onPressed,
     );
@@ -228,7 +229,7 @@ class _FishingSpotActionsState extends State<_FishingSpotActions> {
     }
 
     return ChipButton(
-      label: Strings.of(context).save,
+      label: L10n.get.app.save,
       icon: Icons.save,
       onPressed: () => FishingSpotManager.get.addOrUpdate(widget.fishingSpot),
     );
@@ -238,8 +239,8 @@ class _FishingSpotActionsState extends State<_FishingSpotActions> {
     var isEditing = _fishingSpotExists();
     return ChipButton(
       label: isEditing
-          ? Strings.of(context).edit
-          : Strings.of(context).fishingSpotDetailsAddDetails,
+          ? L10n.get.app.edit
+          : L10n.get.app.fishingSpotDetailsAddDetails,
       icon: isEditing ? Icons.edit : Icons.add,
       onPressed: () =>
           present(context, SaveFishingSpotPage.edit(widget.fishingSpot)),
@@ -252,7 +253,7 @@ class _FishingSpotActionsState extends State<_FishingSpotActions> {
     }
 
     return ChipButton(
-      label: Strings.of(context).mapPageAddCatch,
+      label: L10n.get.app.mapPageAddCatch,
       icon: Icons.add,
       onPressed: () =>
           presentAddCatchJourney(context, fishingSpot: widget.fishingSpot),
@@ -286,7 +287,7 @@ class _FishingSpotActionsState extends State<_FishingSpotActions> {
     }
 
     return ChipButton(
-      label: Strings.of(context).directions,
+      label: L10n.get.app.directions,
       icon: Icons.directions,
       onPressed: _launchDirections,
     );
@@ -296,9 +297,9 @@ class _FishingSpotActionsState extends State<_FishingSpotActions> {
       FishingSpotManager.get.entityExists(widget.fishingSpot.id);
 
   Future<void> _launchDirections() async {
-    var appleMaps = Strings.of(context).mapPageAppleMaps;
-    var googleMaps = Strings.of(context).mapPageGoogleMaps;
-    var waze = Strings.of(context).mapPageWaze;
+    var appleMaps = L10n.get.app.mapPageAppleMaps;
+    var googleMaps = L10n.get.app.mapPageGoogleMaps;
+    var waze = L10n.get.app.mapPageWaze;
 
     var navigationAppOptions = <String, String>{};
     var urlLauncher = UrlLauncherWrapper.get;
@@ -375,10 +376,7 @@ class _FishingSpotActionsState extends State<_FishingSpotActions> {
       if (!mounted) {
         return;
       }
-      showErrorSnackBar(
-        context,
-        Strings.of(context).mapPageErrorOpeningDirections,
-      );
+      showErrorSnackBar(context, L10n.get.app.mapPageErrorOpeningDirections);
     }
   }
 

@@ -1,18 +1,19 @@
 import 'dart:math' as math;
 
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/model/gen/adair_flutter_lib.pb.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/utils/color.dart';
 import 'package:adair_flutter_lib/utils/date_range.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/widgets/filled_row.dart';
 import 'package:quiver/iterables.dart';
 import 'package:quiver/strings.dart';
 
 import '../res/style.dart';
 import '../utils/collection_utils.dart';
-import '../utils/string_utils.dart';
 import '../widgets/list_item.dart';
 import '../widgets/widget.dart';
 
@@ -417,7 +418,7 @@ class _ChartPage<T> extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            Strings.of(context).reportSummaryFilters,
+            L10n.get.app.reportSummaryFilters,
             style: styleListHeading(context),
           ),
           Container(height: paddingDefault),

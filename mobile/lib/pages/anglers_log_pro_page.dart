@@ -5,8 +5,6 @@ import 'package:adair_flutter_lib/utils/page.dart' as page;
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
 
-import '../utils/string_utils.dart';
-
 class AnglersLogProPage extends StatelessWidget {
   static void present(BuildContext context) {
     page.present(context, const AnglersLogProPage());
@@ -20,16 +18,16 @@ class AnglersLogProPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return ProPage(
       features: [
-        ProPageFeatureRow("*${Strings.of(context).proPageBackup}"),
-        ProPageFeatureRow(Strings.of(context).proPageCsv),
-        ProPageFeatureRow(Strings.of(context).proPageAtmosphere),
-        ProPageFeatureRow(Strings.of(context).proPageReports),
-        ProPageFeatureRow(Strings.of(context).proPageCustomFields),
-        ProPageFeatureRow(Strings.of(context).proPageGpsTrails),
-        ProPageFeatureRow(Strings.of(context).proPageCopyCatch),
-        ProPageFeatureRow(Strings.of(context).proPageSpeciesCounter),
-        ProPageFeatureRow(Strings.of(context).proPageCatchListSubtitle),
-        ProPageFeatureRow(Strings.of(context).proPageFishingLicenses),
+        ProPageFeatureRow("*${L10n.get.app.proPageBackup}"),
+        ProPageFeatureRow(L10n.get.app.proPageCsv),
+        ProPageFeatureRow(L10n.get.app.proPageAtmosphere),
+        ProPageFeatureRow(L10n.get.app.proPageReports),
+        ProPageFeatureRow(L10n.get.app.proPageCustomFields),
+        ProPageFeatureRow(L10n.get.app.proPageGpsTrails),
+        ProPageFeatureRow(L10n.get.app.proPageCopyCatch),
+        ProPageFeatureRow(L10n.get.app.proPageSpeciesCounter),
+        ProPageFeatureRow(L10n.get.app.proPageCatchListSubtitle),
+        ProPageFeatureRow(L10n.get.app.proPageFishingLicenses),
       ],
       embedsInScrollPage: embedsInScrollPage,
       footnote: _buildBackupWarning(),

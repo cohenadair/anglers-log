@@ -1,8 +1,10 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/anim.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
 import 'package:fixnum/fixnum.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/widgets/tide_chart.dart';
 import 'package:mobile/widgets/widget.dart';
 import 'package:quiver/strings.dart';
@@ -12,7 +14,6 @@ import '../model/gen/anglers_log.pb.dart';
 import '../pages/form_page.dart';
 import '../tide_fetcher.dart';
 import '../utils/protobuf_utils.dart';
-import '../utils/string_utils.dart';
 import 'date_time_picker.dart';
 import 'fetch_input_header.dart';
 import 'input_controller.dart';
@@ -70,14 +71,14 @@ class TideInputState extends State<TideInput> {
         // data to show.
         if (subtitle2 is SizedBox) {
           return ListPickerInput(
-            title: Strings.of(context).tideInputTitle,
+            title: L10n.get.app.tideInputTitle,
             value: tide?.currentDisplayValue(context),
             placeholderText: "",
             onTap: showTideInput,
           );
         } else {
           return ListItem(
-            title: Text(Strings.of(context).tideInputTitle),
+            title: Text(L10n.get.app.tideInputTitle),
             subtitle: subtitle,
             subtitle2: subtitle2,
             trailing: RightChevronIcon(),
@@ -144,7 +145,7 @@ class __TideInputPageState extends State<_TideInputPage> {
   @override
   Widget build(BuildContext context) {
     return FormPage.immutable(
-      title: Text(Strings.of(context).tideInputTitle),
+      title: Text(L10n.get.app.tideInputTitle),
       padding: insetsZero,
       showSaveButton: false,
       header: _buildHeader(),
@@ -164,7 +165,7 @@ class __TideInputPageState extends State<_TideInputPage> {
   Widget _buildHeader() {
     return FetchInputHeader<Tide>(
       fishingSpot: widget.fishingSpot,
-      defaultErrorMessage: Strings.of(context).inputGenericFetchError,
+      defaultErrorMessage: L10n.get.app.inputGenericFetchError,
       dateTime: widget.dateTime,
       onFetch: _fetch,
       onFetchSuccess: (tide) => setState(() => _updateFromTide(tide)),
@@ -215,12 +216,12 @@ class __TideInputPageState extends State<_TideInputPage> {
       children: [
         Container(width: paddingDefault),
         _buildTimePicker(
-          Strings.of(context).tideInputFirstLowTimeLabel,
+          L10n.get.app.tideInputFirstLowTimeLabel,
           _firstLowTideController,
         ),
         Container(width: paddingDefault),
         _buildTimePicker(
-          Strings.of(context).tideInputFirstHighTimeLabel,
+          L10n.get.app.tideInputFirstHighTimeLabel,
           _firstHighTideController,
         ),
         Container(width: paddingDefault),
@@ -234,12 +235,12 @@ class __TideInputPageState extends State<_TideInputPage> {
       children: [
         Container(width: paddingDefault),
         _buildTimePicker(
-          Strings.of(context).tideInputSecondLowTimeLabel,
+          L10n.get.app.tideInputSecondLowTimeLabel,
           _secondLowTideController,
         ),
         Container(width: paddingDefault),
         _buildTimePicker(
-          Strings.of(context).tideInputSecondHighTimeLabel,
+          L10n.get.app.tideInputSecondHighTimeLabel,
           _secondHighTideController,
         ),
         Container(width: paddingDefault),

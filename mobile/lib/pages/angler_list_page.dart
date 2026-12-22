@@ -1,11 +1,12 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/widgets/widget.dart';
 
 import '../angler_manager.dart';
 import '../model/gen/anglers_log.pb.dart';
 import '../pages/manageable_list_page.dart';
 import '../res/style.dart';
-import '../utils/string_utils.dart';
 import 'save_angler_page.dart';
 
 class AnglerListPage extends StatelessWidget {
@@ -21,17 +22,17 @@ class AnglerListPage extends StatelessWidget {
 
     return ManageableListPage<Angler>(
       titleBuilder: (anglers) =>
-          Text(Strings.of(context).anglerListPageTitle(anglers.length)),
+          Text(L10n.get.app.anglerListPageTitle(anglers.length)),
       forceCenterTitle: !_isPicking,
       itemBuilder: (context, angler) => ManageableListPageItemModel(
         child: Text(angler.name, style: stylePrimary(context)),
       ),
       searchDelegate: ManageableListPageSearchDelegate(
-        hint: Strings.of(context).anglerListPageSearchHint,
+        hint: L10n.get.app.anglerListPageSearchHint,
       ),
       pickerSettings: pickerSettings?.copyWith(
-        title: Text(Strings.of(context).pickerTitleAngler),
-        multiTitle: Text(Strings.of(context).pickerTitleAnglers),
+        title: Text(L10n.get.app.pickerTitleAngler),
+        multiTitle: Text(L10n.get.app.pickerTitleAnglers),
       ),
       itemManager: ManageableListPageItemManager<Angler>(
         listenerManagers: [anglerManager],
@@ -39,8 +40,8 @@ class AnglerListPage extends StatelessWidget {
             anglerManager.listSortedByDisplayName(context, filter: query),
         emptyItemsSettings: ManageableListPageEmptyListSettings(
           icon: iconAngler,
-          title: Strings.of(context).anglerListPageEmptyListTitle,
-          description: Strings.of(context).anglerListPageEmptyListDescription,
+          title: L10n.get.app.anglerListPageEmptyListTitle,
+          description: L10n.get.app.anglerListPageEmptyListDescription,
         ),
         deleteWidget: (context, angler) =>
             Text(anglerManager.deleteMessage(context, angler)),

@@ -2,6 +2,7 @@ import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/widgets/watermark_logo.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/pages/onboarding/onboarding_page.dart';
 import 'package:mobile/user_preference_manager.dart';
 import 'package:mobile/utils/widget_utils.dart';
@@ -11,7 +12,6 @@ import 'package:quiver/strings.dart';
 import 'package:version/version.dart';
 
 import '../../res/gen/custom_icons.dart';
-import '../../utils/string_utils.dart';
 import '../../widgets/widget.dart';
 
 class ChangeLogPage extends StatelessWidget {
@@ -30,7 +30,7 @@ class ChangeLogPage extends StatelessWidget {
           padding: insetsHorizontalDefault,
           child: WatermarkLogo(
             icon: CustomIcons.catches,
-            title: Strings.of(context).changeLogPageTitle,
+            title: L10n.get.app.changeLogPageTitle,
           ),
         ),
         Container(height: paddingDefault),
@@ -92,8 +92,8 @@ class ChangeLogPage extends StatelessWidget {
         BulletList(
           padding: insetsHorizontalDefaultBottomDefault,
           items: {
-            BulletListItem(Strings.of(context).changeLog_290_1),
-            BulletListItem(Strings.of(context).changeLog_290_2),
+            BulletListItem(L10n.get.app.changeLog_290_1),
+            BulletListItem(L10n.get.app.changeLog_290_2),
           },
         ),
       ],
@@ -108,9 +108,9 @@ class ChangeLogPage extends StatelessWidget {
         BulletList(
           padding: insetsHorizontalDefaultBottomDefault,
           items: {
-            BulletListItem(Strings.of(context).changeLog_285_1),
-            BulletListItem(Strings.of(context).changeLog_285_2),
-            BulletListItem(Strings.of(context).changeLog_285_3),
+            BulletListItem(L10n.get.app.changeLog_285_1),
+            BulletListItem(L10n.get.app.changeLog_285_2),
+            BulletListItem(L10n.get.app.changeLog_285_3),
           },
         ),
       ],
@@ -125,11 +125,11 @@ class ChangeLogPage extends StatelessWidget {
         BulletList(
           padding: insetsHorizontalDefaultBottomDefault,
           items: {
-            BulletListItem(Strings.of(context).changeLog_284_1),
-            BulletListItem(Strings.of(context).changeLog_284_2),
-            BulletListItem(Strings.of(context).changeLog_284_3),
-            BulletListItem(Strings.of(context).changeLog_284_4),
-            BulletListItem(Strings.of(context).changeLog_284_5),
+            BulletListItem(L10n.get.app.changeLog_284_1),
+            BulletListItem(L10n.get.app.changeLog_284_2),
+            BulletListItem(L10n.get.app.changeLog_284_3),
+            BulletListItem(L10n.get.app.changeLog_284_4),
+            BulletListItem(L10n.get.app.changeLog_284_5),
           },
         ),
       ],
@@ -143,7 +143,7 @@ class ChangeLogPage extends StatelessWidget {
       children: [
         BulletList(
           padding: insetsHorizontalDefaultBottomDefault,
-          items: {BulletListItem(Strings.of(context).changeLog_283_1)},
+          items: {BulletListItem(L10n.get.app.changeLog_283_1)},
         ),
       ],
     );
@@ -157,15 +157,15 @@ class ChangeLogPage extends StatelessWidget {
         BulletList(
           padding: insetsHorizontalDefaultBottomDefault,
           items: {
-            BulletListItem(Strings.of(context).changeLog_282_1),
-            BulletListItem(Strings.of(context).changeLog_282_2),
-            BulletListItem(Strings.of(context).changeLog_282_3),
-            BulletListItem(Strings.of(context).changeLog_282_4),
-            BulletListItem(Strings.of(context).changeLog_282_5),
-            BulletListItem(Strings.of(context).changeLog_282_6),
-            BulletListItem(Strings.of(context).changeLog_282_7),
-            BulletListItem(Strings.of(context).changeLog_282_8),
-            BulletListItem(Strings.of(context).changeLog_282_9),
+            BulletListItem(L10n.get.app.changeLog_282_1),
+            BulletListItem(L10n.get.app.changeLog_282_2),
+            BulletListItem(L10n.get.app.changeLog_282_3),
+            BulletListItem(L10n.get.app.changeLog_282_4),
+            BulletListItem(L10n.get.app.changeLog_282_5),
+            BulletListItem(L10n.get.app.changeLog_282_6),
+            BulletListItem(L10n.get.app.changeLog_282_7),
+            BulletListItem(L10n.get.app.changeLog_282_8),
+            BulletListItem(L10n.get.app.changeLog_282_9),
           },
         ),
       ],
@@ -179,7 +179,7 @@ class ChangeLogPage extends StatelessWidget {
       children: [
         BulletList(
           padding: insetsHorizontalDefaultBottomDefault,
-          items: {BulletListItem(Strings.of(context).changeLog_281_1)},
+          items: {BulletListItem(L10n.get.app.changeLog_281_1)},
         ),
       ],
     );
@@ -193,15 +193,15 @@ class ChangeLogPage extends StatelessWidget {
         BulletList(
           padding: insetsHorizontalDefaultBottomDefault,
           items: {
-            BulletListItem(Strings.of(context).changeLog_280_1),
-            BulletListItem(Strings.of(context).changeLog_280_2),
-            BulletListItem(Strings.of(context).changeLog_280_3),
-            BulletListItem(Strings.of(context).changeLog_280_4),
-            BulletListItem(Strings.of(context).changeLog_280_5),
-            BulletListItem(Strings.of(context).changeLog_280_6),
-            BulletListItem(Strings.of(context).changeLog_280_7),
-            BulletListItem(Strings.of(context).changeLog_280_8),
-            BulletListItem(Strings.of(context).changeLog_280_9),
+            BulletListItem(L10n.get.app.changeLog_280_1),
+            BulletListItem(L10n.get.app.changeLog_280_2),
+            BulletListItem(L10n.get.app.changeLog_280_3),
+            BulletListItem(L10n.get.app.changeLog_280_4),
+            BulletListItem(L10n.get.app.changeLog_280_5),
+            BulletListItem(L10n.get.app.changeLog_280_6),
+            BulletListItem(L10n.get.app.changeLog_280_7),
+            BulletListItem(L10n.get.app.changeLog_280_8),
+            BulletListItem(L10n.get.app.changeLog_280_9),
           },
         ),
       ],
@@ -216,12 +216,12 @@ class ChangeLogPage extends StatelessWidget {
         BulletList(
           padding: insetsHorizontalDefaultBottomDefault,
           items: {
-            BulletListItem(Strings.of(context).changeLog_2720_1),
-            BulletListItem(Strings.of(context).changeLog_2720_2),
-            BulletListItem(Strings.of(context).changeLog_2720_3),
-            BulletListItem(Strings.of(context).changeLog_2720_4),
-            BulletListItem(Strings.of(context).changeLog_2720_5),
-            BulletListItem(Strings.of(context).changeLog_2720_6),
+            BulletListItem(L10n.get.app.changeLog_2720_1),
+            BulletListItem(L10n.get.app.changeLog_2720_2),
+            BulletListItem(L10n.get.app.changeLog_2720_3),
+            BulletListItem(L10n.get.app.changeLog_2720_4),
+            BulletListItem(L10n.get.app.changeLog_2720_5),
+            BulletListItem(L10n.get.app.changeLog_2720_6),
           },
         ),
       ],
@@ -236,10 +236,10 @@ class ChangeLogPage extends StatelessWidget {
         BulletList(
           padding: insetsHorizontalDefaultBottomDefault,
           items: {
-            BulletListItem(Strings.of(context).changeLog_2719_1),
-            BulletListItem(Strings.of(context).changeLog_2719_2),
-            BulletListItem(Strings.of(context).changeLog_2719_3),
-            BulletListItem(Strings.of(context).changeLog_2719_4),
+            BulletListItem(L10n.get.app.changeLog_2719_1),
+            BulletListItem(L10n.get.app.changeLog_2719_2),
+            BulletListItem(L10n.get.app.changeLog_2719_3),
+            BulletListItem(L10n.get.app.changeLog_2719_4),
           },
         ),
       ],
@@ -253,7 +253,7 @@ class ChangeLogPage extends StatelessWidget {
       children: [
         BulletList(
           padding: insetsHorizontalDefaultBottomDefault,
-          items: {BulletListItem(Strings.of(context).changeLog_2718_1)},
+          items: {BulletListItem(L10n.get.app.changeLog_2718_1)},
         ),
       ],
     );
@@ -267,9 +267,9 @@ class ChangeLogPage extends StatelessWidget {
         BulletList(
           padding: insetsHorizontalDefaultBottomDefault,
           items: {
-            BulletListItem(Strings.of(context).changeLog_2717_1),
-            BulletListItem(Strings.of(context).changeLog_2717_2),
-            BulletListItem(Strings.of(context).changeLog_2717_3),
+            BulletListItem(L10n.get.app.changeLog_2717_1),
+            BulletListItem(L10n.get.app.changeLog_2717_2),
+            BulletListItem(L10n.get.app.changeLog_2717_3),
           },
         ),
       ],
@@ -283,7 +283,7 @@ class ChangeLogPage extends StatelessWidget {
       children: [
         BulletList(
           padding: insetsHorizontalDefaultBottomDefault,
-          items: {BulletListItem(Strings.of(context).changeLog_2716_1)},
+          items: {BulletListItem(L10n.get.app.changeLog_2716_1)},
         ),
       ],
     );
@@ -296,7 +296,7 @@ class ChangeLogPage extends StatelessWidget {
       children: [
         BulletList(
           padding: insetsHorizontalDefaultBottomDefault,
-          items: {BulletListItem(Strings.of(context).changeLog_2715_1)},
+          items: {BulletListItem(L10n.get.app.changeLog_2715_1)},
         ),
       ],
     );
@@ -309,7 +309,7 @@ class ChangeLogPage extends StatelessWidget {
       children: [
         BulletList(
           padding: insetsHorizontalDefaultBottomDefault,
-          items: {BulletListItem(Strings.of(context).changeLog_2714_1)},
+          items: {BulletListItem(L10n.get.app.changeLog_2714_1)},
         ),
       ],
     );
@@ -323,10 +323,10 @@ class ChangeLogPage extends StatelessWidget {
         BulletList(
           padding: insetsHorizontalDefaultBottomDefault,
           items: {
-            BulletListItem(Strings.of(context).changeLog_2713_1),
-            BulletListItem(Strings.of(context).changeLog_2713_2),
-            BulletListItem(Strings.of(context).changeLog_2713_3),
-            BulletListItem(Strings.of(context).changeLog_2713_4),
+            BulletListItem(L10n.get.app.changeLog_2713_1),
+            BulletListItem(L10n.get.app.changeLog_2713_2),
+            BulletListItem(L10n.get.app.changeLog_2713_3),
+            BulletListItem(L10n.get.app.changeLog_2713_4),
           },
         ),
       ],
@@ -341,9 +341,9 @@ class ChangeLogPage extends StatelessWidget {
         BulletList(
           padding: insetsHorizontalDefaultBottomDefault,
           items: {
-            BulletListItem(Strings.of(context).changeLog_2712_1),
-            BulletListItem(Strings.of(context).changeLog_2712_2),
-            BulletListItem(Strings.of(context).changeLog_2712_3),
+            BulletListItem(L10n.get.app.changeLog_2712_1),
+            BulletListItem(L10n.get.app.changeLog_2712_2),
+            BulletListItem(L10n.get.app.changeLog_2712_3),
           },
         ),
       ],
@@ -358,9 +358,9 @@ class ChangeLogPage extends StatelessWidget {
         BulletList(
           padding: insetsHorizontalDefaultBottomDefault,
           items: {
-            BulletListItem(Strings.of(context).changeLog_2711_1),
-            BulletListItem(Strings.of(context).changeLog_2711_2),
-            BulletListItem(Strings.of(context).changeLog_2711_3),
+            BulletListItem(L10n.get.app.changeLog_2711_1),
+            BulletListItem(L10n.get.app.changeLog_2711_2),
+            BulletListItem(L10n.get.app.changeLog_2711_3),
           },
         ),
       ],
@@ -375,8 +375,8 @@ class ChangeLogPage extends StatelessWidget {
         BulletList(
           padding: insetsHorizontalDefaultBottomDefault,
           items: {
-            BulletListItem(Strings.of(context).changeLog_2710_1),
-            BulletListItem(Strings.of(context).changeLog_2710_2),
+            BulletListItem(L10n.get.app.changeLog_2710_1),
+            BulletListItem(L10n.get.app.changeLog_2710_2),
           },
         ),
       ],
@@ -391,9 +391,9 @@ class ChangeLogPage extends StatelessWidget {
         BulletList(
           padding: insetsHorizontalDefaultBottomDefault,
           items: {
-            BulletListItem(Strings.of(context).changeLog_279_1),
-            BulletListItem(Strings.of(context).changeLog_279_2),
-            BulletListItem(Strings.of(context).changeLog_279_3),
+            BulletListItem(L10n.get.app.changeLog_279_1),
+            BulletListItem(L10n.get.app.changeLog_279_2),
+            BulletListItem(L10n.get.app.changeLog_279_3),
           },
         ),
       ],
@@ -408,8 +408,8 @@ class ChangeLogPage extends StatelessWidget {
         BulletList(
           padding: insetsHorizontalDefaultBottomDefault,
           items: {
-            BulletListItem(Strings.of(context).changeLog_278_1),
-            BulletListItem(Strings.of(context).changeLog_278_2),
+            BulletListItem(L10n.get.app.changeLog_278_1),
+            BulletListItem(L10n.get.app.changeLog_278_2),
           },
         ),
       ],
@@ -424,9 +424,9 @@ class ChangeLogPage extends StatelessWidget {
         BulletList(
           padding: insetsHorizontalDefaultBottomDefault,
           items: {
-            BulletListItem(Strings.of(context).changeLog_277_1),
-            BulletListItem(Strings.of(context).changeLog_277_2),
-            BulletListItem(Strings.of(context).changeLog_277_3),
+            BulletListItem(L10n.get.app.changeLog_277_1),
+            BulletListItem(L10n.get.app.changeLog_277_2),
+            BulletListItem(L10n.get.app.changeLog_277_3),
           },
         ),
       ],
@@ -440,7 +440,7 @@ class ChangeLogPage extends StatelessWidget {
       children: [
         BulletList(
           padding: insetsHorizontalDefaultBottomDefault,
-          items: {BulletListItem(Strings.of(context).changeLog_276_1)},
+          items: {BulletListItem(L10n.get.app.changeLog_276_1)},
         ),
       ],
     );
@@ -454,9 +454,9 @@ class ChangeLogPage extends StatelessWidget {
         BulletList(
           padding: insetsHorizontalDefaultBottomDefault,
           items: {
-            BulletListItem(Strings.of(context).changeLog_275_1),
-            BulletListItem(Strings.of(context).changeLog_275_2),
-            BulletListItem(Strings.of(context).changeLog_275_3),
+            BulletListItem(L10n.get.app.changeLog_275_1),
+            BulletListItem(L10n.get.app.changeLog_275_2),
+            BulletListItem(L10n.get.app.changeLog_275_3),
           },
         ),
       ],
@@ -470,7 +470,7 @@ class ChangeLogPage extends StatelessWidget {
       children: [
         BulletList(
           padding: insetsHorizontalDefaultBottomDefault,
-          items: {BulletListItem(Strings.of(context).changeLog_274_1)},
+          items: {BulletListItem(L10n.get.app.changeLog_274_1)},
         ),
       ],
     );
@@ -484,13 +484,13 @@ class ChangeLogPage extends StatelessWidget {
         BulletList(
           padding: insetsHorizontalDefaultBottomDefault,
           items: {
-            BulletListItem(Strings.of(context).changeLog_273_1),
-            BulletListItem(Strings.of(context).changeLog_273_2),
-            BulletListItem(Strings.of(context).changeLog_273_3),
-            BulletListItem(Strings.of(context).changeLog_273_4),
-            BulletListItem(Strings.of(context).changeLog_273_5),
-            BulletListItem(Strings.of(context).changeLog_273_6),
-            BulletListItem(Strings.of(context).changeLog_273_7),
+            BulletListItem(L10n.get.app.changeLog_273_1),
+            BulletListItem(L10n.get.app.changeLog_273_2),
+            BulletListItem(L10n.get.app.changeLog_273_3),
+            BulletListItem(L10n.get.app.changeLog_273_4),
+            BulletListItem(L10n.get.app.changeLog_273_5),
+            BulletListItem(L10n.get.app.changeLog_273_6),
+            BulletListItem(L10n.get.app.changeLog_273_7),
           },
         ),
       ],
@@ -504,7 +504,7 @@ class ChangeLogPage extends StatelessWidget {
       children: [
         BulletList(
           padding: insetsHorizontalDefaultBottomDefault,
-          items: {BulletListItem(Strings.of(context).changeLog_272_1)},
+          items: {BulletListItem(L10n.get.app.changeLog_272_1)},
         ),
       ],
     );
@@ -518,8 +518,8 @@ class ChangeLogPage extends StatelessWidget {
         BulletList(
           padding: insetsHorizontalDefaultBottomDefault,
           items: {
-            BulletListItem(Strings.of(context).changeLog_271_1),
-            BulletListItem(Strings.of(context).changeLog_271_2),
+            BulletListItem(L10n.get.app.changeLog_271_1),
+            BulletListItem(L10n.get.app.changeLog_271_2),
           },
         ),
       ],
@@ -534,22 +534,22 @@ class ChangeLogPage extends StatelessWidget {
         BulletList(
           padding: insetsHorizontalDefaultBottomDefault,
           items: {
-            BulletListItem(Strings.of(context).changeLog_270_1),
-            BulletListItem(Strings.of(context).changeLog_270_2),
-            BulletListItem(Strings.of(context).changeLog_270_3),
-            BulletListItem(Strings.of(context).changeLog_270_4),
-            BulletListItem(Strings.of(context).changeLog_270_5),
-            BulletListItem(Strings.of(context).changeLog_270_6),
-            BulletListItem(Strings.of(context).changeLog_270_7),
-            BulletListItem(Strings.of(context).changeLog_270_8),
-            BulletListItem(Strings.of(context).changeLog_270_9),
-            BulletListItem(Strings.of(context).changeLog_270_10),
-            BulletListItem(Strings.of(context).changeLog_270_11),
-            BulletListItem(Strings.of(context).changeLog_270_12),
-            BulletListItem(Strings.of(context).changeLog_270_13),
-            BulletListItem(Strings.of(context).changeLog_270_14),
-            BulletListItem(Strings.of(context).changeLog_270_15),
-            BulletListItem(Strings.of(context).changeLog_270_16),
+            BulletListItem(L10n.get.app.changeLog_270_1),
+            BulletListItem(L10n.get.app.changeLog_270_2),
+            BulletListItem(L10n.get.app.changeLog_270_3),
+            BulletListItem(L10n.get.app.changeLog_270_4),
+            BulletListItem(L10n.get.app.changeLog_270_5),
+            BulletListItem(L10n.get.app.changeLog_270_6),
+            BulletListItem(L10n.get.app.changeLog_270_7),
+            BulletListItem(L10n.get.app.changeLog_270_8),
+            BulletListItem(L10n.get.app.changeLog_270_9),
+            BulletListItem(L10n.get.app.changeLog_270_10),
+            BulletListItem(L10n.get.app.changeLog_270_11),
+            BulletListItem(L10n.get.app.changeLog_270_12),
+            BulletListItem(L10n.get.app.changeLog_270_13),
+            BulletListItem(L10n.get.app.changeLog_270_14),
+            BulletListItem(L10n.get.app.changeLog_270_15),
+            BulletListItem(L10n.get.app.changeLog_270_16),
           },
         ),
       ],
@@ -564,11 +564,11 @@ class ChangeLogPage extends StatelessWidget {
         BulletList(
           padding: insetsHorizontalDefaultBottomDefault,
           items: {
-            BulletListItem(Strings.of(context).changeLog_260_1),
-            BulletListItem(Strings.of(context).changeLog_260_2),
-            BulletListItem(Strings.of(context).changeLog_260_3),
-            BulletListItem(Strings.of(context).changeLog_260_4),
-            BulletListItem(Strings.of(context).changeLog_260_5),
+            BulletListItem(L10n.get.app.changeLog_260_1),
+            BulletListItem(L10n.get.app.changeLog_260_2),
+            BulletListItem(L10n.get.app.changeLog_260_3),
+            BulletListItem(L10n.get.app.changeLog_260_4),
+            BulletListItem(L10n.get.app.changeLog_260_5),
           },
         ),
       ],
@@ -583,10 +583,10 @@ class ChangeLogPage extends StatelessWidget {
         BulletList(
           padding: insetsHorizontalDefaultBottomDefault,
           items: {
-            BulletListItem(Strings.of(context).changeLog_252_1),
-            BulletListItem(Strings.of(context).changeLog_252_2),
-            BulletListItem(Strings.of(context).changeLog_252_3),
-            BulletListItem(Strings.of(context).changeLog_252_4),
+            BulletListItem(L10n.get.app.changeLog_252_1),
+            BulletListItem(L10n.get.app.changeLog_252_2),
+            BulletListItem(L10n.get.app.changeLog_252_3),
+            BulletListItem(L10n.get.app.changeLog_252_4),
           },
         ),
       ],
@@ -600,7 +600,7 @@ class ChangeLogPage extends StatelessWidget {
       children: [
         BulletList(
           padding: insetsHorizontalDefaultBottomDefault,
-          items: {BulletListItem(Strings.of(context).changeLog_251_1)},
+          items: {BulletListItem(L10n.get.app.changeLog_251_1)},
         ),
       ],
     );
@@ -614,11 +614,11 @@ class ChangeLogPage extends StatelessWidget {
         BulletList(
           padding: insetsHorizontalDefaultBottomDefault,
           items: {
-            BulletListItem(Strings.of(context).changeLog_250_1),
-            BulletListItem(Strings.of(context).changeLog_250_2),
-            BulletListItem(Strings.of(context).changeLog_250_3),
-            BulletListItem(Strings.of(context).changeLog_250_4),
-            BulletListItem(Strings.of(context).changeLog_250_5),
+            BulletListItem(L10n.get.app.changeLog_250_1),
+            BulletListItem(L10n.get.app.changeLog_250_2),
+            BulletListItem(L10n.get.app.changeLog_250_3),
+            BulletListItem(L10n.get.app.changeLog_250_4),
+            BulletListItem(L10n.get.app.changeLog_250_5),
           },
         ),
       ],
@@ -632,7 +632,7 @@ class ChangeLogPage extends StatelessWidget {
       children: [
         BulletList(
           padding: insetsHorizontalDefaultBottomDefault,
-          items: {BulletListItem(Strings.of(context).changeLog_243_1)},
+          items: {BulletListItem(L10n.get.app.changeLog_243_1)},
         ),
       ],
     );
@@ -646,11 +646,11 @@ class ChangeLogPage extends StatelessWidget {
         BulletList(
           padding: insetsHorizontalDefaultBottomDefault,
           items: {
-            BulletListItem(Strings.of(context).changeLog_241_1),
-            BulletListItem(Strings.of(context).changeLog_241_2),
-            BulletListItem(Strings.of(context).changeLog_241_3),
-            BulletListItem(Strings.of(context).changeLog_241_4),
-            BulletListItem(Strings.of(context).changeLog_241_5),
+            BulletListItem(L10n.get.app.changeLog_241_1),
+            BulletListItem(L10n.get.app.changeLog_241_2),
+            BulletListItem(L10n.get.app.changeLog_241_3),
+            BulletListItem(L10n.get.app.changeLog_241_4),
+            BulletListItem(L10n.get.app.changeLog_241_5),
           },
         ),
       ],
@@ -665,12 +665,12 @@ class ChangeLogPage extends StatelessWidget {
         BulletList(
           padding: insetsHorizontalDefaultBottomDefault,
           items: {
-            BulletListItem(Strings.of(context).changeLog_240_1),
-            BulletListItem(Strings.of(context).changeLog_240_2),
-            BulletListItem(Strings.of(context).changeLog_240_3),
-            BulletListItem(Strings.of(context).changeLog_240_4),
-            BulletListItem(Strings.of(context).changeLog_240_5),
-            BulletListItem(Strings.of(context).changeLog_240_6),
+            BulletListItem(L10n.get.app.changeLog_240_1),
+            BulletListItem(L10n.get.app.changeLog_240_2),
+            BulletListItem(L10n.get.app.changeLog_240_3),
+            BulletListItem(L10n.get.app.changeLog_240_4),
+            BulletListItem(L10n.get.app.changeLog_240_5),
+            BulletListItem(L10n.get.app.changeLog_240_6),
           },
         ),
       ],
@@ -685,10 +685,10 @@ class ChangeLogPage extends StatelessWidget {
         BulletList(
           padding: insetsHorizontalDefaultBottomDefault,
           items: {
-            BulletListItem(Strings.of(context).changeLog_234_1),
-            BulletListItem(Strings.of(context).changeLog_234_2),
-            BulletListItem(Strings.of(context).changeLog_234_3),
-            BulletListItem(Strings.of(context).changeLog_234_4),
+            BulletListItem(L10n.get.app.changeLog_234_1),
+            BulletListItem(L10n.get.app.changeLog_234_2),
+            BulletListItem(L10n.get.app.changeLog_234_3),
+            BulletListItem(L10n.get.app.changeLog_234_4),
           },
         ),
       ],
@@ -703,8 +703,8 @@ class ChangeLogPage extends StatelessWidget {
         BulletList(
           padding: insetsHorizontalDefaultBottomDefault,
           items: {
-            BulletListItem(Strings.of(context).changeLog_233_1),
-            BulletListItem(Strings.of(context).changeLog_233_2),
+            BulletListItem(L10n.get.app.changeLog_233_1),
+            BulletListItem(L10n.get.app.changeLog_233_2),
           },
         ),
       ],
@@ -718,7 +718,7 @@ class ChangeLogPage extends StatelessWidget {
       children: [
         BulletList(
           padding: insetsHorizontalDefaultBottomDefault,
-          items: {BulletListItem(Strings.of(context).changeLog_232_1)},
+          items: {BulletListItem(L10n.get.app.changeLog_232_1)},
         ),
       ],
     );
@@ -733,13 +733,13 @@ class ChangeLogPage extends StatelessWidget {
           padding: insetsHorizontalDefaultBottomDefault,
           items: {
             BulletListItem(
-              Strings.of(context).changeLog_230_1,
+              L10n.get.app.changeLog_230_1,
               const Icon(iconGpsTrail, color: Colors.black),
             ),
-            BulletListItem(Strings.of(context).changeLog_230_2),
-            BulletListItem(Strings.of(context).changeLog_230_3),
-            BulletListItem(Strings.of(context).changeLog_230_4),
-            BulletListItem(Strings.of(context).changeLog_230_5),
+            BulletListItem(L10n.get.app.changeLog_230_2),
+            BulletListItem(L10n.get.app.changeLog_230_3),
+            BulletListItem(L10n.get.app.changeLog_230_4),
+            BulletListItem(L10n.get.app.changeLog_230_5),
           },
         ),
       ],
@@ -752,9 +752,9 @@ class ChangeLogPage extends StatelessWidget {
       isExpanded: false,
       children: [
         _buildStringChangeList({
-          Strings.of(context).changeLog_220_1,
-          Strings.of(context).changeLog_220_2,
-          Strings.of(context).changeLog_220_3,
+          L10n.get.app.changeLog_220_1,
+          L10n.get.app.changeLog_220_2,
+          L10n.get.app.changeLog_220_3,
         }),
       ],
     );
@@ -766,11 +766,11 @@ class ChangeLogPage extends StatelessWidget {
       isExpanded: false,
       children: [
         _buildStringChangeList({
-          Strings.of(context).changeLog_216_1,
-          Strings.of(context).changeLog_216_2,
-          Strings.of(context).changeLog_216_3,
-          Strings.of(context).changeLog_216_4,
-          Strings.of(context).changeLog_216_5,
+          L10n.get.app.changeLog_216_1,
+          L10n.get.app.changeLog_216_2,
+          L10n.get.app.changeLog_216_3,
+          L10n.get.app.changeLog_216_4,
+          L10n.get.app.changeLog_216_5,
         }),
       ],
     );
@@ -781,7 +781,7 @@ class ChangeLogPage extends StatelessWidget {
       title: Text(_buildVersionText(context, "2.1.5")),
       isExpanded: false,
       children: [
-        _buildStringChangeList({Strings.of(context).changeLog_215_1}),
+        _buildStringChangeList({L10n.get.app.changeLog_215_1}),
       ],
     );
   }
@@ -792,10 +792,10 @@ class ChangeLogPage extends StatelessWidget {
       isExpanded: false,
       children: [
         _buildStringChangeList({
-          Strings.of(context).changeLog_213_1,
-          Strings.of(context).changeLog_213_2,
-          Strings.of(context).changeLog_213_3,
-          Strings.of(context).changeLog_213_4,
+          L10n.get.app.changeLog_213_1,
+          L10n.get.app.changeLog_213_2,
+          L10n.get.app.changeLog_213_3,
+          L10n.get.app.changeLog_213_4,
         }),
       ],
     );
@@ -807,10 +807,10 @@ class ChangeLogPage extends StatelessWidget {
       isExpanded: false,
       children: [
         _buildStringChangeList({
-          Strings.of(context).changeLog_212_1,
-          Strings.of(context).changeLog_212_2,
-          Strings.of(context).changeLog_212_3,
-          Strings.of(context).changeLog_212_4,
+          L10n.get.app.changeLog_212_1,
+          L10n.get.app.changeLog_212_2,
+          L10n.get.app.changeLog_212_3,
+          L10n.get.app.changeLog_212_4,
         }),
       ],
     );
@@ -822,10 +822,10 @@ class ChangeLogPage extends StatelessWidget {
       isExpanded: false,
       children: [
         _buildStringChangeList({
-          Strings.of(context).changeLog_210_1,
-          Strings.of(context).changeLog_210_2,
-          Strings.of(context).changeLog_210_3,
-          Strings.of(context).changeLog_210_4,
+          L10n.get.app.changeLog_210_1,
+          L10n.get.app.changeLog_210_2,
+          L10n.get.app.changeLog_210_3,
+          L10n.get.app.changeLog_210_4,
         }),
       ],
     );
@@ -836,12 +836,12 @@ class ChangeLogPage extends StatelessWidget {
       title: Text(_buildVersionText(context, "2.0.22")),
       children: [
         _buildStringChangeList({
-          Strings.of(context).changeLog_2022_1,
-          Strings.of(context).changeLog_2022_2,
-          Strings.of(context).changeLog_2022_3,
-          Strings.of(context).changeLog_2022_4,
-          Strings.of(context).changeLog_2022_5,
-          Strings.of(context).changeLog_2022_6,
+          L10n.get.app.changeLog_2022_1,
+          L10n.get.app.changeLog_2022_2,
+          L10n.get.app.changeLog_2022_3,
+          L10n.get.app.changeLog_2022_4,
+          L10n.get.app.changeLog_2022_5,
+          L10n.get.app.changeLog_2022_6,
         }),
       ],
     );
@@ -861,7 +861,7 @@ class ChangeLogPage extends StatelessWidget {
     var oldVersion = UserPreferenceManager.get.appVersion;
     if (isNotEmpty(oldVersion) &&
         Version.parse(oldVersion!) == Version.parse(version)) {
-      result += " (${Strings.of(context).changeLogPagePreviousVersion})";
+      result += " (${L10n.get.app.changeLogPagePreviousVersion})";
     }
 
     return result;

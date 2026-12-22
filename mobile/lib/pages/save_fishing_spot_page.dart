@@ -1,11 +1,13 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
 import 'package:adair_flutter_lib/widgets/route_autofocus.dart';
 import 'package:adair_flutter_lib/widgets/text_input.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/pages/edit_coordinates_page.dart';
 import 'package:mobile/utils/string_utils.dart';
 import 'package:mobile/widgets/entity_picker_input.dart';
@@ -63,7 +65,7 @@ class SaveFishingSpotPageState extends State<SaveFishingSpotPage> {
   Widget build(BuildContext context) {
     return FormPage.immutable(
       runSpacing: 0,
-      title: Text(Strings.of(context).saveFishingSpotPageEditTitle),
+      title: Text(L10n.get.app.saveFishingSpotPageEditTitle),
       padding: insetsZero,
       onSave: _onSave,
       fieldBuilder: (context) => [
@@ -83,7 +85,7 @@ class SaveFishingSpotPageState extends State<SaveFishingSpotPage> {
     return EntityPickerInput<BodyOfWater>.single(
       manager: _bodyOfWaterManager,
       controller: _bodyOfWaterController,
-      title: Strings.of(context).saveFishingSpotPageBodyOfWaterLabel,
+      title: L10n.get.app.saveFishingSpotPageBodyOfWaterLabel,
       listPage: (settings) => BodyOfWaterListPage(pickerSettings: settings),
     );
   }
@@ -103,7 +105,7 @@ class SaveFishingSpotPageState extends State<SaveFishingSpotPage> {
         }
 
         return ListPickerInput(
-          title: Strings.of(context).saveFishingSpotPageCoordinatesLabel,
+          title: L10n.get.app.saveFishingSpotPageCoordinatesLabel,
           value: value,
           onTap: () =>
               push(context, EditCoordinatesPage(_coordinatesController)),
@@ -133,7 +135,7 @@ class SaveFishingSpotPageState extends State<SaveFishingSpotPage> {
       padding: insetsHorizontalDefault,
       child: TextInput.description(
         context,
-        title: Strings.of(context).inputNotesLabel,
+        title: L10n.get.app.inputNotesLabel,
         controller: _notesController,
       ),
     );

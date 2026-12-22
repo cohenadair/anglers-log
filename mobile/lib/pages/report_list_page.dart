@@ -1,7 +1,9 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/managers/subscription_manager.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/utils/protobuf_utils.dart';
 import 'package:mobile/utils/report_utils.dart';
 import 'package:mobile/widgets/list_item.dart';
@@ -12,7 +14,6 @@ import '../pages/manageable_list_page.dart';
 import '../pages/save_report_page.dart';
 import '../report_manager.dart';
 import '../res/style.dart';
-import '../utils/string_utils.dart';
 import '../widgets/widget.dart';
 import 'anglers_log_pro_page.dart';
 
@@ -33,14 +34,14 @@ class ReportListPage extends StatelessWidget {
         listenerManagers: [reportManager],
         loadItems: (_) => _loadItems(context),
         deleteWidget: (context, report) =>
-            Text(Strings.of(context).reportListPageConfirmDelete(report.name)),
+            Text(L10n.get.app.reportListPageConfirmDelete(report.name)),
         deleteItem: (_, item) => reportManager.delete(item.id),
         onAddButtonPressed: () => _onAddPressed(context),
         editPageBuilder: (report) => SaveReportPage.edit(report),
       ),
       pickerSettings: pickerSettings.copyWith(
         isRequired: true,
-        title: Text(Strings.of(context).pickerTitleReport),
+        title: Text(L10n.get.app.pickerTitleReport),
       ),
     );
   }
@@ -97,8 +98,8 @@ class ReportListPage extends StatelessWidget {
     return HeadingNoteDivider(
       hideNote: reportManager.list().isNotEmpty,
       hideDivider: reportManager.defaultReports.isEmpty,
-      title: Strings.of(context).reportListPageReportTitle,
-      note: Strings.of(context).reportListPageReportAddNote,
+      title: L10n.get.app.reportListPageReportTitle,
+      note: L10n.get.app.reportListPageReportAddNote,
       noteIcon: Icons.add,
       padding: insetsBottomSmall,
     );
@@ -113,9 +114,7 @@ class ReportListPage extends StatelessWidget {
         children: [
           _buildCustomReportsHeader(context),
           ProOverlay(
-            description: Strings.of(
-              context,
-            ).reportListPageReportsProDescription,
+            description: L10n.get.app.reportListPageReportsProDescription,
             proWidget: Column(
               children: reportManager
                   .listSortedByDisplayName(context)

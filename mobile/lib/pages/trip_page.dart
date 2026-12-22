@@ -1,3 +1,4 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
 import 'package:adair_flutter_lib/utils/string.dart';
@@ -11,13 +12,13 @@ import 'package:mobile/body_of_water_manager.dart';
 import 'package:mobile/catch_manager.dart';
 import 'package:mobile/fishing_spot_manager.dart';
 import 'package:mobile/gps_trail_manager.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/pages/catch_page.dart';
 import 'package:mobile/pages/gps_trail_page.dart';
 import 'package:mobile/res/style.dart';
 import 'package:mobile/trip_manager.dart';
 import 'package:mobile/utils/catch_utils.dart';
 import 'package:mobile/utils/share_utils.dart';
-import 'package:mobile/utils/string_utils.dart';
 import 'package:mobile/widgets/atmosphere_wrap.dart';
 import 'package:mobile/widgets/label_value_list.dart';
 import 'package:mobile/widgets/list_item.dart';
@@ -210,7 +211,7 @@ class TripPage extends StatelessWidget {
 
   Widget _buildCatchesPerAngler(BuildContext context, Trip trip) {
     return LabelValueList(
-      title: Strings.of(context).tripCatchesPerAngler,
+      title: L10n.get.app.tripCatchesPerAngler,
       padding: insetsBottomSmall,
       items: _defaultLabelValueListItems(
         context,
@@ -222,7 +223,7 @@ class TripPage extends StatelessWidget {
 
   Widget _buildCatchesPerSpecies(BuildContext context, Trip trip) {
     return LabelValueList(
-      title: Strings.of(context).tripCatchesPerSpecies,
+      title: L10n.get.app.tripCatchesPerSpecies,
       padding: insetsBottomSmall,
       items: _defaultLabelValueListItems(
         context,
@@ -245,7 +246,7 @@ class TripPage extends StatelessWidget {
     }
 
     return LabelValueList(
-      title: Strings.of(context).tripCatchesPerBait,
+      title: L10n.get.app.tripCatchesPerBait,
       padding: insetsBottomSmall,
       items: items,
     );
@@ -255,7 +256,7 @@ class TripPage extends StatelessWidget {
     var fishingSpotManager = FishingSpotManager.get;
 
     return LabelValueList(
-      title: Strings.of(context).tripCatchesPerFishingSpot,
+      title: L10n.get.app.tripCatchesPerFishingSpot,
       padding: insetsBottomSmall,
       items: _defaultLabelValueListItems(
         context,
@@ -289,7 +290,7 @@ class TripPage extends StatelessWidget {
           child: Padding(
             padding: insetsSmall,
             child: Text(
-              Strings.of(context).tripSkunked.toUpperCase(),
+              L10n.get.app.tripSkunked.toUpperCase(),
               style: styleError(context).copyWith(fontSize: _skunkedFontSize),
             ),
           ),
@@ -327,9 +328,7 @@ class TripPage extends StatelessWidget {
     shareText += trip.elapsedDisplayValue(context);
 
     shareText += newLineOrEmpty(shareText);
-    shareText += Strings.of(
-      context,
-    ).shareCatches(tripManager.numberOfCatches(trip));
+    shareText += L10n.get.app.shareCatches(tripManager.numberOfCatches(trip));
 
     share(
       context,

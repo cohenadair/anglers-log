@@ -1,9 +1,11 @@
 import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/pages/scroll_page.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
 import 'package:adair_flutter_lib/utils/snack_bar.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/pages/manageable_list_page.dart';
 import 'package:mobile/pages/save_trip_page.dart';
 import 'package:mobile/res/style.dart';
@@ -17,7 +19,6 @@ import 'package:quiver/strings.dart';
 
 import '../model/gen/anglers_log.pb.dart';
 import '../utils/protobuf_utils.dart';
-import '../utils/string_utils.dart';
 import '../widgets/input_controller.dart';
 import '../widgets/widget.dart';
 import 'form_page.dart';
@@ -51,10 +52,10 @@ class _SpeciesCounterPageState extends State<SpeciesCounterPage> {
   Widget build(BuildContext context) {
     return ScrollPage(
       appBar: AppBar(
-        title: Text(Strings.of(context).speciesCounterPageTitle),
+        title: Text(L10n.get.app.speciesCounterPageTitle),
         actions: [
           ActionButton(
-            text: Strings.of(context).speciesCounterPageReset,
+            text: L10n.get.app.speciesCounterPageReset,
             condensed: true,
             onPressed: _reset,
           ),
@@ -70,16 +71,16 @@ class _SpeciesCounterPageState extends State<SpeciesCounterPage> {
       icon: const Icon(FormPage.moreMenuIcon),
       itemBuilder: (context) => [
         PopupMenuItem<String>(
-          value: Strings.of(context).speciesCounterPageCreateTrip,
+          value: L10n.get.app.speciesCounterPageCreateTrip,
           onTap: _createTrip,
           enabled: _counts.isNotEmpty,
-          child: Text(Strings.of(context).speciesCounterPageCreateTrip),
+          child: Text(L10n.get.app.speciesCounterPageCreateTrip),
         ),
         PopupMenuItem<String>(
-          value: Strings.of(context).speciesCounterPageAddToTrip,
+          value: L10n.get.app.speciesCounterPageAddToTrip,
           onTap: _showTripPicker,
           enabled: _counts.isNotEmpty,
-          child: Text(Strings.of(context).speciesCounterPageAddToTrip),
+          child: Text(L10n.get.app.speciesCounterPageAddToTrip),
         ),
       ],
     );
@@ -87,7 +88,7 @@ class _SpeciesCounterPageState extends State<SpeciesCounterPage> {
 
   Widget _buildSelectionInput() {
     return ListItem(
-      title: Text(Strings.of(context).speciesCounterPageSelect),
+      title: Text(L10n.get.app.speciesCounterPageSelect),
       trailing: RightChevronIcon(),
       onTap: () => push(
         context,
@@ -144,7 +145,7 @@ class _SpeciesCounterPageState extends State<SpeciesCounterPage> {
 
     return ListItem(
       padding: insetsSmall.copyWith(left: paddingDefault),
-      title: Text(title ?? Strings.of(context).unknown),
+      title: Text(title ?? L10n.get.app.unknown),
       trailing: Row(
         children: [
           IconButton(
@@ -239,12 +240,12 @@ class _SpeciesCounterPageState extends State<SpeciesCounterPage> {
     }
     showNoticeSnackBar(
       context,
-      Strings.of(context).speciesCounterPageTripUpdated(
+      L10n.get.app.speciesCounterPageTripUpdated(
         // Don't use displayName here (we don't want a date fallback in this
         // case).
         trip.hasName()
             ? trip.name
-            : Strings.of(context).speciesCounterPageGeneralTripName,
+            : L10n.get.app.speciesCounterPageGeneralTripName,
       ),
     );
   }

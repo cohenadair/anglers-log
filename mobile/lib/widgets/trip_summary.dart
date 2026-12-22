@@ -1,3 +1,4 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/managers/time_manager.dart';
 import 'package:adair_flutter_lib/model/gen/adair_flutter_lib.pb.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
@@ -8,6 +9,7 @@ import 'package:adair_flutter_lib/widgets/loading.dart';
 import 'package:fixnum/fixnum.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/catch_manager.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/model/gen/anglers_log.pb.dart';
 import 'package:mobile/pages/trip_list_page.dart';
 import 'package:mobile/pages/trip_page.dart';
@@ -18,7 +20,6 @@ import 'package:mobile/widgets/tile.dart';
 import 'package:mobile/widgets/widget.dart';
 import 'package:timezone/data/latest_all.dart';
 
-import '../../utils/string_utils.dart';
 import '../entity_manager.dart';
 import '../wrappers/isolates_wrapper.dart';
 import 'date_range_picker_input.dart';
@@ -116,8 +117,8 @@ class _TripSummaryState extends State<TripSummary> {
         TileItem(
           title: _report.numberOfTrips.toString(),
           subtitle: _report.numberOfTrips == 1
-              ? Strings.of(context).entityNameTrip
-              : Strings.of(context).entityNameTrips,
+              ? L10n.get.app.entityNameTrip
+              : L10n.get.app.entityNameTrips,
           onTap: _report.numberOfTrips <= 0
               ? null
               : () => push(
@@ -130,7 +131,7 @@ class _TripSummaryState extends State<TripSummary> {
         TileItem.duration(
           context,
           msDuration: _report.totalMs.toInt(),
-          subtitle: Strings.of(context).tripSummaryTotalTripTime,
+          subtitle: L10n.get.app.tripSummaryTotalTripTime,
         ),
       ],
     );
@@ -144,7 +145,7 @@ class _TripSummaryState extends State<TripSummary> {
         TileItem.duration(
           context,
           msDuration: _report.longestTrip.duration,
-          subtitle: Strings.of(context).tripSummaryLongestTrip,
+          subtitle: L10n.get.app.tripSummaryLongestTrip,
           onTap: () => push(context, TripPage(_report.longestTrip)),
         ),
       );
@@ -155,7 +156,7 @@ class _TripSummaryState extends State<TripSummary> {
         TileItem.duration(
           context,
           msDuration: _report.msSinceLastTrip.toInt(),
-          subtitle: Strings.of(context).tripSummarySinceLastTrip,
+          subtitle: L10n.get.app.tripSummarySinceLastTrip,
           onTap: _report.hasLastTrip()
               ? () => push(context, TripPage(_report.lastTrip))
               : null,
@@ -181,17 +182,17 @@ class _TripSummaryState extends State<TripSummary> {
         TileItem.condensedDuration(
           context,
           msDuration: _report.averageTripMs.toInt(),
-          subtitle2: Strings.of(context).tripSummaryAverageTripTime,
+          subtitle2: L10n.get.app.tripSummaryAverageTripTime,
         ),
         TileItem.condensedDuration(
           context,
           msDuration: _report.averageMsBetweenTrips.toInt(),
-          subtitle2: Strings.of(context).tripSummaryAverageTimeBetweenTrips,
+          subtitle2: L10n.get.app.tripSummaryAverageTimeBetweenTrips,
         ),
         TileItem.condensedDuration(
           context,
           msDuration: _report.averageMsBetweenCatches.toInt(),
-          subtitle2: Strings.of(context).tripSummaryAverageTimeBetweenCatches,
+          subtitle2: L10n.get.app.tripSummaryAverageTimeBetweenCatches,
         ),
       ],
     );
@@ -203,11 +204,11 @@ class _TripSummaryState extends State<TripSummary> {
       items: [
         TileItem(
           title: _report.averageCatchesPerTrip.toStringAsFixed(1),
-          subtitle: Strings.of(context).tripSummaryCatchesPerTrip,
+          subtitle: L10n.get.app.tripSummaryCatchesPerTrip,
         ),
         TileItem(
           title: _report.averageCatchesPerHour.toStringAsFixed(1),
-          subtitle: Strings.of(context).tripSummaryCatchesPerHour,
+          subtitle: L10n.get.app.tripSummaryCatchesPerHour,
         ),
       ],
     );
@@ -229,14 +230,14 @@ class _TripSummaryState extends State<TripSummary> {
               context,
               includeFraction: false,
             ),
-            subtitle: Strings.of(context).tripSummaryWeightPerTrip,
+            subtitle: L10n.get.app.tripSummaryWeightPerTrip,
           ),
           TileItem(
             title: _report.mostWeightInSingleTrip.displayValue(
               context,
               includeFraction: false,
             ),
-            subtitle: Strings.of(context).tripSummaryBestWeight,
+            subtitle: L10n.get.app.tripSummaryBestWeight,
             onTap: () => push(context, TripPage(_report.mostWeightTrip)),
           ),
         ],
@@ -261,7 +262,7 @@ class _TripSummaryState extends State<TripSummary> {
               includeFraction: false,
               mainDecimalPlaces: 0,
             ),
-            subtitle: Strings.of(context).tripSummaryLengthPerTrip,
+            subtitle: L10n.get.app.tripSummaryLengthPerTrip,
           ),
           TileItem(
             title: _report.mostLengthInSingleTrip.displayValue(
@@ -269,7 +270,7 @@ class _TripSummaryState extends State<TripSummary> {
               includeFraction: false,
               mainDecimalPlaces: 0,
             ),
-            subtitle: Strings.of(context).tripSummaryBestLength,
+            subtitle: L10n.get.app.tripSummaryBestLength,
             onTap: () => push(context, TripPage(_report.mostLengthTrip)),
           ),
         ],

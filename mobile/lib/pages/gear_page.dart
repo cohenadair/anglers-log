@@ -1,3 +1,4 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
 import 'package:adair_flutter_lib/utils/string.dart';
@@ -5,6 +6,7 @@ import 'package:adair_flutter_lib/widgets/title_text.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/entity_manager.dart';
 import 'package:mobile/gear_manager.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/pages/entity_page.dart';
 import 'package:mobile/pages/save_gear_page.dart';
 import 'package:mobile/utils/protobuf_utils.dart';
@@ -12,7 +14,6 @@ import 'package:quiver/strings.dart';
 
 import '../model/gen/anglers_log.pb.dart';
 import '../res/gen/custom_icons.dart';
-import '../utils/string_utils.dart';
 import '../widgets/icon_list.dart';
 
 class GearPage extends StatefulWidget {
@@ -78,9 +79,7 @@ class _GearPageState extends State<GearPage> {
     }
 
     if (isNotEmpty(_gear.rodSerialNumber)) {
-      values.add(
-        Strings.of(context).gearPageSerialNumber(_gear.rodSerialNumber),
-      );
+      values.add(L10n.get.app.gearPageSerialNumber(_gear.rodSerialNumber));
     }
 
     var specs = <String>[];
@@ -111,13 +110,11 @@ class _GearPageState extends State<GearPage> {
     }
 
     if (isNotEmpty(_gear.reelSerialNumber)) {
-      values.add(
-        Strings.of(context).gearPageSerialNumber(_gear.reelSerialNumber),
-      );
+      values.add(L10n.get.app.gearPageSerialNumber(_gear.reelSerialNumber));
     }
 
     if (_gear.hasReelSize()) {
-      values.add(Strings.of(context).gearPageSize(_gear.reelSize));
+      values.add(L10n.get.app.gearPageSize(_gear.reelSize));
     }
 
     return _buildIconList(values, CustomIcons.reel);
@@ -149,7 +146,7 @@ class _GearPageState extends State<GearPage> {
       leader.add(_gear.leaderRating.displayValue(context));
     }
     if (leader.isNotEmpty) {
-      values.add(Strings.of(context).gearPageLeader(formatList(leader)));
+      values.add(L10n.get.app.gearPageLeader(formatList(leader)));
     }
 
     var tippet = <String>[];
@@ -160,7 +157,7 @@ class _GearPageState extends State<GearPage> {
       tippet.add(_gear.tippetRating.displayValue(context));
     }
     if (tippet.isNotEmpty) {
-      values.add(Strings.of(context).gearPageTippet(formatList(tippet)));
+      values.add(L10n.get.app.gearPageTippet(formatList(tippet)));
     }
 
     return _buildIconList(values, CustomIcons.line);
@@ -175,7 +172,7 @@ class _GearPageState extends State<GearPage> {
 
     if (_gear.hasHookSize()) {
       values.add(
-        Strings.of(context).gearPageSize(_gear.hookSize.displayValue(context)),
+        L10n.get.app.gearPageSize(_gear.hookSize.displayValue(context)),
       );
     }
 

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/anim.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/utils/log.dart';
@@ -8,9 +9,9 @@ import 'package:adair_flutter_lib/widgets/enabled_opacity.dart';
 import 'package:adair_flutter_lib/widgets/loading.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/res/style.dart';
 
-import '../../utils/string_utils.dart';
 import '../backup_restore_manager.dart';
 import '../user_preference_manager.dart';
 
@@ -68,10 +69,7 @@ class _CloudAuthState extends State<CloudAuth> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          Strings.of(context).cloudAuthDescription,
-          style: stylePrimary(context),
-        ),
+        Text(L10n.get.app.cloudAuthDescription, style: stylePrimary(context)),
         Container(height: paddingDefault),
         Center(child: _buildGoogleButton()),
         Center(child: _buildSignInStatus()),
@@ -103,8 +101,8 @@ class _CloudAuthState extends State<CloudAuth> {
       padding: insetsTopDefault,
       child: Text(
         _authState == BackupRestoreAuthState.error
-            ? Strings.of(context).cloudAuthError
-            : Strings.of(context).cloudAuthNetworkError,
+            ? L10n.get.app.cloudAuthError
+            : L10n.get.app.cloudAuthNetworkError,
         style: styleError(context),
       ),
     );
@@ -116,7 +114,7 @@ class _CloudAuthState extends State<CloudAuth> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          Strings.of(context).cloudAuthSignedInAs,
+          L10n.get.app.cloudAuthSignedInAs,
           style: styleListHeading(context),
         ),
         Row(
@@ -127,7 +125,7 @@ class _CloudAuthState extends State<CloudAuth> {
               style: stylePrimary(context),
             ),
             Button(
-              text: Strings.of(context).cloudAuthSignOut,
+              text: L10n.get.app.cloudAuthSignOut,
               onPressed: () =>
                   UserPreferenceManager.get.setDidSetupBackup(false),
             ),
@@ -214,7 +212,7 @@ class _GoogleButton extends StatelessWidget {
               ),
               Container(width: _paddingBetweenLogoAndText),
               Text(
-                Strings.of(context).cloudAuthSignInWithGoogle,
+                L10n.get.app.cloudAuthSignInWithGoogle,
                 style: const TextStyle(
                   fontFamily: "RobotoMedium",
                   color: Colors.white,

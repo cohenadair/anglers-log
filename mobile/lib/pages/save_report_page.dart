@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/managers/time_manager.dart';
 import 'package:adair_flutter_lib/model/gen/adair_flutter_lib.pb.dart';
 import 'package:adair_flutter_lib/res/anim.dart';
@@ -11,6 +12,7 @@ import 'package:adair_flutter_lib/widgets/route_autofocus.dart';
 import 'package:adair_flutter_lib/widgets/text_input.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/gear_manager.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/widgets/entity_picker_input.dart';
 import 'package:quiver/strings.dart';
 
@@ -28,7 +30,6 @@ import '../user_preference_manager.dart';
 import '../utils/atmosphere_utils.dart';
 import '../utils/catch_utils.dart';
 import '../utils/protobuf_utils.dart';
-import '../utils/string_utils.dart';
 import '../water_clarity_manager.dart';
 import '../widgets/date_range_picker_input.dart';
 import '../widgets/input_controller.dart';
@@ -129,8 +130,7 @@ class SaveReportPageState extends State<SaveReportPage> {
 
     _nameController = TextInputController(
       validator: NameValidator(
-        nameExistsMessage: (context) =>
-            Strings.of(context).saveReportPageNameExists,
+        nameExistsMessage: (_) => L10n.get.app.saveReportPageNameExists,
         nameExists: (newName) => _reportManager.nameExists(newName),
         oldName: _oldReport?.name,
       ),
@@ -232,8 +232,8 @@ class SaveReportPageState extends State<SaveReportPage> {
       padding: insetsZero,
       title: Text(
         _isEditing
-            ? Strings.of(context).saveReportPageEditTitle
-            : Strings.of(context).saveReportPageNewTitle,
+            ? L10n.get.app.saveReportPageEditTitle
+            : L10n.get.app.saveReportPageNewTitle,
       ),
       isInputValid: _nameController.isValid(context),
       fieldBuilder: (context) => [
@@ -313,11 +313,11 @@ class SaveReportPageState extends State<SaveReportPage> {
         var type = Report_Type.values[index];
         switch (type) {
           case Report_Type.comparison:
-            return Strings.of(context).saveReportPageComparison;
+            return L10n.get.app.saveReportPageComparison;
           case Report_Type.summary:
           // Fallthrough.
           default:
-            return Strings.of(context).saveReportPageSummary;
+            return L10n.get.app.saveReportPageSummary;
         }
       },
       onSelect: (index) =>
@@ -332,7 +332,7 @@ class SaveReportPageState extends State<SaveReportPage> {
           ? _startDateRangePicker(_keySummaryStart, null)
           : _startDateRangePicker(
               _keyComparisonStart,
-              Strings.of(context).saveReportPageStartDateRangeLabel,
+              L10n.get.app.saveReportPageStartDateRangeLabel,
             ),
     );
   }
@@ -354,7 +354,7 @@ class SaveReportPageState extends State<SaveReportPage> {
     }
 
     return CheckboxInput(
-      label: Strings.of(context).saveReportPageCatchAndRelease,
+      label: L10n.get.app.saveReportPageCatchAndRelease,
       value: _catchAndReleaseOnlyController.value,
       onChanged: (checked) => _catchAndReleaseOnlyController.value = checked,
     );
@@ -366,7 +366,7 @@ class SaveReportPageState extends State<SaveReportPage> {
     }
 
     return CheckboxInput(
-      label: Strings.of(context).saveReportPageFavorites,
+      label: L10n.get.app.saveReportPageFavorites,
       value: _favoritesOnlyController.value,
       onChanged: (checked) => _favoritesOnlyController.value = checked,
     );
@@ -378,8 +378,8 @@ class SaveReportPageState extends State<SaveReportPage> {
     }
 
     return NumberFilterInput(
-      title: Strings.of(context).fieldWaterDepthLabel,
-      filterTitle: Strings.of(context).filterTitleWaterDepth,
+      title: L10n.get.app.fieldWaterDepthLabel,
+      filterTitle: L10n.get.app.filterTitleWaterDepth,
       controller: _waterDepthController,
       inputSpec: MultiMeasurementInputSpec.waterDepth(context),
     );
@@ -391,8 +391,8 @@ class SaveReportPageState extends State<SaveReportPage> {
     }
 
     return NumberFilterInput(
-      title: Strings.of(context).fieldWaterTemperatureLabel,
-      filterTitle: Strings.of(context).filterTitleWaterTemperature,
+      title: L10n.get.app.fieldWaterTemperatureLabel,
+      filterTitle: L10n.get.app.filterTitleWaterTemperature,
       controller: _waterTemperatureController,
       inputSpec: MultiMeasurementInputSpec.waterTemperature(context),
     );
@@ -404,8 +404,8 @@ class SaveReportPageState extends State<SaveReportPage> {
     }
 
     return NumberFilterInput(
-      title: Strings.of(context).catchFieldLengthLabel,
-      filterTitle: Strings.of(context).filterTitleLength,
+      title: L10n.get.app.catchFieldLengthLabel,
+      filterTitle: L10n.get.app.filterTitleLength,
       controller: _lengthController,
       inputSpec: MultiMeasurementInputSpec.length(context),
     );
@@ -417,8 +417,8 @@ class SaveReportPageState extends State<SaveReportPage> {
     }
 
     return NumberFilterInput(
-      title: Strings.of(context).catchFieldWeightLabel,
-      filterTitle: Strings.of(context).filterTitleWeight,
+      title: L10n.get.app.catchFieldWeightLabel,
+      filterTitle: L10n.get.app.filterTitleWeight,
       controller: _weightController,
       inputSpec: MultiMeasurementInputSpec.weight(context),
     );
@@ -430,8 +430,8 @@ class SaveReportPageState extends State<SaveReportPage> {
     }
 
     return NumberFilterInput(
-      title: Strings.of(context).catchFieldQuantityLabel,
-      filterTitle: Strings.of(context).filterTitleQuantity,
+      title: L10n.get.app.catchFieldQuantityLabel,
+      filterTitle: L10n.get.app.filterTitleQuantity,
       controller: _quantityController,
     );
   }
@@ -442,7 +442,7 @@ class SaveReportPageState extends State<SaveReportPage> {
       child: _isSummary
           ? const SizedBox()
           : DateRangePickerInput(
-              title: Strings.of(context).saveReportPageEndDateRangeLabel,
+              title: L10n.get.app.saveReportPageEndDateRangeLabel,
               initialDateRange: _toDateRangeController.value,
               onPicked: (dateRange) => setState(() {
                 _toDateRangeController.value = dateRange;
@@ -462,8 +462,8 @@ class SaveReportPageState extends State<SaveReportPage> {
     return _buildNonEntityPicker<Period>(
       controller: _periodsController,
       nameForItem: (context, period) => period.displayName(context),
-      emptyValue: Strings.of(context).periodPickerAll,
-      pickerPageTitle: Strings.of(context).pickerTitleTimesOfDay,
+      emptyValue: L10n.get.app.periodPickerAll,
+      pickerPageTitle: L10n.get.app.pickerTitleTimesOfDay,
       allItems: Periods.selectable(),
       allItem: Period.period_all,
       pickerItems: Periods.pickerItems,
@@ -475,8 +475,8 @@ class SaveReportPageState extends State<SaveReportPage> {
     return _buildNonEntityPicker<Season>(
       controller: _seasonsController,
       nameForItem: (context, season) => season.displayName(context),
-      emptyValue: Strings.of(context).seasonPickerAll,
-      pickerPageTitle: Strings.of(context).pickerTitleSeasons,
+      emptyValue: L10n.get.app.seasonPickerAll,
+      pickerPageTitle: L10n.get.app.pickerTitleSeasons,
       allItems: Seasons.selectable(),
       allItem: Season.season_all,
       pickerItems: Seasons.pickerItems,
@@ -488,7 +488,7 @@ class SaveReportPageState extends State<SaveReportPage> {
     return EntityPickerInput<Angler>.multi(
       manager: _anglerManager,
       controller: _anglersController,
-      emptyValue: Strings.of(context).saveReportPageAllAnglers,
+      emptyValue: L10n.get.app.saveReportPageAllAnglers,
       isEmptyAll: true,
       isHidden: hideCatchField(catchFieldIdAngler),
       listPage: (pickerSettings) =>
@@ -500,7 +500,7 @@ class SaveReportPageState extends State<SaveReportPage> {
     return EntityPickerInput<Species>.multi(
       manager: _speciesManager,
       controller: _speciesController,
-      emptyValue: Strings.of(context).saveReportPageAllSpecies,
+      emptyValue: L10n.get.app.saveReportPageAllSpecies,
       isEmptyAll: true,
       isHidden: hideCatchField(catchFieldIdSpecies),
       listPage: (pickerSettings) =>
@@ -515,7 +515,7 @@ class SaveReportPageState extends State<SaveReportPage> {
 
     return BaitPickerInput(
       controller: _baitsController,
-      emptyValue: (context) => Strings.of(context).saveReportPageAllBaits,
+      emptyValue: (_) => L10n.get.app.saveReportPageAllBaits,
       isAllEmpty: true,
     );
   }
@@ -528,7 +528,7 @@ class SaveReportPageState extends State<SaveReportPage> {
     return EntityPickerInput<Gear>.multi(
       manager: _gearManager,
       controller: _gearController,
-      emptyValue: Strings.of(context).saveReportPageAllGear,
+      emptyValue: L10n.get.app.saveReportPageAllGear,
       isEmptyAll: true,
       isHidden: hideCatchField(catchFieldIdGear),
       listPage: (pickerSettings) =>
@@ -540,7 +540,7 @@ class SaveReportPageState extends State<SaveReportPage> {
     return EntityPickerInput<BodyOfWater>.multi(
       manager: _bodyOfWaterManager,
       controller: _bodiesOfWaterController,
-      emptyValue: Strings.of(context).saveReportPageAllBodiesOfWater,
+      emptyValue: L10n.get.app.saveReportPageAllBodiesOfWater,
       isEmptyAll: true,
       isHidden: hideCatchField(catchFieldIdFishingSpot),
       listPage: (pickerSettings) =>
@@ -552,7 +552,7 @@ class SaveReportPageState extends State<SaveReportPage> {
     return EntityPickerInput<FishingSpot>.multi(
       manager: _fishingSpotManager,
       controller: _fishingSpotsController,
-      emptyValue: Strings.of(context).saveReportPageAllFishingSpots,
+      emptyValue: L10n.get.app.saveReportPageAllFishingSpots,
       isEmptyAll: true,
       isHidden: hideCatchField(catchFieldIdFishingSpot),
       displayNameOverride: (fishingSpot) => _fishingSpotManager.displayName(
@@ -573,7 +573,7 @@ class SaveReportPageState extends State<SaveReportPage> {
     return EntityPickerInput<Method>.multi(
       manager: _methodManager,
       controller: _methodsController,
-      emptyValue: Strings.of(context).saveReportPageAllMethods,
+      emptyValue: L10n.get.app.saveReportPageAllMethods,
       isEmptyAll: true,
       isHidden: hideCatchField(catchFieldIdMethods),
       listPage: (pickerSettings) {
@@ -588,8 +588,8 @@ class SaveReportPageState extends State<SaveReportPage> {
     }
 
     return NumberFilterInput(
-      title: Strings.of(context).atmosphereInputAirTemperature,
-      filterTitle: Strings.of(context).filterTitleAirTemperature,
+      title: L10n.get.app.atmosphereInputAirTemperature,
+      filterTitle: L10n.get.app.filterTitleAirTemperature,
       controller: _airTemperatureController,
       inputSpec: MultiMeasurementInputSpec.airTemperature(context),
     );
@@ -601,8 +601,8 @@ class SaveReportPageState extends State<SaveReportPage> {
     }
 
     return NumberFilterInput(
-      title: Strings.of(context).atmosphereInputAtmosphericPressure,
-      filterTitle: Strings.of(context).filterTitleAirPressure,
+      title: L10n.get.app.atmosphereInputAtmosphericPressure,
+      filterTitle: L10n.get.app.filterTitleAirPressure,
       controller: _airPressureController,
       inputSpec: MultiMeasurementInputSpec.airPressure(context),
     );
@@ -614,8 +614,8 @@ class SaveReportPageState extends State<SaveReportPage> {
     }
 
     return NumberFilterInput(
-      title: Strings.of(context).atmosphereInputAirHumidity,
-      filterTitle: Strings.of(context).filterTitleAirHumidity,
+      title: L10n.get.app.atmosphereInputAirHumidity,
+      filterTitle: L10n.get.app.filterTitleAirHumidity,
       controller: _airHumidityController,
       inputSpec: MultiMeasurementInputSpec.airHumidity(context),
     );
@@ -627,8 +627,8 @@ class SaveReportPageState extends State<SaveReportPage> {
     }
 
     return NumberFilterInput(
-      title: Strings.of(context).atmosphereInputAirVisibility,
-      filterTitle: Strings.of(context).filterTitleAirVisibility,
+      title: L10n.get.app.atmosphereInputAirVisibility,
+      filterTitle: L10n.get.app.filterTitleAirVisibility,
       controller: _airVisibilityController,
       inputSpec: MultiMeasurementInputSpec.airVisibility(context),
     );
@@ -640,8 +640,8 @@ class SaveReportPageState extends State<SaveReportPage> {
     }
 
     return NumberFilterInput(
-      title: Strings.of(context).atmosphereInputWindSpeed,
-      filterTitle: Strings.of(context).filterTitleWindSpeed,
+      title: L10n.get.app.atmosphereInputWindSpeed,
+      filterTitle: L10n.get.app.filterTitleWindSpeed,
       controller: _windSpeedController,
       inputSpec: MultiMeasurementInputSpec.windSpeed(context),
     );
@@ -651,8 +651,8 @@ class SaveReportPageState extends State<SaveReportPage> {
     return _buildNonEntityPicker<Direction>(
       controller: _windDirectionsController,
       nameForItem: (context, direction) => direction.chipName(context),
-      emptyValue: Strings.of(context).saveReportPageAllWindDirections,
-      pickerPageTitle: Strings.of(context).pickerTitleWindDirections,
+      emptyValue: L10n.get.app.saveReportPageAllWindDirections,
+      pickerPageTitle: L10n.get.app.pickerTitleWindDirections,
       allItems: Directions.selectable(),
       allItem: Direction.direction_none,
       pickerItems: Directions.pickerItems,
@@ -664,8 +664,8 @@ class SaveReportPageState extends State<SaveReportPage> {
     return _buildNonEntityPicker<SkyCondition>(
       controller: _skyConditionsController,
       nameForItem: (context, condition) => condition.displayName(context),
-      emptyValue: Strings.of(context).saveReportPageAllSkyConditions,
-      pickerPageTitle: Strings.of(context).pickerTitleSkyConditions,
+      emptyValue: L10n.get.app.saveReportPageAllSkyConditions,
+      pickerPageTitle: L10n.get.app.pickerTitleSkyConditions,
       allItems: SkyConditions.selectable(),
       allItem: SkyCondition.sky_condition_none,
       pickerItems: SkyConditions.pickerItems,
@@ -677,8 +677,8 @@ class SaveReportPageState extends State<SaveReportPage> {
     return _buildNonEntityPicker<MoonPhase>(
       controller: _moonPhasesController,
       nameForItem: (context, moonPhase) => moonPhase.chipName(context),
-      emptyValue: Strings.of(context).saveReportPageAllMoonPhases,
-      pickerPageTitle: Strings.of(context).pickerTitleMoonPhases,
+      emptyValue: L10n.get.app.saveReportPageAllMoonPhases,
+      pickerPageTitle: L10n.get.app.pickerTitleMoonPhases,
       allItems: MoonPhases.selectable(),
       allItem: MoonPhase.moon_phase_none,
       pickerItems: MoonPhases.pickerItems,
@@ -690,8 +690,8 @@ class SaveReportPageState extends State<SaveReportPage> {
     return _buildNonEntityPicker<TideType>(
       controller: _tideTypesController,
       nameForItem: (context, type) => type.chipName(context),
-      emptyValue: Strings.of(context).saveReportPageAllTideTypes,
-      pickerPageTitle: Strings.of(context).pickerTitleTides,
+      emptyValue: L10n.get.app.saveReportPageAllTideTypes,
+      pickerPageTitle: L10n.get.app.pickerTitleTides,
       allItems: TideTypes.selectable(),
       allItem: TideType.tide_type_none,
       pickerItems: TideTypes.pickerItems,
@@ -703,7 +703,7 @@ class SaveReportPageState extends State<SaveReportPage> {
     return EntityPickerInput<WaterClarity>.multi(
       manager: _waterClarityManager,
       controller: _waterClaritiesController,
-      emptyValue: Strings.of(context).saveReportPageAllWaterClarities,
+      emptyValue: L10n.get.app.saveReportPageAllWaterClarities,
       isEmptyAll: true,
       isHidden: hideCatchField(catchFieldIdWaterClarity),
       listPage: (pickerSettings) {
@@ -740,10 +740,7 @@ class SaveReportPageState extends State<SaveReportPage> {
             initialValues: controller.value.isEmpty
                 ? ({allItem}..addAll(allItems))
                 : controller.value,
-            allItem: PickerPageItem<T>(
-              title: Strings.of(context).all,
-              value: allItem,
-            ),
+            allItem: PickerPageItem<T>(title: L10n.get.app.all, value: allItem),
             itemBuilder: () => pickerItems(context),
             onFinishedPicking: (context, items) {
               // Treat an empty controller value as "include all", so we're

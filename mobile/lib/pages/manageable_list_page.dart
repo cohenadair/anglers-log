@@ -1,17 +1,18 @@
 import 'dart:math';
 
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/utils/log.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
 import 'package:adair_flutter_lib/widgets/padded_checkbox.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:quiver/strings.dart';
 
 import '../entity_manager.dart';
 import '../utils/animated_list_model.dart';
 import '../utils/protobuf_utils.dart';
 import '../utils/search_timer.dart';
-import '../utils/string_utils.dart';
 import '../widgets/animated_list_transition.dart';
 import '../widgets/button.dart';
 import '../widgets/empty_list_placeholder.dart';
@@ -359,14 +360,14 @@ class ManageableListPageState<T> extends State<ManageableListPage<T>> {
   }
 
   Widget _buildNoneItem(BuildContext context, List<T> items) {
-    var label = Strings.of(context).none;
+    var label = L10n.get.app.none;
     Widget? trailing;
     VoidCallback? onTap;
     if (_isPickingSingle) {
       trailing = _selectedValues.isEmpty ? const ItemSelectedIcon() : null;
       onTap = () => _finishPicking({});
     } else if (_isPickingMulti) {
-      label = Strings.of(context).all;
+      label = L10n.get.app.all;
       trailing = PaddedCheckbox(
         isChecked:
             widget.pickerSettings!.containsAll?.call(_selectedValues) ??

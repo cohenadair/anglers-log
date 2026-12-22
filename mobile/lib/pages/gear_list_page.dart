@@ -1,11 +1,12 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/catch_manager.dart';
 import 'package:mobile/gear_manager.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/widgets/widget.dart';
 
 import '../model/gen/anglers_log.pb.dart';
 import '../utils/gear_utils.dart';
-import '../utils/string_utils.dart';
 import '../widgets/list_item.dart';
 import 'gear_page.dart';
 import 'manageable_list_page.dart';
@@ -23,17 +24,16 @@ class GearListPage extends StatelessWidget {
     var gearManager = GearManager.of(context);
 
     return ManageableListPage<Gear>(
-      titleBuilder: (gear) =>
-          Text(Strings.of(context).gearListPageTitle(gear.length)),
+      titleBuilder: (gear) => Text(L10n.get.app.gearListPageTitle(gear.length)),
       forceCenterTitle: !_isPicking,
       itemBuilder: (context, gear) =>
           ManageableListPageItemModel(child: _buildListItem(context, gear)),
       searchDelegate: ManageableListPageSearchDelegate(
-        hint: Strings.of(context).gearListPageSearchHint,
+        hint: L10n.get.app.gearListPageSearchHint,
       ),
       pickerSettings: pickerSettings?.copyWith(
-        title: Text(Strings.of(context).pickerTitleGear),
-        multiTitle: Text(Strings.of(context).pickerTitleGear),
+        title: Text(L10n.get.app.pickerTitleGear),
+        multiTitle: Text(L10n.get.app.pickerTitleGear),
       ),
       itemManager: ManageableListPageItemManager<Gear>(
         listenerManagers: [CatchManager.get, gearManager],
@@ -41,8 +41,8 @@ class GearListPage extends StatelessWidget {
             gearManager.listSortedByDisplayName(context, filter: query),
         emptyItemsSettings: ManageableListPageEmptyListSettings(
           icon: iconGear,
-          title: Strings.of(context).gearListPageEmptyListTitle,
-          description: Strings.of(context).gearListPageEmptyListDescription,
+          title: L10n.get.app.gearListPageEmptyListTitle,
+          description: L10n.get.app.gearListPageEmptyListDescription,
         ),
         deleteWidget: (context, gear) =>
             Text(gearManager.deleteMessage(context, gear)),

@@ -1,11 +1,12 @@
 import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/pages/scroll_page.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/widgets/transparent_app_bar.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/utils/widget_utils.dart';
 
-import '../../utils/string_utils.dart';
 import '../../widgets/button.dart';
 
 class OnboardingPage extends StatelessWidget {
@@ -47,7 +48,7 @@ class OnboardingPage extends StatelessWidget {
     return [
       _buildBackButton(context),
       ActionButton(
-        text: nextButtonText ?? Strings.of(context).next,
+        text: nextButtonText ?? L10n.get.app.next,
         onPressed: nextButtonEnabled
             ? () => onPressedNextButton?.call(context)
             : null,

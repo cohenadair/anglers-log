@@ -1,10 +1,11 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/utils/validator.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 
 import '../model/gen/anglers_log.pb.dart';
 import '../pages/save_name_page.dart';
 import '../utils/protobuf_utils.dart';
-import '../utils/string_utils.dart';
 import '../water_clarity_manager.dart';
 
 class SaveWaterClarityPage extends StatelessWidget {
@@ -20,8 +21,8 @@ class SaveWaterClarityPage extends StatelessWidget {
 
     return SaveNamePage(
       title: oldWaterClarity == null
-          ? Text(Strings.of(context).saveWaterClarityPageNewTitle)
-          : Text(Strings.of(context).saveWaterClarityPageEditTitle),
+          ? Text(L10n.get.app.saveWaterClarityPageNewTitle)
+          : Text(L10n.get.app.saveWaterClarityPageEditTitle),
       oldName: oldWaterClarity?.name,
       onSave: (newName) {
         waterClarityManager.addOrUpdate(
@@ -32,8 +33,8 @@ class SaveWaterClarityPage extends StatelessWidget {
         return true;
       },
       validator: NameValidator(
-        nameExistsMessage: (context) =>
-            Strings.of(context).saveWaterClarityPageExistsMessage,
+        nameExistsMessage: (_) =>
+            L10n.get.app.saveWaterClarityPageExistsMessage,
         nameExists: (name) => waterClarityManager.nameExists(name),
       ),
     );

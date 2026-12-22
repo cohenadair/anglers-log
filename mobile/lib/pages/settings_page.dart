@@ -1,8 +1,10 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
 import 'package:adair_flutter_lib/widgets/checkbox_input.dart';
 import 'package:collection/collection.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/pages/import_page.dart';
 import 'package:mobile/pages/migration_page.dart';
 import 'package:mobile/res/style.dart';
@@ -14,7 +16,6 @@ import '../model/gen/anglers_log.pb.dart';
 import '../user_preference_manager.dart';
 import '../utils/catch_utils.dart';
 import '../utils/map_utils.dart';
-import '../utils/string_utils.dart';
 import '../widgets/list_item.dart';
 import '../widgets/list_picker_input.dart';
 import '../widgets/widget.dart';
@@ -36,7 +37,7 @@ class SettingsPageState extends State<SettingsPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(Strings.of(context).settingsPageTitle)),
+      appBar: AppBar(title: Text(L10n.get.app.settingsPageTitle)),
       body: ListView(
         children: <Widget>[
           _buildFetchAtmosphere(context),
@@ -59,8 +60,8 @@ class SettingsPageState extends State<SettingsPage> {
 
   Widget _buildFetchAtmosphere(BuildContext context) {
     return ProCheckboxInput(
-      label: Strings.of(context).settingsPageFetchAtmosphereTitle,
-      description: Strings.of(context).settingsPageFetchAtmosphereDescription,
+      label: L10n.get.app.settingsPageFetchAtmosphereTitle,
+      description: L10n.get.app.settingsPageFetchAtmosphereDescription,
       value: UserPreferenceManager.get.autoFetchAtmosphere,
       onProRequired: () => AnglersLogProPage.present(context),
       onSetValue: (checked) =>
@@ -70,8 +71,8 @@ class SettingsPageState extends State<SettingsPage> {
 
   Widget _buildFetchTide(BuildContext context) {
     return ProCheckboxInput(
-      label: Strings.of(context).settingsPageFetchTideTitle,
-      description: Strings.of(context).settingsPageFetchTideDescription,
+      label: L10n.get.app.settingsPageFetchTideTitle,
+      description: L10n.get.app.settingsPageFetchTideDescription,
       value: UserPreferenceManager.get.autoFetchTide,
       onProRequired: () => AnglersLogProPage.present(context),
       onSetValue: (checked) =>
@@ -81,8 +82,8 @@ class SettingsPageState extends State<SettingsPage> {
 
   Widget _buildCopiesCatchAtCurrentDateTime() {
     return ProCheckboxInput(
-      label: Strings.of(context).settingsPageCopyCatchDateTimeTitle,
-      description: Strings.of(context).settingsPageCopyCatchDateTimeDescription,
+      label: L10n.get.app.settingsPageCopyCatchDateTimeTitle,
+      description: L10n.get.app.settingsPageCopyCatchDateTimeDescription,
       value: UserPreferenceManager.get.copiesCatchAtCurrentDateTime,
       onProRequired: () => AnglersLogProPage.present(context),
       onSetValue: (checked) =>
@@ -95,36 +96,36 @@ class SettingsPageState extends State<SettingsPage> {
     String themeName;
     switch (currentTheme) {
       case ThemeMode.system:
-        themeName = Strings.of(context).settingsPageThemeSystem;
+        themeName = L10n.get.app.settingsPageThemeSystem;
         break;
       case ThemeMode.light:
-        themeName = Strings.of(context).settingsPageThemeLight;
+        themeName = L10n.get.app.settingsPageThemeLight;
         break;
       case ThemeMode.dark:
-        themeName = Strings.of(context).settingsPageThemeDark;
+        themeName = L10n.get.app.settingsPageThemeDark;
         break;
     }
 
     return ListPickerInput(
-      title: Strings.of(context).settingsPageThemeTitle,
+      title: L10n.get.app.settingsPageThemeTitle,
       value: themeName,
       onTap: () {
         push(
           context,
           PickerPage<ThemeMode>.single(
-            title: Text(Strings.of(context).settingsPageThemeSelect),
+            title: Text(L10n.get.app.settingsPageThemeSelect),
             initialValue: currentTheme,
             itemBuilder: () => [
               PickerPageItem<ThemeMode>(
-                title: Strings.of(context).settingsPageThemeSystem,
+                title: L10n.get.app.settingsPageThemeSystem,
                 value: ThemeMode.system,
               ),
               PickerPageItem<ThemeMode>(
-                title: Strings.of(context).settingsPageThemeLight,
+                title: L10n.get.app.settingsPageThemeLight,
                 value: ThemeMode.light,
               ),
               PickerPageItem<ThemeMode>(
-                title: Strings.of(context).settingsPageThemeDark,
+                title: L10n.get.app.settingsPageThemeDark,
                 value: ThemeMode.dark,
               ),
             ],
@@ -161,7 +162,7 @@ class SettingsPageState extends State<SettingsPage> {
         catchFieldIdFishingSpot;
 
     return ListPickerInput(
-      title: Strings.of(context).settingsPageCatchListSubtitleTitle,
+      title: L10n.get.app.settingsPageCatchListSubtitleTitle,
       value: _catchListItemSubtitleFields
           .firstWhereOrNull((e) => e.id == currentId)
           ?.name!(context),
@@ -169,7 +170,7 @@ class SettingsPageState extends State<SettingsPage> {
       onTap: () => push(
         context,
         PickerPage<Id>.single(
-          title: Text(Strings.of(context).settingsPageCatchListSubtitleSelect),
+          title: Text(L10n.get.app.settingsPageCatchListSubtitleSelect),
           initialValue: currentId,
           itemBuilder: () => _catchListItemSubtitleFields
               .map(
@@ -190,7 +191,7 @@ class SettingsPageState extends State<SettingsPage> {
 
   Widget _buildUnits(BuildContext context) {
     return ListItem(
-      title: Text(Strings.of(context).unitsPageTitle),
+      title: Text(L10n.get.app.unitsPageTitle),
       trailing: RightChevronIcon(),
       onTap: () => push(context, UnitsPage()),
     );
@@ -199,9 +200,7 @@ class SettingsPageState extends State<SettingsPage> {
   Widget _buildFishingSpotDistance(BuildContext context) {
     return _MultiMeasurementSetting(
       spec: MultiMeasurementInputSpec.fishingSpotDistance(context),
-      description: Strings.of(
-        context,
-      ).settingsPageFishingSpotDistanceDescription,
+      description: L10n.get.app.settingsPageFishingSpotDistanceDescription,
       initialValue: UserPreferenceManager.get.fishingSpotDistance,
       onChanged: (value) =>
           UserPreferenceManager.get.setFishingSpotDistance(value),
@@ -211,9 +210,7 @@ class SettingsPageState extends State<SettingsPage> {
   Widget _buildMinGpsTrailDistance(BuildContext context) {
     return _MultiMeasurementSetting(
       spec: MultiMeasurementInputSpec.minGpsTrailDistance(context),
-      description: Strings.of(
-        context,
-      ).settingsPageMinGpsTrailDistanceDescription,
+      description: L10n.get.app.settingsPageMinGpsTrailDistanceDescription,
       initialValue: UserPreferenceManager.get.minGpsTrailDistance,
       onChanged: (value) =>
           UserPreferenceManager.get.setMinGpsTrailDistance(value),
@@ -222,21 +219,21 @@ class SettingsPageState extends State<SettingsPage> {
 
   Widget _buildLegacyImport(BuildContext context) {
     return ListItem(
-      title: Text(Strings.of(context).importPageMoreTitle),
+      title: Text(L10n.get.app.importPageMoreTitle),
       onTap: () => present(context, ImportPage()),
     );
   }
 
   Widget _buildLegacyMigration(BuildContext context) {
     return ListItem(
-      title: Text(Strings.of(context).migrationPageMoreTitle),
+      title: Text(L10n.get.app.migrationPageMoreTitle),
       onTap: () => present(context, MigrationPage()),
     );
   }
 
   Widget _buildAbout() {
     return ListItem(
-      title: Text(Strings.of(context).settingsPageAbout),
+      title: Text(L10n.get.app.settingsPageAbout),
       trailing: RightChevronIcon(),
       onTap: () => push(context, const AboutPage()),
     );

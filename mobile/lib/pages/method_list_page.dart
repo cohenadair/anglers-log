@@ -1,11 +1,12 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/widgets/widget.dart';
 
 import '../method_manager.dart';
 import '../model/gen/anglers_log.pb.dart';
 import '../pages/manageable_list_page.dart';
 import '../res/style.dart';
-import '../utils/string_utils.dart';
 import 'save_method_page.dart';
 
 class MethodListPage extends StatelessWidget {
@@ -21,16 +22,16 @@ class MethodListPage extends StatelessWidget {
 
     return ManageableListPage<Method>(
       titleBuilder: (methods) =>
-          Text(Strings.of(context).methodListPageTitle(methods.length)),
+          Text(L10n.get.app.methodListPageTitle(methods.length)),
       forceCenterTitle: !_isPicking,
       itemBuilder: (context, method) => ManageableListPageItemModel(
         child: Text(method.name, style: stylePrimary(context)),
       ),
       searchDelegate: ManageableListPageSearchDelegate(
-        hint: Strings.of(context).methodListPageSearchHint,
+        hint: L10n.get.app.methodListPageSearchHint,
       ),
       pickerSettings: pickerSettings?.copyWith(
-        multiTitle: Text(Strings.of(context).pickerTitleFishingMethods),
+        multiTitle: Text(L10n.get.app.pickerTitleFishingMethods),
       ),
       itemManager: ManageableListPageItemManager<Method>(
         listenerManagers: [methodManager],
@@ -38,8 +39,8 @@ class MethodListPage extends StatelessWidget {
             methodManager.listSortedByDisplayName(context, filter: query),
         emptyItemsSettings: ManageableListPageEmptyListSettings(
           icon: iconMethod,
-          title: Strings.of(context).methodListPageEmptyListTitle,
-          description: Strings.of(context).methodListPageEmptyListDescription,
+          title: L10n.get.app.methodListPageEmptyListTitle,
+          description: L10n.get.app.methodListPageEmptyListDescription,
         ),
         deleteWidget: (context, method) =>
             Text(methodManager.deleteMessage(context, method)),

@@ -1,15 +1,16 @@
 import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/anim.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/utils/dialog.dart';
 import 'package:adair_flutter_lib/widgets/animated_visibility.dart';
 import 'package:adair_flutter_lib/widgets/padded_checkbox.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/res/theme.dart';
 import 'package:quiver/strings.dart';
 
 import '../res/style.dart';
-import '../utils/string_utils.dart';
 import '../widgets/button.dart';
 import '../widgets/widget.dart';
 import 'photo.dart';
@@ -459,7 +460,7 @@ class ManageableListItem extends StatelessWidget {
       state: editing ? CrossFadeState.showFirst : CrossFadeState.showSecond,
       firstChild: Padding(
         padding: insetsRightDefault,
-        child: FakeTextButton(Strings.of(context).edit),
+        child: FakeTextButton(L10n.get.app.edit),
       ),
       secondChild: trailingWidget,
     );

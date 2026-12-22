@@ -1,12 +1,13 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/utils/string.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/utils/protobuf_utils.dart';
 
 import 'app_manager.dart';
 import 'catch_manager.dart';
 import 'image_entity_manager.dart';
 import 'model/gen/anglers_log.pb.dart';
-import 'utils/string_utils.dart';
 
 class GearManager extends ImageEntityManager<Gear> {
   static GearManager of(BuildContext context) => AppManager.get.gearManager;
@@ -110,11 +111,12 @@ class GearManager extends ImageEntityManager<Gear> {
   String deleteMessage(BuildContext context, Gear gear) {
     var numOfCatches = numberOfCatches(gear.id);
     return numOfCatches == 1
-        ? Strings.of(
-            context,
-          ).gearListPageDeleteMessageSingular(displayName(context, gear))
-        : Strings.of(
-            context,
-          ).gearListPageDeleteMessage(displayName(context, gear), numOfCatches);
+        ? L10n.get.app.gearListPageDeleteMessageSingular(
+            displayName(context, gear),
+          )
+        : L10n.get.app.gearListPageDeleteMessage(
+            displayName(context, gear),
+            numOfCatches,
+          );
   }
 }

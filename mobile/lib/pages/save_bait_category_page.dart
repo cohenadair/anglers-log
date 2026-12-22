@@ -1,11 +1,12 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/utils/validator.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 
 import '../bait_category_manager.dart';
 import '../model/gen/anglers_log.pb.dart';
 import '../pages/save_name_page.dart';
 import '../utils/protobuf_utils.dart';
-import '../utils/string_utils.dart';
 
 class SaveBaitCategoryPage extends StatelessWidget {
   final BaitCategory? oldBaitCategory;
@@ -20,8 +21,8 @@ class SaveBaitCategoryPage extends StatelessWidget {
 
     return SaveNamePage(
       title: oldBaitCategory == null
-          ? Text(Strings.of(context).saveBaitCategoryPageNewTitle)
-          : Text(Strings.of(context).saveBaitCategoryPageEditTitle),
+          ? Text(L10n.get.app.saveBaitCategoryPageNewTitle)
+          : Text(L10n.get.app.saveBaitCategoryPageEditTitle),
       oldName: oldBaitCategory?.name,
       onSave: (newName) {
         baitCategoryManager.addOrUpdate(
@@ -32,8 +33,8 @@ class SaveBaitCategoryPage extends StatelessWidget {
         return true;
       },
       validator: NameValidator(
-        nameExistsMessage: (context) =>
-            Strings.of(context).saveBaitCategoryPageExistsMessage,
+        nameExistsMessage: (_) =>
+            L10n.get.app.saveBaitCategoryPageExistsMessage,
         nameExists: (name) => baitCategoryManager.nameExists(name),
       ),
     );

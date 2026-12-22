@@ -1,10 +1,11 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 
 import '../body_of_water_manager.dart';
 import '../gps_trail_manager.dart';
 import '../model/gen/anglers_log.pb.dart';
 import '../res/style.dart';
-import '../utils/string_utils.dart';
 import '../widgets/widget.dart';
 import 'protobuf_utils.dart';
 
@@ -24,7 +25,7 @@ class GpsTrailListItemModel {
     );
     TextStyle? subtitleStyle;
     if (trail.isInProgress) {
-      subtitle = Strings.of(context).gpsTrailListPageInProgress;
+      subtitle = L10n.get.app.gpsTrailListPageInProgress;
       subtitleStyle = styleSuccess(
         context,
       ).copyWith(fontSize: styleSubtitle(context).fontSize);
@@ -34,7 +35,7 @@ class GpsTrailListItemModel {
     this.subtitle = subtitle;
     this.subtitleStyle = subtitleStyle;
     trailing = MinChip(
-      Strings.of(context).gpsTrailListPageNumberOfPoints(trail.points.length),
+      L10n.get.app.gpsTrailListPageNumberOfPoints(trail.points.length),
     );
   }
 }

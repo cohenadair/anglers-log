@@ -1,11 +1,12 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/widgets/watermark_logo.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/res/theme.dart';
 import 'package:quiver/strings.dart';
 
 import '../res/style.dart';
-import '../utils/string_utils.dart';
 import '../widgets/text.dart';
 
 class EmptyListPlaceholder extends StatelessWidget {
@@ -15,8 +16,8 @@ class EmptyListPlaceholder extends StatelessWidget {
     bool scrollable = false,
   }) {
     return EmptyListPlaceholder(
-      title: Strings.of(context).emptyListPlaceholderNoResultsTitle,
-      description: Strings.of(context).emptyListPlaceholderNoResultsDescription,
+      title: L10n.get.app.emptyListPlaceholderNoResultsTitle,
+      description: L10n.get.app.emptyListPlaceholderNoResultsDescription,
       icon: Icons.search_off,
       padding: padding,
       scrollable: scrollable,

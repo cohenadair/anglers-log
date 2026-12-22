@@ -1,14 +1,15 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
 import 'package:adair_flutter_lib/widgets/padded_checkbox.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/utils/collection_utils.dart';
 import 'package:quiver/collection.dart';
 
 import '../model/gen/anglers_log.pb.dart';
 import '../pages/save_bait_variant_page.dart';
 import '../utils/animated_list_model.dart';
-import '../utils/string_utils.dart';
 import 'animated_list_transition.dart';
 import 'bait_variant_list_item.dart';
 import 'input_controller.dart';
@@ -109,7 +110,7 @@ class BaitVariantListInputState extends State<BaitVariantListInput> {
   Widget build(BuildContext context) {
     Widget header = const SizedBox();
     if (widget.showHeader) {
-      var title = Strings.of(context).saveBaitPageVariants;
+      var title = L10n.get.app.saveBaitPageVariants;
       var divider = HeadingDivider(title);
 
       if (widget.isEditing) {

@@ -1,12 +1,13 @@
 import 'dart:async';
 
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/gps_trail_manager.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/model/gen/anglers_log.pb.dart';
 
 import '../body_of_water_manager.dart';
-import '../utils/string_utils.dart';
 import '../widgets/entity_picker_input.dart';
 import '../widgets/input_controller.dart';
 import 'body_of_water_list_page.dart';
@@ -42,7 +43,7 @@ class _SaveGpsTrailPageState extends State<SaveGpsTrailPage> {
   Widget build(BuildContext context) {
     return FormPage.immutable(
       runSpacing: 0,
-      title: Text(Strings.of(context).saveGpsTrailPageEditTitle),
+      title: Text(L10n.get.app.saveGpsTrailPageEditTitle),
       padding: insetsZero,
       onSave: _onSave,
       fieldBuilder: (context) => [_buildBodyOfWater()],
@@ -54,7 +55,7 @@ class _SaveGpsTrailPageState extends State<SaveGpsTrailPage> {
     return EntityPickerInput<BodyOfWater>.single(
       manager: _bodyOfWaterManager,
       controller: _bodyOfWaterController,
-      title: Strings.of(context).saveFishingSpotPageBodyOfWaterLabel,
+      title: L10n.get.app.saveFishingSpotPageBodyOfWaterLabel,
       listPage: (settings) => BodyOfWaterListPage(pickerSettings: settings),
     );
   }

@@ -2,6 +2,7 @@ import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/widgets/watermark_logo.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/utils/widget_utils.dart';
 
 import '../../model/gen/anglers_log.pb.dart';
@@ -9,7 +10,6 @@ import '../../res/gen/custom_icons.dart';
 import '../../res/style.dart';
 import '../../user_preference_manager.dart';
 import '../../utils/catch_utils.dart';
-import '../../utils/string_utils.dart';
 import '../../widgets/list_item.dart';
 import 'onboarding_page.dart';
 
@@ -48,7 +48,7 @@ class CatchFieldPickerPageState extends State<CatchFieldPickerPage> {
         Padding(
           padding: insetsHorizontalDefault,
           child: Text(
-            Strings.of(context).onboardingJourneyCatchFieldDescription,
+            L10n.get.app.onboardingJourneyCatchFieldDescription,
             overflow: TextOverflow.visible,
             textAlign: TextAlign.center,
             style: stylePrimary(context),

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/managers/subscription_manager.dart';
 import 'package:adair_flutter_lib/pages/scroll_page.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
@@ -7,6 +8,7 @@ import 'package:adair_flutter_lib/utils/page.dart';
 import 'package:adair_flutter_lib/widgets/loading.dart';
 import 'package:collection/collection.dart' show IterableExtension;
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/utils/collection_utils.dart';
 import 'package:mobile/utils/dialog_utils.dart';
 
@@ -15,7 +17,6 @@ import '../entity_manager.dart';
 import '../model/gen/anglers_log.pb.dart';
 import '../pages/picker_page.dart';
 import '../pages/save_custom_entity_page.dart';
-import '../utils/string_utils.dart';
 import '../widgets/button.dart';
 import '../widgets/field.dart';
 import 'anglers_log_pro_page.dart';
@@ -217,7 +218,7 @@ class FormPageState extends State<FormPage> {
               }
 
               return ActionButton(
-                text: widget.saveButtonText ?? Strings.of(context).save,
+                text: widget.saveButtonText ?? L10n.get.app.save,
                 onPressed: widget.isInputValid ? () => _onPressedSave() : null,
                 condensed: widget.isEditable,
               );
@@ -268,7 +269,7 @@ class FormPageState extends State<FormPage> {
     if (widget.isEditable) {
       options.add(
         FormPageOverflowOption(
-          Strings.of(context).formPageManageFieldText,
+          L10n.get.app.formPageManageFieldText,
           () => present(context, _addFieldSelectionPage()),
         ),
       );
@@ -327,14 +328,14 @@ class FormPageState extends State<FormPage> {
 class FormPageOverflowOption {
   static FormPageOverflowOption manageUnits(BuildContext context) {
     return FormPageOverflowOption(
-      Strings.of(context).formPageManageUnits,
+      L10n.get.app.formPageManageUnits,
       () => present(context, UnitsPage()),
     );
   }
 
   static FormPageOverflowOption autoFetch(BuildContext context) {
     return FormPageOverflowOption(
-      Strings.of(context).inputAutoFetch,
+      L10n.get.app.inputAutoFetch,
       () => present(context, SettingsPage()),
     );
   }
@@ -389,7 +390,7 @@ class _SelectionPageState extends State<_SelectionPage> {
         var initialValues = initialPickerItems(items);
 
         return PickerPage(
-          title: Text(Strings.of(context).pickerTitleFields),
+          title: Text(L10n.get.app.pickerTitleFields),
           initialValues: initialValues,
           itemBuilder: () => items,
           onFinishedPicking: (context, items) {
@@ -453,9 +454,7 @@ class _SelectionPageState extends State<_SelectionPage> {
 
     if (widget.allowCustomFields) {
       // Add custom field separator/title.
-      result.add(
-        PickerPageItem.heading(Strings.of(context).entityNameCustomFields),
-      );
+      result.add(PickerPageItem.heading(L10n.get.app.entityNameCustomFields));
 
       // Add customs fields that aren't already part of the form.
       for (var entity in customEntityManager.list()) {
@@ -477,7 +476,7 @@ class _SelectionPageState extends State<_SelectionPage> {
       if (customFields.isEmpty) {
         result.add(
           PickerPageItem.note(
-            title: Strings.of(context).formPageAddCustomFieldNote,
+            title: L10n.get.app.formPageAddCustomFieldNote,
             noteIcon: _addItemIconData,
           ),
         );

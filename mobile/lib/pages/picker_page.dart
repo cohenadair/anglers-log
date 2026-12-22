@@ -1,10 +1,11 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 
 import '../model/gen/anglers_log.pb.dart';
 import '../res/style.dart';
-import '../utils/string_utils.dart';
 import '../widgets/list_item.dart';
 import '../widgets/text.dart';
 import '../widgets/widget.dart';
@@ -168,7 +169,7 @@ class PickerPageState<T> extends State<PickerPage<T>> {
 
             if (item.isMultiNone && widget.allItem != null) {
               return PickerListItem(
-                title: Strings.of(context).none,
+                title: L10n.get.app.none,
                 isSelected: _selectedValues.isEmpty,
                 isEnabled: widget.allItem!.enabled,
                 onTap: () {

@@ -4,11 +4,11 @@ import 'package:adair_flutter_lib/res/anim.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/utils/dialog.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/widgets/blurred_background_photo.dart';
 import 'package:quiver/strings.dart';
 
 import '../model/gen/anglers_log.pb.dart';
-import '../utils/string_utils.dart';
 import '../widgets/button.dart';
 import '../widgets/custom_entity_values.dart';
 
@@ -103,7 +103,7 @@ class EntityPageState extends State<EntityPage> {
     if (widget.customEntityValues.isNotEmpty) {
       children.add(
         CustomEntityValues(
-          title: Strings.of(context).entityNameCustomFields,
+          title: L10n.get.app.entityNameCustomFields,
           padding: insetsBottomSmall,
           values: widget.customEntityValues,
         ),
@@ -235,7 +235,7 @@ class EntityPageState extends State<EntityPage> {
 
   Widget _buildEditButton() {
     return _buildTextActionButton(
-      text: Strings.of(context).edit,
+      text: L10n.get.app.edit,
       icon: Icons.edit,
       padding: insetsZero,
       onPressed: widget.onEdit,
@@ -244,7 +244,7 @@ class EntityPageState extends State<EntityPage> {
 
   Widget _buildCopyButton() {
     return _buildTextActionButton(
-      text: Strings.of(context).copy,
+      text: L10n.get.app.copy,
       icon: Icons.copy,
       padding: insetsZero,
       onPressed: widget.onCopy,

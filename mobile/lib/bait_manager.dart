@@ -1,6 +1,8 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/utils/string.dart';
 import 'package:collection/collection.dart' show IterableExtension;
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:quiver/strings.dart';
 
 import 'app_manager.dart';
@@ -11,7 +13,6 @@ import 'entity_manager.dart';
 import 'image_entity_manager.dart';
 import 'model/gen/anglers_log.pb.dart';
 import 'utils/protobuf_utils.dart';
-import 'utils/string_utils.dart';
 
 class BaitManager extends ImageEntityManager<Bait> {
   static BaitManager of(BuildContext context) => AppManager.get.baitManager;
@@ -261,12 +262,12 @@ class BaitManager extends ImageEntityManager<Bait> {
   }) {
     var formattedBait =
         formatNameWithCategory(entity(attachment.baitId)?.id) ??
-        Strings.of(context).unknownBait;
+        L10n.get.app.unknownBait;
     var variant = variantFromAttachment(attachment);
 
     if (variant == null) {
       if (showAllVariantsLabel) {
-        return Strings.of(context).statsPageBaitVariantAllLabel(formattedBait);
+        return L10n.get.app.statsPageBaitVariantAllLabel(formattedBait);
       } else {
         return formattedBait;
       }
@@ -333,13 +334,13 @@ class BaitManager extends ImageEntityManager<Bait> {
       );
     } else if (variant.hasMinDiveDepth()) {
       values.add(
-        Strings.of(context).numberBoundaryGreaterThanOrEqualToValue(
+        L10n.get.app.numberBoundaryGreaterThanOrEqualToValue(
           variant.minDiveDepth.displayValue(context),
         ),
       );
     } else if (variant.hasMaxDiveDepth()) {
       values.add(
-        Strings.of(context).numberBoundaryLessThanOrEqualToValue(
+        L10n.get.app.numberBoundaryLessThanOrEqualToValue(
           variant.maxDiveDepth.displayValue(context),
         ),
       );
@@ -376,8 +377,8 @@ class BaitManager extends ImageEntityManager<Bait> {
     }
 
     return numOfCatches == 1
-        ? Strings.of(context).baitListPageDeleteMessageSingular(baitName)
-        : Strings.of(context).baitListPageDeleteMessage(baitName, numOfCatches);
+        ? L10n.get.app.baitListPageDeleteMessageSingular(baitName)
+        : L10n.get.app.baitListPageDeleteMessage(baitName, numOfCatches);
   }
 
   /// Returns a user-facing confirmation message that should be shown when
@@ -385,8 +386,8 @@ class BaitManager extends ImageEntityManager<Bait> {
   String deleteVariantMessage(BuildContext context, BaitVariant variant) {
     var numOfCatches = numberOfVariantCatches(variant.id);
     return numOfCatches == 1
-        ? Strings.of(context).saveBaitPageDeleteVariantSingular
-        : Strings.of(context).saveBaitPageDeleteVariantPlural(numOfCatches);
+        ? L10n.get.app.saveBaitPageDeleteVariantSingular
+        : L10n.get.app.saveBaitPageDeleteVariantPlural(numOfCatches);
   }
 
   int Function(BaitAttachment, BaitAttachment) get attachmentComparator =>

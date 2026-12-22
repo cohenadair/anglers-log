@@ -1,6 +1,8 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
 import 'package:adair_flutter_lib/wrappers/io_wrapper.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 
 import '../fishing_spot_manager.dart';
 import '../model/gen/anglers_log.pb.dart';
@@ -9,7 +11,6 @@ import '../pages/save_catch_page.dart';
 import '../pages/species_list_page.dart';
 import '../user_preference_manager.dart';
 import '../utils/protobuf_utils.dart';
-import '../utils/string_utils.dart';
 import '../widgets/fishing_spot_map.dart';
 import '../widgets/input_controller.dart';
 import 'manageable_list_page.dart';
@@ -73,7 +74,7 @@ class AddCatchJourneyState extends State<AddCatchJourney> {
 
   Widget _buildImagePicker(BuildContext navContext) {
     return ImagePickerPage(
-      actionText: Strings.of(context).next,
+      actionText: L10n.get.app.next,
       requiresPick: false,
       popsOnFinish: false,
       backInvokesOnImagesPicked: false,
@@ -134,7 +135,7 @@ class AddCatchJourneyState extends State<AddCatchJourney> {
           return false;
         },
         isRequired: true,
-        finishText: Strings.of(context).next,
+        finishText: L10n.get.app.next,
       ),
       appBarLeading: isInitialPage ? _buildCloseButton(navContext) : null,
     );

@@ -1,13 +1,14 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/utils/validator.dart';
 import 'package:adair_flutter_lib/widgets/route_autofocus.dart';
 import 'package:adair_flutter_lib/widgets/text_input.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 
 import '../fishing_license_manager.dart';
 import '../model/gen/anglers_log.pb.dart';
 import '../utils/protobuf_utils.dart';
-import '../utils/string_utils.dart';
 import '../widgets/image_input.dart';
 import '../widgets/input_controller.dart';
 import 'form_page.dart';
@@ -42,8 +43,8 @@ class _SaveFishingLicensePageState extends State<SaveFishingLicensePage> {
     _nameController = TextInputController(
       validator: NameValidator(
         nameExists: _manager.nameExists,
-        nameExistsMessage: (context) =>
-            Strings.of(context).saveFishingLicensePageExistsMessage,
+        nameExistsMessage: (_) =>
+            L10n.get.app.saveFishingLicensePageExistsMessage,
         oldName: _oldLicense?.name,
       ),
     );
@@ -55,8 +56,8 @@ class _SaveFishingLicensePageState extends State<SaveFishingLicensePage> {
     return FormPage.immutable(
       title: Text(
         _oldLicense == null
-            ? Strings.of(context).saveFishingLicensePageNewTitle
-            : Strings.of(context).saveFishingLicensePageEditTitle,
+            ? L10n.get.app.saveFishingLicensePageNewTitle
+            : L10n.get.app.saveFishingLicensePageEditTitle,
       ),
       padding: insetsZero,
       onSave: _save,
@@ -64,12 +65,12 @@ class _SaveFishingLicensePageState extends State<SaveFishingLicensePage> {
       fieldBuilder: (context) => [
         _buildName(),
         _buildImage(
-          label: Strings.of(context).saveFishingLicensePageFrontPhoto,
+          label: L10n.get.app.saveFishingLicensePageFrontPhoto,
           imageName: _oldLicense?.frontImageName,
           controller: _frontController,
         ),
         _buildImage(
-          label: Strings.of(context).saveFishingLicensePageBackPhoto,
+          label: L10n.get.app.saveFishingLicensePageBackPhoto,
           imageName: _oldLicense?.backImageName,
           controller: _backController,
         ),

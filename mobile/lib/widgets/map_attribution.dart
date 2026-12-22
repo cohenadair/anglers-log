@@ -1,13 +1,14 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/widgets/checkbox_input.dart';
 import 'package:adair_flutter_lib/widgets/loading.dart';
 import 'package:adair_flutter_lib/wrappers/io_wrapper.dart';
 import 'package:adair_flutter_lib/wrappers/url_launcher_wrapper.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/res/style.dart';
 import 'package:mobile/utils/map_utils.dart';
 
-import '../../utils/string_utils.dart';
 import '../map/map_controller.dart';
 import 'bottom_sheet_picker.dart';
 import 'button.dart';
@@ -56,14 +57,14 @@ class MapboxAttribution extends StatelessWidget {
   BottomSheetPicker _buildPicker(BuildContext context) {
     return BottomSheetPicker<String>(
       title: IoWrapper.get.isAndroid
-          ? Strings.of(context).mapAttributionTitleAndroid
-          : Strings.of(context).mapAttributionTitleApple,
+          ? L10n.get.app.mapAttributionTitleAndroid
+          : L10n.get.app.mapAttributionTitleApple,
       itemStyle: styleHyperlink(context),
       items: {
-        Strings.of(context).mapAttributionMapbox: _urlMapbox,
-        Strings.of(context).mapAttributionOpenStreetMap: _urlOpenStreetMap,
-        Strings.of(context).mapAttributionImproveThisMap: _urlImproveThisMap,
-        Strings.of(context).mapAttributionMaxar: _urlMaxar,
+        L10n.get.app.mapAttributionMapbox: _urlMapbox,
+        L10n.get.app.mapAttributionOpenStreetMap: _urlOpenStreetMap,
+        L10n.get.app.mapAttributionImproveThisMap: _urlImproveThisMap,
+        L10n.get.app.mapAttributionMaxar: _urlMaxar,
       },
       onPicked: (url) => UrlLauncherWrapper.get.launch(url!),
       footer: _buildFooter(),
@@ -83,8 +84,8 @@ class MapboxAttribution extends StatelessWidget {
         }
 
         return CheckboxInput(
-          label: Strings.of(context).mapAttributionTelemetryTitle,
-          description: Strings.of(context).mapAttributionTelemetryDescription,
+          label: L10n.get.app.mapAttributionTelemetryTitle,
+          description: L10n.get.app.mapAttributionTelemetryDescription,
           value: snapshot.data!,
           onChanged: (isEnabled) async =>
               await mapController?.setTelemetryEnabled(isEnabled),

@@ -1,14 +1,15 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/anim.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
 import 'package:adair_flutter_lib/utils/validator.dart';
 import 'package:adair_flutter_lib/widgets/text_input.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 
 import '../model/gen/anglers_log.pb.dart';
 import '../pages/form_page.dart';
 import '../utils/protobuf_utils.dart';
-import '../utils/string_utils.dart';
 import 'input_controller.dart';
 import 'list_picker_input.dart';
 import 'multi_measurement_input.dart';
@@ -155,8 +156,8 @@ class __NumberFilterPageState extends State<_NumberFilterPage> {
 
   Widget _buildFromValue() {
     var label = _boundaryController.value == NumberBoundary.range
-        ? Strings.of(context).numberFilterInputFrom
-        : Strings.of(context).numberFilterInputValue;
+        ? L10n.get.app.numberFilterInputFrom
+        : L10n.get.app.numberFilterInputValue;
 
     Widget child;
     if (_boundaryController.value == NumberBoundary.number_boundary_any) {
@@ -175,7 +176,7 @@ class __NumberFilterPageState extends State<_NumberFilterPage> {
   }
 
   Widget _buildToValue() {
-    var label = Strings.of(context).numberFilterInputTo;
+    var label = L10n.get.app.numberFilterInputTo;
 
     Widget child;
     if (_boundaryController.value != NumberBoundary.range) {
@@ -302,7 +303,7 @@ class __NumberFilterPageState extends State<_NumberFilterPage> {
                 _fromMeasurementController.isSet &&
                 _fromMeasurementController.value >=
                     _toMeasurementController.value) {
-              return (context) => Strings.of(context).filterPageInvalidEndValue(
+              return (context) => L10n.get.app.filterPageInvalidEndValue(
                 _fromMeasurementController.value.displayValue(context),
               );
             }
@@ -334,7 +335,7 @@ class __NumberFilterPageState extends State<_NumberFilterPage> {
               _toNumberController.hasIntValue &&
               _toNumberController.intValue! <=
                   _fromNumberController.intValue!) {
-            return (context) => Strings.of(context).filterPageInvalidEndValue(
+            return (context) => L10n.get.app.filterPageInvalidEndValue(
               _fromNumberController.intValue!.toString(),
             );
           }

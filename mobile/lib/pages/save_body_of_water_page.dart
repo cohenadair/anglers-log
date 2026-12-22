@@ -1,11 +1,12 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/utils/validator.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 
 import '../body_of_water_manager.dart';
 import '../model/gen/anglers_log.pb.dart';
 import '../pages/save_name_page.dart';
 import '../utils/protobuf_utils.dart';
-import '../utils/string_utils.dart';
 
 class SaveBodyOfWaterPage extends StatelessWidget {
   final BodyOfWater? oldBodyOfWater;
@@ -20,8 +21,8 @@ class SaveBodyOfWaterPage extends StatelessWidget {
 
     return SaveNamePage(
       title: oldBodyOfWater == null
-          ? Text(Strings.of(context).saveBodyOfWaterPageNewTitle)
-          : Text(Strings.of(context).saveBodyOfWaterPageEditTitle),
+          ? Text(L10n.get.app.saveBodyOfWaterPageNewTitle)
+          : Text(L10n.get.app.saveBodyOfWaterPageEditTitle),
       oldName: oldBodyOfWater?.name,
       onSave: (newName) {
         bodyOfWaterManager.addOrUpdate(
@@ -32,8 +33,7 @@ class SaveBodyOfWaterPage extends StatelessWidget {
         return true;
       },
       validator: NameValidator(
-        nameExistsMessage: (context) =>
-            Strings.of(context).saveBodyOfWaterPageExistsMessage,
+        nameExistsMessage: (_) => L10n.get.app.saveBodyOfWaterPageExistsMessage,
         nameExists: (name) => bodyOfWaterManager.nameExists(name),
       ),
     );

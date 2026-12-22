@@ -1,3 +1,4 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/managers/time_manager.dart';
 import 'package:adair_flutter_lib/model/gen/adair_flutter_lib.pb.dart';
 import 'package:adair_flutter_lib/pages/scroll_page.dart';
@@ -10,6 +11,7 @@ import 'package:collection/collection.dart' show IterableExtension;
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/angler_manager.dart';
 import 'package:mobile/catch_manager.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/model/gen/anglers_log.pb.dart';
 import 'package:mobile/pages/angler_list_page.dart';
 import 'package:mobile/pages/catch_list_page.dart';
@@ -26,7 +28,6 @@ import 'package:mobile/utils/protobuf_utils.dart';
 import 'package:mobile/widgets/widget.dart';
 import 'package:quiver/strings.dart';
 
-import '../../utils/string_utils.dart';
 import '../entity_manager.dart';
 import '../pages/manageable_list_page.dart';
 import '../res/dimen.dart';
@@ -100,8 +101,8 @@ class _PersonalBestsReportState extends State<PersonalBestsReport> {
         Expanded(
           child: Center(
             child: EmptyListPlaceholder.static(
-              title: Strings.of(context).personalBestsNoDataTitle,
-              description: Strings.of(context).personalBestsNoDataDescription,
+              title: L10n.get.app.personalBestsNoDataTitle,
+              description: L10n.get.app.personalBestsNoDataDescription,
               icon: CustomIcons.catches,
             ),
           ),
@@ -135,7 +136,7 @@ class _PersonalBestsReportState extends State<PersonalBestsReport> {
     }
 
     return ListPickerInput(
-      title: Strings.of(context).catchFieldAngler,
+      title: L10n.get.app.catchFieldAngler,
       value: _selectedAngler == null
           ? null
           : _anglerManager.displayName(context, _selectedAngler!),
@@ -167,7 +168,7 @@ class _PersonalBestsReportState extends State<PersonalBestsReport> {
 
     return _BiggestCatch(
       _model.longestCatch!,
-      Strings.of(context).personalBestsLongest,
+      L10n.get.app.personalBestsLongest,
       _model.longestCatch!.length.displayValue(context),
     );
   }
@@ -180,7 +181,7 @@ class _PersonalBestsReportState extends State<PersonalBestsReport> {
 
     return _BiggestCatch(
       _model.heaviestCatch!,
-      Strings.of(context).personalBestsHeaviest,
+      L10n.get.app.personalBestsHeaviest,
       _model.heaviestCatch!.weight.displayValue(context),
     );
   }
@@ -194,7 +195,7 @@ class _PersonalBestsReportState extends State<PersonalBestsReport> {
     var displayName = _tripManager.displayName(context, trip);
 
     return _PersonalBest(
-      title: Strings.of(context).personalBestsTrip,
+      title: L10n.get.app.personalBestsTrip,
       chipText: formatNumberOfCatches(
         context,
         _tripManager.numberOfCatches(trip),
@@ -210,8 +211,8 @@ class _PersonalBestsReportState extends State<PersonalBestsReport> {
 
   Widget _buildLengthPerSpecies() {
     return _MeasurementPerSpecies(
-      title: Strings.of(context).personalBestsSpeciesByLength,
-      measurementTitle: Strings.of(context).personalBestsSpeciesByLengthLabel,
+      title: L10n.get.app.personalBestsSpeciesByLength,
+      measurementTitle: L10n.get.app.personalBestsSpeciesByLengthLabel,
       map: _model.lengthBySpecies,
       maxRows: _rowsPerSpeciesTable,
       onTapSpeciesRow: (species) {
@@ -236,8 +237,8 @@ class _PersonalBestsReportState extends State<PersonalBestsReport> {
 
   Widget _buildWeightPerSpecies() {
     return _MeasurementPerSpecies(
-      title: Strings.of(context).personalBestsSpeciesByWeight,
-      measurementTitle: Strings.of(context).personalBestsSpeciesByWeightLabel,
+      title: L10n.get.app.personalBestsSpeciesByWeight,
+      measurementTitle: L10n.get.app.personalBestsSpeciesByWeightLabel,
       map: _model.weightBySpecies,
       maxRows: _rowsPerSpeciesTable,
       onTapSpeciesRow: (species) {
@@ -511,7 +512,7 @@ class _BiggestCatch extends StatelessWidget {
       subtitle: SpeciesManager.of(context).formatDisplayNamesFromIds(
         context,
         cat.speciesIds,
-        emptyResult: Strings.of(context).unknownSpecies,
+        emptyResult: L10n.get.app.unknownSpecies,
       ),
       secondarySubtitle: cat.displayTimestamp(context),
       imageName: cat.imageNames.firstOrNull,
@@ -566,7 +567,7 @@ class _MeasurementPerSpecies extends StatelessWidget {
                 ),
                 _buildRightCell(
                   context: context,
-                  text: Strings.of(context).personalBestsAverage,
+                  text: L10n.get.app.personalBestsAverage,
                   isBold: true,
                   padding: insetsSmall,
                 ),
@@ -676,7 +677,7 @@ class _MeasurementPerSpecies extends StatelessWidget {
     }
 
     return ListItem(
-      title: Text(Strings.of(context).personalBestsShowAllSpecies),
+      title: Text(L10n.get.app.personalBestsShowAllSpecies),
       trailing: RightChevronIcon(),
       onTap: () {
         push(

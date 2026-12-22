@@ -1,9 +1,10 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/widgets/checkbox_input.dart';
 import 'package:adair_flutter_lib/widgets/text_input.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 
 import '../model/gen/anglers_log.pbenum.dart';
-import '../utils/string_utils.dart';
 import '../widgets/input_controller.dart';
 
 /// Returns a user-visible label for the given [InputType]. Throws an
@@ -14,11 +15,11 @@ String inputTypeLocalizedString(
 ) {
   switch (fieldType) {
     case CustomEntity_Type.number:
-      return Strings.of(context).fieldTypeNumber;
+      return L10n.get.app.fieldTypeNumber;
     case CustomEntity_Type.boolean:
-      return Strings.of(context).fieldTypeBoolean;
+      return L10n.get.app.fieldTypeBoolean;
     case CustomEntity_Type.text:
-      return Strings.of(context).fieldTypeText;
+      return L10n.get.app.fieldTypeText;
   }
 
   throw ArgumentError(

@@ -1,13 +1,14 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/widgets/app_color_icon.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:quiver/strings.dart';
 
 import '../model/gen/anglers_log.pb.dart';
 import '../res/gen/custom_icons.dart';
 import '../res/style.dart';
 import '../utils/protobuf_utils.dart';
-import '../utils/string_utils.dart';
 import 'multi_measurement_input.dart';
 
 class AtmosphereWrap extends StatelessWidget {
@@ -53,7 +54,7 @@ class AtmosphereWrap extends StatelessWidget {
           ),
           subtitle: atmosphere.hasWindDirection()
               ? atmosphere.windDirection.displayName(context)
-              : Strings.of(context).atmosphereInputWind,
+              : L10n.get.app.atmosphereInputWind,
         ),
       );
     }
@@ -68,7 +69,7 @@ class AtmosphereWrap extends StatelessWidget {
               context,
             ).mainValueDecimalPlaces?.call(context),
           ),
-          subtitle: Strings.of(context).atmosphereInputPressure,
+          subtitle: L10n.get.app.atmosphereInputPressure,
         ),
       );
     }
@@ -83,7 +84,7 @@ class AtmosphereWrap extends StatelessWidget {
               context,
             ).mainValueDecimalPlaces?.call(context),
           ),
-          subtitle: Strings.of(context).atmosphereInputVisibility,
+          subtitle: L10n.get.app.atmosphereInputVisibility,
         ),
       );
     }
@@ -98,7 +99,7 @@ class AtmosphereWrap extends StatelessWidget {
               context,
             ).mainValueDecimalPlaces?.call(context),
           ),
-          subtitle: Strings.of(context).atmosphereInputHumidity,
+          subtitle: L10n.get.app.atmosphereInputHumidity,
         ),
       );
     }
@@ -108,7 +109,7 @@ class AtmosphereWrap extends StatelessWidget {
         _Item(
           icon: CustomIcons.sunrise,
           title: atmosphere.displaySunriseTimestamp(context),
-          subtitle: Strings.of(context).atmosphereInputSunrise,
+          subtitle: L10n.get.app.atmosphereInputSunrise,
         ),
       );
     }
@@ -118,7 +119,7 @@ class AtmosphereWrap extends StatelessWidget {
         _Item(
           icon: CustomIcons.sunset,
           title: atmosphere.displaySunsetTimestamp(context),
-          subtitle: Strings.of(context).atmosphereInputSunset,
+          subtitle: L10n.get.app.atmosphereInputSunset,
         ),
       );
     }
@@ -128,7 +129,7 @@ class AtmosphereWrap extends StatelessWidget {
         _Item(
           icon: Icons.nightlight,
           title: atmosphere.moonPhase.displayName(context),
-          subtitle: Strings.of(context).atmosphereInputMoon,
+          subtitle: L10n.get.app.atmosphereInputMoon,
         ),
       );
     }
