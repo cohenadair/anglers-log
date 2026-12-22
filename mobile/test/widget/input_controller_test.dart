@@ -1,3 +1,4 @@
+import 'package:adair_flutter_lib/managers/time_manager.dart';
 import 'package:adair_flutter_lib/utils/validator.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -159,7 +160,7 @@ void main() {
         await buildContext(tester),
         value: dateTime(2020, 1, 15, 15, 30),
       );
-      expect(controller.value!.location.name, defaultTimeZone);
+      expect(controller.value!.location.name, TimeManager.get.currentTimeZone);
       controller.timeZone = "America/Chicago";
       expect(controller.value!.location.name, "America/Chicago");
     });

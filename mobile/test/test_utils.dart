@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:adair_flutter_lib/managers/time_manager.dart';
 import 'package:adair_flutter_lib/res/style.dart' show styleDisabled;
 import 'package:adair_flutter_lib/utils/string.dart';
 import 'package:adair_flutter_lib/widgets/button.dart';
@@ -26,7 +27,6 @@ import 'mocks/mocks.dart';
 import 'mocks/mocks.mocks.dart';
 import 'mocks/stubbed_managers.dart';
 import 'mocks/stubbed_map_controller.dart';
-import 'time_utils.dart';
 
 export 'time_utils.dart';
 
@@ -72,7 +72,7 @@ TZDateTime dateTime(
   int microsecond = 0,
 ]) {
   return TZDateTime(
-    getLocation(defaultTimeZone),
+    TimeManager.get.currentLocation.value,
     year,
     month,
     day,
@@ -85,7 +85,7 @@ TZDateTime dateTime(
 
 TZDateTime dateTimestamp(int timestamp) {
   return TZDateTime.fromMillisecondsSinceEpoch(
-    getLocation(defaultTimeZone),
+    TimeManager.get.currentLocation.value,
     timestamp,
   );
 }

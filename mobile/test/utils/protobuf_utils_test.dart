@@ -1,3 +1,4 @@
+import 'package:adair_flutter_lib/managers/time_manager.dart';
 import 'package:collection/collection.dart' show IterableExtension;
 import 'package:fixnum/fixnum.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -12,7 +13,6 @@ import '../../../../adair-flutter-lib/test/test_utils/async.dart';
 import '../../../../adair-flutter-lib/test/test_utils/testable.dart';
 import '../mocks/mocks.mocks.dart';
 import '../mocks/stubbed_managers.dart';
-import '../test_utils.dart';
 
 void main() {
   setUp(() {
@@ -1551,28 +1551,60 @@ void main() {
       var managers = StubbedManagers.create();
       when(
         managers.lib.timeManager.currentTimeZone,
-      ).thenReturn(defaultTimeZone);
+      ).thenReturn("America/New_York");
 
       var context = await buildContext(tester);
 
       expect(
         tide.firstLowDateTime(context),
-        TZDateTime(getLocation(defaultTimeZone), 2021, 7, 22, 7, 56, 43),
+        TZDateTime(
+          TimeManager.get.currentLocation.value,
+          2021,
+          7,
+          22,
+          7,
+          56,
+          43,
+        ),
       );
 
       expect(
         tide.firstHighDateTime(context),
-        TZDateTime(getLocation(defaultTimeZone), 2021, 7, 22, 13, 56, 43),
+        TZDateTime(
+          TimeManager.get.currentLocation.value,
+          2021,
+          7,
+          22,
+          13,
+          56,
+          43,
+        ),
       );
 
       expect(
         tide.secondLowDateTime(context),
-        TZDateTime(getLocation(defaultTimeZone), 2021, 7, 22, 7, 56, 43),
+        TZDateTime(
+          TimeManager.get.currentLocation.value,
+          2021,
+          7,
+          22,
+          7,
+          56,
+          43,
+        ),
       );
 
       expect(
         tide.secondHighDateTime(context),
-        TZDateTime(getLocation(defaultTimeZone), 2021, 7, 22, 13, 56, 43),
+        TZDateTime(
+          TimeManager.get.currentLocation.value,
+          2021,
+          7,
+          22,
+          13,
+          56,
+          43,
+        ),
       );
     });
   });

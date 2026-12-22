@@ -3,12 +3,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mobile/widgets/input_controller.dart';
 import 'package:mobile/widgets/time_zone_input.dart';
 import 'package:mockito/mockito.dart';
-import 'package:timezone/timezone.dart';
 
 import '../../../../adair-flutter-lib/test/test_utils/testable.dart';
 import '../../../../adair-flutter-lib/test/test_utils/widget.dart';
 import '../mocks/stubbed_managers.dart';
-import '../test_utils.dart';
 
 void main() {
   late StubbedManagers managers;
@@ -46,7 +44,8 @@ void main() {
       );
     });
 
-    var timezoneToTap = getLocation(defaultTimeZone).currentTimeZone.isDst
+    var timezoneToTap =
+        TimeManager.get.currentLocation.value.currentTimeZone.isDst
         ? "America/Chicago (UTC-05:00)"
         : "America/Chicago (UTC-06:00)";
     await tapAndSettle(tester, find.text("Time Zone"));

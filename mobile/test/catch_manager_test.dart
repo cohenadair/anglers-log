@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:adair_flutter_lib/managers/time_manager.dart';
 import 'package:adair_flutter_lib/model/gen/adair_flutter_lib.pb.dart';
 import 'package:fixnum/fixnum.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -105,7 +106,7 @@ void main() {
           "bytes": Catch(
             id: catchId2,
             timestamp: Int64(15),
-            timeZone: defaultTimeZone,
+            timeZone: "America/New_York",
           ).writeToBuffer(),
         },
         {
@@ -145,7 +146,7 @@ void main() {
           "bytes": Catch(
             id: catchId1,
             timestamp: Int64(10),
-            timeZone: defaultTimeZone,
+            timeZone: TimeManager.get.currentTimeZone,
             speciesIdDeprecated: speciesId,
           ).writeToBuffer(),
         },
@@ -154,7 +155,7 @@ void main() {
           "bytes": Catch(
             id: catchId2,
             timestamp: Int64(15),
-            timeZone: defaultTimeZone,
+            timeZone: TimeManager.get.currentTimeZone,
           ).writeToBuffer(),
         },
       ]);
@@ -186,7 +187,7 @@ void main() {
           "bytes": Catch(
             id: catchId,
             timestamp: Int64(10),
-            timeZone: defaultTimeZone,
+            timeZone: TimeManager.get.currentTimeZone,
             speciesIdDeprecated: randomId(),
             speciesIds: [speciesId],
           ).writeToBuffer(),
@@ -215,7 +216,7 @@ void main() {
           "bytes": Catch(
             id: catchId1,
             timestamp: Int64(10),
-            timeZone: defaultTimeZone,
+            timeZone: TimeManager.get.currentTimeZone,
             atmosphere: Atmosphere(
               temperatureDeprecated: Measurement(unit: Unit.celsius, value: 15),
             ),
@@ -226,7 +227,7 @@ void main() {
           "bytes": Catch(
             id: catchId2,
             timestamp: Int64(15),
-            timeZone: defaultTimeZone,
+            timeZone: TimeManager.get.currentTimeZone,
           ).writeToBuffer(),
         },
         {
@@ -234,7 +235,7 @@ void main() {
           "bytes": Catch(
             id: catchId3,
             timestamp: Int64(20),
-            timeZone: defaultTimeZone,
+            timeZone: TimeManager.get.currentTimeZone,
             atmosphere: Atmosphere(
               windSpeedDeprecated: Measurement(
                 unit: Unit.kilometers_per_hour,
@@ -1095,7 +1096,7 @@ void main() {
 
       var catches = CatchManager.isolatedFilteredCatches(
         CatchFilterOptions(
-          currentTimeZone: defaultTimeZone,
+          currentTimeZone: TimeManager.get.currentTimeZone,
           currentTimestamp: Int64(25000),
           allCatches: {
             id0.uuid: Catch(id: id0, timestamp: Int64(5000)),
@@ -1107,7 +1108,7 @@ void main() {
           period: DateRange_Period.custom,
           startTimestamp: Int64(0),
           endTimestamp: Int64(15000),
-          timeZone: defaultTimeZone,
+          timeZone: TimeManager.get.currentTimeZone,
         ),
       );
       expect(catches.length, 2);
@@ -1133,7 +1134,10 @@ void main() {
     catchManager.catches(await buildContext(tester), opt: filterOptions);
 
     // Verify filter options was updated correctly.
-    expect(filterOptions.dateRanges[0].timeZone, defaultTimeZone);
+    expect(
+      filterOptions.dateRanges[0].timeZone,
+      TimeManager.get.currentTimeZone,
+    );
     expect(filterOptions.dateRanges[1].timeZone, "America/Chicago");
   });
 

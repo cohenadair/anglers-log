@@ -1,3 +1,4 @@
+import 'package:adair_flutter_lib/managers/time_manager.dart';
 import 'package:adair_flutter_lib/model/gen/adair_flutter_lib.pb.dart';
 import 'package:fixnum/fixnum.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -25,7 +26,7 @@ void main() {
             period: DateRange_Period.custom,
             startTimestamp: Int64(dateTime(2020, 1, 1).millisecondsSinceEpoch),
             endTimestamp: Int64(dateTime(2020, 2, 1).millisecondsSinceEpoch),
-            timeZone: defaultTimeZone,
+            timeZone: TimeManager.get.currentTimeZone,
           ),
           onDateRangePicked: (_) {},
         ),

@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:adair_flutter_lib/managers/time_manager.dart';
 import 'package:adair_flutter_lib/utils/date_time.dart';
 import 'package:adair_flutter_lib/widgets/padded_checkbox.dart';
 import 'package:collection/src/iterable_extensions.dart';
@@ -102,17 +103,17 @@ void main() {
       Catch(
         id: randomId(),
         timestamp: Int64(dateTime(2020, 1, 1).millisecondsSinceEpoch),
-        timeZone: defaultTimeZone,
+        timeZone: TimeManager.get.currentTimeZone,
       ),
       Catch(
         id: randomId(),
         timestamp: Int64(dateTime(2020, 2, 1).millisecondsSinceEpoch),
-        timeZone: defaultTimeZone,
+        timeZone: TimeManager.get.currentTimeZone,
       ),
       Catch(
         id: randomId(),
         timestamp: Int64(dateTime(2020, 3, 1).millisecondsSinceEpoch),
-        timeZone: defaultTimeZone,
+        timeZone: TimeManager.get.currentTimeZone,
       ),
     ];
   }
@@ -134,13 +135,16 @@ void main() {
       id: randomId(),
       startTimestamp: Int64(dateTime(2020, 1, 1, 9).millisecondsSinceEpoch),
       endTimestamp: Int64(dateTime(2020, 1, 3, 17).millisecondsSinceEpoch),
-      timeZone: defaultTimeZone,
+      timeZone: TimeManager.get.currentTimeZone,
       name: "Test Trip",
       catchIds: [catches[0].id, catches[2].id],
       bodyOfWaterIds: [bodiesOfWater[2].id],
       gpsTrailIds: [gpsTrails[0].id, gpsTrails[1].id],
       atmosphere: atmosphere,
-      tide: Tide(type: TideType.incoming, timeZone: defaultTimeZone),
+      tide: Tide(
+        type: TideType.incoming,
+        timeZone: TimeManager.get.currentTimeZone,
+      ),
       notes: "Test notes for a test trip.",
       waterClarityId: waterClarities[0].id,
       waterDepth: MultiMeasurement(
@@ -1477,17 +1481,17 @@ void main() {
       Catch(
         id: randomId(),
         timestamp: Int64(dateTime(2020, 1, 1, 5).millisecondsSinceEpoch),
-        timeZone: defaultTimeZone,
+        timeZone: TimeManager.get.currentTimeZone,
       ),
       Catch(
         id: randomId(),
         timestamp: Int64(dateTime(2020, 2, 1, 8).millisecondsSinceEpoch),
-        timeZone: defaultTimeZone,
+        timeZone: TimeManager.get.currentTimeZone,
       ),
       Catch(
         id: randomId(),
         timestamp: Int64(dateTime(2020, 3, 1, 15).millisecondsSinceEpoch),
-        timeZone: defaultTimeZone,
+        timeZone: TimeManager.get.currentTimeZone,
       ),
     ];
     when(
@@ -1524,17 +1528,17 @@ void main() {
       Catch(
         id: randomId(),
         timestamp: Int64(dateTime(2020, 1, 1, 5).millisecondsSinceEpoch),
-        timeZone: defaultTimeZone,
+        timeZone: TimeManager.get.currentTimeZone,
       ),
       Catch(
         id: randomId(),
         timestamp: Int64(dateTime(2020, 2, 1, 8).millisecondsSinceEpoch),
-        timeZone: defaultTimeZone,
+        timeZone: TimeManager.get.currentTimeZone,
       ),
       Catch(
         id: randomId(),
         timestamp: Int64(dateTime(2020, 3, 1, 15).millisecondsSinceEpoch),
-        timeZone: defaultTimeZone,
+        timeZone: TimeManager.get.currentTimeZone,
       ),
     ];
     when(
@@ -1735,7 +1739,7 @@ void main() {
       id: randomId(),
       startTimestamp: Int64(dateTime(2019, 12, 31).millisecondsSinceEpoch),
       endTimestamp: Int64(dateTime(2020, 1, 2).millisecondsSinceEpoch),
-      timeZone: defaultTimeZone,
+      timeZone: TimeManager.get.currentTimeZone,
     );
 
     await tester.pumpWidget(Testable((_) => SaveTripPage.edit(trip)));
@@ -1820,7 +1824,7 @@ void main() {
       id: randomId(),
       startTimestamp: Int64(dateTime(2019, 12, 31).millisecondsSinceEpoch),
       endTimestamp: Int64(dateTime(2020, 1, 2).millisecondsSinceEpoch),
-      timeZone: defaultTimeZone,
+      timeZone: TimeManager.get.currentTimeZone,
     );
 
     await tester.pumpWidget(Testable((_) => SaveTripPage.edit(trip)));

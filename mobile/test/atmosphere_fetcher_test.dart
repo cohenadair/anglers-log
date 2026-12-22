@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:adair_flutter_lib/managers/time_manager.dart';
 import 'package:adair_flutter_lib/widgets/button.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart';
@@ -328,7 +329,7 @@ void main() {
     expect(atmosphere.sunsetTimestamp.toInt(), 1625014586000); // ms
     expect(atmosphere.moonPhase, MoonPhase.waning_gibbous);
     expect(atmosphere.skyConditions, [SkyCondition.cloudy]);
-    expect(atmosphere.timeZone, defaultTimeZone);
+    expect(atmosphere.timeZone, TimeManager.get.currentTimeZone);
   });
 
   testWidgets("API value is converted to user preference units", (
@@ -381,7 +382,7 @@ void main() {
     expect(atmosphere.sunsetTimestamp.toInt(), 1625014586000); // ms
     expect(atmosphere.moonPhase, MoonPhase.waning_gibbous);
     expect(atmosphere.skyConditions, [SkyCondition.cloudy]);
-    expect(atmosphere.timeZone, defaultTimeZone);
+    expect(atmosphere.timeZone, TimeManager.get.currentTimeZone);
   });
 
   testWidgets("Wind speed is converted to user preference metric unit", (
