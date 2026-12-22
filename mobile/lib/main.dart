@@ -2,15 +2,12 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
-import 'package:adair_flutter_lib/l10n/gen/adair_flutter_lib_localizations.dart';
 import 'package:adair_flutter_lib/managers/app_review_manager.dart';
 import 'package:adair_flutter_lib/pages/landing_page.dart';
 import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/utils/firebase_setup.dart';
 import 'package:adair_flutter_lib/utils/log.dart';
-import 'package:adair_flutter_lib/utils/root.dart';
-import 'package:adair_flutter_lib/utils/widget.dart';
-import 'package:adair_flutter_lib/wrappers/crashlytics_wrapper.dart';
+import 'package:adair_flutter_lib/widgets/adair_flutter_lib_app.dart';
 import 'package:adair_flutter_lib/wrappers/package_info_wrapper.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -111,7 +108,6 @@ class AnglersLogState extends State<AnglersLog> {
   static const _landingPageKey = ValueKey("landingPage");
   static const _startPageKey = ValueKey("startPage");
 
-  late final Future<bool> _appInitializedFuture = _initApp();
   late _StartPageState _startPageState;
   late StreamSubscription<String> _userPreferenceSub;
   LegacyJsonResult? _legacyJsonResult;
@@ -155,59 +151,38 @@ class AnglersLogState extends State<AnglersLog> {
 
   @override
   Widget build(BuildContext context) {
-    // TODO: Replace with AdairFlutterLibApp.
-    return FutureBuilder(
-      future: _appInitializedFuture,
-      builder: (context, snapshot) {
-        if (snapshot.hasError) {
-          // Something went wrong, log to Firebase (user is shown an error
-          // on LoadingPage below).
-          CrashlyticsWrapper.get.recordError(
-            snapshot.error,
-            snapshot.stackTrace,
-            reason: "app initialization",
-            fatal: true,
-          );
-        }
+    // Pages are built in separate, keyed Builders, passed as a child, so the
+    // start page isn't rebuilt every time the root MediaQuery changes (for
+    // example, on every frame of the keyboard animation). The keys ensure the
+    // start page doesn't inherit the landing page's InheritedWidget
+    // dependencies, which are never removed from an element.
+    return AdairFlutterLibApp(
+      onInit: _initApp,
+      isInitErrorFatal: true,
+      showsSystemUiAfterInit: false,
+      theme: themeLight(),
+      darkTheme: themeDark(),
+      themeMode: AdairFlutterLibAppConfig.get.themeMode(),
+      localizationsDelegates: const [
+        SfLocalizationsOverrideDelegate(),
+        AnglersLogLocalizations.delegate,
+      ],
+      supportedLocales: AnglersLogLocalizations.supportedLocales,
+      locale: widget.locale,
+      loadingBuilder: (_) => _buildLanding(hasError: false),
+      errorBuilder: (_) => _buildLanding(hasError: true),
+      homeBuilder: (_) => _buildMediaQuery(
+        Builder(key: _startPageKey, builder: _buildStartPage),
+      ),
+    );
+  }
 
-        return MaterialApp(
-          debugShowCheckedModeBanner: false,
-          onGenerateTitle: (context) {
-            Root.get.buildContext = context;
-            return AdairFlutterLibAppConfig.get.appName;
-          },
-          theme: themeLight(),
-          darkTheme: themeDark(),
-          themeMode: AdairFlutterLibAppConfig.get.themeMode(),
-          builder: materialUiCompatibilityBuilder,
-          localizationsDelegates: const [
-            SfLocalizationsOverrideDelegate(),
-            AdairFlutterLibLocalizations.delegate,
-            AnglersLogLocalizations.delegate,
-            ...GlobalMaterialLocalizations.delegates,
-          ],
-          supportedLocales: AnglersLogLocalizations.supportedLocales,
-          locale: widget.locale,
-          // Pages are built in separate, keyed Builders, passed as a child,
-          // so the start page isn't rebuilt every time the root MediaQuery
-          // changes (for example, on every frame of the keyboard animation).
-          // The keys ensure the start page doesn't inherit the landing page's
-          // InheritedWidget dependencies, which are never removed from an
-          // element.
-          home: _buildMediaQuery(
-            snapshot.hasError || !snapshot.hasData
-                ? Builder(
-                    key: _landingPageKey,
-                    builder: (context) =>
-                        _buildLandingPage(context, snapshot.hasError),
-                  )
-                : Builder(
-                    key: _startPageKey,
-                    builder: (context) => _buildStartPage(context),
-                  ),
-          ),
-        );
-      },
+  Widget _buildLanding({required bool hasError}) {
+    return _buildMediaQuery(
+      Builder(
+        key: _landingPageKey,
+        builder: (context) => _buildLandingPage(context, hasError),
+      ),
     );
   }
 
@@ -280,11 +255,9 @@ class AnglersLogState extends State<AnglersLog> {
     }
   }
 
-  Future<bool> _initApp() async {
+  Future<void> _initApp() async {
     await AppManager.get.init();
 
-    // TODO: Move to AdairFlutterLibApp. Will require moving
-    //  UserPreferenceManager.
     if (await _shouldShowChangeLog()) {
       _startPageState = _StartPageState.changeLog;
     } else if (UserPreferenceManager.get.didOnboard) {
@@ -296,8 +269,6 @@ class AnglersLogState extends State<AnglersLog> {
       _legacyJsonResult = await legacyJson(_servicesWrapper);
       _startPageState = _StartPageState.onboarding;
     }
-
-    return true;
   }
 
   bool _shouldShowTranslationWarning(BuildContext context) {

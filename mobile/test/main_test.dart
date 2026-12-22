@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:adair_flutter_lib/pages/landing_page.dart';
+import 'package:adair_flutter_lib/widgets/adair_flutter_lib_app.dart';
 import 'package:fixnum/fixnum.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -254,14 +255,7 @@ void main() {
     expect(find.byType(OnboardingJourney), findsNothing);
     expect(find.byType(MainPage), findsNothing);
 
-    verify(
-      managers.lib.crashlyticsWrapper.recordError(
-        any,
-        any,
-        reason: anyNamed("reason"),
-        fatal: anyNamed("fatal"),
-      ),
-    ).called(1);
+    expect(findFirst<AdairFlutterLibApp>(tester).isInitErrorFatal, isTrue);
   });
 
   testWidgets("Preferences is updated only after onboarding finishes", (
