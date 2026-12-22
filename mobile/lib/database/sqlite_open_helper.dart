@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:adair_flutter_lib/utils/log.dart';
@@ -178,16 +177,6 @@ Future<void> deleteDb() async {
     _log.d("Deleting database");
     await file.delete();
   }
-}
-
-Future<String> base64Db(File dbFile) async {
-  if (await dbFile.exists()) {
-    return base64Encode(await dbFile.readAsBytes());
-  }
-  // This shouldn't ever happen.
-  var error = "Can't Base64 a database that doesn't exist: ${dbFile.path}";
-  _log.w(error);
-  return base64Encode(utf8.encode(error));
 }
 
 void _onCreateDb(Database db, int version) {

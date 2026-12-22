@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
+import 'package:adair_flutter_lib/widgets/route_autofocus.dart';
 import 'package:adair_flutter_lib/widgets/text_input.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/pages/edit_coordinates_page.dart';
@@ -17,7 +18,6 @@ import '../model/gen/anglers_log.pb.dart';
 import '../pages/form_page.dart';
 import '../widgets/image_input.dart';
 import '../widgets/input_controller.dart';
-import '../widgets/route_autofocus.dart';
 import 'body_of_water_list_page.dart';
 import 'image_picker_page.dart';
 

@@ -17,9 +17,6 @@ void main() {
 
   setUp(() async {
     managers = await StubbedManagers.create();
-
-    when(managers.userPreferenceManager.userName).thenReturn(null);
-    when(managers.userPreferenceManager.userEmail).thenReturn(null);
   });
 
   testWidgets("Action button disabled while loading", (tester) async {

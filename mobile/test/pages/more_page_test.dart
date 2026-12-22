@@ -74,9 +74,6 @@ void main() {
   });
 
   testWidgets("Page is presented", (tester) async {
-    when(managers.userPreferenceManager.userName).thenReturn(null);
-    when(managers.userPreferenceManager.userEmail).thenReturn(null);
-
     await tester.pumpWidget(Testable((_) => const MorePage()));
 
     await tester.ensureVisible(find.text("Send Feedback"));

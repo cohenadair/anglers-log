@@ -1585,28 +1585,6 @@ class AnglersLogLocalizationsEs extends AnglersLogLocalizations {
   String get feedbackPageTitle => 'Enviar comentarios';
 
   @override
-  String get feedbackPageSend => 'Enviar';
-
-  @override
-  String get feedbackPageMessage => 'Mensaje';
-
-  @override
-  String get feedbackPageBugType => 'Bicho';
-
-  @override
-  String get feedbackPageSuggestionType => 'Sugerencia';
-
-  @override
-  String get feedbackPageFeedbackType => 'Retroalimentación';
-
-  @override
-  String get feedbackPageErrorSending =>
-      'Error al enviar comentarios. Por favor, inténtalo de nuevo más tarde o envía un correo a support@anglerslog.ca directamente.';
-
-  @override
-  String get feedbackPageSending => 'Enviando comentarios...';
-
-  @override
   String get backupPageMoreTitle => 'Copia de seguridad y restauración';
 
   @override
@@ -3660,13 +3638,6 @@ class AnglersLogLocalizationsEs extends AnglersLogLocalizations {
   @override
   String get changeLog_2711_3 =>
       'Se corrigieron los mosaicos de estadísticas faltantes de “Desde la última captura” y “Desde la última salida”.';
-
-  @override
-  String get feedbackPageSendData => 'Enviar datos';
-
-  @override
-  String get feedbackPageSendDataDescription =>
-      'Tus datos de registro, excluyendo fotos, se enviarán para ayudar en nuestra investigación.';
 
   @override
   String get changeLog_2712_1 =>

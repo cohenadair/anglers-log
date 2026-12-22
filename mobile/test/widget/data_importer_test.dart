@@ -268,9 +268,6 @@ void main() {
   });
 
   testWidgets("Feedback button shows feedback page", (tester) async {
-    when(managers.userPreferenceManager.userName).thenReturn(null);
-    when(managers.userPreferenceManager.userEmail).thenReturn(null);
-
     when(
       managers.lib.filePickerWrapper.pickFiles(
         type: anyNamed("type"),

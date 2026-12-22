@@ -2788,48 +2788,6 @@ abstract class AnglersLogLocalizations {
   /// **'Send Feedback'**
   String get feedbackPageTitle;
 
-  /// No description provided for @feedbackPageSend.
-  ///
-  /// In en, this message translates to:
-  /// **'Send'**
-  String get feedbackPageSend;
-
-  /// No description provided for @feedbackPageMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Message'**
-  String get feedbackPageMessage;
-
-  /// No description provided for @feedbackPageBugType.
-  ///
-  /// In en, this message translates to:
-  /// **'Bug'**
-  String get feedbackPageBugType;
-
-  /// No description provided for @feedbackPageSuggestionType.
-  ///
-  /// In en, this message translates to:
-  /// **'Suggestion'**
-  String get feedbackPageSuggestionType;
-
-  /// No description provided for @feedbackPageFeedbackType.
-  ///
-  /// In en, this message translates to:
-  /// **'Feedback'**
-  String get feedbackPageFeedbackType;
-
-  /// No description provided for @feedbackPageErrorSending.
-  ///
-  /// In en, this message translates to:
-  /// **'Error sending feedback. Please try again later, or email support@anglerslog.ca directly.'**
-  String get feedbackPageErrorSending;
-
-  /// No description provided for @feedbackPageSending.
-  ///
-  /// In en, this message translates to:
-  /// **'Sending feedback...'**
-  String get feedbackPageSending;
-
   /// No description provided for @backupPageMoreTitle.
   ///
   /// In en, this message translates to:
@@ -6441,18 +6399,6 @@ abstract class AnglersLogLocalizations {
   /// In en, this message translates to:
   /// **'Fixed missing \"Since Last Catch\" and \"Since Last Trip\" stats tiles.'**
   String get changeLog_2711_3;
-
-  /// No description provided for @feedbackPageSendData.
-  ///
-  /// In en, this message translates to:
-  /// **'Send Data'**
-  String get feedbackPageSendData;
-
-  /// No description provided for @feedbackPageSendDataDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Your log data, excluding photos, will be sent to help our investigation.'**
-  String get feedbackPageSendDataDescription;
 
   /// No description provided for @changeLog_2712_1.
   ///
