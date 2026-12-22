@@ -50,7 +50,6 @@ class TripManager extends NamedEntityManager<Trip> {
   Future<void> init() async {
     await super.init();
 
-    // TODO: Remove (#683)
     var numberOfChanges = await updateAll(
       where: (trip) => !trip.hasTimeZone(),
       apply: (trip) => addOrUpdate(

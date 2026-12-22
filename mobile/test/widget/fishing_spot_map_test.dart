@@ -789,9 +789,6 @@ void main() {
     await pumpMapWrapper(tester, FishingSpotMap());
     await tapAndSettle(tester, find.byIcon(Icons.info_outline).first);
     await tapAndSettle(tester, find.byType(PaddedCheckbox));
-
-    // TODO: Verify when https://github.com/cohenadair/anglers-log/issues/1101
-    //  is implemented
   });
 
   testWidgets("Updating map style re-selects fishing spot", (tester) async {

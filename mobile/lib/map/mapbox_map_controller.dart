@@ -152,7 +152,6 @@ class MapboxMapController extends MapController {
 
   @override
   Future<bool> isTelemetryEnabled() {
-    // TODO: https://github.com/cohenadair/anglers-log/issues/1101
     print(
       "NOT IMPLEMENTED: isTelemetryEnabled (https://github.com/cohenadair/anglers-log/issues/1101)",
     );
@@ -161,7 +160,6 @@ class MapboxMapController extends MapController {
 
   @override
   Future<void> setTelemetryEnabled(bool enabled) {
-    // TODO: https://github.com/cohenadair/anglers-log/issues/1101
     print(
       "NOT IMPLEMENTED: setTelemetryEnabled (https://github.com/cohenadair/anglers-log/issues/1101)",
     );
