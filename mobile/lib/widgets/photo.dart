@@ -1,7 +1,7 @@
 import 'dart:math';
 import 'dart:typed_data';
 
-import 'package:adair_flutter_lib/app_config.dart';
+import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
 import 'package:material_ui/material_ui.dart';
@@ -124,7 +124,7 @@ class PhotoState extends State<Photo> {
             width: w,
             height: h,
             decoration: BoxDecoration(
-              color: AppConfig.get.colorAppTheme,
+              color: AdairFlutterLibAppConfig.get.colorAppTheme,
               shape: widget.isCircular ? BoxShape.circle : BoxShape.rectangle,
             ),
             child: Icon(

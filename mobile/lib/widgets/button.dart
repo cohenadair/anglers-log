@@ -1,4 +1,4 @@
-import 'package:adair_flutter_lib/app_config.dart';
+import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
 import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/wrappers/io_wrapper.dart';
@@ -104,7 +104,7 @@ class MinimumIconButton extends StatelessWidget {
           icon,
           color: onTap == null
               ? Theme.of(context).disabledColor
-              : color ?? AppConfig.get.colorAppTheme,
+              : color ?? AdairFlutterLibAppConfig.get.colorAppTheme,
         ),
       ),
     );
@@ -372,7 +372,7 @@ class FakeTextButton extends StatelessWidget {
     return Text(
       text.toUpperCase(),
       style: TextStyle(
-        color: AppConfig.get.colorAppTheme,
+        color: AdairFlutterLibAppConfig.get.colorAppTheme,
         fontWeight: fontWeightBold,
       ),
       overflow: TextOverflow.visible,

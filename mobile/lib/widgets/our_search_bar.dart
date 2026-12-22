@@ -1,4 +1,4 @@
-import 'package:adair_flutter_lib/app_config.dart';
+import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/widgets/animated_visibility.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
@@ -140,7 +140,7 @@ class OurSearchBarState extends State<OurSearchBar> {
                   style: TextStyle(color: context.colorAppBarContent),
                   controller: _controller,
                   focusNode: _focusNode,
-                  cursorColor: AppConfig.get.colorAppTheme,
+                  cursorColor: AdairFlutterLibAppConfig.get.colorAppTheme,
                 ),
               ),
             ),

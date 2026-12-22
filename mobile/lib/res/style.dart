@@ -1,4 +1,4 @@
-import 'package:adair_flutter_lib/app_config.dart';
+import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
 import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -52,9 +52,9 @@ TextStyle styleSubtitle(BuildContext context, {bool enabled = true}) {
 }
 
 TextStyle styleListHeading(BuildContext context) {
-  return Theme.of(
-    context,
-  ).textTheme.bodyLarge!.copyWith(color: AppConfig.get.colorAppTheme);
+  return Theme.of(context).textTheme.bodyLarge!.copyWith(
+    color: AdairFlutterLibAppConfig.get.colorAppTheme,
+  );
 }
 
 List<BoxShadow> boxShadowDefault(BuildContext context) {

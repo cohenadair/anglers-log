@@ -1,4 +1,4 @@
-import 'package:adair_flutter_lib/app_config.dart';
+import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
 import 'package:adair_flutter_lib/pages/scroll_page.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
@@ -176,7 +176,7 @@ class _PollWidgetState extends State<_PollWidget> {
               maxValue: _rowMaxValue,
               value: value,
               showValue: _voteState == _VoteState.success,
-              fillColor: AppConfig.get.colorAppTheme,
+              fillColor: AdairFlutterLibAppConfig.get.colorAppTheme,
               label: _localization(option.localizations),
               valueBuilder: () => MultiMeasurement(
                 mainValue: Measurement(

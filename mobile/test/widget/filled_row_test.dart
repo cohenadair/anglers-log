@@ -1,4 +1,4 @@
-import 'package:adair_flutter_lib/app_config.dart';
+import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/widgets/filled_row.dart';
@@ -27,7 +27,10 @@ void main() {
 
     var container = findFirst<AnimatedContainer>(tester);
     expect(container.constraints?.maxWidth, 190);
-    expect((container.child as Container).color, AppConfig.get.colorAppTheme);
+    expect(
+      (container.child as Container).color,
+      AdairFlutterLibAppConfig.get.colorAppTheme,
+    );
   });
 
   testWidgets("Filled container has 0 width when value is hidden", (

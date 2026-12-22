@@ -2,7 +2,7 @@ import 'dart:collection';
 import 'dart:io';
 import 'dart:math';
 
-import 'package:adair_flutter_lib/app_config.dart';
+import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
 import 'package:adair_flutter_lib/managers/permissions_manager.dart';
 import 'package:adair_flutter_lib/managers/time_manager.dart';
 import 'package:adair_flutter_lib/res/anim.dart';
@@ -636,7 +636,9 @@ class ImagePickerPageState extends State<ImagePickerPage> {
       builder: (context, constraints) {
         return Container(
           constraints: const BoxConstraints.expand(), // Fill parent.
-          decoration: BoxDecoration(color: AppConfig.get.colorAppTheme),
+          decoration: BoxDecoration(
+            color: AdairFlutterLibAppConfig.get.colorAppTheme,
+          ),
           child: Icon(
             CustomIcons.catches,
             color: Colors.white,

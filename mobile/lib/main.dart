@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:adair_flutter_lib/app_config.dart';
+import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
 import 'package:adair_flutter_lib/l10n/gen/adair_flutter_lib_localizations.dart';
 import 'package:adair_flutter_lib/managers/app_review_manager.dart';
 import 'package:adair_flutter_lib/pages/landing_page.dart';
@@ -124,7 +124,7 @@ class AnglersLogState extends State<AnglersLog> {
   void initState() {
     super.initState();
 
-    AppConfig.get.init(
+    AdairFlutterLibAppConfig.get.init(
       appName: () => "Anglers' Log",
       companyName: () => "Cohen Adair",
       landingLogo: "assets/catches.svg",
@@ -174,11 +174,11 @@ class AnglersLogState extends State<AnglersLog> {
           debugShowCheckedModeBanner: false,
           onGenerateTitle: (context) {
             Root.get.buildContext = context;
-            return AppConfig.get.appName();
+            return AdairFlutterLibAppConfig.get.appName();
           },
           theme: themeLight(),
           darkTheme: themeDark(),
-          themeMode: AppConfig.get.themeMode(),
+          themeMode: AdairFlutterLibAppConfig.get.themeMode(),
           builder: materialUiCompatibilityBuilder,
           localizationsDelegates: const [
             SfLocalizationsOverrideDelegate(),

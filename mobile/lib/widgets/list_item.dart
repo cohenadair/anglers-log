@@ -1,4 +1,4 @@
-import 'package:adair_flutter_lib/app_config.dart';
+import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
 import 'package:adair_flutter_lib/res/anim.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/utils/dialog.dart';
@@ -485,7 +485,7 @@ class ManageableListGrandchild extends StatelessWidget {
           border: Border(
             left: BorderSide(
               width: leftBorderWidth,
-              color: AppConfig.get.colorAppTheme,
+              color: AdairFlutterLibAppConfig.get.colorAppTheme,
             ),
           ),
         ),

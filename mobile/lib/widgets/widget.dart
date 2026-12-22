@@ -1,4 +1,4 @@
-import 'package:adair_flutter_lib/app_config.dart';
+import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
 import 'package:adair_flutter_lib/res/anim.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/res/theme.dart';
@@ -340,7 +340,7 @@ class CatchFavoriteStar extends StatelessWidget {
       child: Icon(
         Icons.star,
         size: large ? _largeSize : null,
-        color: AppConfig.get.colorAppTheme,
+        color: AdairFlutterLibAppConfig.get.colorAppTheme,
       ),
     );
   }
