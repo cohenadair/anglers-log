@@ -4,11 +4,10 @@ import 'package:adair_flutter_lib/managers/time_manager.dart';
 import 'package:adair_flutter_lib/utils/log.dart';
 import 'package:adair_flutter_lib/utils/string.dart';
 import 'package:adair_flutter_lib/utils/void_stream_controller.dart';
+import 'package:adair_flutter_lib/wrappers/http_wrapper.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/user_preference_manager.dart';
-import 'package:mobile/wrappers/http_wrapper.dart';
 
-import 'app_manager.dart';
 import 'model/gen/user_polls.pb.dart';
 import 'properties_manager.dart';
 import 'utils/network_utils.dart';
@@ -36,7 +35,7 @@ class PollManager {
 
   Polls? polls;
 
-  HttpWrapper get _httpWrapper => AppManager.get.httpWrapper;
+  HttpWrapper get _httpWrapper => HttpWrapper.get;
 
   Stream<void> get stream => _controller.stream;
 

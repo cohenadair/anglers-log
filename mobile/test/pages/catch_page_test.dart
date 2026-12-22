@@ -16,6 +16,7 @@ import 'package:mobile/widgets/static_fishing_spot_map.dart';
 import 'package:mobile/widgets/tide_chart.dart';
 import 'package:mobile/widgets/widget.dart';
 import 'package:mockito/mockito.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../../../adair-flutter-lib/test/test_utils/finder.dart';
 import '../../../../adair-flutter-lib/test/test_utils/testable.dart';
@@ -459,17 +460,17 @@ void main() {
       ),
     );
     when(
-      managers.sharePlusWrapper.share(any, any),
-    ).thenAnswer((_) => Future.value(null));
+      managers.lib.shareWrapper.share(any),
+    ).thenAnswer((_) async => const ShareResult("", ShareResultStatus.success));
 
     await pumpContext(tester, (_) => CatchPage(Catch()));
 
     await tapAndSettle(tester, find.byIcon(Icons.ios_share));
 
-    var result = verify(managers.sharePlusWrapper.share(captureAny, any));
+    var result = verify(managers.lib.shareWrapper.share(captureAny));
     result.called(1);
 
-    var text = result.captured.first as String;
+    var text = (result.captured.first as ShareParams).text;
     expect(text, "Shared with #AnglersLogApp for iOS.");
   });
 
@@ -495,17 +496,17 @@ void main() {
       ),
     );
     when(
-      managers.sharePlusWrapper.share(any, any),
-    ).thenAnswer((_) => Future.value(null));
+      managers.lib.shareWrapper.share(any),
+    ).thenAnswer((_) async => const ShareResult("", ShareResultStatus.success));
 
     await pumpContext(tester, (_) => CatchPage(Catch()));
 
     await tapAndSettle(tester, find.byIcon(Icons.ios_share));
 
-    var result = verify(managers.sharePlusWrapper.share(captureAny, any));
+    var result = verify(managers.lib.shareWrapper.share(captureAny));
     result.called(1);
 
-    var text = result.captured.first as String;
+    var text = (result.captured.first as ShareParams).text;
     expect(
       text,
       "Smallmouth Bass\n"
@@ -529,17 +530,17 @@ void main() {
       managers.baitManager.attachmentDisplayValue(any, any),
     ).thenReturn("Bait Attachment");
     when(
-      managers.sharePlusWrapper.share(any, any),
-    ).thenAnswer((_) => Future.value(null));
+      managers.lib.shareWrapper.share(any),
+    ).thenAnswer((_) async => const ShareResult("", ShareResultStatus.success));
 
     await pumpContext(tester, (_) => CatchPage(Catch()));
 
     await tapAndSettle(tester, find.byIcon(Icons.ios_share));
 
-    var result = verify(managers.sharePlusWrapper.share(captureAny, any));
+    var result = verify(managers.lib.shareWrapper.share(captureAny));
     result.called(1);
 
-    var text = result.captured.first as String;
+    var text = (result.captured.first as ShareParams).text;
     expect(
       text,
       "Bait: Bait Attachment\n\n"
@@ -564,17 +565,17 @@ void main() {
       managers.baitManager.attachmentsDisplayValues(any, any),
     ).thenReturn(["Bait Attachment", "Bait Attachment"]);
     when(
-      managers.sharePlusWrapper.share(any, any),
-    ).thenAnswer((_) => Future.value(null));
+      managers.lib.shareWrapper.share(any),
+    ).thenAnswer((_) async => const ShareResult("", ShareResultStatus.success));
 
     await pumpContext(tester, (_) => CatchPage(Catch()));
 
     await tapAndSettle(tester, find.byIcon(Icons.ios_share));
 
-    var result = verify(managers.sharePlusWrapper.share(captureAny, any));
+    var result = verify(managers.lib.shareWrapper.share(captureAny));
     result.called(1);
 
-    var text = result.captured.first as String;
+    var text = (result.captured.first as ShareParams).text;
     expect(
       text,
       "Baits: Bait Attachment, Bait Attachment\n\n"
@@ -611,17 +612,17 @@ void main() {
       managers.baitManager.attachmentsDisplayValues(any, any),
     ).thenReturn(["Bait Attachment", "Bait Attachment"]);
     when(
-      managers.sharePlusWrapper.share(any, any),
-    ).thenAnswer((_) => Future.value(null));
+      managers.lib.shareWrapper.share(any),
+    ).thenAnswer((_) async => const ShareResult("", ShareResultStatus.success));
 
     await pumpContext(tester, (_) => CatchPage(Catch()));
 
     await tapAndSettle(tester, find.byIcon(Icons.ios_share));
 
-    var result = verify(managers.sharePlusWrapper.share(captureAny, any));
+    var result = verify(managers.lib.shareWrapper.share(captureAny));
     result.called(1);
 
-    var text = result.captured.first as String;
+    var text = (result.captured.first as ShareParams).text;
     expect(
       text,
       "Smallmouth Bass\n"

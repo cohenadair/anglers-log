@@ -67,7 +67,7 @@ void main() {
       response.body,
     ).thenReturn("{\"currentConditions\":{\"$field\": \"wrong\"}}");
     when(
-      managers.httpWrapper.get(any),
+      managers.lib.httpWrapper.httpGet(any),
     ).thenAnswer((_) => Future.value(response));
 
     var fetcher = AtmosphereFetcher(dateTime(0), LatLngs.zero);
@@ -124,7 +124,7 @@ void main() {
 
   testWidgets("HTTP request throws exception", (tester) async {
     when(
-      managers.httpWrapper.get(any),
+      managers.lib.httpWrapper.httpGet(any),
     ).thenThrow(const SocketException("Test error"));
 
     var fetcher = AtmosphereFetcher(dateTime(0), LatLngs.zero);
@@ -136,7 +136,7 @@ void main() {
 
   testWidgets("Request includes no fields", (tester) async {
     when(
-      managers.httpWrapper.get(any),
+      managers.lib.httpWrapper.httpGet(any),
     ).thenAnswer((_) => Future.value(Response("", HttpStatus.badGateway)));
 
     var fetcher = AtmosphereFetcher(dateTime(0), LatLngs.zero);
@@ -145,7 +145,7 @@ void main() {
       isNull,
     );
 
-    var result = verify(managers.httpWrapper.get(captureAny));
+    var result = verify(managers.lib.httpWrapper.httpGet(captureAny));
     expect(result.captured.first is Uri, isTrue);
 
     var uri = result.captured.first as Uri;
@@ -166,7 +166,7 @@ void main() {
       atmosphereFieldIdSunsetTimestamp,
     ]);
     when(
-      managers.httpWrapper.get(any),
+      managers.lib.httpWrapper.httpGet(any),
     ).thenAnswer((_) => Future.value(Response("", HttpStatus.badGateway)));
 
     var fetcher = AtmosphereFetcher(dateTime(0), LatLngs.zero);
@@ -175,7 +175,7 @@ void main() {
       isNull,
     );
 
-    var result = verify(managers.httpWrapper.get(captureAny));
+    var result = verify(managers.lib.httpWrapper.httpGet(captureAny));
     expect(result.captured.first is Uri, isTrue);
 
     var uri = result.captured.first as Uri;
@@ -191,7 +191,7 @@ void main() {
     when(response.statusCode).thenReturn(HttpStatus.ok);
     when(response.body).thenReturn("not JSON");
     when(
-      managers.httpWrapper.get(any),
+      managers.lib.httpWrapper.httpGet(any),
     ).thenAnswer((_) => Future.value(response));
 
     var fetcher = AtmosphereFetcher(dateTime(0), LatLngs.zero);
@@ -205,7 +205,7 @@ void main() {
     var response = MockResponse();
     when(response.statusCode).thenReturn(HttpStatus.ok);
     when(
-      managers.httpWrapper.get(any),
+      managers.lib.httpWrapper.httpGet(any),
     ).thenAnswer((_) => Future.value(response));
 
     // Null.
@@ -305,7 +305,7 @@ void main() {
     when(response.statusCode).thenReturn(HttpStatus.ok);
     when(response.body).thenReturn(json);
     when(
-      managers.httpWrapper.get(any),
+      managers.lib.httpWrapper.httpGet(any),
     ).thenAnswer((_) => Future.value(response));
 
     var fetcher = AtmosphereFetcher(dateTime(0), LatLngs.zero);
@@ -358,7 +358,7 @@ void main() {
     when(response.statusCode).thenReturn(HttpStatus.ok);
     when(response.body).thenReturn(json);
     when(
-      managers.httpWrapper.get(any),
+      managers.lib.httpWrapper.httpGet(any),
     ).thenAnswer((_) => Future.value(response));
 
     var fetcher = AtmosphereFetcher(dateTime(0), LatLngs.zero);
@@ -400,7 +400,7 @@ void main() {
       response.body,
     ).thenReturn("{\"currentConditions\":{\"windspeed\":4.7}}");
     when(
-      managers.httpWrapper.get(any),
+      managers.lib.httpWrapper.httpGet(any),
     ).thenAnswer((_) => Future.value(response));
 
     var atmosphere = (await AtmosphereFetcher(

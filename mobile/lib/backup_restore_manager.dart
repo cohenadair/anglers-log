@@ -7,6 +7,7 @@ import 'package:adair_flutter_lib/managers/subscription_manager.dart';
 import 'package:adair_flutter_lib/managers/time_manager.dart';
 import 'package:adair_flutter_lib/utils/io.dart';
 import 'package:adair_flutter_lib/utils/log.dart';
+import 'package:adair_flutter_lib/wrappers/http_wrapper.dart';
 import 'package:adair_flutter_lib/wrappers/io_wrapper.dart';
 import 'package:flutter/services.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -22,7 +23,6 @@ import 'package:mobile/trip_manager.dart';
 import 'package:mobile/user_preference_manager.dart';
 import 'package:mobile/utils/number_utils.dart';
 import 'package:mobile/wrappers/drive_api_wrapper.dart';
-import 'package:mobile/wrappers/http_wrapper.dart';
 import 'package:path/path.dart';
 
 import 'app_manager.dart';
@@ -146,7 +146,7 @@ class BackupRestoreManager {
   GoogleSignInWrapper get _googleSignInWrapper =>
       AppManager.get.googleSignInWrapper;
 
-  HttpWrapper get _httpWrapper => AppManager.get.httpWrapper;
+  HttpWrapper get _httpWrapper => HttpWrapper.get;
 
   ImageManager get _imageManager => AppManager.get.imageManager;
 

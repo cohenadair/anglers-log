@@ -2,9 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:adair_flutter_lib/utils/log.dart';
+import 'package:adair_flutter_lib/wrappers/http_wrapper.dart';
 import 'package:http/http.dart';
-
-import '../wrappers/http_wrapper.dart';
 
 const _log = Log("NetworkUtils");
 
@@ -14,7 +13,7 @@ Future<Response?> getRest(
   bool returnNullOnHttpError = true,
 }) {
   return _sendRest(
-    () => httpWrapper.get(uri),
+    () => httpWrapper.httpGet(uri),
     uri,
     returnNullOnHttpError: returnNullOnHttpError,
   );

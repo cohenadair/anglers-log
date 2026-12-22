@@ -15,6 +15,7 @@ import 'package:adair_flutter_lib/widgets/transparent_app_bar.dart';
 import 'package:adair_flutter_lib/widgets/watermark_logo.dart';
 import 'package:adair_flutter_lib/wrappers/io_wrapper.dart';
 import 'package:adair_flutter_lib/wrappers/path_provider_wrapper.dart';
+import 'package:adair_flutter_lib/wrappers/share_wrapper.dart';
 import 'package:collection/collection.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/angler_manager.dart';
@@ -38,7 +39,6 @@ import 'package:mobile/water_clarity_manager.dart';
 import 'package:mobile/widgets/async_feedback.dart';
 import 'package:mobile/widgets/warning_container.dart';
 import 'package:mobile/wrappers/csv_wrapper.dart';
-import 'package:mobile/wrappers/share_plus_wrapper.dart';
 import 'package:quiver/strings.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -78,7 +78,7 @@ class _CsvPageState extends State<CsvPage> {
 
   FishingSpotManager get _fishingSpotManager => FishingSpotManager.get;
 
-  SharePlusWrapper get _shareWrapper => SharePlusWrapper.of(context);
+  ShareWrapper get _shareWrapper => ShareWrapper.get;
 
   SpeciesManager get _speciesManager => SpeciesManager.of(context);
 
@@ -185,7 +185,12 @@ class _CsvPageState extends State<CsvPage> {
       });
     }
 
-    await _shareWrapper.shareFiles(files, _exportButtonKey.globalPosition());
+    await _shareWrapper.share(
+      ShareParams(
+        files: files,
+        sharePositionOrigin: _exportButtonKey.globalPosition(),
+      ),
+    );
 
     // Cleanup.
     await safeDeleteFileSystemEntity(await _catchesFile());

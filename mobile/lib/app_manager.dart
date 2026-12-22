@@ -34,13 +34,11 @@ import 'trip_manager.dart';
 import 'user_preference_manager.dart';
 import 'water_clarity_manager.dart';
 import 'wrappers/drive_api_wrapper.dart';
-import 'wrappers/http_wrapper.dart';
 import 'wrappers/image_compress_wrapper.dart';
 import 'wrappers/image_picker_wrapper.dart';
 import 'wrappers/isolates_wrapper.dart';
 import 'wrappers/photo_manager_wrapper.dart';
 import 'wrappers/services_wrapper.dart';
-import 'wrappers/share_plus_wrapper.dart';
 
 class AppManager {
   static var _instance = AppManager._();
@@ -83,13 +81,11 @@ class AppManager {
   ExifWrapper? _exifWrapper;
   GeolocatorWrapper? _geolocatorWrapper;
   GoogleSignInWrapper? _googleSignInWrapper;
-  HttpWrapper? _httpWrapper;
   ImageCompressWrapper? _imageCompressWrapper;
   ImagePickerWrapper? _imagePickerWrapper;
   IsolatesWrapper? _isolatesWrapper;
   PhotoManagerWrapper? _photoManagerWrapper;
   ServicesWrapper? _servicesWrapper;
-  SharePlusWrapper? _sharePlusWrapper;
 
   AnglerManager get anglerManager {
     _anglerManager ??= AnglerManager(this);
@@ -196,11 +192,6 @@ class AppManager {
     return _googleSignInWrapper!;
   }
 
-  HttpWrapper get httpWrapper {
-    _httpWrapper ??= HttpWrapper();
-    return _httpWrapper!;
-  }
-
   ImageCompressWrapper get imageCompressWrapper {
     _imageCompressWrapper ??= ImageCompressWrapper();
     return _imageCompressWrapper!;
@@ -224,11 +215,6 @@ class AppManager {
   ServicesWrapper get servicesWrapper {
     _servicesWrapper ??= ServicesWrapper();
     return _servicesWrapper!;
-  }
-
-  SharePlusWrapper get sharePlusWrapper {
-    _sharePlusWrapper ??= SharePlusWrapper();
-    return _sharePlusWrapper!;
   }
 
   /// Initializes this [AppManager] instance. If [isStartup] is true, all

@@ -19,11 +19,11 @@ void main() {
     when(response.statusCode).thenReturn(HttpStatus.badGateway);
     when(response.body).thenReturn("");
     when(
-      managers.httpWrapper.get(any),
+      managers.lib.httpWrapper.httpGet(any),
     ).thenAnswer((_) => Future.value(response));
 
     var json = await getRestJson(
-      managers.httpWrapper,
+      managers.lib.httpWrapper,
       Uri.parse("www.example.com"),
     );
     expect(json, isNull);
@@ -37,11 +37,11 @@ void main() {
       when(response.statusCode).thenReturn(HttpStatus.badGateway);
       when(response.body).thenReturn('{"key": "value"}');
       when(
-        managers.httpWrapper.get(any),
+        managers.lib.httpWrapper.httpGet(any),
       ).thenAnswer((_) => Future.value(response));
 
       var json = await getRestJson(
-        managers.httpWrapper,
+        managers.lib.httpWrapper,
         Uri.parse("www.example.com"),
         returnNullOnHttpError: false,
       );
@@ -56,11 +56,11 @@ void main() {
     when(response.statusCode).thenReturn(HttpStatus.ok);
     when(response.body).thenReturn("{not valid JSON}");
     when(
-      managers.httpWrapper.get(any),
+      managers.lib.httpWrapper.httpGet(any),
     ).thenAnswer((_) => Future.value(response));
 
     var json = await getRestJson(
-      managers.httpWrapper,
+      managers.lib.httpWrapper,
       Uri.parse("www.example.com"),
     );
     expect(json, isNull);
@@ -72,11 +72,11 @@ void main() {
     when(response.statusCode).thenReturn(HttpStatus.ok);
     when(response.body).thenReturn("10");
     when(
-      managers.httpWrapper.get(any),
+      managers.lib.httpWrapper.httpGet(any),
     ).thenAnswer((_) => Future.value(response));
 
     var json = await getRestJson(
-      managers.httpWrapper,
+      managers.lib.httpWrapper,
       Uri.parse("www.example.com"),
     );
     expect(json, isNull);
@@ -90,11 +90,11 @@ void main() {
       "key": "value"
     }""");
     when(
-      managers.httpWrapper.get(any),
+      managers.lib.httpWrapper.httpGet(any),
     ).thenAnswer((_) => Future.value(response));
 
     var json = await getRestJson(
-      managers.httpWrapper,
+      managers.lib.httpWrapper,
       Uri.parse("www.example.com"),
     );
     expect(json, isNotNull);
@@ -102,10 +102,10 @@ void main() {
   });
 
   test("_sendRest throws exception in sender", () async {
-    when(managers.httpWrapper.get(any)).thenThrow(Exception());
+    when(managers.lib.httpWrapper.httpGet(any)).thenThrow(Exception());
 
     var json = await getRestJson(
-      managers.httpWrapper,
+      managers.lib.httpWrapper,
       Uri.parse("www.example.com"),
     );
     expect(json, isNull);

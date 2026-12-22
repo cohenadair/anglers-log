@@ -43,7 +43,7 @@ void main() {
     when(response.statusCode).thenReturn(HttpStatus.ok);
     when(response.body).thenReturn(jsonEncode(polls.toProto3Json()));
     when(
-      managers.httpWrapper.get(any),
+      managers.lib.httpWrapper.httpGet(any),
     ).thenAnswer((_) => Future.value(response));
     await PollManager.get.initialize();
   }
@@ -148,7 +148,7 @@ void main() {
     when(response.statusCode).thenReturn(HttpStatus.badGateway);
     when(response.body).thenReturn("Test");
     when(
-      managers.httpWrapper.get(any),
+      managers.lib.httpWrapper.httpGet(any),
     ).thenAnswer((_) => Future.value(response));
     await PollManager.get.initialize();
 
@@ -171,7 +171,7 @@ void main() {
       }
     }""");
     when(
-      managers.httpWrapper.get(any),
+      managers.lib.httpWrapper.httpGet(any),
     ).thenAnswer((_) => Future.value(response));
     await PollManager.get.initialize();
 
@@ -194,7 +194,7 @@ void main() {
       }
     }""");
     when(
-      managers.httpWrapper.get(any),
+      managers.lib.httpWrapper.httpGet(any),
     ).thenAnswer((_) => Future.value(response));
     await PollManager.get.initialize();
 
@@ -236,7 +236,7 @@ void main() {
 
   test("vote with invalid option", () async {
     await stubPolls();
-    verify(managers.httpWrapper.get(any)).called(1);
+    verify(managers.lib.httpWrapper.httpGet(any)).called(1);
 
     expect(
       await PollManager.get.vote(PollManager.get.polls!.pro, Option()),
@@ -246,7 +246,7 @@ void main() {
 
   test("vote with invalid poll", () async {
     await stubPolls();
-    verify(managers.httpWrapper.get(any)).called(1);
+    verify(managers.lib.httpWrapper.httpGet(any)).called(1);
 
     var option = Option();
     expect(
@@ -257,13 +257,13 @@ void main() {
 
   test("vote with invalid response body", () async {
     await stubPolls();
-    verify(managers.httpWrapper.get(any)).called(1);
+    verify(managers.lib.httpWrapper.httpGet(any)).called(1);
 
     var response = MockResponse();
     when(response.statusCode).thenReturn(HttpStatus.ok);
     when(response.body).thenReturn("Not a number");
     when(
-      managers.httpWrapper.get(any),
+      managers.lib.httpWrapper.httpGet(any),
     ).thenAnswer((_) => Future.value(response));
 
     expect(
@@ -273,26 +273,26 @@ void main() {
       ),
       isFalse,
     );
-    verify(managers.httpWrapper.get(any)).called(1);
-    verifyNever(managers.httpWrapper.put(any, body: anyNamed("body")));
+    verify(managers.lib.httpWrapper.httpGet(any)).called(1);
+    verifyNever(managers.lib.httpWrapper.put(any, body: anyNamed("body")));
   });
 
   test("vote fails at PUT call", () async {
     await stubPolls();
-    verify(managers.httpWrapper.get(any)).called(1);
+    verify(managers.lib.httpWrapper.httpGet(any)).called(1);
 
     var response = MockResponse();
     when(response.statusCode).thenReturn(HttpStatus.ok);
     when(response.body).thenReturn("10");
     when(
-      managers.httpWrapper.get(any),
+      managers.lib.httpWrapper.httpGet(any),
     ).thenAnswer((_) => Future.value(response));
 
     var putResponse = MockResponse();
     when(putResponse.statusCode).thenReturn(HttpStatus.badGateway);
     when(putResponse.body).thenReturn("");
     when(
-      managers.httpWrapper.put(any, body: anyNamed("body")),
+      managers.lib.httpWrapper.put(any, body: anyNamed("body")),
     ).thenAnswer((_) => Future.value(putResponse));
 
     expect(
@@ -302,28 +302,28 @@ void main() {
       ),
       isFalse,
     );
-    verify(managers.httpWrapper.get(any)).called(1);
-    verify(managers.httpWrapper.put(any, body: anyNamed("body"))).called(1);
+    verify(managers.lib.httpWrapper.httpGet(any)).called(1);
+    verify(managers.lib.httpWrapper.put(any, body: anyNamed("body"))).called(1);
   });
 
   test("vote updates free preferences", () async {
     when(managers.lib.timeManager.currentDateTime).thenReturn(now());
 
     await stubPolls();
-    verify(managers.httpWrapper.get(any)).called(1);
+    verify(managers.lib.httpWrapper.httpGet(any)).called(1);
 
     var response = MockResponse();
     when(response.statusCode).thenReturn(HttpStatus.ok);
     when(response.body).thenReturn("10");
     when(
-      managers.httpWrapper.get(any),
+      managers.lib.httpWrapper.httpGet(any),
     ).thenAnswer((_) => Future.value(response));
 
     var putResponse = MockResponse();
     when(putResponse.statusCode).thenReturn(HttpStatus.ok);
     when(putResponse.body).thenReturn("");
     when(
-      managers.httpWrapper.put(any, body: anyNamed("body")),
+      managers.lib.httpWrapper.put(any, body: anyNamed("body")),
     ).thenAnswer((_) => Future.value(putResponse));
 
     expect(
@@ -341,20 +341,20 @@ void main() {
     when(managers.lib.timeManager.currentDateTime).thenReturn(now());
 
     await stubPolls();
-    verify(managers.httpWrapper.get(any)).called(1);
+    verify(managers.lib.httpWrapper.httpGet(any)).called(1);
 
     var response = MockResponse();
     when(response.statusCode).thenReturn(HttpStatus.ok);
     when(response.body).thenReturn("10");
     when(
-      managers.httpWrapper.get(any),
+      managers.lib.httpWrapper.httpGet(any),
     ).thenAnswer((_) => Future.value(response));
 
     var putResponse = MockResponse();
     when(putResponse.statusCode).thenReturn(HttpStatus.ok);
     when(putResponse.body).thenReturn("");
     when(
-      managers.httpWrapper.put(any, body: anyNamed("body")),
+      managers.lib.httpWrapper.put(any, body: anyNamed("body")),
     ).thenAnswer((_) => Future.value(putResponse));
 
     expect(

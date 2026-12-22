@@ -1221,12 +1221,12 @@ void main() {
     when(managers.lib.subscriptionManager.isFree).thenReturn(false);
     when(managers.userPreferenceManager.autoFetchTide).thenReturn(true);
     when(
-      managers.httpWrapper.get(any),
+      managers.lib.httpWrapper.httpGet(any),
     ).thenAnswer((_) => Future.value(Response("", HttpStatus.ok)));
 
     await pumpContext(tester, (_) => SaveCatchPage.copied(summerCopy()));
 
-    verify(managers.httpWrapper.get(any)).called(1);
+    verify(managers.lib.httpWrapper.httpGet(any)).called(1);
   });
 
   testWidgets("Copy does not fetch data when keeping original date and time", (
@@ -1240,7 +1240,7 @@ void main() {
 
     await pumpContext(tester, (_) => SaveCatchPage.copied(summerCopy()));
 
-    verifyNever(managers.httpWrapper.get(any));
+    verifyNever(managers.lib.httpWrapper.httpGet(any));
   });
 
   testWidgets("Only show fields saved in preferences", (tester) async {
@@ -1831,14 +1831,14 @@ void main() {
     when(managers.userPreferenceManager.autoFetchAtmosphere).thenReturn(true);
     when(managers.locationMonitor.currentLatLng).thenReturn(LatLngs.zero);
     when(
-      managers.httpWrapper.get(any),
+      managers.lib.httpWrapper.httpGet(any),
     ).thenAnswer((_) => Future.value(Response("", HttpStatus.ok)));
 
     await tester.pumpWidget(
       Testable((_) => SaveCatchPage(speciesIds: {randomId()})),
     );
 
-    verify(managers.httpWrapper.get(any)).called(1);
+    verify(managers.lib.httpWrapper.httpGet(any)).called(1);
   });
 
   testWidgets("Atmosphere automatically fetched after changing date and time", (
@@ -1851,7 +1851,7 @@ void main() {
     when(managers.userPreferenceManager.autoFetchAtmosphere).thenReturn(true);
     when(managers.locationMonitor.currentLatLng).thenReturn(LatLngs.zero);
     when(
-      managers.httpWrapper.get(any),
+      managers.lib.httpWrapper.httpGet(any),
     ).thenAnswer((_) => Future.value(Response("", HttpStatus.ok)));
 
     await tester.pumpWidget(
@@ -1883,7 +1883,7 @@ void main() {
 
     // Once on load, once when the date is changed, once when the time is
     // changed.
-    verify(managers.httpWrapper.get(any)).called(3);
+    verify(managers.lib.httpWrapper.httpGet(any)).called(3);
 
     // Check AtmosphereInput data.
     await ensureVisibleAndSettle(tester, find.byType(AtmosphereInput));
@@ -1897,14 +1897,14 @@ void main() {
     when(managers.userPreferenceManager.autoFetchAtmosphere).thenReturn(true);
     when(managers.locationMonitor.currentLatLng).thenReturn(LatLngs.zero);
     when(
-      managers.httpWrapper.get(any),
+      managers.lib.httpWrapper.httpGet(any),
     ).thenAnswer((_) => Future.value(Response("", HttpStatus.ok)));
 
     await tester.pumpWidget(
       Testable((_) => SaveCatchPage(speciesIds: {randomId()})),
     );
 
-    verifyNever(managers.httpWrapper.get(any));
+    verifyNever(managers.lib.httpWrapper.httpGet(any));
   });
 
   testWidgets("Atmosphere not fetched if not tracking", (tester) async {
@@ -1912,7 +1912,7 @@ void main() {
     when(managers.userPreferenceManager.autoFetchAtmosphere).thenReturn(true);
     when(managers.locationMonitor.currentLatLng).thenReturn(LatLngs.zero);
     when(
-      managers.httpWrapper.get(any),
+      managers.lib.httpWrapper.httpGet(any),
     ).thenAnswer((_) => Future.value(Response("", HttpStatus.ok)));
 
     await tester.pumpWidget(
@@ -1926,7 +1926,7 @@ void main() {
       }),
     );
 
-    verifyNever(managers.httpWrapper.get(any));
+    verifyNever(managers.lib.httpWrapper.httpGet(any));
   });
 
   testWidgets("Atmosphere not fetched if not in preferences", (tester) async {
@@ -1934,14 +1934,14 @@ void main() {
     when(managers.userPreferenceManager.autoFetchAtmosphere).thenReturn(false);
     when(managers.locationMonitor.currentLatLng).thenReturn(LatLngs.zero);
     when(
-      managers.httpWrapper.get(any),
+      managers.lib.httpWrapper.httpGet(any),
     ).thenAnswer((_) => Future.value(Response("", HttpStatus.ok)));
 
     await tester.pumpWidget(
       Testable((_) => SaveCatchPage(speciesIds: {randomId()})),
     );
 
-    verifyNever(managers.httpWrapper.get(any));
+    verifyNever(managers.lib.httpWrapper.httpGet(any));
   });
 
   testWidgets("Tide automatically fetched for new catches", (tester) async {
@@ -1949,14 +1949,14 @@ void main() {
     when(managers.userPreferenceManager.autoFetchTide).thenReturn(true);
     when(managers.locationMonitor.currentLatLng).thenReturn(LatLngs.zero);
     when(
-      managers.httpWrapper.get(any),
+      managers.lib.httpWrapper.httpGet(any),
     ).thenAnswer((_) => Future.value(Response("", HttpStatus.ok)));
 
     await tester.pumpWidget(
       Testable((_) => SaveCatchPage(speciesIds: {randomId()})),
     );
 
-    verify(managers.httpWrapper.get(any)).called(1);
+    verify(managers.lib.httpWrapper.httpGet(any)).called(1);
   });
 
   testWidgets("Tide automatically fetched after changing date and time", (
@@ -1969,7 +1969,7 @@ void main() {
     when(managers.userPreferenceManager.autoFetchTide).thenReturn(true);
     when(managers.locationMonitor.currentLatLng).thenReturn(LatLngs.zero);
     when(
-      managers.httpWrapper.get(any),
+      managers.lib.httpWrapper.httpGet(any),
     ).thenAnswer((_) => Future.value(Response("", HttpStatus.ok)));
 
     await tester.pumpWidget(
@@ -2001,7 +2001,7 @@ void main() {
 
     // Once on load, once when the date is changed, once when the time is
     // changed.
-    verify(managers.httpWrapper.get(any)).called(3);
+    verify(managers.lib.httpWrapper.httpGet(any)).called(3);
 
     // Check TideInput data.
     await ensureVisibleAndSettle(tester, find.byType(TideInput));
@@ -2017,13 +2017,13 @@ void main() {
     when(managers.userPreferenceManager.autoFetchTide).thenReturn(true);
     when(managers.locationMonitor.currentLatLng).thenReturn(LatLngs.zero);
     when(
-      managers.httpWrapper.get(any),
+      managers.lib.httpWrapper.httpGet(any),
     ).thenAnswer((_) => Future.value(Response("", HttpStatus.ok)));
 
     await tester.pumpWidget(
       Testable((_) => SaveCatchPage(speciesIds: {randomId()})),
     );
-    verify(managers.httpWrapper.get(any)).called(1);
+    verify(managers.lib.httpWrapper.httpGet(any)).called(1);
 
     // Check TideInput data.
     await ensureVisibleAndSettle(tester, find.byType(TideInput));
@@ -2063,7 +2063,7 @@ void main() {
 
     // Once when picker is set to current location, and once when a new spot is
     // picked.
-    verify(managers.httpWrapper.get(any)).called(2);
+    verify(managers.lib.httpWrapper.httpGet(any)).called(2);
 
     // Check TideInput data.
     await ensureVisibleAndSettle(tester, find.byType(TideInput));
@@ -2077,14 +2077,14 @@ void main() {
     when(managers.userPreferenceManager.autoFetchTide).thenReturn(true);
     when(managers.locationMonitor.currentLatLng).thenReturn(LatLngs.zero);
     when(
-      managers.httpWrapper.get(any),
+      managers.lib.httpWrapper.httpGet(any),
     ).thenAnswer((_) => Future.value(Response("", HttpStatus.ok)));
 
     await tester.pumpWidget(
       Testable((_) => SaveCatchPage(speciesIds: {randomId()})),
     );
 
-    verifyNever(managers.httpWrapper.get(any));
+    verifyNever(managers.lib.httpWrapper.httpGet(any));
   });
 
   testWidgets("Tide not fetched if not tracking", (tester) async {
@@ -2092,7 +2092,7 @@ void main() {
     when(managers.userPreferenceManager.autoFetchTide).thenReturn(true);
     when(managers.locationMonitor.currentLatLng).thenReturn(LatLngs.zero);
     when(
-      managers.httpWrapper.get(any),
+      managers.lib.httpWrapper.httpGet(any),
     ).thenAnswer((_) => Future.value(Response("", HttpStatus.ok)));
 
     await tester.pumpWidget(
@@ -2106,7 +2106,7 @@ void main() {
       }),
     );
 
-    verifyNever(managers.httpWrapper.get(any));
+    verifyNever(managers.lib.httpWrapper.httpGet(any));
   });
 
   testWidgets("Tide not fetched if not in preferences", (tester) async {
@@ -2114,14 +2114,14 @@ void main() {
     when(managers.userPreferenceManager.autoFetchTide).thenReturn(false);
     when(managers.locationMonitor.currentLatLng).thenReturn(LatLngs.zero);
     when(
-      managers.httpWrapper.get(any),
+      managers.lib.httpWrapper.httpGet(any),
     ).thenAnswer((_) => Future.value(Response("", HttpStatus.ok)));
 
     await tester.pumpWidget(
       Testable((_) => SaveCatchPage(speciesIds: {randomId()})),
     );
 
-    verifyNever(managers.httpWrapper.get(any));
+    verifyNever(managers.lib.httpWrapper.httpGet(any));
   });
 
   testWidgets("Updating units updates widgets", (tester) async {

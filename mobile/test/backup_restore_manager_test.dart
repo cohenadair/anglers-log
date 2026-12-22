@@ -50,7 +50,7 @@ void main() {
     ).thenAnswer((_) => MockStreamSubscription());
 
     httpClient = MockHttpClient();
-    when(managers.httpWrapper.newClient()).thenReturn(httpClient);
+    when(managers.lib.httpWrapper.newClient()).thenReturn(httpClient);
 
     driveApi = MockDriveApi();
     when(managers.driveApiWrapper.newInstance(any)).thenReturn(driveApi);

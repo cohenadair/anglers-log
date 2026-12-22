@@ -53,7 +53,6 @@ import 'package:mobile/wrappers/drive_api_wrapper.dart';
 import 'package:mobile/wrappers/exif_wrapper.dart';
 import 'package:mobile/wrappers/geolocator_wrapper.dart';
 import 'package:mobile/wrappers/google_sign_in_wrapper.dart';
-import 'package:mobile/wrappers/http_wrapper.dart';
 import 'package:mobile/wrappers/image_compress_wrapper.dart';
 import 'package:mobile/wrappers/image_picker_wrapper.dart';
 import 'package:mobile/wrappers/isolates_wrapper.dart';
@@ -61,7 +60,6 @@ import 'package:mobile/wrappers/mapbox_wrapper.dart';
 import 'package:mobile/wrappers/photo_manager_wrapper.dart';
 import 'package:mobile/wrappers/region_settings_wrapper.dart';
 import 'package:mobile/wrappers/services_wrapper.dart';
-import 'package:mobile/wrappers/share_plus_wrapper.dart';
 import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
 import 'package:native_exif/native_exif.dart';
@@ -123,7 +121,6 @@ Trip_CatchesPerEntity newInputItemShim(dynamic pickerItem) =>
 @GenerateMocks([ExifWrapper])
 @GenerateMocks([], customMocks: [MockSpec<GlobalKey>()])
 @GenerateMocks([GoogleSignInWrapper])
-@GenerateMocks([HttpWrapper])
 @GenerateMocks([ImageCompressWrapper])
 @GenerateMocks([IsolatesWrapper])
 @GenerateMocks([LocalNotificationsWrapper])
@@ -144,7 +141,6 @@ Trip_CatchesPerEntity newInputItemShim(dynamic pickerItem) =>
 @GenerateMocks([RegionManager])
 @GenerateMocks([RegionSettingsWrapper])
 @GenerateMocks([ServicesWrapper])
-@GenerateMocks([SharePlusWrapper])
 @GenerateMocks([Symbol])
 @GenerateMocks([SymbolMetadata])
 @GenerateMocks([pm.AssetPathEntity])

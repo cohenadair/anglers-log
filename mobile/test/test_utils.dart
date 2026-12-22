@@ -291,7 +291,9 @@ MockFile stubFile(int hashCode, String path) {
 void stubFetchResponse(StubbedManagers managers, String json) {
   var response = MockResponse();
   when(response.statusCode).thenReturn(HttpStatus.ok);
-  when(managers.httpWrapper.get(any)).thenAnswer((_) => Future.value(response));
+  when(
+    managers.lib.httpWrapper.httpGet(any),
+  ).thenAnswer((_) => Future.value(response));
   when(response.body).thenReturn(json);
 }
 

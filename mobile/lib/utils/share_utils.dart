@@ -1,8 +1,9 @@
 import 'package:adair_flutter_lib/wrappers/io_wrapper.dart';
+import 'package:adair_flutter_lib/wrappers/share_wrapper.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/image_manager.dart';
-import 'package:mobile/wrappers/share_plus_wrapper.dart';
 import 'package:quiver/strings.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../utils/string_utils.dart';
 
@@ -17,20 +18,17 @@ Future<void> share(
   String? text,
 }) {
   var imageManager = ImageManager.of(context);
-  var shareWrapper = SharePlusWrapper.of(context);
 
   var hashtag = IoWrapper.get.isAndroid
       ? Strings.of(context).shareTextAndroid
       : Strings.of(context).shareTextApple;
   var shareText = "${isEmpty(text) ? "" : "$text\n\n"}$hashtag";
 
-  if (imageNames.isEmpty) {
-    return shareWrapper.share(shareText, buttonPos);
-  } else {
-    return shareWrapper.shareFiles(
-      imageManager.imageXFiles(imageNames),
-      buttonPos,
+  return ShareWrapper.get.share(
+    ShareParams(
       text: shareText,
-    );
-  }
+      files: imageNames.isEmpty ? null : imageManager.imageXFiles(imageNames),
+      sharePositionOrigin: buttonPos,
+    ),
+  );
 }

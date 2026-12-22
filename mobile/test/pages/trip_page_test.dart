@@ -11,6 +11,7 @@ import 'package:mobile/widgets/atmosphere_wrap.dart';
 import 'package:mobile/widgets/list_item.dart';
 import 'package:mobile/widgets/widget.dart';
 import 'package:mockito/mockito.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../../../adair-flutter-lib/test/test_utils/testable.dart';
 import '../../../../adair-flutter-lib/test/test_utils/widget.dart';
@@ -408,17 +409,17 @@ void main() {
       managers.tripManager.entity(any),
     ).thenReturn(defaultTrip()..clearName());
     when(
-      managers.sharePlusWrapper.share(any, any),
-    ).thenAnswer((_) => Future.value(null));
+      managers.lib.shareWrapper.share(any),
+    ).thenAnswer((_) async => const ShareResult("", ShareResultStatus.success));
     when(managers.tripManager.numberOfCatches(any)).thenReturn(5);
 
     await pumpContext(tester, (_) => TripPage(Trip()));
     await tapAndSettle(tester, find.byIcon(Icons.ios_share));
 
-    var result = verify(managers.sharePlusWrapper.share(captureAny, any));
+    var result = verify(managers.lib.shareWrapper.share(captureAny));
     result.called(1);
 
-    var text = result.captured.first as String;
+    var text = (result.captured.first as ShareParams).text;
     expect(
       text,
       "January 1st, 2020 at 9:00 AM to January 3rd, 2020 at 5:00 PM\n"
@@ -430,18 +431,18 @@ void main() {
   testWidgets("Share text with name", (tester) async {
     when(managers.tripManager.entity(any)).thenReturn(defaultTrip());
     when(
-      managers.sharePlusWrapper.share(any, any),
-    ).thenAnswer((_) => Future.value(null));
+      managers.lib.shareWrapper.share(any),
+    ).thenAnswer((_) async => const ShareResult("", ShareResultStatus.success));
     when(managers.tripManager.numberOfCatches(any)).thenReturn(5);
     when(managers.tripManager.name(any)).thenReturn("Test Trip");
 
     await pumpContext(tester, (_) => TripPage(Trip()));
     await tapAndSettle(tester, find.byIcon(Icons.ios_share));
 
-    var result = verify(managers.sharePlusWrapper.share(captureAny, any));
+    var result = verify(managers.lib.shareWrapper.share(captureAny));
     result.called(1);
 
-    var text = result.captured.first as String;
+    var text = (result.captured.first as ShareParams).text;
     expect(
       text,
       "Test Trip\n"

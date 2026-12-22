@@ -29,7 +29,7 @@ void main() {
     var response = MockResponse();
     when(response.statusCode).thenReturn(HttpStatus.ok);
     when(
-      managers.httpWrapper.get(any),
+      managers.lib.httpWrapper.httpGet(any),
     ).thenAnswer((_) => Future.value(response));
   });
 
@@ -42,7 +42,7 @@ void main() {
     when(response.statusCode).thenReturn(HttpStatus.badGateway);
     when(response.body).thenReturn("Body");
     when(
-      managers.httpWrapper.get(any),
+      managers.lib.httpWrapper.httpGet(any),
     ).thenAnswer((_) => Future.value(response));
 
     await pumpContext(
@@ -52,7 +52,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(Image), findsNothing);
-    verify(managers.httpWrapper.get(captureAny)).called(1);
+    verify(managers.lib.httpWrapper.httpGet(captureAny)).called(1);
     verifyNever(managers.imageManager.saveImageBytes(any, any));
   });
 
@@ -75,7 +75,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(Image), findsOneWidget);
-    verifyNever(managers.httpWrapper.get(any));
+    verifyNever(managers.lib.httpWrapper.httpGet(any));
   });
 
   testWidgets("Required image > max && < max * 2", (tester) async {
@@ -89,7 +89,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    var result = verify(managers.httpWrapper.get(captureAny));
+    var result = verify(managers.lib.httpWrapper.httpGet(captureAny));
     result.called(1);
 
     var url = (result.captured.first as Uri).path;
@@ -107,7 +107,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    var result = verify(managers.httpWrapper.get(captureAny));
+    var result = verify(managers.lib.httpWrapper.httpGet(captureAny));
     result.called(1);
 
     var url = (result.captured.first as Uri).path;
@@ -126,7 +126,7 @@ void main() {
     when(response.statusCode).thenReturn(HttpStatus.ok);
     when(response.bodyBytes).thenReturn(image!);
     when(
-      managers.httpWrapper.get(any),
+      managers.lib.httpWrapper.httpGet(any),
     ).thenAnswer((_) => Future.value(response));
 
     when(
@@ -140,7 +140,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(Image), findsOneWidget);
-    verify(managers.httpWrapper.get(captureAny)).called(1);
+    verify(managers.lib.httpWrapper.httpGet(captureAny)).called(1);
     verify(managers.imageManager.saveImageBytes(any, any)).called(1);
   });
 }

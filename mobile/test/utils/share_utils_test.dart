@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/utils/share_utils.dart';
 import 'package:mockito/mockito.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../../../adair-flutter-lib/test/test_utils/testable.dart';
 import '../mocks/stubbed_managers.dart';
@@ -17,11 +18,8 @@ void main() {
     managers = await StubbedManagers.create();
 
     when(
-      managers.sharePlusWrapper.share(any, any),
-    ).thenAnswer((_) => Future.value(null));
-    when(
-      managers.sharePlusWrapper.shareFiles(any, any, text: anyNamed("text")),
-    ).thenAnswer((_) => Future.value(null));
+      managers.lib.shareWrapper.share(any),
+    ).thenAnswer((_) async => const ShareResult("", ShareResultStatus.success));
 
     when(managers.lib.ioWrapper.isAndroid).thenReturn(false);
   });
@@ -40,37 +38,46 @@ void main() {
     when(managers.lib.ioWrapper.isAndroid).thenReturn(false);
     await share(await context(tester), [], null);
 
-    var result = verify(managers.sharePlusWrapper.share(captureAny, any));
+    var result = verify(managers.lib.shareWrapper.share(captureAny));
     result.called(1);
 
-    expect(result.captured.first, "Shared with #AnglersLogApp for iOS.");
+    expect(
+      (result.captured.first as ShareParams).text,
+      "Shared with #AnglersLogApp for iOS.",
+    );
   });
 
   testWidgets("Share text is Android", (tester) async {
     when(managers.lib.ioWrapper.isAndroid).thenReturn(true);
     await share(await context(tester), [], null);
 
-    var result = verify(managers.sharePlusWrapper.share(captureAny, any));
+    var result = verify(managers.lib.shareWrapper.share(captureAny));
     result.called(1);
 
-    expect(result.captured.first, "Shared with #AnglersLogApp for Android.");
+    expect(
+      (result.captured.first as ShareParams).text,
+      "Shared with #AnglersLogApp for Android.",
+    );
   });
 
   testWidgets("Empty text doesn't add new lines", (tester) async {
     await share(await context(tester), [], null, text: null);
-    var result = verify(managers.sharePlusWrapper.share(captureAny, any));
+    var result = verify(managers.lib.shareWrapper.share(captureAny));
     result.called(1);
 
-    expect(result.captured.first, "Shared with #AnglersLogApp for iOS.");
+    expect(
+      (result.captured.first as ShareParams).text,
+      "Shared with #AnglersLogApp for iOS.",
+    );
   });
 
   testWidgets("Text adds new lines", (tester) async {
     await share(await context(tester), [], null, text: "Test");
-    var result = verify(managers.sharePlusWrapper.share(captureAny, any));
+    var result = verify(managers.lib.shareWrapper.share(captureAny));
     result.called(1);
 
     expect(
-      result.captured.first,
+      (result.captured.first as ShareParams).text,
       "Test\n\nShared with #AnglersLogApp for iOS.",
     );
   });
@@ -80,14 +87,16 @@ void main() {
 
     await share(await context(tester), ["test.png"], null);
 
-    verify(
-      managers.sharePlusWrapper.shareFiles(any, any, text: anyNamed("text")),
-    ).called(1);
+    var result = verify(managers.lib.shareWrapper.share(captureAny));
+    result.called(1);
+    expect((result.captured.first as ShareParams).files, isNotNull);
   });
 
   testWidgets("Without images", (tester) async {
     when(managers.imageManager.imageXFiles(any)).thenReturn([]);
     await share(await context(tester), [], null);
-    verify(managers.sharePlusWrapper.share(any, any)).called(1);
+    var result = verify(managers.lib.shareWrapper.share(captureAny));
+    result.called(1);
+    expect((result.captured.first as ShareParams).files, isNull);
   });
 }

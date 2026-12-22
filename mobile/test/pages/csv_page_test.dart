@@ -9,6 +9,7 @@ import 'package:mobile/utils/catch_utils.dart';
 import 'package:mobile/utils/protobuf_utils.dart';
 import 'package:mobile/utils/trip_utils.dart';
 import 'package:mockito/mockito.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../../../adair-flutter-lib/test/test_utils/testable.dart';
 import '../../../../adair-flutter-lib/test/test_utils/widget.dart';
@@ -61,8 +62,8 @@ void main() {
     ).thenAnswer((_) => Future.value(""));
 
     when(
-      managers.sharePlusWrapper.shareFiles(any, any),
-    ).thenAnswer((_) => Future.value());
+      managers.lib.shareWrapper.share(any),
+    ).thenAnswer((_) async => const ShareResult("", ShareResultStatus.success));
   });
 
   Atmosphere testAtmosphere() {
@@ -143,9 +144,9 @@ void main() {
     await ensureVisibleAndSettle(tester, find.text("EXPORT"));
     await tapAndSettle(tester, find.text("EXPORT"));
 
-    var result = verify(managers.sharePlusWrapper.shareFiles(captureAny, any));
+    var result = verify(managers.lib.shareWrapper.share(captureAny));
     result.called(1);
-    expect((result.captured.first as List).length, 1);
+    expect((result.captured.first as ShareParams).files!.length, 1);
 
     result = verify(managers.lib.ioWrapper.file(captureAny));
     expect((result.captured.first as String).contains("catches.csv"), isTrue);
@@ -157,9 +158,9 @@ void main() {
     await ensureVisibleAndSettle(tester, find.text("EXPORT"));
     await tapAndSettle(tester, find.text("EXPORT"));
 
-    var result = verify(managers.sharePlusWrapper.shareFiles(captureAny, any));
+    var result = verify(managers.lib.shareWrapper.share(captureAny));
     result.called(1);
-    expect((result.captured.first as List).length, 1);
+    expect((result.captured.first as ShareParams).files!.length, 1);
 
     result = verify(managers.lib.ioWrapper.file(captureAny));
     expect((result.captured.first as String).contains("trips.csv"), isTrue);
@@ -170,9 +171,9 @@ void main() {
     await ensureVisibleAndSettle(tester, find.text("EXPORT"));
     await tapAndSettle(tester, find.text("EXPORT"));
 
-    var result = verify(managers.sharePlusWrapper.shareFiles(captureAny, any));
+    var result = verify(managers.lib.shareWrapper.share(captureAny));
     result.called(1);
-    expect((result.captured.first as List).length, 2);
+    expect((result.captured.first as ShareParams).files!.length, 2);
   });
 
   testWidgets("Untracked catch fields are excluded", (tester) async {

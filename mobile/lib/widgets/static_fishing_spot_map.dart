@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/utils/log.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
+import 'package:adair_flutter_lib/wrappers/http_wrapper.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/image_manager.dart';
@@ -12,7 +13,6 @@ import 'package:mobile/properties_manager.dart';
 import 'package:mobile/utils/map_utils.dart';
 import 'package:mobile/widgets/fishing_spot_details.dart';
 import 'package:mobile/widgets/map_attribution.dart';
-import 'package:mobile/wrappers/http_wrapper.dart';
 
 import '../res/dimen.dart';
 import '../utils/network_utils.dart';
@@ -50,7 +50,7 @@ class _StaticFishingSpotMapState extends State<StaticFishingSpotMap> {
   late Size _imageSize;
   late MapType _mapType;
 
-  HttpWrapper get _httpWrapper => HttpWrapper.of(context);
+  HttpWrapper get _httpWrapper => HttpWrapper.get;
 
   ImageManager get _imageManager => ImageManager.of(context);
 

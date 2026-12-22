@@ -1,12 +1,12 @@
 import 'package:adair_flutter_lib/utils/date_time.dart';
 import 'package:adair_flutter_lib/utils/log.dart';
 import 'package:adair_flutter_lib/utils/string.dart';
+import 'package:adair_flutter_lib/wrappers/http_wrapper.dart';
 import 'package:fixnum/fixnum.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:quiver/strings.dart';
 import 'package:timezone/timezone.dart';
 
-import 'app_manager.dart';
 import 'location_data_fetcher.dart';
 import 'model/gen/anglers_log.pb.dart';
 import 'properties_manager.dart';
@@ -16,7 +16,6 @@ import 'utils/network_utils.dart';
 import 'utils/number_utils.dart';
 import 'utils/protobuf_utils.dart';
 import 'widgets/fetch_input_header.dart';
-import 'wrappers/http_wrapper.dart';
 
 class AtmosphereFetcher extends LocationDataFetcher<Atmosphere?> {
   static const _authority = "weather.visualcrossing.com";
@@ -27,7 +26,7 @@ class AtmosphereFetcher extends LocationDataFetcher<Atmosphere?> {
 
   final TZDateTime dateTime;
 
-  HttpWrapper get _httpWrapper => AppManager.get.httpWrapper;
+  HttpWrapper get _httpWrapper => HttpWrapper.get;
 
   AtmosphereFetcher(this.dateTime, super._latLng);
 

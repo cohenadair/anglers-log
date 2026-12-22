@@ -465,7 +465,7 @@ void main() {
 
     verify(managers.lib.subscriptionManager.isFree).called(1);
     verifyNever(managers.userPreferenceManager.autoFetchAtmosphere);
-    verifyNever(managers.httpWrapper.get(any));
+    verifyNever(managers.lib.httpWrapper.httpGet(any));
   });
 
   testWidgets("Atmosphere not auto-fetched if not tracked", (tester) async {
@@ -501,7 +501,7 @@ void main() {
 
     verify(managers.lib.subscriptionManager.isFree).called(1);
     verifyNever(managers.userPreferenceManager.autoFetchAtmosphere);
-    verifyNever(managers.httpWrapper.get(any));
+    verifyNever(managers.lib.httpWrapper.httpGet(any));
   });
 
   testWidgets("Atmosphere not auto-fetched if auto-fetch preference is false", (
@@ -541,7 +541,7 @@ void main() {
 
     verify(managers.lib.subscriptionManager.isFree).called(1);
     verify(managers.userPreferenceManager.autoFetchAtmosphere).called(1);
-    verifyNever(managers.httpWrapper.get(any));
+    verifyNever(managers.lib.httpWrapper.httpGet(any));
   });
 
   testWidgets("Atmosphere not auto-fetched if trip field preference is false", (
@@ -586,7 +586,7 @@ void main() {
     // 3 calls when catches are picked, and 2 calls rendering the auto-fill
     // checkbox header.
     verify(managers.userPreferenceManager.autoSetTripFields).called(5);
-    verifyNever(managers.httpWrapper.get(any));
+    verifyNever(managers.lib.httpWrapper.httpGet(any));
   });
 
   testWidgets("Atmosphere is auto-fetched", (tester) async {
@@ -635,7 +635,7 @@ void main() {
     when(response.statusCode).thenReturn(HttpStatus.ok);
     when(response.body).thenReturn("");
     when(
-      managers.httpWrapper.get(any),
+      managers.lib.httpWrapper.httpGet(any),
     ).thenAnswer((_) => Future.value(response));
 
     // Select a catch to trigger auto updates.
@@ -644,7 +644,7 @@ void main() {
     await tapAndSettle(tester, find.byType(BackButton));
 
     // Verify we try to fetch.
-    verify(managers.httpWrapper.get(any)).called(1);
+    verify(managers.lib.httpWrapper.httpGet(any)).called(1);
 
     // Check AtmosphereInput data.
     await ensureVisibleAndSettle(tester, find.byType(AtmosphereInput));
@@ -696,7 +696,7 @@ void main() {
         '{"dt": ${seconds + 3600}, "height": 3.0}'
         '], "extremes": []}';
     when(
-      managers.httpWrapper.get(any),
+      managers.lib.httpWrapper.httpGet(any),
     ).thenAnswer((_) => Future.value(Response(json, HttpStatus.ok)));
 
     return seconds;
@@ -716,7 +716,9 @@ void main() {
 
     await pickFirstCatch(tester);
 
-    var uri = verify(managers.httpWrapper.get(captureAny)).captured.single;
+    var uri = verify(
+      managers.lib.httpWrapper.httpGet(captureAny),
+    ).captured.single;
     expect((uri as Uri).host, "worldtides.info");
 
     var tide = findFirst<TideInput>(tester).controller.value!;
@@ -730,7 +732,7 @@ void main() {
     await tester.pumpWidget(Testable((_) => const SaveTripPage()));
     await pickFirstCatch(tester);
 
-    verifyNever(managers.httpWrapper.get(any));
+    verifyNever(managers.lib.httpWrapper.httpGet(any));
     expect(findFirst<TideInput>(tester).controller.hasValue, isFalse);
   });
 
@@ -747,7 +749,7 @@ void main() {
 
     await pickFirstCatch(tester);
 
-    verifyNever(managers.httpWrapper.get(any));
+    verifyNever(managers.lib.httpWrapper.httpGet(any));
   });
 
   testWidgets("Tide not auto-fetched if auto-fetch preference is false", (
@@ -758,7 +760,7 @@ void main() {
     await tester.pumpWidget(Testable((_) => const SaveTripPage()));
     await pickFirstCatch(tester);
 
-    verifyNever(managers.httpWrapper.get(any));
+    verifyNever(managers.lib.httpWrapper.httpGet(any));
     expect(findFirst<TideInput>(tester).controller.hasValue, isFalse);
   });
 
@@ -771,7 +773,7 @@ void main() {
     await tester.pumpWidget(Testable((_) => const SaveTripPage()));
     await pickFirstCatch(tester);
 
-    verifyNever(managers.httpWrapper.get(any));
+    verifyNever(managers.lib.httpWrapper.httpGet(any));
   });
 
   testWidgets("Tide fetcher uses first catch fishing spot location", (
