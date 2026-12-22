@@ -1,12 +1,10 @@
 import 'dart:async';
 
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/backup_restore_manager.dart';
 import 'package:mobile/entity_manager.dart';
 import 'package:mobile/model/gen/anglers_log.pb.dart';
-import 'package:mobile/notification_manager.dart';
 import 'package:mobile/pages/anglers_log_pro_page.dart';
 import 'package:mobile/pages/backup_restore_page.dart';
 import 'package:mobile/pages/main_page.dart';
@@ -59,10 +57,6 @@ void main() {
     when(managers.gpsTrailManager.activeTrial).thenReturn(null);
 
     when(managers.lib.ioWrapper.isAndroid).thenReturn(false);
-
-    when(
-      managers.notificationManager.stream,
-    ).thenAnswer((_) => const Stream.empty());
 
     when(managers.pollManager.canVote).thenReturn(false);
     when(managers.pollManager.stream).thenAnswer((_) => const Stream.empty());
@@ -370,112 +364,6 @@ void main() {
     verify(
       managers.lib.appReviewManager.onQualifyingEventOccurred(skip: false),
     ).called(1);
-  });
-
-  testWidgets("Notification shown via listener", (tester) async {
-    var controller = StreamController<LocalNotificationType>.broadcast();
-    when(
-      managers.notificationManager.stream,
-    ).thenAnswer((_) => controller.stream);
-    when(
-      managers.lib.permissionHandlerWrapper.isNotificationGranted,
-    ).thenAnswer((_) => Future.value(true));
-
-    await tester.pumpWidget(Testable((_) => MainPage()));
-    // Let map timers settle.
-    await tester.pumpAndSettle(const Duration(milliseconds: 300));
-
-    controller.add(LocalNotificationType.backupProgressError);
-    await untilCalled(
-      managers.notificationManager.show(
-        id: anyNamed("id"),
-        title: anyNamed("title"),
-        body: anyNamed("body"),
-        details: anyNamed("details"),
-      ),
-    );
-    verify(
-      managers.notificationManager.show(
-        id: anyNamed("id"),
-        title: anyNamed("title"),
-        body: anyNamed("body"),
-        details: anyNamed("details"),
-      ),
-    ).called(1);
-  });
-
-  testWidgets("Notification not shown without permission", (tester) async {
-    var controller = StreamController<LocalNotificationType>.broadcast();
-    when(
-      managers.notificationManager.stream,
-    ).thenAnswer((_) => controller.stream);
-    when(
-      managers.lib.permissionHandlerWrapper.isNotificationGranted,
-    ).thenAnswer((_) => Future.value(false));
-
-    await pumpContext(tester, (_) => MainPage());
-    // Let map timers settle.
-    await tester.pumpAndSettle(const Duration(milliseconds: 300));
-
-    controller.add(LocalNotificationType.backupProgressError);
-    await tester.pumpAndSettle();
-
-    verify(
-      managers.lib.permissionHandlerWrapper.isNotificationGranted,
-    ).called(1);
-    verifyNever(
-      managers.notificationManager.show(
-        id: anyNamed("id"),
-        title: anyNamed("title"),
-        body: anyNamed("body"),
-        details: anyNamed("details"),
-      ),
-    );
-  });
-
-  testWidgets("Notification show error is caught", (tester) async {
-    var controller = StreamController<LocalNotificationType>.broadcast();
-    when(
-      managers.notificationManager.stream,
-    ).thenAnswer((_) => controller.stream);
-    when(
-      managers.lib.permissionHandlerWrapper.isNotificationGranted,
-    ).thenAnswer((_) => Future.value(true));
-    when(
-      managers.notificationManager.show(
-        id: anyNamed("id"),
-        title: anyNamed("title"),
-        body: anyNamed("body"),
-        details: anyNamed("details"),
-      ),
-    ).thenAnswer(
-      (_) => Future.error(
-        PlatformException(
-          code: "Error 2003",
-          message:
-              "Repository could not save notification. Source is not "
-              "authorized.",
-        ),
-      ),
-    );
-
-    await pumpContext(tester, (_) => MainPage());
-    // Let map timers settle.
-    await tester.pumpAndSettle(const Duration(milliseconds: 300));
-
-    controller.add(LocalNotificationType.backupProgressError);
-    await untilCalled(
-      managers.notificationManager.show(
-        id: anyNamed("id"),
-        title: anyNamed("title"),
-        body: anyNamed("body"),
-        details: anyNamed("details"),
-      ),
-    );
-    await tester.pumpAndSettle();
-
-    // An uncaught error from the stream listener would fail this test.
-    expect(tester.takeException(), isNull);
   });
 
   testWidgets("BackupPage shown on notification tap", (tester) async {

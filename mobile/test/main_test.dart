@@ -60,10 +60,6 @@ void main() {
 
     when(managers.locationMonitor.currentLatLng).thenReturn(null);
 
-    when(
-      managers.notificationManager.stream,
-    ).thenAnswer((_) => const Stream.empty());
-
     when(managers.pollManager.canVote).thenReturn(false);
     when(managers.pollManager.stream).thenAnswer((_) => const Stream.empty());
 
