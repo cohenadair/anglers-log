@@ -74,7 +74,6 @@ class CatchManager extends EntityManager<Catch> {
   Future<void> init() async {
     await super.init();
 
-    // TODO: Remove (#683)
     var numberOfChanges = await updateAll(
       where: (cat) => !cat.hasTimeZone(),
       apply: (cat) async => await addOrUpdate(

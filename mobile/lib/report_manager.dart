@@ -21,7 +21,6 @@ class ReportManager extends NamedEntityManager<Report> {
   Future<void> init() async {
     await super.init();
 
-    // TODO: Remove (#683)
     var numberOfChanges = await updateAll(
       where: (report) => !report.hasTimeZone(),
       apply: (report) => addOrUpdate(

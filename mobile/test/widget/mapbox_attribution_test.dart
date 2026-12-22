@@ -63,9 +63,6 @@ void main() {
   });
 
   testWidgets("Telemetry is enabled", skip: true, (tester) async {
-    // TODO: Update when https://github.com/cohenadair/anglers-log/issues/1101
-    //  is done.
-
     final mapController = StubbedMapController(managers);
     mapController.value = (await MapboxMapController.create(
       mapController.map.value,
@@ -91,9 +88,6 @@ void main() {
   });
 
   testWidgets("Telemetry is disabled", skip: true, (tester) async {
-    // TODO: Update when https://github.com/cohenadair/anglers-log/issues/1101
-    //  is done.
-
     var mapController = StubbedMapController(managers);
     mapController.value = (await MapboxMapController.create(
       mapController.map.value,
