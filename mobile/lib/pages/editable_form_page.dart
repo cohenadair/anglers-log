@@ -121,8 +121,7 @@ class EditableFormPageState extends State<EditableFormPage> {
   /// All possible fields of the form. These fields may or may not be showing.
   final Map<Id, Field> _fields = {};
 
-  CustomEntityManager get _customEntityManager =>
-      CustomEntityManager.of(context);
+  CustomEntityManager get _customEntityManager => CustomEntityManager.get;
 
   @override
   void initState() {

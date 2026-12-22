@@ -17,7 +17,7 @@ class SaveWaterClarityPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var waterClarityManager = WaterClarityManager.of(context);
+    var waterClarityManager = WaterClarityManager.get;
 
     return SaveNamePage(
       title: oldWaterClarity == null

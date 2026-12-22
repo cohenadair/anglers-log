@@ -27,10 +27,9 @@ class BaitPage extends StatefulWidget {
 }
 
 class BaitPageState extends State<BaitPage> {
-  BaitCategoryManager get _baitCategoryManager =>
-      BaitCategoryManager.of(context);
+  BaitCategoryManager get _baitCategoryManager => BaitCategoryManager.get;
 
-  BaitManager get _baitManager => BaitManager.of(context);
+  BaitManager get _baitManager => BaitManager.get;
 
   late Bait _bait;
 

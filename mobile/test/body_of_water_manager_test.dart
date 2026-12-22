@@ -24,7 +24,8 @@ void main() {
     ).thenAnswer((_) => const Stream.empty());
     when(managers.lib.subscriptionManager.isPro).thenReturn(false);
 
-    bodyOfWaterManager = BodyOfWaterManager(managers.app);
+    BodyOfWaterManager.reset();
+    bodyOfWaterManager = BodyOfWaterManager.get;
   });
 
   test("Number of fishing spots", () {

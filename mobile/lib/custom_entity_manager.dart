@@ -2,15 +2,21 @@ import 'package:adair_flutter_lib/utils/string.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/named_entity_manager.dart';
 
-import 'app_manager.dart';
 import 'model/gen/anglers_log.pb.dart';
 import 'utils/protobuf_utils.dart';
 
 class CustomEntityManager extends NamedEntityManager<CustomEntity> {
-  static CustomEntityManager of(BuildContext context) =>
-      AppManager.get.customEntityManager;
+  static var _instance = CustomEntityManager._();
 
-  CustomEntityManager(super.app);
+  static CustomEntityManager get get => _instance;
+
+  @visibleForTesting
+  static void set(CustomEntityManager manager) => _instance = manager;
+
+  @visibleForTesting
+  static void reset() => _instance = CustomEntityManager._();
+
+  CustomEntityManager._();
 
   @override
   CustomEntity entityFromBytes(List<int> bytes) =>

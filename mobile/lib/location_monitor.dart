@@ -10,26 +10,30 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mobile/model/gen/anglers_log.pb.dart';
 import 'package:quiver/strings.dart';
 
-import 'app_manager.dart';
 import 'wrappers/geolocator_wrapper.dart';
 
 class LocationMonitor {
-  static LocationMonitor of(BuildContext context) =>
-      AppManager.get.locationMonitor;
+  static var _instance = LocationMonitor._();
+
+  static LocationMonitor get get => _instance;
+
+  @visibleForTesting
+  static void set(LocationMonitor monitor) => _instance = monitor;
+
+  @visibleForTesting
+  static void reset() => _instance = LocationMonitor._();
+
+  LocationMonitor._();
 
   final _log = const Log("LocationMonitor");
   final _distanceFilterMeters = 10;
   final _controller = StreamController<LocationPoint>.broadcast();
 
-  final AppManager _appManager;
-
   StreamSubscription<Position>? _positionUpdateSub;
   LocationPoint? _lastKnownLocation;
   bool _initialized = false;
 
-  LocationMonitor(this._appManager);
-
-  GeolocatorWrapper get _geolocatorWrapper => _appManager.geolocatorWrapper;
+  GeolocatorWrapper get _geolocatorWrapper => GeolocatorWrapper.get;
 
   Future<void> initialize() async {
     if (_initialized ||

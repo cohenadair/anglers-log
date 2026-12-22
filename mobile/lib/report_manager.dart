@@ -6,16 +6,23 @@ import 'package:mobile/user_preference_manager.dart';
 import 'package:mobile/utils/protobuf_utils.dart';
 import 'package:mobile/utils/report_utils.dart';
 
-import 'app_manager.dart';
 import 'model/gen/anglers_log.pb.dart';
 import 'named_entity_manager.dart';
 
 class ReportManager extends NamedEntityManager<Report> {
-  static ReportManager of(BuildContext context) => AppManager.get.reportManager;
+  static var _instance = ReportManager._();
+
+  static ReportManager get get => _instance;
+
+  @visibleForTesting
+  static void set(ReportManager manager) => _instance = manager;
+
+  @visibleForTesting
+  static void reset() => _instance = ReportManager._();
+
+  ReportManager._();
 
   final _log = const Log("ReportManager");
-
-  ReportManager(super.app);
 
   @override
   Future<void> init() async {

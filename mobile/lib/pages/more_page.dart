@@ -98,14 +98,13 @@ class MorePage extends StatelessWidget {
             ),
             const MinDivider(),
             StreamBuilder<void>(
-              stream: BackupRestoreManager.of(context).progressStream,
+              stream: BackupRestoreManager.get.progressStream,
               builder: (context, snapshot) => _buildPageItem(
                 context,
                 icon: BackupPage.icon,
                 title: L10n.get.app.backupPageTitle,
-                showNotificationBadge: BackupRestoreManager.of(
-                  context,
-                ).hasLastProgressError,
+                showNotificationBadge:
+                    BackupRestoreManager.get.hasLastProgressError,
                 page: BackupPage(),
                 presentPage: true,
               ),

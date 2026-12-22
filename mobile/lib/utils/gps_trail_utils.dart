@@ -16,8 +16,8 @@ class GpsTrailListItemModel {
   late final Widget trailing;
 
   GpsTrailListItemModel(BuildContext context, GpsTrail trail) {
-    var bodyOfWaterManager = BodyOfWaterManager.of(context);
-    var gpsTrailManager = GpsTrailManager.of(context);
+    var bodyOfWaterManager = BodyOfWaterManager.get;
+    var gpsTrailManager = GpsTrailManager.get;
 
     var subtitle = bodyOfWaterManager.displayNameFromId(
       context,

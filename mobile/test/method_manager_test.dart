@@ -23,7 +23,8 @@ void main() {
       managers.lib.subscriptionManager.stream,
     ).thenAnswer((_) => const Stream.empty());
 
-    methodManager = MethodManager(managers.app);
+    MethodManager.reset();
+    methodManager = MethodManager.get;
   });
 
   test("Number of catches", () {

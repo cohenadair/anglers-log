@@ -79,7 +79,8 @@ void main() {
       managers.userPreferenceManager.windSpeedSystem,
     ).thenReturn(MeasurementSystem.metric);
 
-    tripManager = TripManager(managers.app);
+    TripManager.reset();
+    tripManager = TripManager.get;
   });
 
   testWidgets("displayName returns name", (tester) async {

@@ -23,7 +23,8 @@ void main() {
       managers.lib.subscriptionManager.stream,
     ).thenAnswer((_) => const Stream.empty());
 
-    anglerManager = AnglerManager(managers.app);
+    AnglerManager.reset();
+    anglerManager = AnglerManager.get;
   });
 
   test("Number of catches", () {

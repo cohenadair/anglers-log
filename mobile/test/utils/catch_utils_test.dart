@@ -34,7 +34,7 @@ void main() {
     var context = await buildContext(tester);
     // The title is always built, so species names must be stubbed. The
     // manager is fetched outside of when() so Mockito doesn't intercept it.
-    var speciesManager = SpeciesManager.of(context) as MockSpeciesManager;
+    var speciesManager = SpeciesManager.get as MockSpeciesManager;
     stubFormatDisplayNamesFromIds(speciesManager, (_) => []);
     return CatchListItemModel(context, cat, fieldId).subtitle2;
   }

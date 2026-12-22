@@ -34,8 +34,7 @@ class _CloudAuthState extends State<CloudAuth> {
   BackupRestoreAuthState? _authState;
   var _isSigningIn = false;
 
-  BackupRestoreManager get _backupRestoreManager =>
-      BackupRestoreManager.of(context);
+  BackupRestoreManager get _backupRestoreManager => BackupRestoreManager.get;
 
   @override
   void initState() {

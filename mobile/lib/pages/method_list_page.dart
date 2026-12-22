@@ -18,7 +18,7 @@ class MethodListPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var methodManager = MethodManager.of(context);
+    var methodManager = MethodManager.get;
 
     return ManageableListPage<Method>(
       titleBuilder: (methods) =>

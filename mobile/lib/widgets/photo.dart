@@ -91,7 +91,7 @@ class Photo extends StatefulWidget {
 class PhotoState extends State<Photo> {
   Future<Uint8List?>? _imageFuture;
 
-  ImageManager get _imageManager => ImageManager.of(context);
+  ImageManager get _imageManager => ImageManager.get;
 
   MediaQueryData get _mediaQuery => MediaQuery.of(context);
 

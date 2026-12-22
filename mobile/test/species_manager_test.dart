@@ -24,7 +24,8 @@ void main() {
     ).thenAnswer((_) => const Stream.empty());
     when(managers.lib.subscriptionManager.isPro).thenReturn(false);
 
-    speciesManager = SpeciesManager(managers.app);
+    SpeciesManager.reset();
+    speciesManager = SpeciesManager.get;
   });
 
   test("Number of catches", () {

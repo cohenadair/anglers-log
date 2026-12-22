@@ -24,7 +24,7 @@ class TripListPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var tripManager = TripManager.of(context);
+    var tripManager = TripManager.get;
 
     return ManageableListPage<Trip>(
       titleBuilder: (trips) =>

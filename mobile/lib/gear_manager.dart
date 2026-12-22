@@ -4,15 +4,22 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/utils/protobuf_utils.dart';
 
-import 'app_manager.dart';
 import 'catch_manager.dart';
 import 'image_entity_manager.dart';
 import 'model/gen/anglers_log.pb.dart';
 
 class GearManager extends ImageEntityManager<Gear> {
-  static GearManager of(BuildContext context) => AppManager.get.gearManager;
+  static var _instance = GearManager._();
 
-  GearManager(super.app);
+  static GearManager get get => _instance;
+
+  @visibleForTesting
+  static void set(GearManager manager) => _instance = manager;
+
+  @visibleForTesting
+  static void reset() => _instance = GearManager._();
+
+  GearManager._();
 
   @override
   Gear entityFromBytes(List<int> bytes) => Gear.fromBuffer(bytes);

@@ -19,7 +19,6 @@ import 'package:path/path.dart';
 import 'package:quiver/strings.dart';
 
 import '../angler_manager.dart';
-import '../app_manager.dart';
 import '../bait_category_manager.dart';
 import '../bait_manager.dart';
 import '../catch_manager.dart';
@@ -110,26 +109,23 @@ class LegacyImporter {
     : _zipFile = null,
       _legacyJsonResult = result;
 
-  AnglerManager get _anglerManager => AppManager.get.anglerManager;
+  AnglerManager get _anglerManager => AnglerManager.get;
 
-  BaitCategoryManager get _baitCategoryManager =>
-      AppManager.get.baitCategoryManager;
+  BaitCategoryManager get _baitCategoryManager => BaitCategoryManager.get;
 
-  BaitManager get _baitManager => AppManager.get.baitManager;
+  BaitManager get _baitManager => BaitManager.get;
 
-  BodyOfWaterManager get _bodyOfWaterManager =>
-      AppManager.get.bodyOfWaterManager;
+  BodyOfWaterManager get _bodyOfWaterManager => BodyOfWaterManager.get;
 
   FishingSpotManager get _fishingSpotManager => FishingSpotManager.get;
 
-  MethodManager get _methodManager => AppManager.get.methodManager;
+  MethodManager get _methodManager => MethodManager.get;
 
-  SpeciesManager get _speciesManager => AppManager.get.speciesManager;
+  SpeciesManager get _speciesManager => SpeciesManager.get;
 
-  TripManager get _tripManager => AppManager.get.tripManager;
+  TripManager get _tripManager => TripManager.get;
 
-  WaterClarityManager get _waterClarityManager =>
-      AppManager.get.waterClarityManager;
+  WaterClarityManager get _waterClarityManager => WaterClarityManager.get;
 
   String get _jsonString => jsonEncode(_json);
 

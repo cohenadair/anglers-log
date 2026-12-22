@@ -44,7 +44,8 @@ void main() {
       ),
     );
 
-    gpsTrailManager = GpsTrailManager(managers.app);
+    GpsTrailManager.reset();
+    gpsTrailManager = GpsTrailManager.get;
   });
 
   testWidgets("matchesFilter", (tester) async {
@@ -256,7 +257,8 @@ void main() {
     ).thenAnswer((_) => testStreamController.stream);
 
     // Reset GpsTrailManager to listen to the updated location stream.
-    gpsTrailManager = GpsTrailManager(managers.app);
+    GpsTrailManager.reset();
+    gpsTrailManager = GpsTrailManager.get;
 
     testStreamController.add(
       LocationPoint(lat: 35.75919, lng: 105.88602, heading: 100),
@@ -276,7 +278,8 @@ void main() {
     ).thenReturn(LocationPoint(lat: 35.75919, lng: 105.88602, heading: 3));
 
     // Reset GpsTrailManager to listen to the updated location stream.
-    gpsTrailManager = GpsTrailManager(managers.app);
+    GpsTrailManager.reset();
+    gpsTrailManager = GpsTrailManager.get;
     await gpsTrailManager.init();
 
     // Start tracking.
@@ -302,7 +305,8 @@ void main() {
     ).thenReturn(LocationPoint(lat: 35.75919, lng: 105.88602, heading: 3));
 
     // Reset GpsTrailManager to listen to the updated location stream.
-    gpsTrailManager = GpsTrailManager(managers.app);
+    GpsTrailManager.reset();
+    gpsTrailManager = GpsTrailManager.get;
     await gpsTrailManager.init();
 
     // Start tracking.

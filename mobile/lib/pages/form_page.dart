@@ -376,8 +376,7 @@ class _SelectionPage extends StatefulWidget {
 }
 
 class _SelectionPageState extends State<_SelectionPage> {
-  CustomEntityManager get customEntityManager =>
-      CustomEntityManager.of(context);
+  CustomEntityManager get customEntityManager => CustomEntityManager.get;
 
   IconData get _addItemIconData => Icons.add;
 

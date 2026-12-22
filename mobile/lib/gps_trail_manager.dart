@@ -7,7 +7,6 @@ import 'package:collection/collection.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:fixnum/fixnum.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mobile/app_manager.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/location_monitor.dart';
 import 'package:mobile/trip_manager.dart';
@@ -26,20 +25,27 @@ extension GpsTrailEventType on EntityEventType {
 }
 
 class GpsTrailManager extends EntityManager<GpsTrail> {
-  static GpsTrailManager of(BuildContext context) =>
-      AppManager.get.gpsTrailManager;
+  static var _instance = GpsTrailManager._();
+
+  static GpsTrailManager get get => _instance;
+
+  @visibleForTesting
+  static void set(GpsTrailManager manager) => _instance = manager;
+
+  @visibleForTesting
+  static void reset() => _instance = GpsTrailManager._();
+
+  GpsTrailManager._();
 
   final _log = const Log("GpsTrailManager");
 
   GpsTrail? _activeTrail;
 
-  BodyOfWaterManager get _bodyOfWaterManager => appManager.bodyOfWaterManager;
+  BodyOfWaterManager get _bodyOfWaterManager => BodyOfWaterManager.get;
 
-  LocationMonitor get _locationMonitor => appManager.locationMonitor;
+  LocationMonitor get _locationMonitor => LocationMonitor.get;
 
-  TripManager get _tripManager => appManager.tripManager;
-
-  GpsTrailManager(super.app);
+  TripManager get _tripManager => TripManager.get;
 
   @override
   Future<void> init() async {

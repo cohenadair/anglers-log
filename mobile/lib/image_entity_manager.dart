@@ -11,9 +11,7 @@ abstract class ImageEntityManager<T extends GeneratedMessage>
 
   void clearImageName(T entity);
 
-  ImageEntityManager(super.app);
-
-  ImageManager get _imageManager => appManager.imageManager;
+  ImageManager get _imageManager => ImageManager.get;
 
   @override
   Future<bool> addOrUpdate(

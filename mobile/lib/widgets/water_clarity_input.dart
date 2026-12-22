@@ -16,7 +16,7 @@ class WaterClarityInput extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return EntityPickerInput<WaterClarity>.single(
-      manager: WaterClarityManager.of(context),
+      manager: WaterClarityManager.get,
       controller: controller,
       title: L10n.get.app.fieldWaterClarityLabel,
       listPage: (settings) => WaterClarityListPage(pickerSettings: settings),

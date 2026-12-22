@@ -40,9 +40,9 @@ class _TripSummaryState extends State<TripSummary> {
   late TripReport _report;
   late DateRange _dateRange;
 
-  IsolatesWrapper get _isolatesWrapper => IsolatesWrapper.of(context);
+  IsolatesWrapper get _isolatesWrapper => IsolatesWrapper.get;
 
-  TripManager get _tripManager => TripManager.of(context);
+  TripManager get _tripManager => TripManager.get;
 
   @override
   void initState() {

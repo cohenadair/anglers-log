@@ -25,9 +25,9 @@ class SaveGpsTrailPage extends StatefulWidget {
 class _SaveGpsTrailPageState extends State<SaveGpsTrailPage> {
   final _bodyOfWaterController = IdInputController();
 
-  BodyOfWaterManager get _bodyOfWaterManager => BodyOfWaterManager.of(context);
+  BodyOfWaterManager get _bodyOfWaterManager => BodyOfWaterManager.get;
 
-  GpsTrailManager get _gpsTrailManager => GpsTrailManager.of(context);
+  GpsTrailManager get _gpsTrailManager => GpsTrailManager.get;
 
   GpsTrail get _oldTrail => widget.oldTrail;
 

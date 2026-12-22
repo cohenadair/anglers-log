@@ -16,7 +16,8 @@ void main() {
   setUp(() {
     managers = StubbedManagers.create();
 
-    gearManager = GearManager(managers.app);
+    GearManager.reset();
+    gearManager = GearManager.get;
 
     when(
       managers.localDatabaseManager.insertOrReplace(any, any),

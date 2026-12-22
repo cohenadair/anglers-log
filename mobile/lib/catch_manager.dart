@@ -9,7 +9,6 @@ import 'package:collection/collection.dart';
 import 'package:fixnum/fixnum.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mobile/app_manager.dart';
 import 'package:mobile/gear_manager.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/trip_manager.dart';
@@ -41,7 +40,7 @@ class CatchManager extends EntityManager<Catch> {
   @visibleForTesting
   static void reset() => _instance = CatchManager._();
 
-  CatchManager._() : super(AppManager.get);
+  CatchManager._();
 
   /// The number of meters by which to increase a [GpsTrail] bounds when
   /// determining if a catch occurred with that [GpsTrail].
@@ -49,27 +48,25 @@ class CatchManager extends EntityManager<Catch> {
 
   final _log = const Log("CatchManager");
 
-  AnglerManager get _anglerManager => appManager.anglerManager;
+  AnglerManager get _anglerManager => AnglerManager.get;
 
-  BaitManager get _baitManager => appManager.baitManager;
+  BaitManager get _baitManager => BaitManager.get;
 
-  CustomEntityManager get _customEntityManager =>
-      appManager.customEntityManager;
+  CustomEntityManager get _customEntityManager => CustomEntityManager.get;
 
   FishingSpotManager get _fishingSpotManager => FishingSpotManager.get;
 
-  GearManager get _gearManager => appManager.gearManager;
+  GearManager get _gearManager => GearManager.get;
 
-  ImageManager get _imageManager => appManager.imageManager;
+  ImageManager get _imageManager => ImageManager.get;
 
-  MethodManager get _methodManager => appManager.methodManager;
+  MethodManager get _methodManager => MethodManager.get;
 
-  SpeciesManager get _speciesManager => appManager.speciesManager;
+  SpeciesManager get _speciesManager => SpeciesManager.get;
 
-  TripManager get _tripManager => appManager.tripManager;
+  TripManager get _tripManager => TripManager.get;
 
-  WaterClarityManager get _waterClarityManager =>
-      appManager.waterClarityManager;
+  WaterClarityManager get _waterClarityManager => WaterClarityManager.get;
 
   @override
   Future<void> init() async {

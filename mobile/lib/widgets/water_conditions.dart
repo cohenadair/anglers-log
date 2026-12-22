@@ -17,7 +17,7 @@ class WaterConditions extends StatelessWidget {
   Widget build(BuildContext context) {
     var waterValues = <String>[];
 
-    var clarity = WaterClarityManager.of(context).entity(entity.waterClarityId);
+    var clarity = WaterClarityManager.get.entity(entity.waterClarityId);
     if (clarity != null) {
       waterValues.add(clarity.name);
     }

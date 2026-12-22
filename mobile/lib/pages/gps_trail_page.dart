@@ -43,7 +43,7 @@ class _GpsTrailPageState extends State<GpsTrailPage> {
   var _isMapIdle = false;
   var _didFitTrail = false;
 
-  BodyOfWaterManager get _bodyOfWaterManager => BodyOfWaterManager.of(context);
+  BodyOfWaterManager get _bodyOfWaterManager => BodyOfWaterManager.get;
 
   GpsTrail get _trail => widget.trail;
 

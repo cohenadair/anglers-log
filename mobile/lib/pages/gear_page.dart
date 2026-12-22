@@ -26,7 +26,7 @@ class GearPage extends StatefulWidget {
 }
 
 class _GearPageState extends State<GearPage> {
-  GearManager get _gearManager => GearManager.of(context);
+  GearManager get _gearManager => GearManager.get;
 
   late Gear _gear;
 

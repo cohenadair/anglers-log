@@ -18,7 +18,7 @@ class AnglerListPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var anglerManager = AnglerManager.of(context);
+    var anglerManager = AnglerManager.get;
 
     return ManageableListPage<Angler>(
       titleBuilder: (anglers) =>

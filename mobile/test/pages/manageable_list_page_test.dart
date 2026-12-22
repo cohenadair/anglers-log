@@ -67,8 +67,8 @@ void main() {
     ).thenAnswer((_) => const Stream.empty());
     when(managers.lib.subscriptionManager.isPro).thenReturn(false);
 
-    speciesManager = SpeciesManager(managers.app);
-    when(managers.app.speciesManager).thenReturn(speciesManager);
+    SpeciesManager.reset();
+    speciesManager = SpeciesManager.get;
   });
 
   List<String> loadItems(searchQuery) {
@@ -947,7 +947,8 @@ void main() {
       managers.localDatabaseManager.insertOrReplace(any, any),
     ).thenAnswer((_) => Future.value(true));
 
-    var speciesManager = SpeciesManager(managers.app);
+    SpeciesManager.reset();
+    var speciesManager = SpeciesManager.get;
 
     await tester.pumpWidget(
       Testable(

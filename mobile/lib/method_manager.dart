@@ -3,14 +3,21 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/named_entity_manager.dart';
 
-import 'app_manager.dart';
 import 'catch_manager.dart';
 import 'model/gen/anglers_log.pb.dart';
 
 class MethodManager extends NamedEntityManager<Method> {
-  static MethodManager of(BuildContext context) => AppManager.get.methodManager;
+  static var _instance = MethodManager._();
 
-  MethodManager(super.app);
+  static MethodManager get get => _instance;
+
+  @visibleForTesting
+  static void set(MethodManager manager) => _instance = manager;
+
+  @visibleForTesting
+  static void reset() => _instance = MethodManager._();
+
+  MethodManager._();
 
   @override
   Method entityFromBytes(List<int> bytes) => Method.fromBuffer(bytes);

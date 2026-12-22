@@ -4,109 +4,108 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'dart:async' as _i2;
-import 'dart:convert' as _i40;
-import 'dart:io' as _i39;
-import 'dart:typed_data' as _i58;
-import 'dart:ui' as _i68;
+import 'dart:convert' as _i13;
+import 'dart:io' as _i12;
+import 'dart:typed_data' as _i33;
+import 'dart:ui' as _i56;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as _i60;
-import 'package:adair_flutter_lib/model/gen/adair_flutter_lib.pb.dart' as _i75;
-import 'package:adair_flutter_lib/utils/validator.dart' as _i88;
+import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as _i40;
+import 'package:adair_flutter_lib/model/gen/adair_flutter_lib.pb.dart' as _i66;
+import 'package:adair_flutter_lib/utils/validator.dart' as _i87;
 import 'package:adair_flutter_lib/wrappers/local_notifications_wrapper.dart'
-    as _i76;
+    as _i73;
 import 'package:adair_flutter_lib/wrappers/permission_handler_wrapper.dart'
-    as _i80;
-import 'package:cupertino_ui/cupertino_ui.dart' as _i54;
-import 'package:device_info_plus/src/model/android_device_info.dart' as _i5;
-import 'package:fixnum/fixnum.dart' as _i47;
-import 'package:flutter/services.dart' as _i45;
-import 'package:flutter_image_compress/flutter_image_compress.dart' as _i64;
+    as _i77;
+import 'package:cupertino_ui/cupertino_ui.dart' as _i27;
+import 'package:device_info_plus/src/model/android_device_info.dart' as _i4;
+import 'package:fixnum/fixnum.dart' as _i20;
+import 'package:flutter/services.dart' as _i18;
+import 'package:flutter_image_compress/flutter_image_compress.dart' as _i49;
 import 'package:flutter_local_notifications/flutter_local_notifications.dart'
-    as _i42;
-import 'package:geolocator/geolocator.dart' as _i63;
-import 'package:google_sign_in/google_sign_in.dart' as _i38;
-import 'package:googleapis/drive/v3.dart' as _i36;
-import 'package:googleapis/shared.dart' as _i37;
-import 'package:googleapis_auth/googleapis_auth.dart' as _i34;
-import 'package:http/http.dart' as _i35;
-import 'package:listen/src/listen.dart' as _i65;
-import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart' as _i43;
-import 'package:material_ui/material_ui.dart' as _i74;
-import 'package:mobile/angler_manager.dart' as _i6;
-import 'package:mobile/app_manager.dart' as _i3;
-import 'package:mobile/atmosphere_fetcher.dart' as _i57;
-import 'package:mobile/backup_restore_manager.dart' as _i7;
-import 'package:mobile/bait_category_manager.dart' as _i8;
-import 'package:mobile/bait_manager.dart' as _i9;
-import 'package:mobile/body_of_water_manager.dart' as _i10;
-import 'package:mobile/catch_manager.dart' as _i59;
-import 'package:mobile/custom_entity_manager.dart' as _i11;
-import 'package:mobile/database/legacy_importer.dart' as _i86;
-import 'package:mobile/entity_manager.dart' as _i56;
-import 'package:mobile/fishing_license_manager.dart' as _i61;
-import 'package:mobile/fishing_spot_manager.dart' as _i62;
-import 'package:mobile/gear_manager.dart' as _i12;
-import 'package:mobile/gps_trail_manager.dart' as _i13;
-import 'package:mobile/image_manager.dart' as _i14;
-import 'package:mobile/local_database_manager.dart' as _i66;
-import 'package:mobile/location_data_fetcher.dart' as _i67;
-import 'package:mobile/location_monitor.dart' as _i15;
-import 'package:mobile/map/map_controller.dart' as _i78;
-import 'package:mobile/method_manager.dart' as _i16;
-import 'package:mobile/model/gen/anglers_log.pb.dart' as _i4;
-import 'package:mobile/model/gen/user_polls.pb.dart' as _i70;
-import 'package:mobile/notification_manager.dart' as _i17;
-import 'package:mobile/pages/manageable_list_page.dart' as _i95;
-import 'package:mobile/poll_manager.dart' as _i69;
-import 'package:mobile/preference_manager.dart' as _i71;
-import 'package:mobile/properties_manager.dart' as _i72;
-import 'package:mobile/region_manager.dart' as _i81;
-import 'package:mobile/report_manager.dart' as _i18;
-import 'package:mobile/species_manager.dart' as _i19;
-import 'package:mobile/trip_manager.dart' as _i20;
-import 'package:mobile/user_preference_manager.dart' as _i73;
-import 'package:mobile/utils/map_utils.dart' as _i79;
-import 'package:mobile/water_clarity_manager.dart' as _i21;
-import 'package:mobile/widgets/fetch_input_header.dart' as _i33;
-import 'package:mobile/widgets/input_controller.dart' as _i53;
-import 'package:mobile/widgets/quantity_picker_input.dart' as _i94;
-import 'package:mobile/wrappers/csv_wrapper.dart' as _i22;
-import 'package:mobile/wrappers/drive_api_wrapper.dart' as _i23;
-import 'package:mobile/wrappers/exif_wrapper.dart' as _i24;
-import 'package:mobile/wrappers/geolocator_wrapper.dart' as _i25;
-import 'package:mobile/wrappers/google_sign_in_wrapper.dart' as _i26;
-import 'package:mobile/wrappers/image_compress_wrapper.dart' as _i27;
-import 'package:mobile/wrappers/image_picker_wrapper.dart' as _i28;
-import 'package:mobile/wrappers/isolates_wrapper.dart' as _i29;
-import 'package:mobile/wrappers/mapbox_wrapper.dart' as _i77;
-import 'package:mobile/wrappers/photo_manager_wrapper.dart' as _i30;
-import 'package:mobile/wrappers/region_settings_wrapper.dart' as _i82;
-import 'package:mobile/wrappers/services_wrapper.dart' as _i31;
+    as _i15;
+import 'package:geolocator/geolocator.dart' as _i46;
+import 'package:google_sign_in/google_sign_in.dart' as _i11;
+import 'package:googleapis/drive/v3.dart' as _i9;
+import 'package:googleapis/shared.dart' as _i10;
+import 'package:googleapis_auth/googleapis_auth.dart' as _i7;
+import 'package:http/http.dart' as _i8;
+import 'package:listen/src/listen.dart' as _i50;
+import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart' as _i16;
+import 'package:material_ui/material_ui.dart' as _i65;
+import 'package:mobile/angler_manager.dart' as _i28;
+import 'package:mobile/app_manager.dart' as _i31;
+import 'package:mobile/atmosphere_fetcher.dart' as _i32;
+import 'package:mobile/backup_restore_manager.dart' as _i34;
+import 'package:mobile/bait_category_manager.dart' as _i35;
+import 'package:mobile/bait_manager.dart' as _i36;
+import 'package:mobile/body_of_water_manager.dart' as _i37;
+import 'package:mobile/catch_manager.dart' as _i38;
+import 'package:mobile/custom_entity_manager.dart' as _i39;
+import 'package:mobile/database/legacy_importer.dart' as _i85;
+import 'package:mobile/entity_manager.dart' as _i30;
+import 'package:mobile/fishing_license_manager.dart' as _i42;
+import 'package:mobile/fishing_spot_manager.dart' as _i43;
+import 'package:mobile/gear_manager.dart' as _i44;
+import 'package:mobile/gps_trail_manager.dart' as _i47;
+import 'package:mobile/image_manager.dart' as _i48;
+import 'package:mobile/local_database_manager.dart' as _i51;
+import 'package:mobile/location_data_fetcher.dart' as _i52;
+import 'package:mobile/location_monitor.dart' as _i53;
+import 'package:mobile/map/map_controller.dart' as _i75;
+import 'package:mobile/method_manager.dart' as _i54;
+import 'package:mobile/model/gen/anglers_log.pb.dart' as _i3;
+import 'package:mobile/model/gen/user_polls.pb.dart' as _i58;
+import 'package:mobile/notification_manager.dart' as _i55;
+import 'package:mobile/pages/manageable_list_page.dart' as _i94;
+import 'package:mobile/poll_manager.dart' as _i57;
+import 'package:mobile/preference_manager.dart' as _i59;
+import 'package:mobile/properties_manager.dart' as _i60;
+import 'package:mobile/region_manager.dart' as _i79;
+import 'package:mobile/report_manager.dart' as _i61;
+import 'package:mobile/species_manager.dart' as _i62;
+import 'package:mobile/trip_manager.dart' as _i63;
+import 'package:mobile/user_preference_manager.dart' as _i64;
+import 'package:mobile/utils/map_utils.dart' as _i76;
+import 'package:mobile/water_clarity_manager.dart' as _i67;
+import 'package:mobile/widgets/fetch_input_header.dart' as _i6;
+import 'package:mobile/widgets/input_controller.dart' as _i26;
+import 'package:mobile/widgets/quantity_picker_input.dart' as _i93;
+import 'package:mobile/wrappers/csv_wrapper.dart' as _i68;
+import 'package:mobile/wrappers/drive_api_wrapper.dart' as _i41;
+import 'package:mobile/wrappers/exif_wrapper.dart' as _i69;
+import 'package:mobile/wrappers/geolocator_wrapper.dart' as _i45;
+import 'package:mobile/wrappers/google_sign_in_wrapper.dart' as _i70;
+import 'package:mobile/wrappers/image_compress_wrapper.dart' as _i71;
+import 'package:mobile/wrappers/isolates_wrapper.dart' as _i72;
+import 'package:mobile/wrappers/mapbox_wrapper.dart' as _i74;
+import 'package:mobile/wrappers/photo_manager_wrapper.dart' as _i78;
+import 'package:mobile/wrappers/region_settings_wrapper.dart' as _i80;
+import 'package:mobile/wrappers/services_wrapper.dart' as _i81;
 import 'package:mockito/mockito.dart' as _i1;
-import 'package:mockito/src/dummies.dart' as _i55;
-import 'package:native_exif/native_exif.dart' as _i41;
-import 'package:package_info_plus/package_info_plus.dart' as _i91;
-import 'package:photo_manager/photo_manager.dart' as _i48;
-import 'package:protobuf/protobuf.dart' as _i46;
-import 'package:purchases_flutter/models/entitlement_info_wrapper.dart' as _i83;
+import 'package:mockito/src/dummies.dart' as _i29;
+import 'package:native_exif/native_exif.dart' as _i14;
+import 'package:package_info_plus/package_info_plus.dart' as _i90;
+import 'package:photo_manager/photo_manager.dart' as _i21;
+import 'package:protobuf/protobuf.dart' as _i19;
+import 'package:purchases_flutter/models/entitlement_info_wrapper.dart' as _i82;
 import 'package:purchases_flutter/models/entitlement_infos_wrapper.dart'
-    as _i52;
-import 'package:purchases_flutter/models/offering_wrapper.dart' as _i89;
-import 'package:purchases_flutter/models/package_wrapper.dart' as _i90;
+    as _i25;
+import 'package:purchases_flutter/models/offering_wrapper.dart' as _i88;
+import 'package:purchases_flutter/models/package_wrapper.dart' as _i89;
 import 'package:purchases_flutter/models/presented_offering_context_wrapper.dart'
-    as _i51;
-import 'package:purchases_flutter/models/store.dart' as _i84;
-import 'package:purchases_flutter/models/store_transaction.dart' as _i92;
+    as _i24;
+import 'package:purchases_flutter/models/store.dart' as _i83;
+import 'package:purchases_flutter/models/store_transaction.dart' as _i91;
 import 'package:purchases_flutter/models/subscription_info_wrapper.dart'
-    as _i93;
-import 'package:purchases_flutter/models/verification_result.dart' as _i85;
-import 'package:purchases_flutter/object_wrappers.dart' as _i50;
-import 'package:purchases_flutter/purchases_flutter.dart' as _i87;
-import 'package:region_settings/region_settings.dart' as _i44;
-import 'package:sqflite/sqflite.dart' as _i49;
-import 'package:timezone/timezone.dart' as _i32;
+    as _i92;
+import 'package:purchases_flutter/models/verification_result.dart' as _i84;
+import 'package:purchases_flutter/object_wrappers.dart' as _i23;
+import 'package:purchases_flutter/purchases_flutter.dart' as _i86;
+import 'package:region_settings/region_settings.dart' as _i17;
+import 'package:sqflite/sqflite.dart' as _i22;
+import 'package:timezone/timezone.dart' as _i5;
 
-import 'mocks.dart' as _i96;
+import 'mocks.dart' as _i95;
 
 // ignore_for_file: type=lint
 // ignore_for_file: avoid_redundant_argument_values
@@ -130,821 +129,664 @@ class _FakeStreamController_0<T> extends _i1.SmartFake
     : super(parent, parentInvocation);
 }
 
-class _FakeAppManager_1 extends _i1.SmartFake implements _i3.AppManager {
-  _FakeAppManager_1(Object parent, Invocation parentInvocation)
+class _FakeAngler_1 extends _i1.SmartFake implements _i3.Angler {
+  _FakeAngler_1(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeAngler_2 extends _i1.SmartFake implements _i4.Angler {
-  _FakeAngler_2(Object parent, Invocation parentInvocation)
+class _FakeId_2 extends _i1.SmartFake implements _i3.Id {
+  _FakeId_2(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeId_3 extends _i1.SmartFake implements _i4.Id {
-  _FakeId_3(Object parent, Invocation parentInvocation)
-    : super(parent, parentInvocation);
-}
-
-class _FakeStreamSubscription_4<T> extends _i1.SmartFake
+class _FakeStreamSubscription_3<T> extends _i1.SmartFake
     implements _i2.StreamSubscription<T> {
-  _FakeStreamSubscription_4(Object parent, Invocation parentInvocation)
+  _FakeStreamSubscription_3(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeAndroidBuildVersion_5 extends _i1.SmartFake
-    implements _i5.AndroidBuildVersion {
-  _FakeAndroidBuildVersion_5(Object parent, Invocation parentInvocation)
+class _FakeAndroidBuildVersion_4 extends _i1.SmartFake
+    implements _i4.AndroidBuildVersion {
+  _FakeAndroidBuildVersion_4(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeAnglerManager_6 extends _i1.SmartFake implements _i6.AnglerManager {
-  _FakeAnglerManager_6(Object parent, Invocation parentInvocation)
+class _FakeTZDateTime_5 extends _i1.SmartFake implements _i5.TZDateTime {
+  _FakeTZDateTime_5(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeBackupRestoreManager_7 extends _i1.SmartFake
-    implements _i7.BackupRestoreManager {
-  _FakeBackupRestoreManager_7(Object parent, Invocation parentInvocation)
+class _FakeFetchInputResult_6<T> extends _i1.SmartFake
+    implements _i6.FetchInputResult<T> {
+  _FakeFetchInputResult_6(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeBaitCategoryManager_8 extends _i1.SmartFake
-    implements _i8.BaitCategoryManager {
-  _FakeBaitCategoryManager_8(Object parent, Invocation parentInvocation)
+class _FakeAccessCredentials_7 extends _i1.SmartFake
+    implements _i7.AccessCredentials {
+  _FakeAccessCredentials_7(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeBaitManager_9 extends _i1.SmartFake implements _i9.BaitManager {
-  _FakeBaitManager_9(Object parent, Invocation parentInvocation)
+class _FakeResponse_8 extends _i1.SmartFake implements _i8.Response {
+  _FakeResponse_8(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeBodyOfWaterManager_10 extends _i1.SmartFake
-    implements _i10.BodyOfWaterManager {
-  _FakeBodyOfWaterManager_10(Object parent, Invocation parentInvocation)
+class _FakeStreamedResponse_9 extends _i1.SmartFake
+    implements _i8.StreamedResponse {
+  _FakeStreamedResponse_9(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeCustomEntityManager_11 extends _i1.SmartFake
-    implements _i11.CustomEntityManager {
-  _FakeCustomEntityManager_11(Object parent, Invocation parentInvocation)
+class _FakeBaitCategory_10 extends _i1.SmartFake implements _i3.BaitCategory {
+  _FakeBaitCategory_10(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeGearManager_12 extends _i1.SmartFake implements _i12.GearManager {
-  _FakeGearManager_12(Object parent, Invocation parentInvocation)
+class _FakeBait_11 extends _i1.SmartFake implements _i3.Bait {
+  _FakeBait_11(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeGpsTrailManager_13 extends _i1.SmartFake
-    implements _i13.GpsTrailManager {
-  _FakeGpsTrailManager_13(Object parent, Invocation parentInvocation)
+class _FakeBodyOfWater_12 extends _i1.SmartFake implements _i3.BodyOfWater {
+  _FakeBodyOfWater_12(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeImageManager_14 extends _i1.SmartFake implements _i14.ImageManager {
-  _FakeImageManager_14(Object parent, Invocation parentInvocation)
+class _FakeCatch_13 extends _i1.SmartFake implements _i3.Catch {
+  _FakeCatch_13(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeLocationMonitor_15 extends _i1.SmartFake
-    implements _i15.LocationMonitor {
-  _FakeLocationMonitor_15(Object parent, Invocation parentInvocation)
+class _FakeCustomEntity_14 extends _i1.SmartFake implements _i3.CustomEntity {
+  _FakeCustomEntity_14(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeMethodManager_16 extends _i1.SmartFake
-    implements _i16.MethodManager {
-  _FakeMethodManager_16(Object parent, Invocation parentInvocation)
+class _FakeAboutResource_15 extends _i1.SmartFake implements _i9.AboutResource {
+  _FakeAboutResource_15(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeNotificationManager_17 extends _i1.SmartFake
-    implements _i17.NotificationManager {
-  _FakeNotificationManager_17(Object parent, Invocation parentInvocation)
+class _FakeAppsResource_16 extends _i1.SmartFake implements _i9.AppsResource {
+  _FakeAppsResource_16(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeReportManager_18 extends _i1.SmartFake
-    implements _i18.ReportManager {
-  _FakeReportManager_18(Object parent, Invocation parentInvocation)
+class _FakeChangesResource_17 extends _i1.SmartFake
+    implements _i9.ChangesResource {
+  _FakeChangesResource_17(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeSpeciesManager_19 extends _i1.SmartFake
-    implements _i19.SpeciesManager {
-  _FakeSpeciesManager_19(Object parent, Invocation parentInvocation)
+class _FakeChannelsResource_18 extends _i1.SmartFake
+    implements _i9.ChannelsResource {
+  _FakeChannelsResource_18(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeTripManager_20 extends _i1.SmartFake implements _i20.TripManager {
-  _FakeTripManager_20(Object parent, Invocation parentInvocation)
+class _FakeCommentsResource_19 extends _i1.SmartFake
+    implements _i9.CommentsResource {
+  _FakeCommentsResource_19(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeWaterClarityManager_21 extends _i1.SmartFake
-    implements _i21.WaterClarityManager {
-  _FakeWaterClarityManager_21(Object parent, Invocation parentInvocation)
+class _FakeDrivesResource_20 extends _i1.SmartFake
+    implements _i9.DrivesResource {
+  _FakeDrivesResource_20(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeCsvWrapper_22 extends _i1.SmartFake implements _i22.CsvWrapper {
-  _FakeCsvWrapper_22(Object parent, Invocation parentInvocation)
+class _FakeFilesResource_21 extends _i1.SmartFake implements _i9.FilesResource {
+  _FakeFilesResource_21(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeDriveApiWrapper_23 extends _i1.SmartFake
-    implements _i23.DriveApiWrapper {
-  _FakeDriveApiWrapper_23(Object parent, Invocation parentInvocation)
+class _FakePermissionsResource_22 extends _i1.SmartFake
+    implements _i9.PermissionsResource {
+  _FakePermissionsResource_22(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeExifWrapper_24 extends _i1.SmartFake implements _i24.ExifWrapper {
-  _FakeExifWrapper_24(Object parent, Invocation parentInvocation)
+class _FakeRepliesResource_23 extends _i1.SmartFake
+    implements _i9.RepliesResource {
+  _FakeRepliesResource_23(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeGeolocatorWrapper_25 extends _i1.SmartFake
-    implements _i25.GeolocatorWrapper {
-  _FakeGeolocatorWrapper_25(Object parent, Invocation parentInvocation)
+class _FakeRevisionsResource_24 extends _i1.SmartFake
+    implements _i9.RevisionsResource {
+  _FakeRevisionsResource_24(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeGoogleSignInWrapper_26 extends _i1.SmartFake
-    implements _i26.GoogleSignInWrapper {
-  _FakeGoogleSignInWrapper_26(Object parent, Invocation parentInvocation)
+class _FakeTeamdrivesResource_25 extends _i1.SmartFake
+    implements _i9.TeamdrivesResource {
+  _FakeTeamdrivesResource_25(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeImageCompressWrapper_27 extends _i1.SmartFake
-    implements _i27.ImageCompressWrapper {
-  _FakeImageCompressWrapper_27(Object parent, Invocation parentInvocation)
+class _FakeFile_26 extends _i1.SmartFake implements _i9.File {
+  _FakeFile_26(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeImagePickerWrapper_28 extends _i1.SmartFake
-    implements _i28.ImagePickerWrapper {
-  _FakeImagePickerWrapper_28(Object parent, Invocation parentInvocation)
+class _FakeGeneratedIds_27 extends _i1.SmartFake implements _i9.GeneratedIds {
+  _FakeGeneratedIds_27(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeIsolatesWrapper_29 extends _i1.SmartFake
-    implements _i29.IsolatesWrapper {
-  _FakeIsolatesWrapper_29(Object parent, Invocation parentInvocation)
+class _FakeObject_28 extends _i1.SmartFake implements Object {
+  _FakeObject_28(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakePhotoManagerWrapper_30 extends _i1.SmartFake
-    implements _i30.PhotoManagerWrapper {
-  _FakePhotoManagerWrapper_30(Object parent, Invocation parentInvocation)
+class _FakeFileList_29 extends _i1.SmartFake implements _i9.FileList {
+  _FakeFileList_29(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeServicesWrapper_31 extends _i1.SmartFake
-    implements _i31.ServicesWrapper {
-  _FakeServicesWrapper_31(Object parent, Invocation parentInvocation)
+class _FakeLabelList_30 extends _i1.SmartFake implements _i9.LabelList {
+  _FakeLabelList_30(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeTZDateTime_32 extends _i1.SmartFake implements _i32.TZDateTime {
-  _FakeTZDateTime_32(Object parent, Invocation parentInvocation)
+class _FakeModifyLabelsResponse_31 extends _i1.SmartFake
+    implements _i9.ModifyLabelsResponse {
+  _FakeModifyLabelsResponse_31(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeFetchInputResult_33<T> extends _i1.SmartFake
-    implements _i33.FetchInputResult<T> {
-  _FakeFetchInputResult_33(Object parent, Invocation parentInvocation)
+class _Fake$Channel01_32 extends _i1.SmartFake implements _i10.$Channel01 {
+  _Fake$Channel01_32(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeAccessCredentials_34 extends _i1.SmartFake
-    implements _i34.AccessCredentials {
-  _FakeAccessCredentials_34(Object parent, Invocation parentInvocation)
+class _FakeDriveApi_33 extends _i1.SmartFake implements _i9.DriveApi {
+  _FakeDriveApi_33(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeResponse_35 extends _i1.SmartFake implements _i35.Response {
-  _FakeResponse_35(Object parent, Invocation parentInvocation)
+class _FakeFishingLicense_34 extends _i1.SmartFake
+    implements _i3.FishingLicense {
+  _FakeFishingLicense_34(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeStreamedResponse_36 extends _i1.SmartFake
-    implements _i35.StreamedResponse {
-  _FakeStreamedResponse_36(Object parent, Invocation parentInvocation)
+class _FakeFishingSpot_35 extends _i1.SmartFake implements _i3.FishingSpot {
+  _FakeFishingSpot_35(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeBaitCategory_37 extends _i1.SmartFake implements _i4.BaitCategory {
-  _FakeBaitCategory_37(Object parent, Invocation parentInvocation)
+class _FakeGear_36 extends _i1.SmartFake implements _i3.Gear {
+  _FakeGear_36(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeBait_38 extends _i1.SmartFake implements _i4.Bait {
-  _FakeBait_38(Object parent, Invocation parentInvocation)
+class _FakeGoogleSignInAuthentication_37 extends _i1.SmartFake
+    implements _i11.GoogleSignInAuthentication {
+  _FakeGoogleSignInAuthentication_37(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeBodyOfWater_39 extends _i1.SmartFake implements _i4.BodyOfWater {
-  _FakeBodyOfWater_39(Object parent, Invocation parentInvocation)
-    : super(parent, parentInvocation);
-}
-
-class _FakeCatch_40 extends _i1.SmartFake implements _i4.Catch {
-  _FakeCatch_40(Object parent, Invocation parentInvocation)
-    : super(parent, parentInvocation);
-}
-
-class _FakeCustomEntity_41 extends _i1.SmartFake implements _i4.CustomEntity {
-  _FakeCustomEntity_41(Object parent, Invocation parentInvocation)
-    : super(parent, parentInvocation);
-}
-
-class _FakeAboutResource_42 extends _i1.SmartFake
-    implements _i36.AboutResource {
-  _FakeAboutResource_42(Object parent, Invocation parentInvocation)
-    : super(parent, parentInvocation);
-}
-
-class _FakeAppsResource_43 extends _i1.SmartFake implements _i36.AppsResource {
-  _FakeAppsResource_43(Object parent, Invocation parentInvocation)
-    : super(parent, parentInvocation);
-}
-
-class _FakeChangesResource_44 extends _i1.SmartFake
-    implements _i36.ChangesResource {
-  _FakeChangesResource_44(Object parent, Invocation parentInvocation)
-    : super(parent, parentInvocation);
-}
-
-class _FakeChannelsResource_45 extends _i1.SmartFake
-    implements _i36.ChannelsResource {
-  _FakeChannelsResource_45(Object parent, Invocation parentInvocation)
-    : super(parent, parentInvocation);
-}
-
-class _FakeCommentsResource_46 extends _i1.SmartFake
-    implements _i36.CommentsResource {
-  _FakeCommentsResource_46(Object parent, Invocation parentInvocation)
-    : super(parent, parentInvocation);
-}
-
-class _FakeDrivesResource_47 extends _i1.SmartFake
-    implements _i36.DrivesResource {
-  _FakeDrivesResource_47(Object parent, Invocation parentInvocation)
-    : super(parent, parentInvocation);
-}
-
-class _FakeFilesResource_48 extends _i1.SmartFake
-    implements _i36.FilesResource {
-  _FakeFilesResource_48(Object parent, Invocation parentInvocation)
-    : super(parent, parentInvocation);
-}
-
-class _FakePermissionsResource_49 extends _i1.SmartFake
-    implements _i36.PermissionsResource {
-  _FakePermissionsResource_49(Object parent, Invocation parentInvocation)
-    : super(parent, parentInvocation);
-}
-
-class _FakeRepliesResource_50 extends _i1.SmartFake
-    implements _i36.RepliesResource {
-  _FakeRepliesResource_50(Object parent, Invocation parentInvocation)
-    : super(parent, parentInvocation);
-}
-
-class _FakeRevisionsResource_51 extends _i1.SmartFake
-    implements _i36.RevisionsResource {
-  _FakeRevisionsResource_51(Object parent, Invocation parentInvocation)
-    : super(parent, parentInvocation);
-}
-
-class _FakeTeamdrivesResource_52 extends _i1.SmartFake
-    implements _i36.TeamdrivesResource {
-  _FakeTeamdrivesResource_52(Object parent, Invocation parentInvocation)
-    : super(parent, parentInvocation);
-}
-
-class _FakeFile_53 extends _i1.SmartFake implements _i36.File {
-  _FakeFile_53(Object parent, Invocation parentInvocation)
-    : super(parent, parentInvocation);
-}
-
-class _FakeGeneratedIds_54 extends _i1.SmartFake implements _i36.GeneratedIds {
-  _FakeGeneratedIds_54(Object parent, Invocation parentInvocation)
-    : super(parent, parentInvocation);
-}
-
-class _FakeObject_55 extends _i1.SmartFake implements Object {
-  _FakeObject_55(Object parent, Invocation parentInvocation)
-    : super(parent, parentInvocation);
-}
-
-class _FakeFileList_56 extends _i1.SmartFake implements _i36.FileList {
-  _FakeFileList_56(Object parent, Invocation parentInvocation)
-    : super(parent, parentInvocation);
-}
-
-class _FakeLabelList_57 extends _i1.SmartFake implements _i36.LabelList {
-  _FakeLabelList_57(Object parent, Invocation parentInvocation)
-    : super(parent, parentInvocation);
-}
-
-class _FakeModifyLabelsResponse_58 extends _i1.SmartFake
-    implements _i36.ModifyLabelsResponse {
-  _FakeModifyLabelsResponse_58(Object parent, Invocation parentInvocation)
-    : super(parent, parentInvocation);
-}
-
-class _Fake$Channel01_59 extends _i1.SmartFake implements _i37.$Channel01 {
-  _Fake$Channel01_59(Object parent, Invocation parentInvocation)
-    : super(parent, parentInvocation);
-}
-
-class _FakeDriveApi_60 extends _i1.SmartFake implements _i36.DriveApi {
-  _FakeDriveApi_60(Object parent, Invocation parentInvocation)
-    : super(parent, parentInvocation);
-}
-
-class _FakeFishingLicense_61 extends _i1.SmartFake
-    implements _i4.FishingLicense {
-  _FakeFishingLicense_61(Object parent, Invocation parentInvocation)
-    : super(parent, parentInvocation);
-}
-
-class _FakeFishingSpot_62 extends _i1.SmartFake implements _i4.FishingSpot {
-  _FakeFishingSpot_62(Object parent, Invocation parentInvocation)
-    : super(parent, parentInvocation);
-}
-
-class _FakeGear_63 extends _i1.SmartFake implements _i4.Gear {
-  _FakeGear_63(Object parent, Invocation parentInvocation)
-    : super(parent, parentInvocation);
-}
-
-class _FakeGoogleSignInAuthentication_64 extends _i1.SmartFake
-    implements _i38.GoogleSignInAuthentication {
-  _FakeGoogleSignInAuthentication_64(Object parent, Invocation parentInvocation)
-    : super(parent, parentInvocation);
-}
-
-class _FakeGoogleSignInAuthorizationClient_65 extends _i1.SmartFake
-    implements _i38.GoogleSignInAuthorizationClient {
-  _FakeGoogleSignInAuthorizationClient_65(
+class _FakeGoogleSignInAuthorizationClient_38 extends _i1.SmartFake
+    implements _i11.GoogleSignInAuthorizationClient {
+  _FakeGoogleSignInAuthorizationClient_38(
     Object parent,
     Invocation parentInvocation,
   ) : super(parent, parentInvocation);
 }
 
-class _FakeGoogleSignInClientAuthorization_66 extends _i1.SmartFake
-    implements _i38.GoogleSignInClientAuthorization {
-  _FakeGoogleSignInClientAuthorization_66(
+class _FakeGoogleSignInClientAuthorization_39 extends _i1.SmartFake
+    implements _i11.GoogleSignInClientAuthorization {
+  _FakeGoogleSignInClientAuthorization_39(
     Object parent,
     Invocation parentInvocation,
   ) : super(parent, parentInvocation);
 }
 
-class _FakeGpsTrail_67 extends _i1.SmartFake implements _i4.GpsTrail {
-  _FakeGpsTrail_67(Object parent, Invocation parentInvocation)
+class _FakeGpsTrail_40 extends _i1.SmartFake implements _i3.GpsTrail {
+  _FakeGpsTrail_40(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeFile_68 extends _i1.SmartFake implements _i39.File {
-  _FakeFile_68(Object parent, Invocation parentInvocation)
+class _FakeFile_41 extends _i1.SmartFake implements _i12.File {
+  _FakeFile_41(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeEncoding_69 extends _i1.SmartFake implements _i40.Encoding {
-  _FakeEncoding_69(Object parent, Invocation parentInvocation)
+class _FakeEncoding_42 extends _i1.SmartFake implements _i13.Encoding {
+  _FakeEncoding_42(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeMethod_70 extends _i1.SmartFake implements _i4.Method {
-  _FakeMethod_70(Object parent, Invocation parentInvocation)
+class _FakeMethod_43 extends _i1.SmartFake implements _i3.Method {
+  _FakeMethod_43(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeReport_71 extends _i1.SmartFake implements _i4.Report {
-  _FakeReport_71(Object parent, Invocation parentInvocation)
+class _FakeReport_44 extends _i1.SmartFake implements _i3.Report {
+  _FakeReport_44(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeSpecies_72 extends _i1.SmartFake implements _i4.Species {
-  _FakeSpecies_72(Object parent, Invocation parentInvocation)
+class _FakeSpecies_45 extends _i1.SmartFake implements _i3.Species {
+  _FakeSpecies_45(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeTrip_73 extends _i1.SmartFake implements _i4.Trip {
-  _FakeTrip_73(Object parent, Invocation parentInvocation)
+class _FakeTrip_46 extends _i1.SmartFake implements _i3.Trip {
+  _FakeTrip_46(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeMeasurementSystem_74 extends _i1.SmartFake
-    implements _i4.MeasurementSystem {
-  _FakeMeasurementSystem_74(Object parent, Invocation parentInvocation)
+class _FakeMeasurementSystem_47 extends _i1.SmartFake
+    implements _i3.MeasurementSystem {
+  _FakeMeasurementSystem_47(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeUnit_75 extends _i1.SmartFake implements _i4.Unit {
-  _FakeUnit_75(Object parent, Invocation parentInvocation)
+class _FakeUnit_48 extends _i1.SmartFake implements _i3.Unit {
+  _FakeUnit_48(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeMultiMeasurement_76 extends _i1.SmartFake
-    implements _i4.MultiMeasurement {
-  _FakeMultiMeasurement_76(Object parent, Invocation parentInvocation)
+class _FakeMultiMeasurement_49 extends _i1.SmartFake
+    implements _i3.MultiMeasurement {
+  _FakeMultiMeasurement_49(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeWaterClarity_77 extends _i1.SmartFake implements _i4.WaterClarity {
-  _FakeWaterClarity_77(Object parent, Invocation parentInvocation)
+class _FakeWaterClarity_50 extends _i1.SmartFake implements _i3.WaterClarity {
+  _FakeWaterClarity_50(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeExif_78 extends _i1.SmartFake implements _i41.Exif {
-  _FakeExif_78(Object parent, Invocation parentInvocation)
+class _FakeExif_51 extends _i1.SmartFake implements _i14.Exif {
+  _FakeExif_51(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeGoogleSignInAccount_79 extends _i1.SmartFake
-    implements _i38.GoogleSignInAccount {
-  _FakeGoogleSignInAccount_79(Object parent, Invocation parentInvocation)
+class _FakeGoogleSignInAccount_52 extends _i1.SmartFake
+    implements _i11.GoogleSignInAccount {
+  _FakeGoogleSignInAccount_52(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeFlutterLocalNotificationsPlugin_80 extends _i1.SmartFake
-    implements _i42.FlutterLocalNotificationsPlugin {
-  _FakeFlutterLocalNotificationsPlugin_80(
+class _FakeFlutterLocalNotificationsPlugin_53 extends _i1.SmartFake
+    implements _i15.FlutterLocalNotificationsPlugin {
+  _FakeFlutterLocalNotificationsPlugin_53(
     Object parent,
     Invocation parentInvocation,
   ) : super(parent, parentInvocation);
 }
 
-class _FakePointAnnotationManager_81 extends _i1.SmartFake
-    implements _i43.PointAnnotationManager {
-  _FakePointAnnotationManager_81(Object parent, Invocation parentInvocation)
+class _FakePointAnnotationManager_54 extends _i1.SmartFake
+    implements _i16.PointAnnotationManager {
+  _FakePointAnnotationManager_54(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeCircleAnnotationManager_82 extends _i1.SmartFake
-    implements _i43.CircleAnnotationManager {
-  _FakeCircleAnnotationManager_82(Object parent, Invocation parentInvocation)
+class _FakeCircleAnnotationManager_55 extends _i1.SmartFake
+    implements _i16.CircleAnnotationManager {
+  _FakeCircleAnnotationManager_55(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakePolylineAnnotationManager_83 extends _i1.SmartFake
-    implements _i43.PolylineAnnotationManager {
-  _FakePolylineAnnotationManager_83(Object parent, Invocation parentInvocation)
+class _FakePolylineAnnotationManager_56 extends _i1.SmartFake
+    implements _i16.PolylineAnnotationManager {
+  _FakePolylineAnnotationManager_56(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakePolygonAnnotationManager_84 extends _i1.SmartFake
-    implements _i43.PolygonAnnotationManager {
-  _FakePolygonAnnotationManager_84(Object parent, Invocation parentInvocation)
+class _FakePolygonAnnotationManager_57 extends _i1.SmartFake
+    implements _i16.PolygonAnnotationManager {
+  _FakePolygonAnnotationManager_57(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeAttributionSettings_85 extends _i1.SmartFake
-    implements _i43.AttributionSettings {
-  _FakeAttributionSettings_85(Object parent, Invocation parentInvocation)
+class _FakeAttributionSettings_58 extends _i1.SmartFake
+    implements _i16.AttributionSettings {
+  _FakeAttributionSettings_58(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeMbxEdgeInsets_86 extends _i1.SmartFake
-    implements _i43.MbxEdgeInsets {
-  _FakeMbxEdgeInsets_86(Object parent, Invocation parentInvocation)
+class _FakeMbxEdgeInsets_59 extends _i1.SmartFake
+    implements _i16.MbxEdgeInsets {
+  _FakeMbxEdgeInsets_59(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeCompassSettings_87 extends _i1.SmartFake
-    implements _i43.CompassSettings {
-  _FakeCompassSettings_87(Object parent, Invocation parentInvocation)
+class _FakeCompassSettings_60 extends _i1.SmartFake
+    implements _i16.CompassSettings {
+  _FakeCompassSettings_60(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeLogoSettings_88 extends _i1.SmartFake implements _i43.LogoSettings {
-  _FakeLogoSettings_88(Object parent, Invocation parentInvocation)
+class _FakeLogoSettings_61 extends _i1.SmartFake implements _i16.LogoSettings {
+  _FakeLogoSettings_61(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeLocationComponentSettings_89 extends _i1.SmartFake
-    implements _i43.LocationComponentSettings {
-  _FakeLocationComponentSettings_89(Object parent, Invocation parentInvocation)
+class _FakeLocationComponentSettings_62 extends _i1.SmartFake
+    implements _i16.LocationComponentSettings {
+  _FakeLocationComponentSettings_62(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeStyleManager_90 extends _i1.SmartFake implements _i43.StyleManager {
-  _FakeStyleManager_90(Object parent, Invocation parentInvocation)
+class _FakeStyleManager_63 extends _i1.SmartFake implements _i16.StyleManager {
+  _FakeStyleManager_63(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeLocationSettings_91 extends _i1.SmartFake
-    implements _i43.LocationSettings {
-  _FakeLocationSettings_91(Object parent, Invocation parentInvocation)
+class _FakeLocationSettings_64 extends _i1.SmartFake
+    implements _i16.LocationSettings {
+  _FakeLocationSettings_64(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeAnnotationManager_92 extends _i1.SmartFake
-    implements _i43.AnnotationManager {
-  _FakeAnnotationManager_92(Object parent, Invocation parentInvocation)
+class _FakeAnnotationManager_65 extends _i1.SmartFake
+    implements _i16.AnnotationManager {
+  _FakeAnnotationManager_65(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeMapRecorder_93 extends _i1.SmartFake implements _i43.MapRecorder {
-  _FakeMapRecorder_93(Object parent, Invocation parentInvocation)
+class _FakeMapRecorder_66 extends _i1.SmartFake implements _i16.MapRecorder {
+  _FakeMapRecorder_66(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeProjection_94 extends _i1.SmartFake implements _i43.Projection {
-  _FakeProjection_94(Object parent, Invocation parentInvocation)
+class _FakeProjection_67 extends _i1.SmartFake implements _i16.Projection {
+  _FakeProjection_67(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeGesturesSettingsInterface_95 extends _i1.SmartFake
-    implements _i43.GesturesSettingsInterface {
-  _FakeGesturesSettingsInterface_95(Object parent, Invocation parentInvocation)
+class _FakeGesturesSettingsInterface_68 extends _i1.SmartFake
+    implements _i16.GesturesSettingsInterface {
+  _FakeGesturesSettingsInterface_68(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeLogoSettingsInterface_96 extends _i1.SmartFake
-    implements _i43.LogoSettingsInterface {
-  _FakeLogoSettingsInterface_96(Object parent, Invocation parentInvocation)
+class _FakeLogoSettingsInterface_69 extends _i1.SmartFake
+    implements _i16.LogoSettingsInterface {
+  _FakeLogoSettingsInterface_69(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeCompassSettingsInterface_97 extends _i1.SmartFake
-    implements _i43.CompassSettingsInterface {
-  _FakeCompassSettingsInterface_97(Object parent, Invocation parentInvocation)
+class _FakeCompassSettingsInterface_70 extends _i1.SmartFake
+    implements _i16.CompassSettingsInterface {
+  _FakeCompassSettingsInterface_70(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeScaleBarSettingsInterface_98 extends _i1.SmartFake
-    implements _i43.ScaleBarSettingsInterface {
-  _FakeScaleBarSettingsInterface_98(Object parent, Invocation parentInvocation)
+class _FakeScaleBarSettingsInterface_71 extends _i1.SmartFake
+    implements _i16.ScaleBarSettingsInterface {
+  _FakeScaleBarSettingsInterface_71(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeAttributionSettingsInterface_99 extends _i1.SmartFake
-    implements _i43.AttributionSettingsInterface {
-  _FakeAttributionSettingsInterface_99(
+class _FakeAttributionSettingsInterface_72 extends _i1.SmartFake
+    implements _i16.AttributionSettingsInterface {
+  _FakeAttributionSettingsInterface_72(
     Object parent,
     Invocation parentInvocation,
   ) : super(parent, parentInvocation);
 }
 
-class _FakeIndoorSelectorSettingsInterface_100 extends _i1.SmartFake
-    implements _i43.IndoorSelectorSettingsInterface {
-  _FakeIndoorSelectorSettingsInterface_100(
+class _FakeIndoorSelectorSettingsInterface_73 extends _i1.SmartFake
+    implements _i16.IndoorSelectorSettingsInterface {
+  _FakeIndoorSelectorSettingsInterface_73(
     Object parent,
     Invocation parentInvocation,
   ) : super(parent, parentInvocation);
 }
 
-class _FakeMapboxHttpService_101 extends _i1.SmartFake
-    implements _i43.MapboxHttpService {
-  _FakeMapboxHttpService_101(Object parent, Invocation parentInvocation)
+class _FakeMapboxHttpService_74 extends _i1.SmartFake
+    implements _i16.MapboxHttpService {
+  _FakeMapboxHttpService_74(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeCameraOptions_102 extends _i1.SmartFake
-    implements _i43.CameraOptions {
-  _FakeCameraOptions_102(Object parent, Invocation parentInvocation)
+class _FakeCameraOptions_75 extends _i1.SmartFake
+    implements _i16.CameraOptions {
+  _FakeCameraOptions_75(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeCoordinateBounds_103 extends _i1.SmartFake
-    implements _i43.CoordinateBounds {
-  _FakeCoordinateBounds_103(Object parent, Invocation parentInvocation)
+class _FakeCoordinateBounds_76 extends _i1.SmartFake
+    implements _i16.CoordinateBounds {
+  _FakeCoordinateBounds_76(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeCoordinateBoundsZoom_104 extends _i1.SmartFake
-    implements _i43.CoordinateBoundsZoom {
-  _FakeCoordinateBoundsZoom_104(Object parent, Invocation parentInvocation)
+class _FakeCoordinateBoundsZoom_77 extends _i1.SmartFake
+    implements _i16.CoordinateBoundsZoom {
+  _FakeCoordinateBoundsZoom_77(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeScreenCoordinate_105 extends _i1.SmartFake
-    implements _i43.ScreenCoordinate {
-  _FakeScreenCoordinate_105(Object parent, Invocation parentInvocation)
+class _FakeScreenCoordinate_78 extends _i1.SmartFake
+    implements _i16.ScreenCoordinate {
+  _FakeScreenCoordinate_78(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeCameraState_106 extends _i1.SmartFake implements _i43.CameraState {
-  _FakeCameraState_106(Object parent, Invocation parentInvocation)
+class _FakeCameraState_79 extends _i1.SmartFake implements _i16.CameraState {
+  _FakeCameraState_79(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeCameraBounds_107 extends _i1.SmartFake implements _i43.CameraBounds {
-  _FakeCameraBounds_107(Object parent, Invocation parentInvocation)
+class _FakeCameraBounds_80 extends _i1.SmartFake implements _i16.CameraBounds {
+  _FakeCameraBounds_80(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeSize_108 extends _i1.SmartFake implements _i43.Size {
-  _FakeSize_108(Object parent, Invocation parentInvocation)
+class _FakeSize_81 extends _i1.SmartFake implements _i16.Size {
+  _FakeSize_81(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeMapOptions_109 extends _i1.SmartFake implements _i43.MapOptions {
-  _FakeMapOptions_109(Object parent, Invocation parentInvocation)
+class _FakeMapOptions_82 extends _i1.SmartFake implements _i16.MapOptions {
+  _FakeMapOptions_82(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeFeatureExtensionValue_110 extends _i1.SmartFake
-    implements _i43.FeatureExtensionValue {
-  _FakeFeatureExtensionValue_110(Object parent, Invocation parentInvocation)
+class _FakeFeatureExtensionValue_83 extends _i1.SmartFake
+    implements _i16.FeatureExtensionValue {
+  _FakeFeatureExtensionValue_83(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeCancelable_111 extends _i1.SmartFake implements _i43.Cancelable {
-  _FakeCancelable_111(Object parent, Invocation parentInvocation)
+class _FakeCancelable_84 extends _i1.SmartFake implements _i16.Cancelable {
+  _FakeCancelable_84(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakePointAnnotation_112 extends _i1.SmartFake
-    implements _i43.PointAnnotation {
-  _FakePointAnnotation_112(Object parent, Invocation parentInvocation)
+class _FakePointAnnotation_85 extends _i1.SmartFake
+    implements _i16.PointAnnotation {
+  _FakePointAnnotation_85(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeScaleBarSettings_113 extends _i1.SmartFake
-    implements _i43.ScaleBarSettings {
-  _FakeScaleBarSettings_113(Object parent, Invocation parentInvocation)
+class _FakeScaleBarSettings_86 extends _i1.SmartFake
+    implements _i16.ScaleBarSettings {
+  _FakeScaleBarSettings_86(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeRegionSettings_114 extends _i1.SmartFake
-    implements _i44.RegionSettings {
-  _FakeRegionSettings_114(Object parent, Invocation parentInvocation)
+class _FakeRegionSettings_87 extends _i1.SmartFake
+    implements _i17.RegionSettings {
+  _FakeRegionSettings_87(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeMethodChannel_115 extends _i1.SmartFake
-    implements _i45.MethodChannel {
-  _FakeMethodChannel_115(Object parent, Invocation parentInvocation)
+class _FakeMethodChannel_88 extends _i1.SmartFake
+    implements _i18.MethodChannel {
+  _FakeMethodChannel_88(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeBuilderInfo_116 extends _i1.SmartFake implements _i46.BuilderInfo {
-  _FakeBuilderInfo_116(Object parent, Invocation parentInvocation)
+class _FakeBuilderInfo_89 extends _i1.SmartFake implements _i19.BuilderInfo {
+  _FakeBuilderInfo_89(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeSymbolOptions_117 extends _i1.SmartFake
-    implements _i4.SymbolOptions {
-  _FakeSymbolOptions_117(Object parent, Invocation parentInvocation)
+class _FakeSymbolOptions_90 extends _i1.SmartFake implements _i3.SymbolOptions {
+  _FakeSymbolOptions_90(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeSymbolMetadata_118 extends _i1.SmartFake
-    implements _i4.SymbolMetadata {
-  _FakeSymbolMetadata_118(Object parent, Invocation parentInvocation)
+class _FakeSymbolMetadata_91 extends _i1.SmartFake
+    implements _i3.SymbolMetadata {
+  _FakeSymbolMetadata_91(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeUnknownFieldSet_119 extends _i1.SmartFake
-    implements _i46.UnknownFieldSet {
-  _FakeUnknownFieldSet_119(Object parent, Invocation parentInvocation)
+class _FakeUnknownFieldSet_92 extends _i1.SmartFake
+    implements _i19.UnknownFieldSet {
+  _FakeUnknownFieldSet_92(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeSymbol_120 extends _i1.SmartFake implements _i4.Symbol {
-  _FakeSymbol_120(Object parent, Invocation parentInvocation)
+class _FakeSymbol_93 extends _i1.SmartFake implements _i3.Symbol {
+  _FakeSymbol_93(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeGeneratedMessage_121 extends _i1.SmartFake
-    implements _i46.GeneratedMessage {
-  _FakeGeneratedMessage_121(Object parent, Invocation parentInvocation)
+class _FakeGeneratedMessage_94 extends _i1.SmartFake
+    implements _i19.GeneratedMessage {
+  _FakeGeneratedMessage_94(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakePbList_122<E> extends _i1.SmartFake implements _i46.PbList<E> {
-  _FakePbList_122(Object parent, Invocation parentInvocation)
+class _FakePbList_95<E> extends _i1.SmartFake implements _i19.PbList<E> {
+  _FakePbList_95(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakePbMap_123<K1, V1> extends _i1.SmartFake
-    implements _i46.PbMap<K1, V1> {
-  _FakePbMap_123(Object parent, Invocation parentInvocation)
+class _FakePbMap_96<K1, V1> extends _i1.SmartFake
+    implements _i19.PbMap<K1, V1> {
+  _FakePbMap_96(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeInt64_124 extends _i1.SmartFake implements _i47.Int64 {
-  _FakeInt64_124(Object parent, Invocation parentInvocation)
+class _FakeInt64_97 extends _i1.SmartFake implements _i20.Int64 {
+  _FakeInt64_97(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeRequestType_125 extends _i1.SmartFake implements _i48.RequestType {
-  _FakeRequestType_125(Object parent, Invocation parentInvocation)
+class _FakeRequestType_98 extends _i1.SmartFake implements _i21.RequestType {
+  _FakeRequestType_98(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeDarwinAssetPath_126 extends _i1.SmartFake
-    implements _i48.DarwinAssetPath {
-  _FakeDarwinAssetPath_126(Object parent, Invocation parentInvocation)
+class _FakeDarwinAssetPath_99 extends _i1.SmartFake
+    implements _i21.DarwinAssetPath {
+  _FakeDarwinAssetPath_99(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeAssetPathEntity_127 extends _i1.SmartFake
-    implements _i48.AssetPathEntity {
-  _FakeAssetPathEntity_127(Object parent, Invocation parentInvocation)
+class _FakeAssetPathEntity_100 extends _i1.SmartFake
+    implements _i21.AssetPathEntity {
+  _FakeAssetPathEntity_100(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeFuture_128<T1> extends _i1.SmartFake implements _i2.Future<T1> {
-  _FakeFuture_128(Object parent, Invocation parentInvocation)
+class _FakeFuture_101<T1> extends _i1.SmartFake implements _i2.Future<T1> {
+  _FakeFuture_101(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeDatabase_129 extends _i1.SmartFake implements _i49.Database {
-  _FakeDatabase_129(Object parent, Invocation parentInvocation)
+class _FakeDatabase_102 extends _i1.SmartFake implements _i22.Database {
+  _FakeDatabase_102(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeQueryCursor_130 extends _i1.SmartFake implements _i49.QueryCursor {
-  _FakeQueryCursor_130(Object parent, Invocation parentInvocation)
+class _FakeQueryCursor_103 extends _i1.SmartFake implements _i22.QueryCursor {
+  _FakeQueryCursor_103(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeBatch_131 extends _i1.SmartFake implements _i49.Batch {
-  _FakeBatch_131(Object parent, Invocation parentInvocation)
+class _FakeBatch_104 extends _i1.SmartFake implements _i22.Batch {
+  _FakeBatch_104(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeUri_132 extends _i1.SmartFake implements Uri {
-  _FakeUri_132(Object parent, Invocation parentInvocation)
+class _FakeUri_105 extends _i1.SmartFake implements Uri {
+  _FakeUri_105(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeDirectory_133 extends _i1.SmartFake implements _i39.Directory {
-  _FakeDirectory_133(Object parent, Invocation parentInvocation)
+class _FakeDirectory_106 extends _i1.SmartFake implements _i12.Directory {
+  _FakeDirectory_106(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeFileSystemEntity_134 extends _i1.SmartFake
-    implements _i39.FileSystemEntity {
-  _FakeFileSystemEntity_134(Object parent, Invocation parentInvocation)
+class _FakeFileSystemEntity_107 extends _i1.SmartFake
+    implements _i12.FileSystemEntity {
+  _FakeFileSystemEntity_107(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeFileStat_135 extends _i1.SmartFake implements _i39.FileStat {
-  _FakeFileStat_135(Object parent, Invocation parentInvocation)
+class _FakeFileStat_108 extends _i1.SmartFake implements _i12.FileStat {
+  _FakeFileStat_108(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeCustomerInfo_136 extends _i1.SmartFake implements _i50.CustomerInfo {
-  _FakeCustomerInfo_136(Object parent, Invocation parentInvocation)
+class _FakeCustomerInfo_109 extends _i1.SmartFake implements _i23.CustomerInfo {
+  _FakeCustomerInfo_109(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeMethodCodec_137 extends _i1.SmartFake implements _i45.MethodCodec {
-  _FakeMethodCodec_137(Object parent, Invocation parentInvocation)
+class _FakeMethodCodec_110 extends _i1.SmartFake implements _i18.MethodCodec {
+  _FakeMethodCodec_110(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeBinaryMessenger_138 extends _i1.SmartFake
-    implements _i45.BinaryMessenger {
-  _FakeBinaryMessenger_138(Object parent, Invocation parentInvocation)
+class _FakeBinaryMessenger_111 extends _i1.SmartFake
+    implements _i18.BinaryMessenger {
+  _FakeBinaryMessenger_111(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeStoreProduct_139 extends _i1.SmartFake implements _i50.StoreProduct {
-  _FakeStoreProduct_139(Object parent, Invocation parentInvocation)
+class _FakeStoreProduct_112 extends _i1.SmartFake implements _i23.StoreProduct {
+  _FakeStoreProduct_112(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakePresentedOfferingContext_140 extends _i1.SmartFake
-    implements _i51.PresentedOfferingContext {
-  _FakePresentedOfferingContext_140(Object parent, Invocation parentInvocation)
+class _FakePresentedOfferingContext_113 extends _i1.SmartFake
+    implements _i24.PresentedOfferingContext {
+  _FakePresentedOfferingContext_113(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeEntitlementInfos_141 extends _i1.SmartFake
-    implements _i52.EntitlementInfos {
-  _FakeEntitlementInfos_141(Object parent, Invocation parentInvocation)
+class _FakeEntitlementInfos_114 extends _i1.SmartFake
+    implements _i25.EntitlementInfos {
+  _FakeEntitlementInfos_114(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeSetInputController_142<T> extends _i1.SmartFake
-    implements _i53.SetInputController<T> {
-  _FakeSetInputController_142(Object parent, Invocation parentInvocation)
+class _FakeSetInputController_115<T> extends _i1.SmartFake
+    implements _i26.SetInputController<T> {
+  _FakeSetInputController_115(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeWidget_143 extends _i1.SmartFake implements _i54.Widget {
-  _FakeWidget_143(Object parent, Invocation parentInvocation)
+class _FakeWidget_116 extends _i1.SmartFake implements _i27.Widget {
+  _FakeWidget_116(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 
   @override
   String toString({
-    _i54.DiagnosticLevel? minLevel = _i54.DiagnosticLevel.info,
+    _i27.DiagnosticLevel? minLevel = _i27.DiagnosticLevel.info,
   }) => super.toString();
 }
 
 /// A class which mocks [AnglerManager].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockAnglerManager extends _i1.Mock implements _i6.AnglerManager {
+class MockAnglerManager extends _i1.Mock implements _i28.AnglerManager {
   MockAnglerManager() {
     _i1.throwOnMissingStub(this);
   }
@@ -953,7 +795,7 @@ class MockAnglerManager extends _i1.Mock implements _i6.AnglerManager {
   String get tableName =>
       (super.noSuchMethod(
             Invocation.getter(#tableName),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#tableName),
             ),
@@ -961,34 +803,23 @@ class MockAnglerManager extends _i1.Mock implements _i6.AnglerManager {
           as String);
 
   @override
-  _i2.StreamController<_i56.EntityEvent<_i4.Angler>> get controller =>
+  _i2.StreamController<_i30.EntityEvent<_i3.Angler>> get controller =>
       (super.noSuchMethod(
             Invocation.getter(#controller),
-            returnValue: _FakeStreamController_0<_i56.EntityEvent<_i4.Angler>>(
+            returnValue: _FakeStreamController_0<_i30.EntityEvent<_i3.Angler>>(
               this,
               Invocation.getter(#controller),
             ),
           )
-          as _i2.StreamController<_i56.EntityEvent<_i4.Angler>>);
+          as _i2.StreamController<_i30.EntityEvent<_i3.Angler>>);
 
   @override
-  Map<_i4.Id, _i4.Angler> get entities =>
+  Map<_i3.Id, _i3.Angler> get entities =>
       (super.noSuchMethod(
             Invocation.getter(#entities),
-            returnValue: <_i4.Id, _i4.Angler>{},
+            returnValue: <_i3.Id, _i3.Angler>{},
           )
-          as Map<_i4.Id, _i4.Angler>);
-
-  @override
-  _i3.AppManager get appManager =>
-      (super.noSuchMethod(
-            Invocation.getter(#appManager),
-            returnValue: _FakeAppManager_1(
-              this,
-              Invocation.getter(#appManager),
-            ),
-          )
-          as _i3.AppManager);
+          as Map<_i3.Id, _i3.Angler>);
 
   @override
   int get entityCount =>
@@ -1001,37 +832,37 @@ class MockAnglerManager extends _i1.Mock implements _i6.AnglerManager {
           as bool);
 
   @override
-  _i2.Stream<_i56.EntityEvent<_i4.Angler>> get stream =>
+  _i2.Stream<_i30.EntityEvent<_i3.Angler>> get stream =>
       (super.noSuchMethod(
             Invocation.getter(#stream),
-            returnValue: _i2.Stream<_i56.EntityEvent<_i4.Angler>>.empty(),
+            returnValue: _i2.Stream<_i30.EntityEvent<_i3.Angler>>.empty(),
           )
-          as _i2.Stream<_i56.EntityEvent<_i4.Angler>>);
+          as _i2.Stream<_i30.EntityEvent<_i3.Angler>>);
 
   @override
-  _i4.Angler entityFromBytes(List<int>? bytes) =>
+  _i3.Angler entityFromBytes(List<int>? bytes) =>
       (super.noSuchMethod(
             Invocation.method(#entityFromBytes, [bytes]),
-            returnValue: _FakeAngler_2(
+            returnValue: _FakeAngler_1(
               this,
               Invocation.method(#entityFromBytes, [bytes]),
             ),
           )
-          as _i4.Angler);
+          as _i3.Angler);
 
   @override
-  _i4.Id id(_i4.Angler? entity) =>
+  _i3.Id id(_i3.Angler? entity) =>
       (super.noSuchMethod(
             Invocation.method(#id, [entity]),
-            returnValue: _FakeId_3(this, Invocation.method(#id, [entity])),
+            returnValue: _FakeId_2(this, Invocation.method(#id, [entity])),
           )
-          as _i4.Id);
+          as _i3.Id);
 
   @override
-  String name(_i4.Angler? entity) =>
+  String name(_i3.Angler? entity) =>
       (super.noSuchMethod(
             Invocation.method(#name, [entity]),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#name, [entity]),
             ),
@@ -1039,7 +870,7 @@ class MockAnglerManager extends _i1.Mock implements _i6.AnglerManager {
           as String);
 
   @override
-  int numberOfCatches(_i4.Id? anglerId) =>
+  int numberOfCatches(_i3.Id? anglerId) =>
       (super.noSuchMethod(
             Invocation.method(#numberOfCatches, [anglerId]),
             returnValue: 0,
@@ -1047,10 +878,10 @@ class MockAnglerManager extends _i1.Mock implements _i6.AnglerManager {
           as int);
 
   @override
-  String deleteMessage(_i54.BuildContext? context, _i4.Angler? angler) =>
+  String deleteMessage(_i27.BuildContext? context, _i3.Angler? angler) =>
       (super.noSuchMethod(
             Invocation.method(#deleteMessage, [context, angler]),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#deleteMessage, [context, angler]),
             ),
@@ -1058,20 +889,20 @@ class MockAnglerManager extends _i1.Mock implements _i6.AnglerManager {
           as String);
 
   @override
-  int Function(_i4.Angler, _i4.Angler) displayNameComparator(
-    _i54.BuildContext? context,
+  int Function(_i3.Angler, _i3.Angler) displayNameComparator(
+    _i27.BuildContext? context,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#displayNameComparator, [context]),
-            returnValue: (_i4.Angler __p0, _i4.Angler __p1) => 0,
+            returnValue: (_i3.Angler __p0, _i3.Angler __p1) => 0,
           )
-          as int Function(_i4.Angler, _i4.Angler));
+          as int Function(_i3.Angler, _i3.Angler));
 
   @override
-  List<_i4.Angler> listSortedByDisplayName(
-    _i54.BuildContext? context, {
+  List<_i3.Angler> listSortedByDisplayName(
+    _i27.BuildContext? context, {
     String? filter,
-    Iterable<_i4.Id>? ids = const [],
+    Iterable<_i3.Id>? ids = const [],
   }) =>
       (super.noSuchMethod(
             Invocation.method(
@@ -1079,15 +910,15 @@ class MockAnglerManager extends _i1.Mock implements _i6.AnglerManager {
               [context],
               {#filter: filter, #ids: ids},
             ),
-            returnValue: <_i4.Angler>[],
+            returnValue: <_i3.Angler>[],
           )
-          as List<_i4.Angler>);
+          as List<_i3.Angler>);
 
   @override
-  String displayName(_i54.BuildContext? context, _i4.Angler? entity) =>
+  String displayName(_i27.BuildContext? context, _i3.Angler? entity) =>
       (super.noSuchMethod(
             Invocation.method(#displayName, [context, entity]),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#displayName, [context, entity]),
             ),
@@ -1095,7 +926,7 @@ class MockAnglerManager extends _i1.Mock implements _i6.AnglerManager {
           as String);
 
   @override
-  bool matchesFilter(_i4.Id? id, _i54.BuildContext? context, String? filter) =>
+  bool matchesFilter(_i3.Id? id, _i27.BuildContext? context, String? filter) =>
       (super.noSuchMethod(
             Invocation.method(#matchesFilter, [id, context, filter]),
             returnValue: false,
@@ -1111,7 +942,7 @@ class MockAnglerManager extends _i1.Mock implements _i6.AnglerManager {
           as bool);
 
   @override
-  String? displayNameFromId(_i54.BuildContext? context, _i4.Id? id) =>
+  String? displayNameFromId(_i27.BuildContext? context, _i3.Id? id) =>
       (super.noSuchMethod(Invocation.method(#displayNameFromId, [context, id]))
           as String?);
 
@@ -1125,48 +956,48 @@ class MockAnglerManager extends _i1.Mock implements _i6.AnglerManager {
           as _i2.Future<void>);
 
   @override
-  Set<_i4.Id> idSet({
-    Iterable<_i4.Angler>? entities = const [],
-    Iterable<_i4.Id>? ids = const [],
+  Set<_i3.Id> idSet({
+    Iterable<_i3.Angler>? entities = const [],
+    Iterable<_i3.Id>? ids = const [],
   }) =>
       (super.noSuchMethod(
             Invocation.method(#idSet, [], {#entities: entities, #ids: ids}),
-            returnValue: <_i4.Id>{},
+            returnValue: <_i3.Id>{},
           )
-          as Set<_i4.Id>);
+          as Set<_i3.Id>);
 
   @override
-  Iterable<MapEntry<String, _i4.Angler>> uuidMapEntries() =>
+  Iterable<MapEntry<String, _i3.Angler>> uuidMapEntries() =>
       (super.noSuchMethod(
             Invocation.method(#uuidMapEntries, []),
-            returnValue: <MapEntry<String, _i4.Angler>>[],
+            returnValue: <MapEntry<String, _i3.Angler>>[],
           )
-          as Iterable<MapEntry<String, _i4.Angler>>);
+          as Iterable<MapEntry<String, _i3.Angler>>);
 
   @override
-  List<_i4.Angler> list([Iterable<_i4.Id>? ids = const []]) =>
+  List<_i3.Angler> list([Iterable<_i3.Id>? ids = const []]) =>
       (super.noSuchMethod(
             Invocation.method(#list, [ids]),
-            returnValue: <_i4.Angler>[],
+            returnValue: <_i3.Angler>[],
           )
-          as List<_i4.Angler>);
+          as List<_i3.Angler>);
 
   @override
-  List<_i4.Angler> filteredList(
-    _i54.BuildContext? context,
+  List<_i3.Angler> filteredList(
+    _i27.BuildContext? context,
     String? filter, [
-    Iterable<_i4.Id>? ids = const [],
+    Iterable<_i3.Id>? ids = const [],
   ]) =>
       (super.noSuchMethod(
             Invocation.method(#filteredList, [context, filter, ids]),
-            returnValue: <_i4.Angler>[],
+            returnValue: <_i3.Angler>[],
           )
-          as List<_i4.Angler>);
+          as List<_i3.Angler>);
 
   @override
   bool idsMatchFilter(
-    Iterable<_i4.Id>? ids,
-    _i54.BuildContext? context,
+    Iterable<_i3.Id>? ids,
+    _i27.BuildContext? context,
     String? filter,
   ) =>
       (super.noSuchMethod(
@@ -1176,7 +1007,7 @@ class MockAnglerManager extends _i1.Mock implements _i6.AnglerManager {
           as bool);
 
   @override
-  bool entityExists(_i4.Id? id) =>
+  bool entityExists(_i3.Id? id) =>
       (super.noSuchMethod(
             Invocation.method(#entityExists, [id]),
             returnValue: false,
@@ -1185,8 +1016,8 @@ class MockAnglerManager extends _i1.Mock implements _i6.AnglerManager {
 
   @override
   List<String> displayNamesFromIds(
-    _i54.BuildContext? context,
-    List<_i4.Id>? ids,
+    _i27.BuildContext? context,
+    List<_i3.Id>? ids,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#displayNamesFromIds, [context, ids]),
@@ -1196,8 +1027,8 @@ class MockAnglerManager extends _i1.Mock implements _i6.AnglerManager {
 
   @override
   String formatDisplayNamesFromIds(
-    _i54.BuildContext? context,
-    List<_i4.Id>? ids, {
+    _i27.BuildContext? context,
+    List<_i3.Id>? ids, {
     String? emptyResult = '',
   }) =>
       (super.noSuchMethod(
@@ -1206,7 +1037,7 @@ class MockAnglerManager extends _i1.Mock implements _i6.AnglerManager {
               [context, ids],
               {#emptyResult: emptyResult},
             ),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(
                 #formatDisplayNamesFromIds,
@@ -1218,7 +1049,7 @@ class MockAnglerManager extends _i1.Mock implements _i6.AnglerManager {
           as String);
 
   @override
-  _i2.Future<bool> addOrUpdate(_i4.Angler? entity, {bool? notify = true}) =>
+  _i2.Future<bool> addOrUpdate(_i3.Angler? entity, {bool? notify = true}) =>
       (super.noSuchMethod(
             Invocation.method(#addOrUpdate, [entity], {#notify: notify}),
             returnValue: _i2.Future<bool>.value(false),
@@ -1227,8 +1058,8 @@ class MockAnglerManager extends _i1.Mock implements _i6.AnglerManager {
 
   @override
   _i2.Future<int> updateAll({
-    required bool Function(_i4.Angler)? where,
-    required _i2.Future<void> Function(_i4.Angler)? apply,
+    required bool Function(_i3.Angler)? where,
+    required _i2.Future<void> Function(_i3.Angler)? apply,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#updateAll, [], {#where: where, #apply: apply}),
@@ -1237,7 +1068,7 @@ class MockAnglerManager extends _i1.Mock implements _i6.AnglerManager {
           as _i2.Future<int>);
 
   @override
-  _i2.Future<bool> delete(_i4.Id? entityId, {bool? notify = true}) =>
+  _i2.Future<bool> delete(_i3.Id? entityId, {bool? notify = true}) =>
       (super.noSuchMethod(
             Invocation.method(#delete, [entityId], {#notify: notify}),
             returnValue: _i2.Future<bool>.value(false),
@@ -1245,8 +1076,8 @@ class MockAnglerManager extends _i1.Mock implements _i6.AnglerManager {
           as _i2.Future<bool>);
 
   @override
-  int numberOf<E extends _i46.GeneratedMessage>(
-    _i4.Id? id,
+  int numberOf<E extends _i19.GeneratedMessage>(
+    _i3.Id? id,
     List<E>? items,
     bool Function(E)? matches, [
     int Function(E)? quantity,
@@ -1258,42 +1089,42 @@ class MockAnglerManager extends _i1.Mock implements _i6.AnglerManager {
           as int);
 
   @override
-  _i2.StreamSubscription<_i56.EntityEvent<_i4.Angler>> listen(
-    _i56.EntityListener<_i4.Angler>? listener,
+  _i2.StreamSubscription<_i30.EntityEvent<_i3.Angler>> listen(
+    _i30.EntityListener<_i3.Angler>? listener,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#listen, [listener]),
             returnValue:
-                _FakeStreamSubscription_4<_i56.EntityEvent<_i4.Angler>>(
+                _FakeStreamSubscription_3<_i30.EntityEvent<_i3.Angler>>(
                   this,
                   Invocation.method(#listen, [listener]),
                 ),
           )
-          as _i2.StreamSubscription<_i56.EntityEvent<_i4.Angler>>);
+          as _i2.StreamSubscription<_i30.EntityEvent<_i3.Angler>>);
 
   @override
-  void notifyAdd(_i4.Angler? entity) => super.noSuchMethod(
+  void notifyAdd(_i3.Angler? entity) => super.noSuchMethod(
     Invocation.method(#notifyAdd, [entity]),
     returnValueForMissingStub: null,
   );
 
   @override
-  void notifyDelete(_i4.Angler? entity) => super.noSuchMethod(
+  void notifyDelete(_i3.Angler? entity) => super.noSuchMethod(
     Invocation.method(#notifyDelete, [entity]),
     returnValueForMissingStub: null,
   );
 
   @override
-  void notifyUpdate(_i4.Angler? entity) => super.noSuchMethod(
+  void notifyUpdate(_i3.Angler? entity) => super.noSuchMethod(
     Invocation.method(#notifyUpdate, [entity]),
     returnValueForMissingStub: null,
   );
 
   @override
-  _i2.StreamSubscription<_i56.EntityEvent<_i4.Angler>> addTypedListener({
-    void Function(_i4.Angler)? onAdd,
-    void Function(_i4.Angler)? onDelete,
-    void Function(_i4.Angler)? onUpdate,
+  _i2.StreamSubscription<_i30.EntityEvent<_i3.Angler>> addTypedListener({
+    void Function(_i3.Angler)? onAdd,
+    void Function(_i3.Angler)? onDelete,
+    void Function(_i3.Angler)? onUpdate,
     void Function()? onReset,
   }) =>
       (super.noSuchMethod(
@@ -1304,7 +1135,7 @@ class MockAnglerManager extends _i1.Mock implements _i6.AnglerManager {
               #onReset: onReset,
             }),
             returnValue:
-                _FakeStreamSubscription_4<_i56.EntityEvent<_i4.Angler>>(
+                _FakeStreamSubscription_3<_i30.EntityEvent<_i3.Angler>>(
                   this,
                   Invocation.method(#addTypedListener, [], {
                     #onAdd: onAdd,
@@ -1314,14 +1145,14 @@ class MockAnglerManager extends _i1.Mock implements _i6.AnglerManager {
                   }),
                 ),
           )
-          as _i2.StreamSubscription<_i56.EntityEvent<_i4.Angler>>);
+          as _i2.StreamSubscription<_i30.EntityEvent<_i3.Angler>>);
 }
 
 /// A class which mocks [AndroidBuildVersion].
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockAndroidBuildVersion extends _i1.Mock
-    implements _i5.AndroidBuildVersion {
+    implements _i4.AndroidBuildVersion {
   MockAndroidBuildVersion() {
     _i1.throwOnMissingStub(this);
   }
@@ -1330,7 +1161,7 @@ class MockAndroidBuildVersion extends _i1.Mock
   String get codename =>
       (super.noSuchMethod(
             Invocation.getter(#codename),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#codename),
             ),
@@ -1341,7 +1172,7 @@ class MockAndroidBuildVersion extends _i1.Mock
   String get incremental =>
       (super.noSuchMethod(
             Invocation.getter(#incremental),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#incremental),
             ),
@@ -1352,7 +1183,7 @@ class MockAndroidBuildVersion extends _i1.Mock
   String get release =>
       (super.noSuchMethod(
             Invocation.getter(#release),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#release),
             ),
@@ -1375,27 +1206,27 @@ class MockAndroidBuildVersion extends _i1.Mock
 /// A class which mocks [AndroidDeviceInfo].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockAndroidDeviceInfo extends _i1.Mock implements _i5.AndroidDeviceInfo {
+class MockAndroidDeviceInfo extends _i1.Mock implements _i4.AndroidDeviceInfo {
   MockAndroidDeviceInfo() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i5.AndroidBuildVersion get version =>
+  _i4.AndroidBuildVersion get version =>
       (super.noSuchMethod(
             Invocation.getter(#version),
-            returnValue: _FakeAndroidBuildVersion_5(
+            returnValue: _FakeAndroidBuildVersion_4(
               this,
               Invocation.getter(#version),
             ),
           )
-          as _i5.AndroidBuildVersion);
+          as _i4.AndroidBuildVersion);
 
   @override
   String get board =>
       (super.noSuchMethod(
             Invocation.getter(#board),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#board),
             ),
@@ -1406,7 +1237,7 @@ class MockAndroidDeviceInfo extends _i1.Mock implements _i5.AndroidDeviceInfo {
   String get bootloader =>
       (super.noSuchMethod(
             Invocation.getter(#bootloader),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#bootloader),
             ),
@@ -1417,7 +1248,7 @@ class MockAndroidDeviceInfo extends _i1.Mock implements _i5.AndroidDeviceInfo {
   String get brand =>
       (super.noSuchMethod(
             Invocation.getter(#brand),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#brand),
             ),
@@ -1428,7 +1259,7 @@ class MockAndroidDeviceInfo extends _i1.Mock implements _i5.AndroidDeviceInfo {
   String get device =>
       (super.noSuchMethod(
             Invocation.getter(#device),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#device),
             ),
@@ -1439,7 +1270,7 @@ class MockAndroidDeviceInfo extends _i1.Mock implements _i5.AndroidDeviceInfo {
   String get display =>
       (super.noSuchMethod(
             Invocation.getter(#display),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#display),
             ),
@@ -1450,7 +1281,7 @@ class MockAndroidDeviceInfo extends _i1.Mock implements _i5.AndroidDeviceInfo {
   String get fingerprint =>
       (super.noSuchMethod(
             Invocation.getter(#fingerprint),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#fingerprint),
             ),
@@ -1461,7 +1292,7 @@ class MockAndroidDeviceInfo extends _i1.Mock implements _i5.AndroidDeviceInfo {
   String get hardware =>
       (super.noSuchMethod(
             Invocation.getter(#hardware),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#hardware),
             ),
@@ -1472,7 +1303,7 @@ class MockAndroidDeviceInfo extends _i1.Mock implements _i5.AndroidDeviceInfo {
   String get host =>
       (super.noSuchMethod(
             Invocation.getter(#host),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#host),
             ),
@@ -1483,7 +1314,7 @@ class MockAndroidDeviceInfo extends _i1.Mock implements _i5.AndroidDeviceInfo {
   String get id =>
       (super.noSuchMethod(
             Invocation.getter(#id),
-            returnValue: _i55.dummyValue<String>(this, Invocation.getter(#id)),
+            returnValue: _i29.dummyValue<String>(this, Invocation.getter(#id)),
           )
           as String);
 
@@ -1491,7 +1322,7 @@ class MockAndroidDeviceInfo extends _i1.Mock implements _i5.AndroidDeviceInfo {
   String get manufacturer =>
       (super.noSuchMethod(
             Invocation.getter(#manufacturer),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#manufacturer),
             ),
@@ -1502,7 +1333,7 @@ class MockAndroidDeviceInfo extends _i1.Mock implements _i5.AndroidDeviceInfo {
   String get model =>
       (super.noSuchMethod(
             Invocation.getter(#model),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#model),
             ),
@@ -1513,7 +1344,7 @@ class MockAndroidDeviceInfo extends _i1.Mock implements _i5.AndroidDeviceInfo {
   String get product =>
       (super.noSuchMethod(
             Invocation.getter(#product),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#product),
             ),
@@ -1524,7 +1355,7 @@ class MockAndroidDeviceInfo extends _i1.Mock implements _i5.AndroidDeviceInfo {
   String get name =>
       (super.noSuchMethod(
             Invocation.getter(#name),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#name),
             ),
@@ -1559,7 +1390,7 @@ class MockAndroidDeviceInfo extends _i1.Mock implements _i5.AndroidDeviceInfo {
   String get tags =>
       (super.noSuchMethod(
             Invocation.getter(#tags),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#tags),
             ),
@@ -1570,7 +1401,7 @@ class MockAndroidDeviceInfo extends _i1.Mock implements _i5.AndroidDeviceInfo {
   String get type =>
       (super.noSuchMethod(
             Invocation.getter(#type),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#type),
             ),
@@ -1597,7 +1428,7 @@ class MockAndroidDeviceInfo extends _i1.Mock implements _i5.AndroidDeviceInfo {
   String get serialNumber =>
       (super.noSuchMethod(
             Invocation.getter(#serialNumber),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#serialNumber),
             ),
@@ -1642,296 +1473,10 @@ class MockAndroidDeviceInfo extends _i1.Mock implements _i5.AndroidDeviceInfo {
 /// A class which mocks [AppManager].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockAppManager extends _i1.Mock implements _i3.AppManager {
+class MockAppManager extends _i1.Mock implements _i31.AppManager {
   MockAppManager() {
     _i1.throwOnMissingStub(this);
   }
-
-  @override
-  _i6.AnglerManager get anglerManager =>
-      (super.noSuchMethod(
-            Invocation.getter(#anglerManager),
-            returnValue: _FakeAnglerManager_6(
-              this,
-              Invocation.getter(#anglerManager),
-            ),
-          )
-          as _i6.AnglerManager);
-
-  @override
-  _i7.BackupRestoreManager get backupRestoreManager =>
-      (super.noSuchMethod(
-            Invocation.getter(#backupRestoreManager),
-            returnValue: _FakeBackupRestoreManager_7(
-              this,
-              Invocation.getter(#backupRestoreManager),
-            ),
-          )
-          as _i7.BackupRestoreManager);
-
-  @override
-  _i8.BaitCategoryManager get baitCategoryManager =>
-      (super.noSuchMethod(
-            Invocation.getter(#baitCategoryManager),
-            returnValue: _FakeBaitCategoryManager_8(
-              this,
-              Invocation.getter(#baitCategoryManager),
-            ),
-          )
-          as _i8.BaitCategoryManager);
-
-  @override
-  _i9.BaitManager get baitManager =>
-      (super.noSuchMethod(
-            Invocation.getter(#baitManager),
-            returnValue: _FakeBaitManager_9(
-              this,
-              Invocation.getter(#baitManager),
-            ),
-          )
-          as _i9.BaitManager);
-
-  @override
-  _i10.BodyOfWaterManager get bodyOfWaterManager =>
-      (super.noSuchMethod(
-            Invocation.getter(#bodyOfWaterManager),
-            returnValue: _FakeBodyOfWaterManager_10(
-              this,
-              Invocation.getter(#bodyOfWaterManager),
-            ),
-          )
-          as _i10.BodyOfWaterManager);
-
-  @override
-  _i11.CustomEntityManager get customEntityManager =>
-      (super.noSuchMethod(
-            Invocation.getter(#customEntityManager),
-            returnValue: _FakeCustomEntityManager_11(
-              this,
-              Invocation.getter(#customEntityManager),
-            ),
-          )
-          as _i11.CustomEntityManager);
-
-  @override
-  _i12.GearManager get gearManager =>
-      (super.noSuchMethod(
-            Invocation.getter(#gearManager),
-            returnValue: _FakeGearManager_12(
-              this,
-              Invocation.getter(#gearManager),
-            ),
-          )
-          as _i12.GearManager);
-
-  @override
-  _i13.GpsTrailManager get gpsTrailManager =>
-      (super.noSuchMethod(
-            Invocation.getter(#gpsTrailManager),
-            returnValue: _FakeGpsTrailManager_13(
-              this,
-              Invocation.getter(#gpsTrailManager),
-            ),
-          )
-          as _i13.GpsTrailManager);
-
-  @override
-  _i14.ImageManager get imageManager =>
-      (super.noSuchMethod(
-            Invocation.getter(#imageManager),
-            returnValue: _FakeImageManager_14(
-              this,
-              Invocation.getter(#imageManager),
-            ),
-          )
-          as _i14.ImageManager);
-
-  @override
-  _i15.LocationMonitor get locationMonitor =>
-      (super.noSuchMethod(
-            Invocation.getter(#locationMonitor),
-            returnValue: _FakeLocationMonitor_15(
-              this,
-              Invocation.getter(#locationMonitor),
-            ),
-          )
-          as _i15.LocationMonitor);
-
-  @override
-  _i16.MethodManager get methodManager =>
-      (super.noSuchMethod(
-            Invocation.getter(#methodManager),
-            returnValue: _FakeMethodManager_16(
-              this,
-              Invocation.getter(#methodManager),
-            ),
-          )
-          as _i16.MethodManager);
-
-  @override
-  _i17.NotificationManager get notificationManager =>
-      (super.noSuchMethod(
-            Invocation.getter(#notificationManager),
-            returnValue: _FakeNotificationManager_17(
-              this,
-              Invocation.getter(#notificationManager),
-            ),
-          )
-          as _i17.NotificationManager);
-
-  @override
-  _i18.ReportManager get reportManager =>
-      (super.noSuchMethod(
-            Invocation.getter(#reportManager),
-            returnValue: _FakeReportManager_18(
-              this,
-              Invocation.getter(#reportManager),
-            ),
-          )
-          as _i18.ReportManager);
-
-  @override
-  _i19.SpeciesManager get speciesManager =>
-      (super.noSuchMethod(
-            Invocation.getter(#speciesManager),
-            returnValue: _FakeSpeciesManager_19(
-              this,
-              Invocation.getter(#speciesManager),
-            ),
-          )
-          as _i19.SpeciesManager);
-
-  @override
-  _i20.TripManager get tripManager =>
-      (super.noSuchMethod(
-            Invocation.getter(#tripManager),
-            returnValue: _FakeTripManager_20(
-              this,
-              Invocation.getter(#tripManager),
-            ),
-          )
-          as _i20.TripManager);
-
-  @override
-  _i21.WaterClarityManager get waterClarityManager =>
-      (super.noSuchMethod(
-            Invocation.getter(#waterClarityManager),
-            returnValue: _FakeWaterClarityManager_21(
-              this,
-              Invocation.getter(#waterClarityManager),
-            ),
-          )
-          as _i21.WaterClarityManager);
-
-  @override
-  _i22.CsvWrapper get csvWrapper =>
-      (super.noSuchMethod(
-            Invocation.getter(#csvWrapper),
-            returnValue: _FakeCsvWrapper_22(
-              this,
-              Invocation.getter(#csvWrapper),
-            ),
-          )
-          as _i22.CsvWrapper);
-
-  @override
-  _i23.DriveApiWrapper get driveApiWrapper =>
-      (super.noSuchMethod(
-            Invocation.getter(#driveApiWrapper),
-            returnValue: _FakeDriveApiWrapper_23(
-              this,
-              Invocation.getter(#driveApiWrapper),
-            ),
-          )
-          as _i23.DriveApiWrapper);
-
-  @override
-  _i24.ExifWrapper get exifWrapper =>
-      (super.noSuchMethod(
-            Invocation.getter(#exifWrapper),
-            returnValue: _FakeExifWrapper_24(
-              this,
-              Invocation.getter(#exifWrapper),
-            ),
-          )
-          as _i24.ExifWrapper);
-
-  @override
-  _i25.GeolocatorWrapper get geolocatorWrapper =>
-      (super.noSuchMethod(
-            Invocation.getter(#geolocatorWrapper),
-            returnValue: _FakeGeolocatorWrapper_25(
-              this,
-              Invocation.getter(#geolocatorWrapper),
-            ),
-          )
-          as _i25.GeolocatorWrapper);
-
-  @override
-  _i26.GoogleSignInWrapper get googleSignInWrapper =>
-      (super.noSuchMethod(
-            Invocation.getter(#googleSignInWrapper),
-            returnValue: _FakeGoogleSignInWrapper_26(
-              this,
-              Invocation.getter(#googleSignInWrapper),
-            ),
-          )
-          as _i26.GoogleSignInWrapper);
-
-  @override
-  _i27.ImageCompressWrapper get imageCompressWrapper =>
-      (super.noSuchMethod(
-            Invocation.getter(#imageCompressWrapper),
-            returnValue: _FakeImageCompressWrapper_27(
-              this,
-              Invocation.getter(#imageCompressWrapper),
-            ),
-          )
-          as _i27.ImageCompressWrapper);
-
-  @override
-  _i28.ImagePickerWrapper get imagePickerWrapper =>
-      (super.noSuchMethod(
-            Invocation.getter(#imagePickerWrapper),
-            returnValue: _FakeImagePickerWrapper_28(
-              this,
-              Invocation.getter(#imagePickerWrapper),
-            ),
-          )
-          as _i28.ImagePickerWrapper);
-
-  @override
-  _i29.IsolatesWrapper get isolatesWrapper =>
-      (super.noSuchMethod(
-            Invocation.getter(#isolatesWrapper),
-            returnValue: _FakeIsolatesWrapper_29(
-              this,
-              Invocation.getter(#isolatesWrapper),
-            ),
-          )
-          as _i29.IsolatesWrapper);
-
-  @override
-  _i30.PhotoManagerWrapper get photoManagerWrapper =>
-      (super.noSuchMethod(
-            Invocation.getter(#photoManagerWrapper),
-            returnValue: _FakePhotoManagerWrapper_30(
-              this,
-              Invocation.getter(#photoManagerWrapper),
-            ),
-          )
-          as _i30.PhotoManagerWrapper);
-
-  @override
-  _i31.ServicesWrapper get servicesWrapper =>
-      (super.noSuchMethod(
-            Invocation.getter(#servicesWrapper),
-            returnValue: _FakeServicesWrapper_31(
-              this,
-              Invocation.getter(#servicesWrapper),
-            ),
-          )
-          as _i31.ServicesWrapper);
 
   @override
   _i2.Future<void> init({bool? isStartup = true}) =>
@@ -1946,34 +1491,34 @@ class MockAppManager extends _i1.Mock implements _i3.AppManager {
 /// A class which mocks [AtmosphereFetcher].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockAtmosphereFetcher extends _i1.Mock implements _i57.AtmosphereFetcher {
+class MockAtmosphereFetcher extends _i1.Mock implements _i32.AtmosphereFetcher {
   MockAtmosphereFetcher() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i32.TZDateTime get dateTime =>
+  _i5.TZDateTime get dateTime =>
       (super.noSuchMethod(
             Invocation.getter(#dateTime),
-            returnValue: _FakeTZDateTime_32(this, Invocation.getter(#dateTime)),
+            returnValue: _FakeTZDateTime_5(this, Invocation.getter(#dateTime)),
           )
-          as _i32.TZDateTime);
+          as _i5.TZDateTime);
 
   @override
-  _i2.Future<_i33.FetchInputResult<_i4.Atmosphere?>> fetch(
-    _i54.BuildContext? context,
+  _i2.Future<_i6.FetchInputResult<_i3.Atmosphere?>> fetch(
+    _i27.BuildContext? context,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#fetch, [context]),
             returnValue:
-                _i2.Future<_i33.FetchInputResult<_i4.Atmosphere?>>.value(
-                  _FakeFetchInputResult_33<_i4.Atmosphere?>(
+                _i2.Future<_i6.FetchInputResult<_i3.Atmosphere?>>.value(
+                  _FakeFetchInputResult_6<_i3.Atmosphere?>(
                     this,
                     Invocation.method(#fetch, [context]),
                   ),
                 ),
           )
-          as _i2.Future<_i33.FetchInputResult<_i4.Atmosphere?>>);
+          as _i2.Future<_i6.FetchInputResult<_i3.Atmosphere?>>);
 
   @override
   _i2.Future<Map<String, dynamic>?> get(String? elements) =>
@@ -1987,54 +1532,54 @@ class MockAtmosphereFetcher extends _i1.Mock implements _i57.AtmosphereFetcher {
 /// A class which mocks [AuthClient].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockAuthClient extends _i1.Mock implements _i34.AuthClient {
+class MockAuthClient extends _i1.Mock implements _i7.AuthClient {
   MockAuthClient() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i34.AccessCredentials get credentials =>
+  _i7.AccessCredentials get credentials =>
       (super.noSuchMethod(
             Invocation.getter(#credentials),
-            returnValue: _FakeAccessCredentials_34(
+            returnValue: _FakeAccessCredentials_7(
               this,
               Invocation.getter(#credentials),
             ),
           )
-          as _i34.AccessCredentials);
+          as _i7.AccessCredentials);
 
   @override
-  _i2.Future<_i35.Response> head(Uri? url, {Map<String, String>? headers}) =>
+  _i2.Future<_i8.Response> head(Uri? url, {Map<String, String>? headers}) =>
       (super.noSuchMethod(
             Invocation.method(#head, [url], {#headers: headers}),
-            returnValue: _i2.Future<_i35.Response>.value(
-              _FakeResponse_35(
+            returnValue: _i2.Future<_i8.Response>.value(
+              _FakeResponse_8(
                 this,
                 Invocation.method(#head, [url], {#headers: headers}),
               ),
             ),
           )
-          as _i2.Future<_i35.Response>);
+          as _i2.Future<_i8.Response>);
 
   @override
-  _i2.Future<_i35.Response> get(Uri? url, {Map<String, String>? headers}) =>
+  _i2.Future<_i8.Response> get(Uri? url, {Map<String, String>? headers}) =>
       (super.noSuchMethod(
             Invocation.method(#get, [url], {#headers: headers}),
-            returnValue: _i2.Future<_i35.Response>.value(
-              _FakeResponse_35(
+            returnValue: _i2.Future<_i8.Response>.value(
+              _FakeResponse_8(
                 this,
                 Invocation.method(#get, [url], {#headers: headers}),
               ),
             ),
           )
-          as _i2.Future<_i35.Response>);
+          as _i2.Future<_i8.Response>);
 
   @override
-  _i2.Future<_i35.Response> post(
+  _i2.Future<_i8.Response> post(
     Uri? url, {
     Map<String, String>? headers,
     Object? body,
-    _i40.Encoding? encoding,
+    _i13.Encoding? encoding,
   }) =>
       (super.noSuchMethod(
             Invocation.method(
@@ -2042,8 +1587,8 @@ class MockAuthClient extends _i1.Mock implements _i34.AuthClient {
               [url],
               {#headers: headers, #body: body, #encoding: encoding},
             ),
-            returnValue: _i2.Future<_i35.Response>.value(
-              _FakeResponse_35(
+            returnValue: _i2.Future<_i8.Response>.value(
+              _FakeResponse_8(
                 this,
                 Invocation.method(
                   #post,
@@ -2053,14 +1598,14 @@ class MockAuthClient extends _i1.Mock implements _i34.AuthClient {
               ),
             ),
           )
-          as _i2.Future<_i35.Response>);
+          as _i2.Future<_i8.Response>);
 
   @override
-  _i2.Future<_i35.Response> put(
+  _i2.Future<_i8.Response> put(
     Uri? url, {
     Map<String, String>? headers,
     Object? body,
-    _i40.Encoding? encoding,
+    _i13.Encoding? encoding,
   }) =>
       (super.noSuchMethod(
             Invocation.method(
@@ -2068,8 +1613,8 @@ class MockAuthClient extends _i1.Mock implements _i34.AuthClient {
               [url],
               {#headers: headers, #body: body, #encoding: encoding},
             ),
-            returnValue: _i2.Future<_i35.Response>.value(
-              _FakeResponse_35(
+            returnValue: _i2.Future<_i8.Response>.value(
+              _FakeResponse_8(
                 this,
                 Invocation.method(
                   #put,
@@ -2079,14 +1624,14 @@ class MockAuthClient extends _i1.Mock implements _i34.AuthClient {
               ),
             ),
           )
-          as _i2.Future<_i35.Response>);
+          as _i2.Future<_i8.Response>);
 
   @override
-  _i2.Future<_i35.Response> patch(
+  _i2.Future<_i8.Response> patch(
     Uri? url, {
     Map<String, String>? headers,
     Object? body,
-    _i40.Encoding? encoding,
+    _i13.Encoding? encoding,
   }) =>
       (super.noSuchMethod(
             Invocation.method(
@@ -2094,8 +1639,8 @@ class MockAuthClient extends _i1.Mock implements _i34.AuthClient {
               [url],
               {#headers: headers, #body: body, #encoding: encoding},
             ),
-            returnValue: _i2.Future<_i35.Response>.value(
-              _FakeResponse_35(
+            returnValue: _i2.Future<_i8.Response>.value(
+              _FakeResponse_8(
                 this,
                 Invocation.method(
                   #patch,
@@ -2105,14 +1650,14 @@ class MockAuthClient extends _i1.Mock implements _i34.AuthClient {
               ),
             ),
           )
-          as _i2.Future<_i35.Response>);
+          as _i2.Future<_i8.Response>);
 
   @override
-  _i2.Future<_i35.Response> delete(
+  _i2.Future<_i8.Response> delete(
     Uri? url, {
     Map<String, String>? headers,
     Object? body,
-    _i40.Encoding? encoding,
+    _i13.Encoding? encoding,
   }) =>
       (super.noSuchMethod(
             Invocation.method(
@@ -2120,8 +1665,8 @@ class MockAuthClient extends _i1.Mock implements _i34.AuthClient {
               [url],
               {#headers: headers, #body: body, #encoding: encoding},
             ),
-            returnValue: _i2.Future<_i35.Response>.value(
-              _FakeResponse_35(
+            returnValue: _i2.Future<_i8.Response>.value(
+              _FakeResponse_8(
                 this,
                 Invocation.method(
                   #delete,
@@ -2131,14 +1676,14 @@ class MockAuthClient extends _i1.Mock implements _i34.AuthClient {
               ),
             ),
           )
-          as _i2.Future<_i35.Response>);
+          as _i2.Future<_i8.Response>);
 
   @override
   _i2.Future<String> read(Uri? url, {Map<String, String>? headers}) =>
       (super.noSuchMethod(
             Invocation.method(#read, [url], {#headers: headers}),
             returnValue: _i2.Future<String>.value(
-              _i55.dummyValue<String>(
+              _i29.dummyValue<String>(
                 this,
                 Invocation.method(#read, [url], {#headers: headers}),
               ),
@@ -2147,28 +1692,28 @@ class MockAuthClient extends _i1.Mock implements _i34.AuthClient {
           as _i2.Future<String>);
 
   @override
-  _i2.Future<_i58.Uint8List> readBytes(
+  _i2.Future<_i33.Uint8List> readBytes(
     Uri? url, {
     Map<String, String>? headers,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#readBytes, [url], {#headers: headers}),
-            returnValue: _i2.Future<_i58.Uint8List>.value(_i58.Uint8List(0)),
+            returnValue: _i2.Future<_i33.Uint8List>.value(_i33.Uint8List(0)),
           )
-          as _i2.Future<_i58.Uint8List>);
+          as _i2.Future<_i33.Uint8List>);
 
   @override
-  _i2.Future<_i35.StreamedResponse> send(_i35.BaseRequest? request) =>
+  _i2.Future<_i8.StreamedResponse> send(_i8.BaseRequest? request) =>
       (super.noSuchMethod(
             Invocation.method(#send, [request]),
-            returnValue: _i2.Future<_i35.StreamedResponse>.value(
-              _FakeStreamedResponse_36(
+            returnValue: _i2.Future<_i8.StreamedResponse>.value(
+              _FakeStreamedResponse_9(
                 this,
                 Invocation.method(#send, [request]),
               ),
             ),
           )
-          as _i2.Future<_i35.StreamedResponse>);
+          as _i2.Future<_i8.StreamedResponse>);
 
   @override
   void close() => super.noSuchMethod(
@@ -2180,43 +1725,43 @@ class MockAuthClient extends _i1.Mock implements _i34.AuthClient {
 /// A class which mocks [Client].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockHttpClient extends _i1.Mock implements _i35.Client {
+class MockHttpClient extends _i1.Mock implements _i8.Client {
   MockHttpClient() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i2.Future<_i35.Response> head(Uri? url, {Map<String, String>? headers}) =>
+  _i2.Future<_i8.Response> head(Uri? url, {Map<String, String>? headers}) =>
       (super.noSuchMethod(
             Invocation.method(#head, [url], {#headers: headers}),
-            returnValue: _i2.Future<_i35.Response>.value(
-              _FakeResponse_35(
+            returnValue: _i2.Future<_i8.Response>.value(
+              _FakeResponse_8(
                 this,
                 Invocation.method(#head, [url], {#headers: headers}),
               ),
             ),
           )
-          as _i2.Future<_i35.Response>);
+          as _i2.Future<_i8.Response>);
 
   @override
-  _i2.Future<_i35.Response> get(Uri? url, {Map<String, String>? headers}) =>
+  _i2.Future<_i8.Response> get(Uri? url, {Map<String, String>? headers}) =>
       (super.noSuchMethod(
             Invocation.method(#get, [url], {#headers: headers}),
-            returnValue: _i2.Future<_i35.Response>.value(
-              _FakeResponse_35(
+            returnValue: _i2.Future<_i8.Response>.value(
+              _FakeResponse_8(
                 this,
                 Invocation.method(#get, [url], {#headers: headers}),
               ),
             ),
           )
-          as _i2.Future<_i35.Response>);
+          as _i2.Future<_i8.Response>);
 
   @override
-  _i2.Future<_i35.Response> post(
+  _i2.Future<_i8.Response> post(
     Uri? url, {
     Map<String, String>? headers,
     Object? body,
-    _i40.Encoding? encoding,
+    _i13.Encoding? encoding,
   }) =>
       (super.noSuchMethod(
             Invocation.method(
@@ -2224,8 +1769,8 @@ class MockHttpClient extends _i1.Mock implements _i35.Client {
               [url],
               {#headers: headers, #body: body, #encoding: encoding},
             ),
-            returnValue: _i2.Future<_i35.Response>.value(
-              _FakeResponse_35(
+            returnValue: _i2.Future<_i8.Response>.value(
+              _FakeResponse_8(
                 this,
                 Invocation.method(
                   #post,
@@ -2235,14 +1780,14 @@ class MockHttpClient extends _i1.Mock implements _i35.Client {
               ),
             ),
           )
-          as _i2.Future<_i35.Response>);
+          as _i2.Future<_i8.Response>);
 
   @override
-  _i2.Future<_i35.Response> put(
+  _i2.Future<_i8.Response> put(
     Uri? url, {
     Map<String, String>? headers,
     Object? body,
-    _i40.Encoding? encoding,
+    _i13.Encoding? encoding,
   }) =>
       (super.noSuchMethod(
             Invocation.method(
@@ -2250,8 +1795,8 @@ class MockHttpClient extends _i1.Mock implements _i35.Client {
               [url],
               {#headers: headers, #body: body, #encoding: encoding},
             ),
-            returnValue: _i2.Future<_i35.Response>.value(
-              _FakeResponse_35(
+            returnValue: _i2.Future<_i8.Response>.value(
+              _FakeResponse_8(
                 this,
                 Invocation.method(
                   #put,
@@ -2261,14 +1806,14 @@ class MockHttpClient extends _i1.Mock implements _i35.Client {
               ),
             ),
           )
-          as _i2.Future<_i35.Response>);
+          as _i2.Future<_i8.Response>);
 
   @override
-  _i2.Future<_i35.Response> patch(
+  _i2.Future<_i8.Response> patch(
     Uri? url, {
     Map<String, String>? headers,
     Object? body,
-    _i40.Encoding? encoding,
+    _i13.Encoding? encoding,
   }) =>
       (super.noSuchMethod(
             Invocation.method(
@@ -2276,8 +1821,8 @@ class MockHttpClient extends _i1.Mock implements _i35.Client {
               [url],
               {#headers: headers, #body: body, #encoding: encoding},
             ),
-            returnValue: _i2.Future<_i35.Response>.value(
-              _FakeResponse_35(
+            returnValue: _i2.Future<_i8.Response>.value(
+              _FakeResponse_8(
                 this,
                 Invocation.method(
                   #patch,
@@ -2287,14 +1832,14 @@ class MockHttpClient extends _i1.Mock implements _i35.Client {
               ),
             ),
           )
-          as _i2.Future<_i35.Response>);
+          as _i2.Future<_i8.Response>);
 
   @override
-  _i2.Future<_i35.Response> delete(
+  _i2.Future<_i8.Response> delete(
     Uri? url, {
     Map<String, String>? headers,
     Object? body,
-    _i40.Encoding? encoding,
+    _i13.Encoding? encoding,
   }) =>
       (super.noSuchMethod(
             Invocation.method(
@@ -2302,8 +1847,8 @@ class MockHttpClient extends _i1.Mock implements _i35.Client {
               [url],
               {#headers: headers, #body: body, #encoding: encoding},
             ),
-            returnValue: _i2.Future<_i35.Response>.value(
-              _FakeResponse_35(
+            returnValue: _i2.Future<_i8.Response>.value(
+              _FakeResponse_8(
                 this,
                 Invocation.method(
                   #delete,
@@ -2313,14 +1858,14 @@ class MockHttpClient extends _i1.Mock implements _i35.Client {
               ),
             ),
           )
-          as _i2.Future<_i35.Response>);
+          as _i2.Future<_i8.Response>);
 
   @override
   _i2.Future<String> read(Uri? url, {Map<String, String>? headers}) =>
       (super.noSuchMethod(
             Invocation.method(#read, [url], {#headers: headers}),
             returnValue: _i2.Future<String>.value(
-              _i55.dummyValue<String>(
+              _i29.dummyValue<String>(
                 this,
                 Invocation.method(#read, [url], {#headers: headers}),
               ),
@@ -2329,28 +1874,28 @@ class MockHttpClient extends _i1.Mock implements _i35.Client {
           as _i2.Future<String>);
 
   @override
-  _i2.Future<_i58.Uint8List> readBytes(
+  _i2.Future<_i33.Uint8List> readBytes(
     Uri? url, {
     Map<String, String>? headers,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#readBytes, [url], {#headers: headers}),
-            returnValue: _i2.Future<_i58.Uint8List>.value(_i58.Uint8List(0)),
+            returnValue: _i2.Future<_i33.Uint8List>.value(_i33.Uint8List(0)),
           )
-          as _i2.Future<_i58.Uint8List>);
+          as _i2.Future<_i33.Uint8List>);
 
   @override
-  _i2.Future<_i35.StreamedResponse> send(_i35.BaseRequest? request) =>
+  _i2.Future<_i8.StreamedResponse> send(_i8.BaseRequest? request) =>
       (super.noSuchMethod(
             Invocation.method(#send, [request]),
-            returnValue: _i2.Future<_i35.StreamedResponse>.value(
-              _FakeStreamedResponse_36(
+            returnValue: _i2.Future<_i8.StreamedResponse>.value(
+              _FakeStreamedResponse_9(
                 this,
                 Invocation.method(#send, [request]),
               ),
             ),
           )
-          as _i2.Future<_i35.StreamedResponse>);
+          as _i2.Future<_i8.StreamedResponse>);
 
   @override
   void close() => super.noSuchMethod(
@@ -2363,7 +1908,7 @@ class MockHttpClient extends _i1.Mock implements _i35.Client {
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockBackupRestoreManager extends _i1.Mock
-    implements _i7.BackupRestoreManager {
+    implements _i34.BackupRestoreManager {
   MockBackupRestoreManager() {
     _i1.throwOnMissingStub(this);
   }
@@ -2377,20 +1922,20 @@ class MockBackupRestoreManager extends _i1.Mock
           as bool);
 
   @override
-  _i2.Stream<_i7.BackupRestoreAuthState> get authStream =>
+  _i2.Stream<_i34.BackupRestoreAuthState> get authStream =>
       (super.noSuchMethod(
             Invocation.getter(#authStream),
-            returnValue: _i2.Stream<_i7.BackupRestoreAuthState>.empty(),
+            returnValue: _i2.Stream<_i34.BackupRestoreAuthState>.empty(),
           )
-          as _i2.Stream<_i7.BackupRestoreAuthState>);
+          as _i2.Stream<_i34.BackupRestoreAuthState>);
 
   @override
-  _i2.Stream<_i7.BackupRestoreProgress> get progressStream =>
+  _i2.Stream<_i34.BackupRestoreProgress> get progressStream =>
       (super.noSuchMethod(
             Invocation.getter(#progressStream),
-            returnValue: _i2.Stream<_i7.BackupRestoreProgress>.empty(),
+            returnValue: _i2.Stream<_i34.BackupRestoreProgress>.empty(),
           )
-          as _i2.Stream<_i7.BackupRestoreProgress>);
+          as _i2.Stream<_i34.BackupRestoreProgress>);
 
   @override
   bool get hasLastProgressError =>
@@ -2469,24 +2014,24 @@ class MockBackupRestoreManager extends _i1.Mock
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockBackupRestoreProgress extends _i1.Mock
-    implements _i7.BackupRestoreProgress {
+    implements _i34.BackupRestoreProgress {
   MockBackupRestoreProgress() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i7.BackupRestoreProgressEnum get value =>
+  _i34.BackupRestoreProgressEnum get value =>
       (super.noSuchMethod(
             Invocation.getter(#value),
-            returnValue: _i7.BackupRestoreProgressEnum.authClientError,
+            returnValue: _i34.BackupRestoreProgressEnum.authClientError,
           )
-          as _i7.BackupRestoreProgressEnum);
+          as _i34.BackupRestoreProgressEnum);
 
   @override
   String get percentageString =>
       (super.noSuchMethod(
             Invocation.getter(#percentageString),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#percentageString),
             ),
@@ -2503,7 +2048,7 @@ class MockBackupRestoreProgress extends _i1.Mock
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockBaitCategoryManager extends _i1.Mock
-    implements _i8.BaitCategoryManager {
+    implements _i35.BaitCategoryManager {
   MockBaitCategoryManager() {
     _i1.throwOnMissingStub(this);
   }
@@ -2512,7 +2057,7 @@ class MockBaitCategoryManager extends _i1.Mock
   String get tableName =>
       (super.noSuchMethod(
             Invocation.getter(#tableName),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#tableName),
             ),
@@ -2520,35 +2065,24 @@ class MockBaitCategoryManager extends _i1.Mock
           as String);
 
   @override
-  _i2.StreamController<_i56.EntityEvent<_i4.BaitCategory>> get controller =>
+  _i2.StreamController<_i30.EntityEvent<_i3.BaitCategory>> get controller =>
       (super.noSuchMethod(
             Invocation.getter(#controller),
             returnValue:
-                _FakeStreamController_0<_i56.EntityEvent<_i4.BaitCategory>>(
+                _FakeStreamController_0<_i30.EntityEvent<_i3.BaitCategory>>(
                   this,
                   Invocation.getter(#controller),
                 ),
           )
-          as _i2.StreamController<_i56.EntityEvent<_i4.BaitCategory>>);
+          as _i2.StreamController<_i30.EntityEvent<_i3.BaitCategory>>);
 
   @override
-  Map<_i4.Id, _i4.BaitCategory> get entities =>
+  Map<_i3.Id, _i3.BaitCategory> get entities =>
       (super.noSuchMethod(
             Invocation.getter(#entities),
-            returnValue: <_i4.Id, _i4.BaitCategory>{},
+            returnValue: <_i3.Id, _i3.BaitCategory>{},
           )
-          as Map<_i4.Id, _i4.BaitCategory>);
-
-  @override
-  _i3.AppManager get appManager =>
-      (super.noSuchMethod(
-            Invocation.getter(#appManager),
-            returnValue: _FakeAppManager_1(
-              this,
-              Invocation.getter(#appManager),
-            ),
-          )
-          as _i3.AppManager);
+          as Map<_i3.Id, _i3.BaitCategory>);
 
   @override
   int get entityCount =>
@@ -2561,37 +2095,37 @@ class MockBaitCategoryManager extends _i1.Mock
           as bool);
 
   @override
-  _i2.Stream<_i56.EntityEvent<_i4.BaitCategory>> get stream =>
+  _i2.Stream<_i30.EntityEvent<_i3.BaitCategory>> get stream =>
       (super.noSuchMethod(
             Invocation.getter(#stream),
-            returnValue: _i2.Stream<_i56.EntityEvent<_i4.BaitCategory>>.empty(),
+            returnValue: _i2.Stream<_i30.EntityEvent<_i3.BaitCategory>>.empty(),
           )
-          as _i2.Stream<_i56.EntityEvent<_i4.BaitCategory>>);
+          as _i2.Stream<_i30.EntityEvent<_i3.BaitCategory>>);
 
   @override
-  _i4.BaitCategory entityFromBytes(List<int>? bytes) =>
+  _i3.BaitCategory entityFromBytes(List<int>? bytes) =>
       (super.noSuchMethod(
             Invocation.method(#entityFromBytes, [bytes]),
-            returnValue: _FakeBaitCategory_37(
+            returnValue: _FakeBaitCategory_10(
               this,
               Invocation.method(#entityFromBytes, [bytes]),
             ),
           )
-          as _i4.BaitCategory);
+          as _i3.BaitCategory);
 
   @override
-  _i4.Id id(_i4.BaitCategory? entity) =>
+  _i3.Id id(_i3.BaitCategory? entity) =>
       (super.noSuchMethod(
             Invocation.method(#id, [entity]),
-            returnValue: _FakeId_3(this, Invocation.method(#id, [entity])),
+            returnValue: _FakeId_2(this, Invocation.method(#id, [entity])),
           )
-          as _i4.Id);
+          as _i3.Id);
 
   @override
-  String name(_i4.BaitCategory? entity) =>
+  String name(_i3.BaitCategory? entity) =>
       (super.noSuchMethod(
             Invocation.method(#name, [entity]),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#name, [entity]),
             ),
@@ -2599,7 +2133,7 @@ class MockBaitCategoryManager extends _i1.Mock
           as String);
 
   @override
-  int numberOfBaits(_i4.Id? baitCategoryId) =>
+  int numberOfBaits(_i3.Id? baitCategoryId) =>
       (super.noSuchMethod(
             Invocation.method(#numberOfBaits, [baitCategoryId]),
             returnValue: 0,
@@ -2608,12 +2142,12 @@ class MockBaitCategoryManager extends _i1.Mock
 
   @override
   String deleteMessage(
-    _i54.BuildContext? context,
-    _i4.BaitCategory? baitCategory,
+    _i27.BuildContext? context,
+    _i3.BaitCategory? baitCategory,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#deleteMessage, [context, baitCategory]),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#deleteMessage, [context, baitCategory]),
             ),
@@ -2621,20 +2155,20 @@ class MockBaitCategoryManager extends _i1.Mock
           as String);
 
   @override
-  int Function(_i4.BaitCategory, _i4.BaitCategory) displayNameComparator(
-    _i54.BuildContext? context,
+  int Function(_i3.BaitCategory, _i3.BaitCategory) displayNameComparator(
+    _i27.BuildContext? context,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#displayNameComparator, [context]),
-            returnValue: (_i4.BaitCategory __p0, _i4.BaitCategory __p1) => 0,
+            returnValue: (_i3.BaitCategory __p0, _i3.BaitCategory __p1) => 0,
           )
-          as int Function(_i4.BaitCategory, _i4.BaitCategory));
+          as int Function(_i3.BaitCategory, _i3.BaitCategory));
 
   @override
-  List<_i4.BaitCategory> listSortedByDisplayName(
-    _i54.BuildContext? context, {
+  List<_i3.BaitCategory> listSortedByDisplayName(
+    _i27.BuildContext? context, {
     String? filter,
-    Iterable<_i4.Id>? ids = const [],
+    Iterable<_i3.Id>? ids = const [],
   }) =>
       (super.noSuchMethod(
             Invocation.method(
@@ -2642,15 +2176,15 @@ class MockBaitCategoryManager extends _i1.Mock
               [context],
               {#filter: filter, #ids: ids},
             ),
-            returnValue: <_i4.BaitCategory>[],
+            returnValue: <_i3.BaitCategory>[],
           )
-          as List<_i4.BaitCategory>);
+          as List<_i3.BaitCategory>);
 
   @override
-  String displayName(_i54.BuildContext? context, _i4.BaitCategory? entity) =>
+  String displayName(_i27.BuildContext? context, _i3.BaitCategory? entity) =>
       (super.noSuchMethod(
             Invocation.method(#displayName, [context, entity]),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#displayName, [context, entity]),
             ),
@@ -2658,7 +2192,7 @@ class MockBaitCategoryManager extends _i1.Mock
           as String);
 
   @override
-  bool matchesFilter(_i4.Id? id, _i54.BuildContext? context, String? filter) =>
+  bool matchesFilter(_i3.Id? id, _i27.BuildContext? context, String? filter) =>
       (super.noSuchMethod(
             Invocation.method(#matchesFilter, [id, context, filter]),
             returnValue: false,
@@ -2674,7 +2208,7 @@ class MockBaitCategoryManager extends _i1.Mock
           as bool);
 
   @override
-  String? displayNameFromId(_i54.BuildContext? context, _i4.Id? id) =>
+  String? displayNameFromId(_i27.BuildContext? context, _i3.Id? id) =>
       (super.noSuchMethod(Invocation.method(#displayNameFromId, [context, id]))
           as String?);
 
@@ -2688,48 +2222,48 @@ class MockBaitCategoryManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  Set<_i4.Id> idSet({
-    Iterable<_i4.BaitCategory>? entities = const [],
-    Iterable<_i4.Id>? ids = const [],
+  Set<_i3.Id> idSet({
+    Iterable<_i3.BaitCategory>? entities = const [],
+    Iterable<_i3.Id>? ids = const [],
   }) =>
       (super.noSuchMethod(
             Invocation.method(#idSet, [], {#entities: entities, #ids: ids}),
-            returnValue: <_i4.Id>{},
+            returnValue: <_i3.Id>{},
           )
-          as Set<_i4.Id>);
+          as Set<_i3.Id>);
 
   @override
-  Iterable<MapEntry<String, _i4.BaitCategory>> uuidMapEntries() =>
+  Iterable<MapEntry<String, _i3.BaitCategory>> uuidMapEntries() =>
       (super.noSuchMethod(
             Invocation.method(#uuidMapEntries, []),
-            returnValue: <MapEntry<String, _i4.BaitCategory>>[],
+            returnValue: <MapEntry<String, _i3.BaitCategory>>[],
           )
-          as Iterable<MapEntry<String, _i4.BaitCategory>>);
+          as Iterable<MapEntry<String, _i3.BaitCategory>>);
 
   @override
-  List<_i4.BaitCategory> list([Iterable<_i4.Id>? ids = const []]) =>
+  List<_i3.BaitCategory> list([Iterable<_i3.Id>? ids = const []]) =>
       (super.noSuchMethod(
             Invocation.method(#list, [ids]),
-            returnValue: <_i4.BaitCategory>[],
+            returnValue: <_i3.BaitCategory>[],
           )
-          as List<_i4.BaitCategory>);
+          as List<_i3.BaitCategory>);
 
   @override
-  List<_i4.BaitCategory> filteredList(
-    _i54.BuildContext? context,
+  List<_i3.BaitCategory> filteredList(
+    _i27.BuildContext? context,
     String? filter, [
-    Iterable<_i4.Id>? ids = const [],
+    Iterable<_i3.Id>? ids = const [],
   ]) =>
       (super.noSuchMethod(
             Invocation.method(#filteredList, [context, filter, ids]),
-            returnValue: <_i4.BaitCategory>[],
+            returnValue: <_i3.BaitCategory>[],
           )
-          as List<_i4.BaitCategory>);
+          as List<_i3.BaitCategory>);
 
   @override
   bool idsMatchFilter(
-    Iterable<_i4.Id>? ids,
-    _i54.BuildContext? context,
+    Iterable<_i3.Id>? ids,
+    _i27.BuildContext? context,
     String? filter,
   ) =>
       (super.noSuchMethod(
@@ -2739,7 +2273,7 @@ class MockBaitCategoryManager extends _i1.Mock
           as bool);
 
   @override
-  bool entityExists(_i4.Id? id) =>
+  bool entityExists(_i3.Id? id) =>
       (super.noSuchMethod(
             Invocation.method(#entityExists, [id]),
             returnValue: false,
@@ -2748,8 +2282,8 @@ class MockBaitCategoryManager extends _i1.Mock
 
   @override
   List<String> displayNamesFromIds(
-    _i54.BuildContext? context,
-    List<_i4.Id>? ids,
+    _i27.BuildContext? context,
+    List<_i3.Id>? ids,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#displayNamesFromIds, [context, ids]),
@@ -2759,8 +2293,8 @@ class MockBaitCategoryManager extends _i1.Mock
 
   @override
   String formatDisplayNamesFromIds(
-    _i54.BuildContext? context,
-    List<_i4.Id>? ids, {
+    _i27.BuildContext? context,
+    List<_i3.Id>? ids, {
     String? emptyResult = '',
   }) =>
       (super.noSuchMethod(
@@ -2769,7 +2303,7 @@ class MockBaitCategoryManager extends _i1.Mock
               [context, ids],
               {#emptyResult: emptyResult},
             ),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(
                 #formatDisplayNamesFromIds,
@@ -2782,7 +2316,7 @@ class MockBaitCategoryManager extends _i1.Mock
 
   @override
   _i2.Future<bool> addOrUpdate(
-    _i4.BaitCategory? entity, {
+    _i3.BaitCategory? entity, {
     bool? notify = true,
   }) =>
       (super.noSuchMethod(
@@ -2793,8 +2327,8 @@ class MockBaitCategoryManager extends _i1.Mock
 
   @override
   _i2.Future<int> updateAll({
-    required bool Function(_i4.BaitCategory)? where,
-    required _i2.Future<void> Function(_i4.BaitCategory)? apply,
+    required bool Function(_i3.BaitCategory)? where,
+    required _i2.Future<void> Function(_i3.BaitCategory)? apply,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#updateAll, [], {#where: where, #apply: apply}),
@@ -2803,7 +2337,7 @@ class MockBaitCategoryManager extends _i1.Mock
           as _i2.Future<int>);
 
   @override
-  _i2.Future<bool> delete(_i4.Id? entityId, {bool? notify = true}) =>
+  _i2.Future<bool> delete(_i3.Id? entityId, {bool? notify = true}) =>
       (super.noSuchMethod(
             Invocation.method(#delete, [entityId], {#notify: notify}),
             returnValue: _i2.Future<bool>.value(false),
@@ -2811,8 +2345,8 @@ class MockBaitCategoryManager extends _i1.Mock
           as _i2.Future<bool>);
 
   @override
-  int numberOf<E extends _i46.GeneratedMessage>(
-    _i4.Id? id,
+  int numberOf<E extends _i19.GeneratedMessage>(
+    _i3.Id? id,
     List<E>? items,
     bool Function(E)? matches, [
     int Function(E)? quantity,
@@ -2824,42 +2358,42 @@ class MockBaitCategoryManager extends _i1.Mock
           as int);
 
   @override
-  _i2.StreamSubscription<_i56.EntityEvent<_i4.BaitCategory>> listen(
-    _i56.EntityListener<_i4.BaitCategory>? listener,
+  _i2.StreamSubscription<_i30.EntityEvent<_i3.BaitCategory>> listen(
+    _i30.EntityListener<_i3.BaitCategory>? listener,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#listen, [listener]),
             returnValue:
-                _FakeStreamSubscription_4<_i56.EntityEvent<_i4.BaitCategory>>(
+                _FakeStreamSubscription_3<_i30.EntityEvent<_i3.BaitCategory>>(
                   this,
                   Invocation.method(#listen, [listener]),
                 ),
           )
-          as _i2.StreamSubscription<_i56.EntityEvent<_i4.BaitCategory>>);
+          as _i2.StreamSubscription<_i30.EntityEvent<_i3.BaitCategory>>);
 
   @override
-  void notifyAdd(_i4.BaitCategory? entity) => super.noSuchMethod(
+  void notifyAdd(_i3.BaitCategory? entity) => super.noSuchMethod(
     Invocation.method(#notifyAdd, [entity]),
     returnValueForMissingStub: null,
   );
 
   @override
-  void notifyDelete(_i4.BaitCategory? entity) => super.noSuchMethod(
+  void notifyDelete(_i3.BaitCategory? entity) => super.noSuchMethod(
     Invocation.method(#notifyDelete, [entity]),
     returnValueForMissingStub: null,
   );
 
   @override
-  void notifyUpdate(_i4.BaitCategory? entity) => super.noSuchMethod(
+  void notifyUpdate(_i3.BaitCategory? entity) => super.noSuchMethod(
     Invocation.method(#notifyUpdate, [entity]),
     returnValueForMissingStub: null,
   );
 
   @override
-  _i2.StreamSubscription<_i56.EntityEvent<_i4.BaitCategory>> addTypedListener({
-    void Function(_i4.BaitCategory)? onAdd,
-    void Function(_i4.BaitCategory)? onDelete,
-    void Function(_i4.BaitCategory)? onUpdate,
+  _i2.StreamSubscription<_i30.EntityEvent<_i3.BaitCategory>> addTypedListener({
+    void Function(_i3.BaitCategory)? onAdd,
+    void Function(_i3.BaitCategory)? onDelete,
+    void Function(_i3.BaitCategory)? onUpdate,
     void Function()? onReset,
   }) =>
       (super.noSuchMethod(
@@ -2870,7 +2404,7 @@ class MockBaitCategoryManager extends _i1.Mock
               #onReset: onReset,
             }),
             returnValue:
-                _FakeStreamSubscription_4<_i56.EntityEvent<_i4.BaitCategory>>(
+                _FakeStreamSubscription_3<_i30.EntityEvent<_i3.BaitCategory>>(
                   this,
                   Invocation.method(#addTypedListener, [], {
                     #onAdd: onAdd,
@@ -2880,13 +2414,13 @@ class MockBaitCategoryManager extends _i1.Mock
                   }),
                 ),
           )
-          as _i2.StreamSubscription<_i56.EntityEvent<_i4.BaitCategory>>);
+          as _i2.StreamSubscription<_i30.EntityEvent<_i3.BaitCategory>>);
 }
 
 /// A class which mocks [BaitManager].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockBaitManager extends _i1.Mock implements _i9.BaitManager {
+class MockBaitManager extends _i1.Mock implements _i36.BaitManager {
   MockBaitManager() {
     _i1.throwOnMissingStub(this);
   }
@@ -2895,7 +2429,7 @@ class MockBaitManager extends _i1.Mock implements _i9.BaitManager {
   String get tableName =>
       (super.noSuchMethod(
             Invocation.getter(#tableName),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#tableName),
             ),
@@ -2903,44 +2437,33 @@ class MockBaitManager extends _i1.Mock implements _i9.BaitManager {
           as String);
 
   @override
-  int Function(_i4.BaitAttachment, _i4.BaitAttachment)
+  int Function(_i3.BaitAttachment, _i3.BaitAttachment)
   get attachmentComparator =>
       (super.noSuchMethod(
             Invocation.getter(#attachmentComparator),
-            returnValue: (_i4.BaitAttachment __p0, _i4.BaitAttachment __p1) =>
+            returnValue: (_i3.BaitAttachment __p0, _i3.BaitAttachment __p1) =>
                 0,
           )
-          as int Function(_i4.BaitAttachment, _i4.BaitAttachment));
+          as int Function(_i3.BaitAttachment, _i3.BaitAttachment));
 
   @override
-  _i2.StreamController<_i56.EntityEvent<_i4.Bait>> get controller =>
+  _i2.StreamController<_i30.EntityEvent<_i3.Bait>> get controller =>
       (super.noSuchMethod(
             Invocation.getter(#controller),
-            returnValue: _FakeStreamController_0<_i56.EntityEvent<_i4.Bait>>(
+            returnValue: _FakeStreamController_0<_i30.EntityEvent<_i3.Bait>>(
               this,
               Invocation.getter(#controller),
             ),
           )
-          as _i2.StreamController<_i56.EntityEvent<_i4.Bait>>);
+          as _i2.StreamController<_i30.EntityEvent<_i3.Bait>>);
 
   @override
-  Map<_i4.Id, _i4.Bait> get entities =>
+  Map<_i3.Id, _i3.Bait> get entities =>
       (super.noSuchMethod(
             Invocation.getter(#entities),
-            returnValue: <_i4.Id, _i4.Bait>{},
+            returnValue: <_i3.Id, _i3.Bait>{},
           )
-          as Map<_i4.Id, _i4.Bait>);
-
-  @override
-  _i3.AppManager get appManager =>
-      (super.noSuchMethod(
-            Invocation.getter(#appManager),
-            returnValue: _FakeAppManager_1(
-              this,
-              Invocation.getter(#appManager),
-            ),
-          )
-          as _i3.AppManager);
+          as Map<_i3.Id, _i3.Bait>);
 
   @override
   int get entityCount =>
@@ -2953,37 +2476,37 @@ class MockBaitManager extends _i1.Mock implements _i9.BaitManager {
           as bool);
 
   @override
-  _i2.Stream<_i56.EntityEvent<_i4.Bait>> get stream =>
+  _i2.Stream<_i30.EntityEvent<_i3.Bait>> get stream =>
       (super.noSuchMethod(
             Invocation.getter(#stream),
-            returnValue: _i2.Stream<_i56.EntityEvent<_i4.Bait>>.empty(),
+            returnValue: _i2.Stream<_i30.EntityEvent<_i3.Bait>>.empty(),
           )
-          as _i2.Stream<_i56.EntityEvent<_i4.Bait>>);
+          as _i2.Stream<_i30.EntityEvent<_i3.Bait>>);
 
   @override
-  _i4.Bait entityFromBytes(List<int>? bytes) =>
+  _i3.Bait entityFromBytes(List<int>? bytes) =>
       (super.noSuchMethod(
             Invocation.method(#entityFromBytes, [bytes]),
-            returnValue: _FakeBait_38(
+            returnValue: _FakeBait_11(
               this,
               Invocation.method(#entityFromBytes, [bytes]),
             ),
           )
-          as _i4.Bait);
+          as _i3.Bait);
 
   @override
-  _i4.Id id(_i4.Bait? entity) =>
+  _i3.Id id(_i3.Bait? entity) =>
       (super.noSuchMethod(
             Invocation.method(#id, [entity]),
-            returnValue: _FakeId_3(this, Invocation.method(#id, [entity])),
+            returnValue: _FakeId_2(this, Invocation.method(#id, [entity])),
           )
-          as _i4.Id);
+          as _i3.Id);
 
   @override
-  String name(_i4.Bait? entity) =>
+  String name(_i3.Bait? entity) =>
       (super.noSuchMethod(
             Invocation.method(#name, [entity]),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#name, [entity]),
             ),
@@ -2991,19 +2514,19 @@ class MockBaitManager extends _i1.Mock implements _i9.BaitManager {
           as String);
 
   @override
-  void setImageName(_i4.Bait? entity, String? imageName) => super.noSuchMethod(
+  void setImageName(_i3.Bait? entity, String? imageName) => super.noSuchMethod(
     Invocation.method(#setImageName, [entity, imageName]),
     returnValueForMissingStub: null,
   );
 
   @override
-  void clearImageName(_i4.Bait? entity) => super.noSuchMethod(
+  void clearImageName(_i3.Bait? entity) => super.noSuchMethod(
     Invocation.method(#clearImageName, [entity]),
     returnValueForMissingStub: null,
   );
 
   @override
-  bool matchesFilter(_i4.Id? id, _i54.BuildContext? context, String? filter) =>
+  bool matchesFilter(_i3.Id? id, _i27.BuildContext? context, String? filter) =>
       (super.noSuchMethod(
             Invocation.method(#matchesFilter, [id, context, filter]),
             returnValue: false,
@@ -3012,9 +2535,9 @@ class MockBaitManager extends _i1.Mock implements _i9.BaitManager {
 
   @override
   bool attachmentsMatchesFilter(
-    Iterable<_i4.BaitAttachment>? attachments,
+    Iterable<_i3.BaitAttachment>? attachments,
     String? filter,
-    _i54.BuildContext? context,
+    _i27.BuildContext? context,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#attachmentsMatchesFilter, [
@@ -3027,7 +2550,7 @@ class MockBaitManager extends _i1.Mock implements _i9.BaitManager {
           as bool);
 
   @override
-  bool duplicate(_i4.Bait? rhs) =>
+  bool duplicate(_i3.Bait? rhs) =>
       (super.noSuchMethod(
             Invocation.method(#duplicate, [rhs]),
             returnValue: false,
@@ -3035,7 +2558,7 @@ class MockBaitManager extends _i1.Mock implements _i9.BaitManager {
           as bool);
 
   @override
-  int numberOfCatches(_i4.Id? baitId) =>
+  int numberOfCatches(_i3.Id? baitId) =>
       (super.noSuchMethod(
             Invocation.method(#numberOfCatches, [baitId]),
             returnValue: 0,
@@ -3043,7 +2566,7 @@ class MockBaitManager extends _i1.Mock implements _i9.BaitManager {
           as int);
 
   @override
-  int numberOfCatchQuantities(_i4.Id? baitId) =>
+  int numberOfCatchQuantities(_i3.Id? baitId) =>
       (super.noSuchMethod(
             Invocation.method(#numberOfCatchQuantities, [baitId]),
             returnValue: 0,
@@ -3051,7 +2574,7 @@ class MockBaitManager extends _i1.Mock implements _i9.BaitManager {
           as int);
 
   @override
-  int numberOfVariantCatches(_i4.Id? variantId) =>
+  int numberOfVariantCatches(_i3.Id? variantId) =>
       (super.noSuchMethod(
             Invocation.method(#numberOfVariantCatches, [variantId]),
             returnValue: 0,
@@ -3059,7 +2582,7 @@ class MockBaitManager extends _i1.Mock implements _i9.BaitManager {
           as int);
 
   @override
-  int numberOfCustomEntityValues(_i4.Id? customEntityId) =>
+  int numberOfCustomEntityValues(_i3.Id? customEntityId) =>
       (super.noSuchMethod(
             Invocation.method(#numberOfCustomEntityValues, [customEntityId]),
             returnValue: 0,
@@ -3067,15 +2590,15 @@ class MockBaitManager extends _i1.Mock implements _i9.BaitManager {
           as int);
 
   @override
-  List<_i4.BaitAttachment> attachmentList() =>
+  List<_i3.BaitAttachment> attachmentList() =>
       (super.noSuchMethod(
             Invocation.method(#attachmentList, []),
-            returnValue: <_i4.BaitAttachment>[],
+            returnValue: <_i3.BaitAttachment>[],
           )
-          as List<_i4.BaitAttachment>);
+          as List<_i3.BaitAttachment>);
 
   @override
-  bool attachmentExists(_i4.BaitAttachment? attachment) =>
+  bool attachmentExists(_i3.BaitAttachment? attachment) =>
       (super.noSuchMethod(
             Invocation.method(#attachmentExists, [attachment]),
             returnValue: false,
@@ -3083,21 +2606,21 @@ class MockBaitManager extends _i1.Mock implements _i9.BaitManager {
           as bool);
 
   @override
-  _i4.BaitVariant? variant(_i4.Bait? bait, _i4.Id? variantId) =>
+  _i3.BaitVariant? variant(_i3.Bait? bait, _i3.Id? variantId) =>
       (super.noSuchMethod(Invocation.method(#variant, [bait, variantId]))
-          as _i4.BaitVariant?);
+          as _i3.BaitVariant?);
 
   @override
-  _i4.BaitVariant? variantFromAttachment(_i4.BaitAttachment? attachment) =>
+  _i3.BaitVariant? variantFromAttachment(_i3.BaitAttachment? attachment) =>
       (super.noSuchMethod(
             Invocation.method(#variantFromAttachment, [attachment]),
           )
-          as _i4.BaitVariant?);
+          as _i3.BaitVariant?);
 
   @override
   String attachmentDisplayValue(
-    _i54.BuildContext? context,
-    _i4.BaitAttachment? attachment, {
+    _i27.BuildContext? context,
+    _i3.BaitAttachment? attachment, {
     bool? showAllVariantsLabel = false,
   }) =>
       (super.noSuchMethod(
@@ -3106,7 +2629,7 @@ class MockBaitManager extends _i1.Mock implements _i9.BaitManager {
               [context, attachment],
               {#showAllVariantsLabel: showAllVariantsLabel},
             ),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(
                 #attachmentDisplayValue,
@@ -3119,8 +2642,8 @@ class MockBaitManager extends _i1.Mock implements _i9.BaitManager {
 
   @override
   List<String> attachmentsDisplayValues(
-    _i54.BuildContext? context,
-    Iterable<_i4.BaitAttachment>? attachments,
+    _i27.BuildContext? context,
+    Iterable<_i3.BaitAttachment>? attachments,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#attachmentsDisplayValues, [
@@ -3133,8 +2656,8 @@ class MockBaitManager extends _i1.Mock implements _i9.BaitManager {
 
   @override
   String variantDisplayValue(
-    _i54.BuildContext? context,
-    _i4.BaitVariant? variant, {
+    _i27.BuildContext? context,
+    _i3.BaitVariant? variant, {
     bool? includeCustomValues = false,
   }) =>
       (super.noSuchMethod(
@@ -3143,7 +2666,7 @@ class MockBaitManager extends _i1.Mock implements _i9.BaitManager {
               [context, variant],
               {#includeCustomValues: includeCustomValues},
             ),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(
                 #variantDisplayValue,
@@ -3155,10 +2678,10 @@ class MockBaitManager extends _i1.Mock implements _i9.BaitManager {
           as String);
 
   @override
-  String deleteMessage(_i54.BuildContext? context, _i4.Bait? bait) =>
+  String deleteMessage(_i27.BuildContext? context, _i3.Bait? bait) =>
       (super.noSuchMethod(
             Invocation.method(#deleteMessage, [context, bait]),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#deleteMessage, [context, bait]),
             ),
@@ -3167,12 +2690,12 @@ class MockBaitManager extends _i1.Mock implements _i9.BaitManager {
 
   @override
   String deleteVariantMessage(
-    _i54.BuildContext? context,
-    _i4.BaitVariant? variant,
+    _i27.BuildContext? context,
+    _i3.BaitVariant? variant,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#deleteVariantMessage, [context, variant]),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#deleteVariantMessage, [context, variant]),
             ),
@@ -3181,8 +2704,8 @@ class MockBaitManager extends _i1.Mock implements _i9.BaitManager {
 
   @override
   _i2.Future<bool> addOrUpdate(
-    _i4.Bait? entity, {
-    _i39.File? imageFile,
+    _i3.Bait? entity, {
+    _i12.File? imageFile,
     bool? compressImages = true,
     bool? notify = true,
   }) =>
@@ -3201,20 +2724,20 @@ class MockBaitManager extends _i1.Mock implements _i9.BaitManager {
           as _i2.Future<bool>);
 
   @override
-  int Function(_i4.Bait, _i4.Bait) displayNameComparator(
-    _i54.BuildContext? context,
+  int Function(_i3.Bait, _i3.Bait) displayNameComparator(
+    _i27.BuildContext? context,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#displayNameComparator, [context]),
-            returnValue: (_i4.Bait __p0, _i4.Bait __p1) => 0,
+            returnValue: (_i3.Bait __p0, _i3.Bait __p1) => 0,
           )
-          as int Function(_i4.Bait, _i4.Bait));
+          as int Function(_i3.Bait, _i3.Bait));
 
   @override
-  List<_i4.Bait> listSortedByDisplayName(
-    _i54.BuildContext? context, {
+  List<_i3.Bait> listSortedByDisplayName(
+    _i27.BuildContext? context, {
     String? filter,
-    Iterable<_i4.Id>? ids = const [],
+    Iterable<_i3.Id>? ids = const [],
   }) =>
       (super.noSuchMethod(
             Invocation.method(
@@ -3222,15 +2745,15 @@ class MockBaitManager extends _i1.Mock implements _i9.BaitManager {
               [context],
               {#filter: filter, #ids: ids},
             ),
-            returnValue: <_i4.Bait>[],
+            returnValue: <_i3.Bait>[],
           )
-          as List<_i4.Bait>);
+          as List<_i3.Bait>);
 
   @override
-  String displayName(_i54.BuildContext? context, _i4.Bait? entity) =>
+  String displayName(_i27.BuildContext? context, _i3.Bait? entity) =>
       (super.noSuchMethod(
             Invocation.method(#displayName, [context, entity]),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#displayName, [context, entity]),
             ),
@@ -3246,7 +2769,7 @@ class MockBaitManager extends _i1.Mock implements _i9.BaitManager {
           as bool);
 
   @override
-  String? displayNameFromId(_i54.BuildContext? context, _i4.Id? id) =>
+  String? displayNameFromId(_i27.BuildContext? context, _i3.Id? id) =>
       (super.noSuchMethod(Invocation.method(#displayNameFromId, [context, id]))
           as String?);
 
@@ -3260,48 +2783,48 @@ class MockBaitManager extends _i1.Mock implements _i9.BaitManager {
           as _i2.Future<void>);
 
   @override
-  Set<_i4.Id> idSet({
-    Iterable<_i4.Bait>? entities = const [],
-    Iterable<_i4.Id>? ids = const [],
+  Set<_i3.Id> idSet({
+    Iterable<_i3.Bait>? entities = const [],
+    Iterable<_i3.Id>? ids = const [],
   }) =>
       (super.noSuchMethod(
             Invocation.method(#idSet, [], {#entities: entities, #ids: ids}),
-            returnValue: <_i4.Id>{},
+            returnValue: <_i3.Id>{},
           )
-          as Set<_i4.Id>);
+          as Set<_i3.Id>);
 
   @override
-  Iterable<MapEntry<String, _i4.Bait>> uuidMapEntries() =>
+  Iterable<MapEntry<String, _i3.Bait>> uuidMapEntries() =>
       (super.noSuchMethod(
             Invocation.method(#uuidMapEntries, []),
-            returnValue: <MapEntry<String, _i4.Bait>>[],
+            returnValue: <MapEntry<String, _i3.Bait>>[],
           )
-          as Iterable<MapEntry<String, _i4.Bait>>);
+          as Iterable<MapEntry<String, _i3.Bait>>);
 
   @override
-  List<_i4.Bait> list([Iterable<_i4.Id>? ids = const []]) =>
+  List<_i3.Bait> list([Iterable<_i3.Id>? ids = const []]) =>
       (super.noSuchMethod(
             Invocation.method(#list, [ids]),
-            returnValue: <_i4.Bait>[],
+            returnValue: <_i3.Bait>[],
           )
-          as List<_i4.Bait>);
+          as List<_i3.Bait>);
 
   @override
-  List<_i4.Bait> filteredList(
-    _i54.BuildContext? context,
+  List<_i3.Bait> filteredList(
+    _i27.BuildContext? context,
     String? filter, [
-    Iterable<_i4.Id>? ids = const [],
+    Iterable<_i3.Id>? ids = const [],
   ]) =>
       (super.noSuchMethod(
             Invocation.method(#filteredList, [context, filter, ids]),
-            returnValue: <_i4.Bait>[],
+            returnValue: <_i3.Bait>[],
           )
-          as List<_i4.Bait>);
+          as List<_i3.Bait>);
 
   @override
   bool idsMatchFilter(
-    Iterable<_i4.Id>? ids,
-    _i54.BuildContext? context,
+    Iterable<_i3.Id>? ids,
+    _i27.BuildContext? context,
     String? filter,
   ) =>
       (super.noSuchMethod(
@@ -3311,7 +2834,7 @@ class MockBaitManager extends _i1.Mock implements _i9.BaitManager {
           as bool);
 
   @override
-  bool entityExists(_i4.Id? id) =>
+  bool entityExists(_i3.Id? id) =>
       (super.noSuchMethod(
             Invocation.method(#entityExists, [id]),
             returnValue: false,
@@ -3320,8 +2843,8 @@ class MockBaitManager extends _i1.Mock implements _i9.BaitManager {
 
   @override
   List<String> displayNamesFromIds(
-    _i54.BuildContext? context,
-    List<_i4.Id>? ids,
+    _i27.BuildContext? context,
+    List<_i3.Id>? ids,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#displayNamesFromIds, [context, ids]),
@@ -3331,8 +2854,8 @@ class MockBaitManager extends _i1.Mock implements _i9.BaitManager {
 
   @override
   String formatDisplayNamesFromIds(
-    _i54.BuildContext? context,
-    List<_i4.Id>? ids, {
+    _i27.BuildContext? context,
+    List<_i3.Id>? ids, {
     String? emptyResult = '',
   }) =>
       (super.noSuchMethod(
@@ -3341,7 +2864,7 @@ class MockBaitManager extends _i1.Mock implements _i9.BaitManager {
               [context, ids],
               {#emptyResult: emptyResult},
             ),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(
                 #formatDisplayNamesFromIds,
@@ -3354,8 +2877,8 @@ class MockBaitManager extends _i1.Mock implements _i9.BaitManager {
 
   @override
   _i2.Future<int> updateAll({
-    required bool Function(_i4.Bait)? where,
-    required _i2.Future<void> Function(_i4.Bait)? apply,
+    required bool Function(_i3.Bait)? where,
+    required _i2.Future<void> Function(_i3.Bait)? apply,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#updateAll, [], {#where: where, #apply: apply}),
@@ -3364,7 +2887,7 @@ class MockBaitManager extends _i1.Mock implements _i9.BaitManager {
           as _i2.Future<int>);
 
   @override
-  _i2.Future<bool> delete(_i4.Id? entityId, {bool? notify = true}) =>
+  _i2.Future<bool> delete(_i3.Id? entityId, {bool? notify = true}) =>
       (super.noSuchMethod(
             Invocation.method(#delete, [entityId], {#notify: notify}),
             returnValue: _i2.Future<bool>.value(false),
@@ -3372,8 +2895,8 @@ class MockBaitManager extends _i1.Mock implements _i9.BaitManager {
           as _i2.Future<bool>);
 
   @override
-  int numberOf<E extends _i46.GeneratedMessage>(
-    _i4.Id? id,
+  int numberOf<E extends _i19.GeneratedMessage>(
+    _i3.Id? id,
     List<E>? items,
     bool Function(E)? matches, [
     int Function(E)? quantity,
@@ -3385,41 +2908,41 @@ class MockBaitManager extends _i1.Mock implements _i9.BaitManager {
           as int);
 
   @override
-  _i2.StreamSubscription<_i56.EntityEvent<_i4.Bait>> listen(
-    _i56.EntityListener<_i4.Bait>? listener,
+  _i2.StreamSubscription<_i30.EntityEvent<_i3.Bait>> listen(
+    _i30.EntityListener<_i3.Bait>? listener,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#listen, [listener]),
-            returnValue: _FakeStreamSubscription_4<_i56.EntityEvent<_i4.Bait>>(
+            returnValue: _FakeStreamSubscription_3<_i30.EntityEvent<_i3.Bait>>(
               this,
               Invocation.method(#listen, [listener]),
             ),
           )
-          as _i2.StreamSubscription<_i56.EntityEvent<_i4.Bait>>);
+          as _i2.StreamSubscription<_i30.EntityEvent<_i3.Bait>>);
 
   @override
-  void notifyAdd(_i4.Bait? entity) => super.noSuchMethod(
+  void notifyAdd(_i3.Bait? entity) => super.noSuchMethod(
     Invocation.method(#notifyAdd, [entity]),
     returnValueForMissingStub: null,
   );
 
   @override
-  void notifyDelete(_i4.Bait? entity) => super.noSuchMethod(
+  void notifyDelete(_i3.Bait? entity) => super.noSuchMethod(
     Invocation.method(#notifyDelete, [entity]),
     returnValueForMissingStub: null,
   );
 
   @override
-  void notifyUpdate(_i4.Bait? entity) => super.noSuchMethod(
+  void notifyUpdate(_i3.Bait? entity) => super.noSuchMethod(
     Invocation.method(#notifyUpdate, [entity]),
     returnValueForMissingStub: null,
   );
 
   @override
-  _i2.StreamSubscription<_i56.EntityEvent<_i4.Bait>> addTypedListener({
-    void Function(_i4.Bait)? onAdd,
-    void Function(_i4.Bait)? onDelete,
-    void Function(_i4.Bait)? onUpdate,
+  _i2.StreamSubscription<_i30.EntityEvent<_i3.Bait>> addTypedListener({
+    void Function(_i3.Bait)? onAdd,
+    void Function(_i3.Bait)? onDelete,
+    void Function(_i3.Bait)? onUpdate,
     void Function()? onReset,
   }) =>
       (super.noSuchMethod(
@@ -3429,7 +2952,7 @@ class MockBaitManager extends _i1.Mock implements _i9.BaitManager {
               #onUpdate: onUpdate,
               #onReset: onReset,
             }),
-            returnValue: _FakeStreamSubscription_4<_i56.EntityEvent<_i4.Bait>>(
+            returnValue: _FakeStreamSubscription_3<_i30.EntityEvent<_i3.Bait>>(
               this,
               Invocation.method(#addTypedListener, [], {
                 #onAdd: onAdd,
@@ -3439,14 +2962,14 @@ class MockBaitManager extends _i1.Mock implements _i9.BaitManager {
               }),
             ),
           )
-          as _i2.StreamSubscription<_i56.EntityEvent<_i4.Bait>>);
+          as _i2.StreamSubscription<_i30.EntityEvent<_i3.Bait>>);
 }
 
 /// A class which mocks [BodyOfWaterManager].
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockBodyOfWaterManager extends _i1.Mock
-    implements _i10.BodyOfWaterManager {
+    implements _i37.BodyOfWaterManager {
   MockBodyOfWaterManager() {
     _i1.throwOnMissingStub(this);
   }
@@ -3455,7 +2978,7 @@ class MockBodyOfWaterManager extends _i1.Mock
   String get tableName =>
       (super.noSuchMethod(
             Invocation.getter(#tableName),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#tableName),
             ),
@@ -3463,35 +2986,24 @@ class MockBodyOfWaterManager extends _i1.Mock
           as String);
 
   @override
-  _i2.StreamController<_i56.EntityEvent<_i4.BodyOfWater>> get controller =>
+  _i2.StreamController<_i30.EntityEvent<_i3.BodyOfWater>> get controller =>
       (super.noSuchMethod(
             Invocation.getter(#controller),
             returnValue:
-                _FakeStreamController_0<_i56.EntityEvent<_i4.BodyOfWater>>(
+                _FakeStreamController_0<_i30.EntityEvent<_i3.BodyOfWater>>(
                   this,
                   Invocation.getter(#controller),
                 ),
           )
-          as _i2.StreamController<_i56.EntityEvent<_i4.BodyOfWater>>);
+          as _i2.StreamController<_i30.EntityEvent<_i3.BodyOfWater>>);
 
   @override
-  Map<_i4.Id, _i4.BodyOfWater> get entities =>
+  Map<_i3.Id, _i3.BodyOfWater> get entities =>
       (super.noSuchMethod(
             Invocation.getter(#entities),
-            returnValue: <_i4.Id, _i4.BodyOfWater>{},
+            returnValue: <_i3.Id, _i3.BodyOfWater>{},
           )
-          as Map<_i4.Id, _i4.BodyOfWater>);
-
-  @override
-  _i3.AppManager get appManager =>
-      (super.noSuchMethod(
-            Invocation.getter(#appManager),
-            returnValue: _FakeAppManager_1(
-              this,
-              Invocation.getter(#appManager),
-            ),
-          )
-          as _i3.AppManager);
+          as Map<_i3.Id, _i3.BodyOfWater>);
 
   @override
   int get entityCount =>
@@ -3504,37 +3016,37 @@ class MockBodyOfWaterManager extends _i1.Mock
           as bool);
 
   @override
-  _i2.Stream<_i56.EntityEvent<_i4.BodyOfWater>> get stream =>
+  _i2.Stream<_i30.EntityEvent<_i3.BodyOfWater>> get stream =>
       (super.noSuchMethod(
             Invocation.getter(#stream),
-            returnValue: _i2.Stream<_i56.EntityEvent<_i4.BodyOfWater>>.empty(),
+            returnValue: _i2.Stream<_i30.EntityEvent<_i3.BodyOfWater>>.empty(),
           )
-          as _i2.Stream<_i56.EntityEvent<_i4.BodyOfWater>>);
+          as _i2.Stream<_i30.EntityEvent<_i3.BodyOfWater>>);
 
   @override
-  _i4.BodyOfWater entityFromBytes(List<int>? bytes) =>
+  _i3.BodyOfWater entityFromBytes(List<int>? bytes) =>
       (super.noSuchMethod(
             Invocation.method(#entityFromBytes, [bytes]),
-            returnValue: _FakeBodyOfWater_39(
+            returnValue: _FakeBodyOfWater_12(
               this,
               Invocation.method(#entityFromBytes, [bytes]),
             ),
           )
-          as _i4.BodyOfWater);
+          as _i3.BodyOfWater);
 
   @override
-  _i4.Id id(_i4.BodyOfWater? entity) =>
+  _i3.Id id(_i3.BodyOfWater? entity) =>
       (super.noSuchMethod(
             Invocation.method(#id, [entity]),
-            returnValue: _FakeId_3(this, Invocation.method(#id, [entity])),
+            returnValue: _FakeId_2(this, Invocation.method(#id, [entity])),
           )
-          as _i4.Id);
+          as _i3.Id);
 
   @override
-  String name(_i4.BodyOfWater? entity) =>
+  String name(_i3.BodyOfWater? entity) =>
       (super.noSuchMethod(
             Invocation.method(#name, [entity]),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#name, [entity]),
             ),
@@ -3542,7 +3054,7 @@ class MockBodyOfWaterManager extends _i1.Mock
           as String);
 
   @override
-  int numberOfFishingSpots(_i4.Id? bodyOfWaterId) =>
+  int numberOfFishingSpots(_i3.Id? bodyOfWaterId) =>
       (super.noSuchMethod(
             Invocation.method(#numberOfFishingSpots, [bodyOfWaterId]),
             returnValue: 0,
@@ -3551,12 +3063,12 @@ class MockBodyOfWaterManager extends _i1.Mock
 
   @override
   String deleteMessage(
-    _i54.BuildContext? context,
-    _i4.BodyOfWater? bodyOfWater,
+    _i27.BuildContext? context,
+    _i3.BodyOfWater? bodyOfWater,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#deleteMessage, [context, bodyOfWater]),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#deleteMessage, [context, bodyOfWater]),
             ),
@@ -3564,20 +3076,20 @@ class MockBodyOfWaterManager extends _i1.Mock
           as String);
 
   @override
-  int Function(_i4.BodyOfWater, _i4.BodyOfWater) displayNameComparator(
-    _i54.BuildContext? context,
+  int Function(_i3.BodyOfWater, _i3.BodyOfWater) displayNameComparator(
+    _i27.BuildContext? context,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#displayNameComparator, [context]),
-            returnValue: (_i4.BodyOfWater __p0, _i4.BodyOfWater __p1) => 0,
+            returnValue: (_i3.BodyOfWater __p0, _i3.BodyOfWater __p1) => 0,
           )
-          as int Function(_i4.BodyOfWater, _i4.BodyOfWater));
+          as int Function(_i3.BodyOfWater, _i3.BodyOfWater));
 
   @override
-  List<_i4.BodyOfWater> listSortedByDisplayName(
-    _i54.BuildContext? context, {
+  List<_i3.BodyOfWater> listSortedByDisplayName(
+    _i27.BuildContext? context, {
     String? filter,
-    Iterable<_i4.Id>? ids = const [],
+    Iterable<_i3.Id>? ids = const [],
   }) =>
       (super.noSuchMethod(
             Invocation.method(
@@ -3585,15 +3097,15 @@ class MockBodyOfWaterManager extends _i1.Mock
               [context],
               {#filter: filter, #ids: ids},
             ),
-            returnValue: <_i4.BodyOfWater>[],
+            returnValue: <_i3.BodyOfWater>[],
           )
-          as List<_i4.BodyOfWater>);
+          as List<_i3.BodyOfWater>);
 
   @override
-  String displayName(_i54.BuildContext? context, _i4.BodyOfWater? entity) =>
+  String displayName(_i27.BuildContext? context, _i3.BodyOfWater? entity) =>
       (super.noSuchMethod(
             Invocation.method(#displayName, [context, entity]),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#displayName, [context, entity]),
             ),
@@ -3601,7 +3113,7 @@ class MockBodyOfWaterManager extends _i1.Mock
           as String);
 
   @override
-  bool matchesFilter(_i4.Id? id, _i54.BuildContext? context, String? filter) =>
+  bool matchesFilter(_i3.Id? id, _i27.BuildContext? context, String? filter) =>
       (super.noSuchMethod(
             Invocation.method(#matchesFilter, [id, context, filter]),
             returnValue: false,
@@ -3617,7 +3129,7 @@ class MockBodyOfWaterManager extends _i1.Mock
           as bool);
 
   @override
-  String? displayNameFromId(_i54.BuildContext? context, _i4.Id? id) =>
+  String? displayNameFromId(_i27.BuildContext? context, _i3.Id? id) =>
       (super.noSuchMethod(Invocation.method(#displayNameFromId, [context, id]))
           as String?);
 
@@ -3631,48 +3143,48 @@ class MockBodyOfWaterManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  Set<_i4.Id> idSet({
-    Iterable<_i4.BodyOfWater>? entities = const [],
-    Iterable<_i4.Id>? ids = const [],
+  Set<_i3.Id> idSet({
+    Iterable<_i3.BodyOfWater>? entities = const [],
+    Iterable<_i3.Id>? ids = const [],
   }) =>
       (super.noSuchMethod(
             Invocation.method(#idSet, [], {#entities: entities, #ids: ids}),
-            returnValue: <_i4.Id>{},
+            returnValue: <_i3.Id>{},
           )
-          as Set<_i4.Id>);
+          as Set<_i3.Id>);
 
   @override
-  Iterable<MapEntry<String, _i4.BodyOfWater>> uuidMapEntries() =>
+  Iterable<MapEntry<String, _i3.BodyOfWater>> uuidMapEntries() =>
       (super.noSuchMethod(
             Invocation.method(#uuidMapEntries, []),
-            returnValue: <MapEntry<String, _i4.BodyOfWater>>[],
+            returnValue: <MapEntry<String, _i3.BodyOfWater>>[],
           )
-          as Iterable<MapEntry<String, _i4.BodyOfWater>>);
+          as Iterable<MapEntry<String, _i3.BodyOfWater>>);
 
   @override
-  List<_i4.BodyOfWater> list([Iterable<_i4.Id>? ids = const []]) =>
+  List<_i3.BodyOfWater> list([Iterable<_i3.Id>? ids = const []]) =>
       (super.noSuchMethod(
             Invocation.method(#list, [ids]),
-            returnValue: <_i4.BodyOfWater>[],
+            returnValue: <_i3.BodyOfWater>[],
           )
-          as List<_i4.BodyOfWater>);
+          as List<_i3.BodyOfWater>);
 
   @override
-  List<_i4.BodyOfWater> filteredList(
-    _i54.BuildContext? context,
+  List<_i3.BodyOfWater> filteredList(
+    _i27.BuildContext? context,
     String? filter, [
-    Iterable<_i4.Id>? ids = const [],
+    Iterable<_i3.Id>? ids = const [],
   ]) =>
       (super.noSuchMethod(
             Invocation.method(#filteredList, [context, filter, ids]),
-            returnValue: <_i4.BodyOfWater>[],
+            returnValue: <_i3.BodyOfWater>[],
           )
-          as List<_i4.BodyOfWater>);
+          as List<_i3.BodyOfWater>);
 
   @override
   bool idsMatchFilter(
-    Iterable<_i4.Id>? ids,
-    _i54.BuildContext? context,
+    Iterable<_i3.Id>? ids,
+    _i27.BuildContext? context,
     String? filter,
   ) =>
       (super.noSuchMethod(
@@ -3682,7 +3194,7 @@ class MockBodyOfWaterManager extends _i1.Mock
           as bool);
 
   @override
-  bool entityExists(_i4.Id? id) =>
+  bool entityExists(_i3.Id? id) =>
       (super.noSuchMethod(
             Invocation.method(#entityExists, [id]),
             returnValue: false,
@@ -3691,8 +3203,8 @@ class MockBodyOfWaterManager extends _i1.Mock
 
   @override
   List<String> displayNamesFromIds(
-    _i54.BuildContext? context,
-    List<_i4.Id>? ids,
+    _i27.BuildContext? context,
+    List<_i3.Id>? ids,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#displayNamesFromIds, [context, ids]),
@@ -3702,8 +3214,8 @@ class MockBodyOfWaterManager extends _i1.Mock
 
   @override
   String formatDisplayNamesFromIds(
-    _i54.BuildContext? context,
-    List<_i4.Id>? ids, {
+    _i27.BuildContext? context,
+    List<_i3.Id>? ids, {
     String? emptyResult = '',
   }) =>
       (super.noSuchMethod(
@@ -3712,7 +3224,7 @@ class MockBodyOfWaterManager extends _i1.Mock
               [context, ids],
               {#emptyResult: emptyResult},
             ),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(
                 #formatDisplayNamesFromIds,
@@ -3725,7 +3237,7 @@ class MockBodyOfWaterManager extends _i1.Mock
 
   @override
   _i2.Future<bool> addOrUpdate(
-    _i4.BodyOfWater? entity, {
+    _i3.BodyOfWater? entity, {
     bool? notify = true,
   }) =>
       (super.noSuchMethod(
@@ -3736,8 +3248,8 @@ class MockBodyOfWaterManager extends _i1.Mock
 
   @override
   _i2.Future<int> updateAll({
-    required bool Function(_i4.BodyOfWater)? where,
-    required _i2.Future<void> Function(_i4.BodyOfWater)? apply,
+    required bool Function(_i3.BodyOfWater)? where,
+    required _i2.Future<void> Function(_i3.BodyOfWater)? apply,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#updateAll, [], {#where: where, #apply: apply}),
@@ -3746,7 +3258,7 @@ class MockBodyOfWaterManager extends _i1.Mock
           as _i2.Future<int>);
 
   @override
-  _i2.Future<bool> delete(_i4.Id? entityId, {bool? notify = true}) =>
+  _i2.Future<bool> delete(_i3.Id? entityId, {bool? notify = true}) =>
       (super.noSuchMethod(
             Invocation.method(#delete, [entityId], {#notify: notify}),
             returnValue: _i2.Future<bool>.value(false),
@@ -3754,8 +3266,8 @@ class MockBodyOfWaterManager extends _i1.Mock
           as _i2.Future<bool>);
 
   @override
-  int numberOf<E extends _i46.GeneratedMessage>(
-    _i4.Id? id,
+  int numberOf<E extends _i19.GeneratedMessage>(
+    _i3.Id? id,
     List<E>? items,
     bool Function(E)? matches, [
     int Function(E)? quantity,
@@ -3767,42 +3279,42 @@ class MockBodyOfWaterManager extends _i1.Mock
           as int);
 
   @override
-  _i2.StreamSubscription<_i56.EntityEvent<_i4.BodyOfWater>> listen(
-    _i56.EntityListener<_i4.BodyOfWater>? listener,
+  _i2.StreamSubscription<_i30.EntityEvent<_i3.BodyOfWater>> listen(
+    _i30.EntityListener<_i3.BodyOfWater>? listener,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#listen, [listener]),
             returnValue:
-                _FakeStreamSubscription_4<_i56.EntityEvent<_i4.BodyOfWater>>(
+                _FakeStreamSubscription_3<_i30.EntityEvent<_i3.BodyOfWater>>(
                   this,
                   Invocation.method(#listen, [listener]),
                 ),
           )
-          as _i2.StreamSubscription<_i56.EntityEvent<_i4.BodyOfWater>>);
+          as _i2.StreamSubscription<_i30.EntityEvent<_i3.BodyOfWater>>);
 
   @override
-  void notifyAdd(_i4.BodyOfWater? entity) => super.noSuchMethod(
+  void notifyAdd(_i3.BodyOfWater? entity) => super.noSuchMethod(
     Invocation.method(#notifyAdd, [entity]),
     returnValueForMissingStub: null,
   );
 
   @override
-  void notifyDelete(_i4.BodyOfWater? entity) => super.noSuchMethod(
+  void notifyDelete(_i3.BodyOfWater? entity) => super.noSuchMethod(
     Invocation.method(#notifyDelete, [entity]),
     returnValueForMissingStub: null,
   );
 
   @override
-  void notifyUpdate(_i4.BodyOfWater? entity) => super.noSuchMethod(
+  void notifyUpdate(_i3.BodyOfWater? entity) => super.noSuchMethod(
     Invocation.method(#notifyUpdate, [entity]),
     returnValueForMissingStub: null,
   );
 
   @override
-  _i2.StreamSubscription<_i56.EntityEvent<_i4.BodyOfWater>> addTypedListener({
-    void Function(_i4.BodyOfWater)? onAdd,
-    void Function(_i4.BodyOfWater)? onDelete,
-    void Function(_i4.BodyOfWater)? onUpdate,
+  _i2.StreamSubscription<_i30.EntityEvent<_i3.BodyOfWater>> addTypedListener({
+    void Function(_i3.BodyOfWater)? onAdd,
+    void Function(_i3.BodyOfWater)? onDelete,
+    void Function(_i3.BodyOfWater)? onUpdate,
     void Function()? onReset,
   }) =>
       (super.noSuchMethod(
@@ -3813,7 +3325,7 @@ class MockBodyOfWaterManager extends _i1.Mock
               #onReset: onReset,
             }),
             returnValue:
-                _FakeStreamSubscription_4<_i56.EntityEvent<_i4.BodyOfWater>>(
+                _FakeStreamSubscription_3<_i30.EntityEvent<_i3.BodyOfWater>>(
                   this,
                   Invocation.method(#addTypedListener, [], {
                     #onAdd: onAdd,
@@ -3823,13 +3335,13 @@ class MockBodyOfWaterManager extends _i1.Mock
                   }),
                 ),
           )
-          as _i2.StreamSubscription<_i56.EntityEvent<_i4.BodyOfWater>>);
+          as _i2.StreamSubscription<_i30.EntityEvent<_i3.BodyOfWater>>);
 }
 
 /// A class which mocks [CatchManager].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockCatchManager extends _i1.Mock implements _i59.CatchManager {
+class MockCatchManager extends _i1.Mock implements _i38.CatchManager {
   MockCatchManager() {
     _i1.throwOnMissingStub(this);
   }
@@ -3838,7 +3350,7 @@ class MockCatchManager extends _i1.Mock implements _i59.CatchManager {
   String get tableName =>
       (super.noSuchMethod(
             Invocation.getter(#tableName),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#tableName),
             ),
@@ -3846,34 +3358,23 @@ class MockCatchManager extends _i1.Mock implements _i59.CatchManager {
           as String);
 
   @override
-  _i2.StreamController<_i56.EntityEvent<_i4.Catch>> get controller =>
+  _i2.StreamController<_i30.EntityEvent<_i3.Catch>> get controller =>
       (super.noSuchMethod(
             Invocation.getter(#controller),
-            returnValue: _FakeStreamController_0<_i56.EntityEvent<_i4.Catch>>(
+            returnValue: _FakeStreamController_0<_i30.EntityEvent<_i3.Catch>>(
               this,
               Invocation.getter(#controller),
             ),
           )
-          as _i2.StreamController<_i56.EntityEvent<_i4.Catch>>);
+          as _i2.StreamController<_i30.EntityEvent<_i3.Catch>>);
 
   @override
-  Map<_i4.Id, _i4.Catch> get entities =>
+  Map<_i3.Id, _i3.Catch> get entities =>
       (super.noSuchMethod(
             Invocation.getter(#entities),
-            returnValue: <_i4.Id, _i4.Catch>{},
+            returnValue: <_i3.Id, _i3.Catch>{},
           )
-          as Map<_i4.Id, _i4.Catch>);
-
-  @override
-  _i3.AppManager get appManager =>
-      (super.noSuchMethod(
-            Invocation.getter(#appManager),
-            returnValue: _FakeAppManager_1(
-              this,
-              Invocation.getter(#appManager),
-            ),
-          )
-          as _i3.AppManager);
+          as Map<_i3.Id, _i3.Catch>);
 
   @override
   int get entityCount =>
@@ -3886,12 +3387,12 @@ class MockCatchManager extends _i1.Mock implements _i59.CatchManager {
           as bool);
 
   @override
-  _i2.Stream<_i56.EntityEvent<_i4.Catch>> get stream =>
+  _i2.Stream<_i30.EntityEvent<_i3.Catch>> get stream =>
       (super.noSuchMethod(
             Invocation.getter(#stream),
-            returnValue: _i2.Stream<_i56.EntityEvent<_i4.Catch>>.empty(),
+            returnValue: _i2.Stream<_i30.EntityEvent<_i3.Catch>>.empty(),
           )
-          as _i2.Stream<_i56.EntityEvent<_i4.Catch>>);
+          as _i2.Stream<_i30.EntityEvent<_i3.Catch>>);
 
   @override
   _i2.Future<void> init() =>
@@ -3903,29 +3404,29 @@ class MockCatchManager extends _i1.Mock implements _i59.CatchManager {
           as _i2.Future<void>);
 
   @override
-  _i4.Catch entityFromBytes(List<int>? bytes) =>
+  _i3.Catch entityFromBytes(List<int>? bytes) =>
       (super.noSuchMethod(
             Invocation.method(#entityFromBytes, [bytes]),
-            returnValue: _FakeCatch_40(
+            returnValue: _FakeCatch_13(
               this,
               Invocation.method(#entityFromBytes, [bytes]),
             ),
           )
-          as _i4.Catch);
+          as _i3.Catch);
 
   @override
-  _i4.Id id(_i4.Catch? entity) =>
+  _i3.Id id(_i3.Catch? entity) =>
       (super.noSuchMethod(
             Invocation.method(#id, [entity]),
-            returnValue: _FakeId_3(this, Invocation.method(#id, [entity])),
+            returnValue: _FakeId_2(this, Invocation.method(#id, [entity])),
           )
-          as _i4.Id);
+          as _i3.Id);
 
   @override
-  String displayName(_i54.BuildContext? context, _i4.Catch? entity) =>
+  String displayName(_i27.BuildContext? context, _i3.Catch? entity) =>
       (super.noSuchMethod(
             Invocation.method(#displayName, [context, entity]),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#displayName, [context, entity]),
             ),
@@ -3933,7 +3434,7 @@ class MockCatchManager extends _i1.Mock implements _i59.CatchManager {
           as String);
 
   @override
-  bool matchesFilter(_i4.Id? id, _i54.BuildContext? context, String? filter) =>
+  bool matchesFilter(_i3.Id? id, _i27.BuildContext? context, String? filter) =>
       (super.noSuchMethod(
             Invocation.method(#matchesFilter, [id, context, filter]),
             returnValue: false,
@@ -3941,10 +3442,10 @@ class MockCatchManager extends _i1.Mock implements _i59.CatchManager {
           as bool);
 
   @override
-  List<_i4.Catch> catches(
-    _i54.BuildContext? context, {
+  List<_i3.Catch> catches(
+    _i27.BuildContext? context, {
     String? filter,
-    _i4.CatchFilterOptions? opt,
+    _i3.CatchFilterOptions? opt,
   }) =>
       (super.noSuchMethod(
             Invocation.method(
@@ -3952,20 +3453,20 @@ class MockCatchManager extends _i1.Mock implements _i59.CatchManager {
               [context],
               {#filter: filter, #opt: opt},
             ),
-            returnValue: <_i4.Catch>[],
+            returnValue: <_i3.Catch>[],
           )
-          as List<_i4.Catch>);
+          as List<_i3.Catch>);
 
   @override
-  Iterable<_i4.Catch> catchesForGpsTrail(_i4.GpsTrail? trail) =>
+  Iterable<_i3.Catch> catchesForGpsTrail(_i3.GpsTrail? trail) =>
       (super.noSuchMethod(
             Invocation.method(#catchesForGpsTrail, [trail]),
-            returnValue: <_i4.Catch>[],
+            returnValue: <_i3.Catch>[],
           )
-          as Iterable<_i4.Catch>);
+          as Iterable<_i3.Catch>);
 
   @override
-  List<String> imageNamesSortedByTimestamp(_i54.BuildContext? context) =>
+  List<String> imageNamesSortedByTimestamp(_i27.BuildContext? context) =>
       (super.noSuchMethod(
             Invocation.method(#imageNamesSortedByTimestamp, [context]),
             returnValue: <String>[],
@@ -3974,8 +3475,8 @@ class MockCatchManager extends _i1.Mock implements _i59.CatchManager {
 
   @override
   _i2.Future<bool> addOrUpdate(
-    _i4.Catch? entity, {
-    List<_i39.File>? imageFiles = const [],
+    _i3.Catch? entity, {
+    List<_i12.File>? imageFiles = const [],
     bool? compressImages = true,
     bool? notify = true,
     bool? setImages = false,
@@ -3996,7 +3497,7 @@ class MockCatchManager extends _i1.Mock implements _i59.CatchManager {
           as _i2.Future<bool>);
 
   @override
-  bool existsWith({_i4.Id? speciesId}) =>
+  bool existsWith({_i3.Id? speciesId}) =>
       (super.noSuchMethod(
             Invocation.method(#existsWith, [], {#speciesId: speciesId}),
             returnValue: false,
@@ -4004,10 +3505,10 @@ class MockCatchManager extends _i1.Mock implements _i59.CatchManager {
           as bool);
 
   @override
-  String deleteMessage(_i54.BuildContext? context, _i4.Catch? cat) =>
+  String deleteMessage(_i27.BuildContext? context, _i3.Catch? cat) =>
       (super.noSuchMethod(
             Invocation.method(#deleteMessage, [context, cat]),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#deleteMessage, [context, cat]),
             ),
@@ -4015,7 +3516,7 @@ class MockCatchManager extends _i1.Mock implements _i59.CatchManager {
           as String);
 
   @override
-  int numberOfCustomEntityValues(_i4.Id? customEntityId) =>
+  int numberOfCustomEntityValues(_i3.Id? customEntityId) =>
       (super.noSuchMethod(
             Invocation.method(#numberOfCustomEntityValues, [customEntityId]),
             returnValue: 0,
@@ -4023,7 +3524,7 @@ class MockCatchManager extends _i1.Mock implements _i59.CatchManager {
           as int);
 
   @override
-  int totalQuantity(List<_i4.Id>? catchIds) =>
+  int totalQuantity(List<_i3.Id>? catchIds) =>
       (super.noSuchMethod(
             Invocation.method(#totalQuantity, [catchIds]),
             returnValue: 0,
@@ -4031,53 +3532,53 @@ class MockCatchManager extends _i1.Mock implements _i59.CatchManager {
           as int);
 
   @override
-  String? displayNameFromId(_i54.BuildContext? context, _i4.Id? id) =>
+  String? displayNameFromId(_i27.BuildContext? context, _i3.Id? id) =>
       (super.noSuchMethod(Invocation.method(#displayNameFromId, [context, id]))
           as String?);
 
   @override
-  Set<_i4.Id> idSet({
-    Iterable<_i4.Catch>? entities = const [],
-    Iterable<_i4.Id>? ids = const [],
+  Set<_i3.Id> idSet({
+    Iterable<_i3.Catch>? entities = const [],
+    Iterable<_i3.Id>? ids = const [],
   }) =>
       (super.noSuchMethod(
             Invocation.method(#idSet, [], {#entities: entities, #ids: ids}),
-            returnValue: <_i4.Id>{},
+            returnValue: <_i3.Id>{},
           )
-          as Set<_i4.Id>);
+          as Set<_i3.Id>);
 
   @override
-  Iterable<MapEntry<String, _i4.Catch>> uuidMapEntries() =>
+  Iterable<MapEntry<String, _i3.Catch>> uuidMapEntries() =>
       (super.noSuchMethod(
             Invocation.method(#uuidMapEntries, []),
-            returnValue: <MapEntry<String, _i4.Catch>>[],
+            returnValue: <MapEntry<String, _i3.Catch>>[],
           )
-          as Iterable<MapEntry<String, _i4.Catch>>);
+          as Iterable<MapEntry<String, _i3.Catch>>);
 
   @override
-  List<_i4.Catch> list([Iterable<_i4.Id>? ids = const []]) =>
+  List<_i3.Catch> list([Iterable<_i3.Id>? ids = const []]) =>
       (super.noSuchMethod(
             Invocation.method(#list, [ids]),
-            returnValue: <_i4.Catch>[],
+            returnValue: <_i3.Catch>[],
           )
-          as List<_i4.Catch>);
+          as List<_i3.Catch>);
 
   @override
-  List<_i4.Catch> filteredList(
-    _i54.BuildContext? context,
+  List<_i3.Catch> filteredList(
+    _i27.BuildContext? context,
     String? filter, [
-    Iterable<_i4.Id>? ids = const [],
+    Iterable<_i3.Id>? ids = const [],
   ]) =>
       (super.noSuchMethod(
             Invocation.method(#filteredList, [context, filter, ids]),
-            returnValue: <_i4.Catch>[],
+            returnValue: <_i3.Catch>[],
           )
-          as List<_i4.Catch>);
+          as List<_i3.Catch>);
 
   @override
   bool idsMatchFilter(
-    Iterable<_i4.Id>? ids,
-    _i54.BuildContext? context,
+    Iterable<_i3.Id>? ids,
+    _i27.BuildContext? context,
     String? filter,
   ) =>
       (super.noSuchMethod(
@@ -4087,7 +3588,7 @@ class MockCatchManager extends _i1.Mock implements _i59.CatchManager {
           as bool);
 
   @override
-  bool entityExists(_i4.Id? id) =>
+  bool entityExists(_i3.Id? id) =>
       (super.noSuchMethod(
             Invocation.method(#entityExists, [id]),
             returnValue: false,
@@ -4096,8 +3597,8 @@ class MockCatchManager extends _i1.Mock implements _i59.CatchManager {
 
   @override
   List<String> displayNamesFromIds(
-    _i54.BuildContext? context,
-    List<_i4.Id>? ids,
+    _i27.BuildContext? context,
+    List<_i3.Id>? ids,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#displayNamesFromIds, [context, ids]),
@@ -4107,8 +3608,8 @@ class MockCatchManager extends _i1.Mock implements _i59.CatchManager {
 
   @override
   String formatDisplayNamesFromIds(
-    _i54.BuildContext? context,
-    List<_i4.Id>? ids, {
+    _i27.BuildContext? context,
+    List<_i3.Id>? ids, {
     String? emptyResult = '',
   }) =>
       (super.noSuchMethod(
@@ -4117,7 +3618,7 @@ class MockCatchManager extends _i1.Mock implements _i59.CatchManager {
               [context, ids],
               {#emptyResult: emptyResult},
             ),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(
                 #formatDisplayNamesFromIds,
@@ -4130,8 +3631,8 @@ class MockCatchManager extends _i1.Mock implements _i59.CatchManager {
 
   @override
   _i2.Future<int> updateAll({
-    required bool Function(_i4.Catch)? where,
-    required _i2.Future<void> Function(_i4.Catch)? apply,
+    required bool Function(_i3.Catch)? where,
+    required _i2.Future<void> Function(_i3.Catch)? apply,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#updateAll, [], {#where: where, #apply: apply}),
@@ -4140,7 +3641,7 @@ class MockCatchManager extends _i1.Mock implements _i59.CatchManager {
           as _i2.Future<int>);
 
   @override
-  _i2.Future<bool> delete(_i4.Id? entityId, {bool? notify = true}) =>
+  _i2.Future<bool> delete(_i3.Id? entityId, {bool? notify = true}) =>
       (super.noSuchMethod(
             Invocation.method(#delete, [entityId], {#notify: notify}),
             returnValue: _i2.Future<bool>.value(false),
@@ -4148,8 +3649,8 @@ class MockCatchManager extends _i1.Mock implements _i59.CatchManager {
           as _i2.Future<bool>);
 
   @override
-  int numberOf<E extends _i46.GeneratedMessage>(
-    _i4.Id? id,
+  int numberOf<E extends _i19.GeneratedMessage>(
+    _i3.Id? id,
     List<E>? items,
     bool Function(E)? matches, [
     int Function(E)? quantity,
@@ -4161,41 +3662,41 @@ class MockCatchManager extends _i1.Mock implements _i59.CatchManager {
           as int);
 
   @override
-  _i2.StreamSubscription<_i56.EntityEvent<_i4.Catch>> listen(
-    _i56.EntityListener<_i4.Catch>? listener,
+  _i2.StreamSubscription<_i30.EntityEvent<_i3.Catch>> listen(
+    _i30.EntityListener<_i3.Catch>? listener,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#listen, [listener]),
-            returnValue: _FakeStreamSubscription_4<_i56.EntityEvent<_i4.Catch>>(
+            returnValue: _FakeStreamSubscription_3<_i30.EntityEvent<_i3.Catch>>(
               this,
               Invocation.method(#listen, [listener]),
             ),
           )
-          as _i2.StreamSubscription<_i56.EntityEvent<_i4.Catch>>);
+          as _i2.StreamSubscription<_i30.EntityEvent<_i3.Catch>>);
 
   @override
-  void notifyAdd(_i4.Catch? entity) => super.noSuchMethod(
+  void notifyAdd(_i3.Catch? entity) => super.noSuchMethod(
     Invocation.method(#notifyAdd, [entity]),
     returnValueForMissingStub: null,
   );
 
   @override
-  void notifyDelete(_i4.Catch? entity) => super.noSuchMethod(
+  void notifyDelete(_i3.Catch? entity) => super.noSuchMethod(
     Invocation.method(#notifyDelete, [entity]),
     returnValueForMissingStub: null,
   );
 
   @override
-  void notifyUpdate(_i4.Catch? entity) => super.noSuchMethod(
+  void notifyUpdate(_i3.Catch? entity) => super.noSuchMethod(
     Invocation.method(#notifyUpdate, [entity]),
     returnValueForMissingStub: null,
   );
 
   @override
-  _i2.StreamSubscription<_i56.EntityEvent<_i4.Catch>> addTypedListener({
-    void Function(_i4.Catch)? onAdd,
-    void Function(_i4.Catch)? onDelete,
-    void Function(_i4.Catch)? onUpdate,
+  _i2.StreamSubscription<_i30.EntityEvent<_i3.Catch>> addTypedListener({
+    void Function(_i3.Catch)? onAdd,
+    void Function(_i3.Catch)? onDelete,
+    void Function(_i3.Catch)? onUpdate,
     void Function()? onReset,
   }) =>
       (super.noSuchMethod(
@@ -4205,7 +3706,7 @@ class MockCatchManager extends _i1.Mock implements _i59.CatchManager {
               #onUpdate: onUpdate,
               #onReset: onReset,
             }),
-            returnValue: _FakeStreamSubscription_4<_i56.EntityEvent<_i4.Catch>>(
+            returnValue: _FakeStreamSubscription_3<_i30.EntityEvent<_i3.Catch>>(
               this,
               Invocation.method(#addTypedListener, [], {
                 #onAdd: onAdd,
@@ -4215,14 +3716,14 @@ class MockCatchManager extends _i1.Mock implements _i59.CatchManager {
               }),
             ),
           )
-          as _i2.StreamSubscription<_i56.EntityEvent<_i4.Catch>>);
+          as _i2.StreamSubscription<_i30.EntityEvent<_i3.Catch>>);
 }
 
 /// A class which mocks [CustomEntityManager].
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockCustomEntityManager extends _i1.Mock
-    implements _i11.CustomEntityManager {
+    implements _i39.CustomEntityManager {
   MockCustomEntityManager() {
     _i1.throwOnMissingStub(this);
   }
@@ -4231,7 +3732,7 @@ class MockCustomEntityManager extends _i1.Mock
   String get tableName =>
       (super.noSuchMethod(
             Invocation.getter(#tableName),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#tableName),
             ),
@@ -4239,35 +3740,24 @@ class MockCustomEntityManager extends _i1.Mock
           as String);
 
   @override
-  _i2.StreamController<_i56.EntityEvent<_i4.CustomEntity>> get controller =>
+  _i2.StreamController<_i30.EntityEvent<_i3.CustomEntity>> get controller =>
       (super.noSuchMethod(
             Invocation.getter(#controller),
             returnValue:
-                _FakeStreamController_0<_i56.EntityEvent<_i4.CustomEntity>>(
+                _FakeStreamController_0<_i30.EntityEvent<_i3.CustomEntity>>(
                   this,
                   Invocation.getter(#controller),
                 ),
           )
-          as _i2.StreamController<_i56.EntityEvent<_i4.CustomEntity>>);
+          as _i2.StreamController<_i30.EntityEvent<_i3.CustomEntity>>);
 
   @override
-  Map<_i4.Id, _i4.CustomEntity> get entities =>
+  Map<_i3.Id, _i3.CustomEntity> get entities =>
       (super.noSuchMethod(
             Invocation.getter(#entities),
-            returnValue: <_i4.Id, _i4.CustomEntity>{},
+            returnValue: <_i3.Id, _i3.CustomEntity>{},
           )
-          as Map<_i4.Id, _i4.CustomEntity>);
-
-  @override
-  _i3.AppManager get appManager =>
-      (super.noSuchMethod(
-            Invocation.getter(#appManager),
-            returnValue: _FakeAppManager_1(
-              this,
-              Invocation.getter(#appManager),
-            ),
-          )
-          as _i3.AppManager);
+          as Map<_i3.Id, _i3.CustomEntity>);
 
   @override
   int get entityCount =>
@@ -4280,37 +3770,37 @@ class MockCustomEntityManager extends _i1.Mock
           as bool);
 
   @override
-  _i2.Stream<_i56.EntityEvent<_i4.CustomEntity>> get stream =>
+  _i2.Stream<_i30.EntityEvent<_i3.CustomEntity>> get stream =>
       (super.noSuchMethod(
             Invocation.getter(#stream),
-            returnValue: _i2.Stream<_i56.EntityEvent<_i4.CustomEntity>>.empty(),
+            returnValue: _i2.Stream<_i30.EntityEvent<_i3.CustomEntity>>.empty(),
           )
-          as _i2.Stream<_i56.EntityEvent<_i4.CustomEntity>>);
+          as _i2.Stream<_i30.EntityEvent<_i3.CustomEntity>>);
 
   @override
-  _i4.CustomEntity entityFromBytes(List<int>? bytes) =>
+  _i3.CustomEntity entityFromBytes(List<int>? bytes) =>
       (super.noSuchMethod(
             Invocation.method(#entityFromBytes, [bytes]),
-            returnValue: _FakeCustomEntity_41(
+            returnValue: _FakeCustomEntity_14(
               this,
               Invocation.method(#entityFromBytes, [bytes]),
             ),
           )
-          as _i4.CustomEntity);
+          as _i3.CustomEntity);
 
   @override
-  _i4.Id id(_i4.CustomEntity? entity) =>
+  _i3.Id id(_i3.CustomEntity? entity) =>
       (super.noSuchMethod(
             Invocation.method(#id, [entity]),
-            returnValue: _FakeId_3(this, Invocation.method(#id, [entity])),
+            returnValue: _FakeId_2(this, Invocation.method(#id, [entity])),
           )
-          as _i4.Id);
+          as _i3.Id);
 
   @override
-  String name(_i4.CustomEntity? entity) =>
+  String name(_i3.CustomEntity? entity) =>
       (super.noSuchMethod(
             Invocation.method(#name, [entity]),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#name, [entity]),
             ),
@@ -4319,12 +3809,12 @@ class MockCustomEntityManager extends _i1.Mock
 
   @override
   String customValuesDisplayValue(
-    List<_i4.CustomEntityValue>? values,
-    _i54.BuildContext? context,
+    List<_i3.CustomEntityValue>? values,
+    _i27.BuildContext? context,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#customValuesDisplayValue, [values, context]),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#customValuesDisplayValue, [values, context]),
             ),
@@ -4332,20 +3822,20 @@ class MockCustomEntityManager extends _i1.Mock
           as String);
 
   @override
-  int Function(_i4.CustomEntity, _i4.CustomEntity) displayNameComparator(
-    _i54.BuildContext? context,
+  int Function(_i3.CustomEntity, _i3.CustomEntity) displayNameComparator(
+    _i27.BuildContext? context,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#displayNameComparator, [context]),
-            returnValue: (_i4.CustomEntity __p0, _i4.CustomEntity __p1) => 0,
+            returnValue: (_i3.CustomEntity __p0, _i3.CustomEntity __p1) => 0,
           )
-          as int Function(_i4.CustomEntity, _i4.CustomEntity));
+          as int Function(_i3.CustomEntity, _i3.CustomEntity));
 
   @override
-  List<_i4.CustomEntity> listSortedByDisplayName(
-    _i54.BuildContext? context, {
+  List<_i3.CustomEntity> listSortedByDisplayName(
+    _i27.BuildContext? context, {
     String? filter,
-    Iterable<_i4.Id>? ids = const [],
+    Iterable<_i3.Id>? ids = const [],
   }) =>
       (super.noSuchMethod(
             Invocation.method(
@@ -4353,15 +3843,15 @@ class MockCustomEntityManager extends _i1.Mock
               [context],
               {#filter: filter, #ids: ids},
             ),
-            returnValue: <_i4.CustomEntity>[],
+            returnValue: <_i3.CustomEntity>[],
           )
-          as List<_i4.CustomEntity>);
+          as List<_i3.CustomEntity>);
 
   @override
-  String displayName(_i54.BuildContext? context, _i4.CustomEntity? entity) =>
+  String displayName(_i27.BuildContext? context, _i3.CustomEntity? entity) =>
       (super.noSuchMethod(
             Invocation.method(#displayName, [context, entity]),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#displayName, [context, entity]),
             ),
@@ -4369,7 +3859,7 @@ class MockCustomEntityManager extends _i1.Mock
           as String);
 
   @override
-  bool matchesFilter(_i4.Id? id, _i54.BuildContext? context, String? filter) =>
+  bool matchesFilter(_i3.Id? id, _i27.BuildContext? context, String? filter) =>
       (super.noSuchMethod(
             Invocation.method(#matchesFilter, [id, context, filter]),
             returnValue: false,
@@ -4385,7 +3875,7 @@ class MockCustomEntityManager extends _i1.Mock
           as bool);
 
   @override
-  String? displayNameFromId(_i54.BuildContext? context, _i4.Id? id) =>
+  String? displayNameFromId(_i27.BuildContext? context, _i3.Id? id) =>
       (super.noSuchMethod(Invocation.method(#displayNameFromId, [context, id]))
           as String?);
 
@@ -4399,48 +3889,48 @@ class MockCustomEntityManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  Set<_i4.Id> idSet({
-    Iterable<_i4.CustomEntity>? entities = const [],
-    Iterable<_i4.Id>? ids = const [],
+  Set<_i3.Id> idSet({
+    Iterable<_i3.CustomEntity>? entities = const [],
+    Iterable<_i3.Id>? ids = const [],
   }) =>
       (super.noSuchMethod(
             Invocation.method(#idSet, [], {#entities: entities, #ids: ids}),
-            returnValue: <_i4.Id>{},
+            returnValue: <_i3.Id>{},
           )
-          as Set<_i4.Id>);
+          as Set<_i3.Id>);
 
   @override
-  Iterable<MapEntry<String, _i4.CustomEntity>> uuidMapEntries() =>
+  Iterable<MapEntry<String, _i3.CustomEntity>> uuidMapEntries() =>
       (super.noSuchMethod(
             Invocation.method(#uuidMapEntries, []),
-            returnValue: <MapEntry<String, _i4.CustomEntity>>[],
+            returnValue: <MapEntry<String, _i3.CustomEntity>>[],
           )
-          as Iterable<MapEntry<String, _i4.CustomEntity>>);
+          as Iterable<MapEntry<String, _i3.CustomEntity>>);
 
   @override
-  List<_i4.CustomEntity> list([Iterable<_i4.Id>? ids = const []]) =>
+  List<_i3.CustomEntity> list([Iterable<_i3.Id>? ids = const []]) =>
       (super.noSuchMethod(
             Invocation.method(#list, [ids]),
-            returnValue: <_i4.CustomEntity>[],
+            returnValue: <_i3.CustomEntity>[],
           )
-          as List<_i4.CustomEntity>);
+          as List<_i3.CustomEntity>);
 
   @override
-  List<_i4.CustomEntity> filteredList(
-    _i54.BuildContext? context,
+  List<_i3.CustomEntity> filteredList(
+    _i27.BuildContext? context,
     String? filter, [
-    Iterable<_i4.Id>? ids = const [],
+    Iterable<_i3.Id>? ids = const [],
   ]) =>
       (super.noSuchMethod(
             Invocation.method(#filteredList, [context, filter, ids]),
-            returnValue: <_i4.CustomEntity>[],
+            returnValue: <_i3.CustomEntity>[],
           )
-          as List<_i4.CustomEntity>);
+          as List<_i3.CustomEntity>);
 
   @override
   bool idsMatchFilter(
-    Iterable<_i4.Id>? ids,
-    _i54.BuildContext? context,
+    Iterable<_i3.Id>? ids,
+    _i27.BuildContext? context,
     String? filter,
   ) =>
       (super.noSuchMethod(
@@ -4450,7 +3940,7 @@ class MockCustomEntityManager extends _i1.Mock
           as bool);
 
   @override
-  bool entityExists(_i4.Id? id) =>
+  bool entityExists(_i3.Id? id) =>
       (super.noSuchMethod(
             Invocation.method(#entityExists, [id]),
             returnValue: false,
@@ -4459,8 +3949,8 @@ class MockCustomEntityManager extends _i1.Mock
 
   @override
   List<String> displayNamesFromIds(
-    _i54.BuildContext? context,
-    List<_i4.Id>? ids,
+    _i27.BuildContext? context,
+    List<_i3.Id>? ids,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#displayNamesFromIds, [context, ids]),
@@ -4470,8 +3960,8 @@ class MockCustomEntityManager extends _i1.Mock
 
   @override
   String formatDisplayNamesFromIds(
-    _i54.BuildContext? context,
-    List<_i4.Id>? ids, {
+    _i27.BuildContext? context,
+    List<_i3.Id>? ids, {
     String? emptyResult = '',
   }) =>
       (super.noSuchMethod(
@@ -4480,7 +3970,7 @@ class MockCustomEntityManager extends _i1.Mock
               [context, ids],
               {#emptyResult: emptyResult},
             ),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(
                 #formatDisplayNamesFromIds,
@@ -4493,7 +3983,7 @@ class MockCustomEntityManager extends _i1.Mock
 
   @override
   _i2.Future<bool> addOrUpdate(
-    _i4.CustomEntity? entity, {
+    _i3.CustomEntity? entity, {
     bool? notify = true,
   }) =>
       (super.noSuchMethod(
@@ -4504,8 +3994,8 @@ class MockCustomEntityManager extends _i1.Mock
 
   @override
   _i2.Future<int> updateAll({
-    required bool Function(_i4.CustomEntity)? where,
-    required _i2.Future<void> Function(_i4.CustomEntity)? apply,
+    required bool Function(_i3.CustomEntity)? where,
+    required _i2.Future<void> Function(_i3.CustomEntity)? apply,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#updateAll, [], {#where: where, #apply: apply}),
@@ -4514,7 +4004,7 @@ class MockCustomEntityManager extends _i1.Mock
           as _i2.Future<int>);
 
   @override
-  _i2.Future<bool> delete(_i4.Id? entityId, {bool? notify = true}) =>
+  _i2.Future<bool> delete(_i3.Id? entityId, {bool? notify = true}) =>
       (super.noSuchMethod(
             Invocation.method(#delete, [entityId], {#notify: notify}),
             returnValue: _i2.Future<bool>.value(false),
@@ -4522,8 +4012,8 @@ class MockCustomEntityManager extends _i1.Mock
           as _i2.Future<bool>);
 
   @override
-  int numberOf<E extends _i46.GeneratedMessage>(
-    _i4.Id? id,
+  int numberOf<E extends _i19.GeneratedMessage>(
+    _i3.Id? id,
     List<E>? items,
     bool Function(E)? matches, [
     int Function(E)? quantity,
@@ -4535,42 +4025,42 @@ class MockCustomEntityManager extends _i1.Mock
           as int);
 
   @override
-  _i2.StreamSubscription<_i56.EntityEvent<_i4.CustomEntity>> listen(
-    _i56.EntityListener<_i4.CustomEntity>? listener,
+  _i2.StreamSubscription<_i30.EntityEvent<_i3.CustomEntity>> listen(
+    _i30.EntityListener<_i3.CustomEntity>? listener,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#listen, [listener]),
             returnValue:
-                _FakeStreamSubscription_4<_i56.EntityEvent<_i4.CustomEntity>>(
+                _FakeStreamSubscription_3<_i30.EntityEvent<_i3.CustomEntity>>(
                   this,
                   Invocation.method(#listen, [listener]),
                 ),
           )
-          as _i2.StreamSubscription<_i56.EntityEvent<_i4.CustomEntity>>);
+          as _i2.StreamSubscription<_i30.EntityEvent<_i3.CustomEntity>>);
 
   @override
-  void notifyAdd(_i4.CustomEntity? entity) => super.noSuchMethod(
+  void notifyAdd(_i3.CustomEntity? entity) => super.noSuchMethod(
     Invocation.method(#notifyAdd, [entity]),
     returnValueForMissingStub: null,
   );
 
   @override
-  void notifyDelete(_i4.CustomEntity? entity) => super.noSuchMethod(
+  void notifyDelete(_i3.CustomEntity? entity) => super.noSuchMethod(
     Invocation.method(#notifyDelete, [entity]),
     returnValueForMissingStub: null,
   );
 
   @override
-  void notifyUpdate(_i4.CustomEntity? entity) => super.noSuchMethod(
+  void notifyUpdate(_i3.CustomEntity? entity) => super.noSuchMethod(
     Invocation.method(#notifyUpdate, [entity]),
     returnValueForMissingStub: null,
   );
 
   @override
-  _i2.StreamSubscription<_i56.EntityEvent<_i4.CustomEntity>> addTypedListener({
-    void Function(_i4.CustomEntity)? onAdd,
-    void Function(_i4.CustomEntity)? onDelete,
-    void Function(_i4.CustomEntity)? onUpdate,
+  _i2.StreamSubscription<_i30.EntityEvent<_i3.CustomEntity>> addTypedListener({
+    void Function(_i3.CustomEntity)? onAdd,
+    void Function(_i3.CustomEntity)? onDelete,
+    void Function(_i3.CustomEntity)? onUpdate,
     void Function()? onReset,
   }) =>
       (super.noSuchMethod(
@@ -4581,7 +4071,7 @@ class MockCustomEntityManager extends _i1.Mock
               #onReset: onReset,
             }),
             returnValue:
-                _FakeStreamSubscription_4<_i56.EntityEvent<_i4.CustomEntity>>(
+                _FakeStreamSubscription_3<_i30.EntityEvent<_i3.CustomEntity>>(
                   this,
                   Invocation.method(#addTypedListener, [], {
                     #onAdd: onAdd,
@@ -4591,140 +4081,140 @@ class MockCustomEntityManager extends _i1.Mock
                   }),
                 ),
           )
-          as _i2.StreamSubscription<_i56.EntityEvent<_i4.CustomEntity>>);
+          as _i2.StreamSubscription<_i30.EntityEvent<_i3.CustomEntity>>);
 }
 
 /// A class which mocks [DriveApi].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockDriveApi extends _i1.Mock implements _i36.DriveApi {
+class MockDriveApi extends _i1.Mock implements _i9.DriveApi {
   MockDriveApi() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i36.AboutResource get about =>
+  _i9.AboutResource get about =>
       (super.noSuchMethod(
             Invocation.getter(#about),
-            returnValue: _FakeAboutResource_42(this, Invocation.getter(#about)),
+            returnValue: _FakeAboutResource_15(this, Invocation.getter(#about)),
           )
-          as _i36.AboutResource);
+          as _i9.AboutResource);
 
   @override
-  _i36.AppsResource get apps =>
+  _i9.AppsResource get apps =>
       (super.noSuchMethod(
             Invocation.getter(#apps),
-            returnValue: _FakeAppsResource_43(this, Invocation.getter(#apps)),
+            returnValue: _FakeAppsResource_16(this, Invocation.getter(#apps)),
           )
-          as _i36.AppsResource);
+          as _i9.AppsResource);
 
   @override
-  _i36.ChangesResource get changes =>
+  _i9.ChangesResource get changes =>
       (super.noSuchMethod(
             Invocation.getter(#changes),
-            returnValue: _FakeChangesResource_44(
+            returnValue: _FakeChangesResource_17(
               this,
               Invocation.getter(#changes),
             ),
           )
-          as _i36.ChangesResource);
+          as _i9.ChangesResource);
 
   @override
-  _i36.ChannelsResource get channels =>
+  _i9.ChannelsResource get channels =>
       (super.noSuchMethod(
             Invocation.getter(#channels),
-            returnValue: _FakeChannelsResource_45(
+            returnValue: _FakeChannelsResource_18(
               this,
               Invocation.getter(#channels),
             ),
           )
-          as _i36.ChannelsResource);
+          as _i9.ChannelsResource);
 
   @override
-  _i36.CommentsResource get comments =>
+  _i9.CommentsResource get comments =>
       (super.noSuchMethod(
             Invocation.getter(#comments),
-            returnValue: _FakeCommentsResource_46(
+            returnValue: _FakeCommentsResource_19(
               this,
               Invocation.getter(#comments),
             ),
           )
-          as _i36.CommentsResource);
+          as _i9.CommentsResource);
 
   @override
-  _i36.DrivesResource get drives =>
+  _i9.DrivesResource get drives =>
       (super.noSuchMethod(
             Invocation.getter(#drives),
-            returnValue: _FakeDrivesResource_47(
+            returnValue: _FakeDrivesResource_20(
               this,
               Invocation.getter(#drives),
             ),
           )
-          as _i36.DrivesResource);
+          as _i9.DrivesResource);
 
   @override
-  _i36.FilesResource get files =>
+  _i9.FilesResource get files =>
       (super.noSuchMethod(
             Invocation.getter(#files),
-            returnValue: _FakeFilesResource_48(this, Invocation.getter(#files)),
+            returnValue: _FakeFilesResource_21(this, Invocation.getter(#files)),
           )
-          as _i36.FilesResource);
+          as _i9.FilesResource);
 
   @override
-  _i36.PermissionsResource get permissions =>
+  _i9.PermissionsResource get permissions =>
       (super.noSuchMethod(
             Invocation.getter(#permissions),
-            returnValue: _FakePermissionsResource_49(
+            returnValue: _FakePermissionsResource_22(
               this,
               Invocation.getter(#permissions),
             ),
           )
-          as _i36.PermissionsResource);
+          as _i9.PermissionsResource);
 
   @override
-  _i36.RepliesResource get replies =>
+  _i9.RepliesResource get replies =>
       (super.noSuchMethod(
             Invocation.getter(#replies),
-            returnValue: _FakeRepliesResource_50(
+            returnValue: _FakeRepliesResource_23(
               this,
               Invocation.getter(#replies),
             ),
           )
-          as _i36.RepliesResource);
+          as _i9.RepliesResource);
 
   @override
-  _i36.RevisionsResource get revisions =>
+  _i9.RevisionsResource get revisions =>
       (super.noSuchMethod(
             Invocation.getter(#revisions),
-            returnValue: _FakeRevisionsResource_51(
+            returnValue: _FakeRevisionsResource_24(
               this,
               Invocation.getter(#revisions),
             ),
           )
-          as _i36.RevisionsResource);
+          as _i9.RevisionsResource);
 
   @override
-  _i36.TeamdrivesResource get teamdrives =>
+  _i9.TeamdrivesResource get teamdrives =>
       (super.noSuchMethod(
             Invocation.getter(#teamdrives),
-            returnValue: _FakeTeamdrivesResource_52(
+            returnValue: _FakeTeamdrivesResource_25(
               this,
               Invocation.getter(#teamdrives),
             ),
           )
-          as _i36.TeamdrivesResource);
+          as _i9.TeamdrivesResource);
 }
 
 /// A class which mocks [FileList].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockFileList extends _i1.Mock implements _i36.FileList {
+class MockFileList extends _i1.Mock implements _i9.FileList {
   MockFileList() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  set files(List<_i36.File>? value) => super.noSuchMethod(
+  set files(List<_i9.File>? value) => super.noSuchMethod(
     Invocation.setter(#files, value),
     returnValueForMissingStub: null,
   );
@@ -4759,14 +4249,14 @@ class MockFileList extends _i1.Mock implements _i36.FileList {
 /// A class which mocks [FilesResource].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockFilesResource extends _i1.Mock implements _i36.FilesResource {
+class MockFilesResource extends _i1.Mock implements _i9.FilesResource {
   MockFilesResource() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i2.Future<_i36.File> copy(
-    _i36.File? request,
+  _i2.Future<_i9.File> copy(
+    _i9.File? request,
     String? fileId, {
     bool? enforceSingleParent,
     bool? ignoreDefaultVisibility,
@@ -4794,8 +4284,8 @@ class MockFilesResource extends _i1.Mock implements _i36.FilesResource {
                 #$fields: $fields,
               },
             ),
-            returnValue: _i2.Future<_i36.File>.value(
-              _FakeFile_53(
+            returnValue: _i2.Future<_i9.File>.value(
+              _FakeFile_26(
                 this,
                 Invocation.method(
                   #copy,
@@ -4815,11 +4305,11 @@ class MockFilesResource extends _i1.Mock implements _i36.FilesResource {
               ),
             ),
           )
-          as _i2.Future<_i36.File>);
+          as _i2.Future<_i9.File>);
 
   @override
-  _i2.Future<_i36.File> create(
-    _i36.File? request, {
+  _i2.Future<_i9.File> create(
+    _i9.File? request, {
     bool? enforceSingleParent,
     bool? ignoreDefaultVisibility,
     String? includeLabels,
@@ -4830,8 +4320,8 @@ class MockFilesResource extends _i1.Mock implements _i36.FilesResource {
     bool? supportsTeamDrives,
     bool? useContentAsIndexableText,
     String? $fields,
-    _i60.UploadOptions? uploadOptions = _i60.UploadOptions.defaultOptions,
-    _i60.Media? uploadMedia,
+    _i40.UploadOptions? uploadOptions = _i40.UploadOptions.defaultOptions,
+    _i40.Media? uploadMedia,
   }) =>
       (super.noSuchMethod(
             Invocation.method(
@@ -4852,8 +4342,8 @@ class MockFilesResource extends _i1.Mock implements _i36.FilesResource {
                 #uploadMedia: uploadMedia,
               },
             ),
-            returnValue: _i2.Future<_i36.File>.value(
-              _FakeFile_53(
+            returnValue: _i2.Future<_i9.File>.value(
+              _FakeFile_26(
                 this,
                 Invocation.method(
                   #create,
@@ -4876,7 +4366,7 @@ class MockFilesResource extends _i1.Mock implements _i36.FilesResource {
               ),
             ),
           )
-          as _i2.Future<_i36.File>);
+          as _i2.Future<_i9.File>);
 
   @override
   _i2.Future<void> delete(
@@ -4920,11 +4410,11 @@ class MockFilesResource extends _i1.Mock implements _i36.FilesResource {
           as _i2.Future<void>);
 
   @override
-  _i2.Future<_i60.Media?> export(
+  _i2.Future<_i40.Media?> export(
     String? fileId,
     String? mimeType, {
     String? $fields,
-    _i60.DownloadOptions? downloadOptions = _i60.DownloadOptions.metadata,
+    _i40.DownloadOptions? downloadOptions = _i40.DownloadOptions.metadata,
   }) =>
       (super.noSuchMethod(
             Invocation.method(
@@ -4932,12 +4422,12 @@ class MockFilesResource extends _i1.Mock implements _i36.FilesResource {
               [fileId, mimeType],
               {#$fields: $fields, #downloadOptions: downloadOptions},
             ),
-            returnValue: _i2.Future<_i60.Media?>.value(),
+            returnValue: _i2.Future<_i40.Media?>.value(),
           )
-          as _i2.Future<_i60.Media?>);
+          as _i2.Future<_i40.Media?>);
 
   @override
-  _i2.Future<_i36.GeneratedIds> generateIds({
+  _i2.Future<_i9.GeneratedIds> generateIds({
     int? count,
     String? space,
     String? type,
@@ -4950,8 +4440,8 @@ class MockFilesResource extends _i1.Mock implements _i36.FilesResource {
               #type: type,
               #$fields: $fields,
             }),
-            returnValue: _i2.Future<_i36.GeneratedIds>.value(
-              _FakeGeneratedIds_54(
+            returnValue: _i2.Future<_i9.GeneratedIds>.value(
+              _FakeGeneratedIds_27(
                 this,
                 Invocation.method(#generateIds, [], {
                   #count: count,
@@ -4962,7 +4452,7 @@ class MockFilesResource extends _i1.Mock implements _i36.FilesResource {
               ),
             ),
           )
-          as _i2.Future<_i36.GeneratedIds>);
+          as _i2.Future<_i9.GeneratedIds>);
 
   @override
   _i2.Future<Object> get(
@@ -4973,7 +4463,7 @@ class MockFilesResource extends _i1.Mock implements _i36.FilesResource {
     bool? supportsAllDrives,
     bool? supportsTeamDrives,
     String? $fields,
-    _i60.DownloadOptions? downloadOptions = _i60.DownloadOptions.metadata,
+    _i40.DownloadOptions? downloadOptions = _i40.DownloadOptions.metadata,
   }) =>
       (super.noSuchMethod(
             Invocation.method(
@@ -4990,7 +4480,7 @@ class MockFilesResource extends _i1.Mock implements _i36.FilesResource {
               },
             ),
             returnValue: _i2.Future<Object>.value(
-              _FakeObject_55(
+              _FakeObject_28(
                 this,
                 Invocation.method(
                   #get,
@@ -5011,7 +4501,7 @@ class MockFilesResource extends _i1.Mock implements _i36.FilesResource {
           as _i2.Future<Object>);
 
   @override
-  _i2.Future<_i36.FileList> list({
+  _i2.Future<_i9.FileList> list({
     String? corpora,
     String? corpus,
     String? driveId,
@@ -5048,8 +4538,8 @@ class MockFilesResource extends _i1.Mock implements _i36.FilesResource {
               #teamDriveId: teamDriveId,
               #$fields: $fields,
             }),
-            returnValue: _i2.Future<_i36.FileList>.value(
-              _FakeFileList_56(
+            returnValue: _i2.Future<_i9.FileList>.value(
+              _FakeFileList_29(
                 this,
                 Invocation.method(#list, [], {
                   #corpora: corpora,
@@ -5072,10 +4562,10 @@ class MockFilesResource extends _i1.Mock implements _i36.FilesResource {
               ),
             ),
           )
-          as _i2.Future<_i36.FileList>);
+          as _i2.Future<_i9.FileList>);
 
   @override
-  _i2.Future<_i36.LabelList> listLabels(
+  _i2.Future<_i9.LabelList> listLabels(
     String? fileId, {
     int? maxResults,
     String? pageToken,
@@ -5091,8 +4581,8 @@ class MockFilesResource extends _i1.Mock implements _i36.FilesResource {
                 #$fields: $fields,
               },
             ),
-            returnValue: _i2.Future<_i36.LabelList>.value(
-              _FakeLabelList_57(
+            returnValue: _i2.Future<_i9.LabelList>.value(
+              _FakeLabelList_30(
                 this,
                 Invocation.method(
                   #listLabels,
@@ -5106,11 +4596,11 @@ class MockFilesResource extends _i1.Mock implements _i36.FilesResource {
               ),
             ),
           )
-          as _i2.Future<_i36.LabelList>);
+          as _i2.Future<_i9.LabelList>);
 
   @override
-  _i2.Future<_i36.ModifyLabelsResponse> modifyLabels(
-    _i36.ModifyLabelsRequest? request,
+  _i2.Future<_i9.ModifyLabelsResponse> modifyLabels(
+    _i9.ModifyLabelsRequest? request,
     String? fileId, {
     String? $fields,
   }) =>
@@ -5120,8 +4610,8 @@ class MockFilesResource extends _i1.Mock implements _i36.FilesResource {
               [request, fileId],
               {#$fields: $fields},
             ),
-            returnValue: _i2.Future<_i36.ModifyLabelsResponse>.value(
-              _FakeModifyLabelsResponse_58(
+            returnValue: _i2.Future<_i9.ModifyLabelsResponse>.value(
+              _FakeModifyLabelsResponse_31(
                 this,
                 Invocation.method(
                   #modifyLabels,
@@ -5131,11 +4621,11 @@ class MockFilesResource extends _i1.Mock implements _i36.FilesResource {
               ),
             ),
           )
-          as _i2.Future<_i36.ModifyLabelsResponse>);
+          as _i2.Future<_i9.ModifyLabelsResponse>);
 
   @override
-  _i2.Future<_i36.File> update(
-    _i36.File? request,
+  _i2.Future<_i9.File> update(
+    _i9.File? request,
     String? fileId, {
     String? addParents,
     bool? enforceSingleParent,
@@ -5148,8 +4638,8 @@ class MockFilesResource extends _i1.Mock implements _i36.FilesResource {
     bool? supportsTeamDrives,
     bool? useContentAsIndexableText,
     String? $fields,
-    _i60.UploadOptions? uploadOptions = _i60.UploadOptions.defaultOptions,
-    _i60.Media? uploadMedia,
+    _i40.UploadOptions? uploadOptions = _i40.UploadOptions.defaultOptions,
+    _i40.Media? uploadMedia,
   }) =>
       (super.noSuchMethod(
             Invocation.method(
@@ -5171,8 +4661,8 @@ class MockFilesResource extends _i1.Mock implements _i36.FilesResource {
                 #uploadMedia: uploadMedia,
               },
             ),
-            returnValue: _i2.Future<_i36.File>.value(
-              _FakeFile_53(
+            returnValue: _i2.Future<_i9.File>.value(
+              _FakeFile_26(
                 this,
                 Invocation.method(
                   #update,
@@ -5196,11 +4686,11 @@ class MockFilesResource extends _i1.Mock implements _i36.FilesResource {
               ),
             ),
           )
-          as _i2.Future<_i36.File>);
+          as _i2.Future<_i9.File>);
 
   @override
-  _i2.Future<_i37.$Channel01> watch(
-    _i37.$Channel01? request,
+  _i2.Future<_i10.$Channel01> watch(
+    _i10.$Channel01? request,
     String? fileId, {
     bool? acknowledgeAbuse,
     String? includeLabels,
@@ -5222,8 +4712,8 @@ class MockFilesResource extends _i1.Mock implements _i36.FilesResource {
                 #$fields: $fields,
               },
             ),
-            returnValue: _i2.Future<_i37.$Channel01>.value(
-              _Fake$Channel01_59(
+            returnValue: _i2.Future<_i10.$Channel01>.value(
+              _Fake$Channel01_32(
                 this,
                 Invocation.method(
                   #watch,
@@ -5240,33 +4730,33 @@ class MockFilesResource extends _i1.Mock implements _i36.FilesResource {
               ),
             ),
           )
-          as _i2.Future<_i37.$Channel01>);
+          as _i2.Future<_i10.$Channel01>);
 }
 
 /// A class which mocks [DriveApiWrapper].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockDriveApiWrapper extends _i1.Mock implements _i23.DriveApiWrapper {
+class MockDriveApiWrapper extends _i1.Mock implements _i41.DriveApiWrapper {
   MockDriveApiWrapper() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i36.DriveApi newInstance(_i35.Client? client) =>
+  _i9.DriveApi newInstance(_i8.Client? client) =>
       (super.noSuchMethod(
             Invocation.method(#newInstance, [client]),
-            returnValue: _FakeDriveApi_60(
+            returnValue: _FakeDriveApi_33(
               this,
               Invocation.method(#newInstance, [client]),
             ),
           )
-          as _i36.DriveApi);
+          as _i9.DriveApi);
 }
 
 /// A class which mocks [Exif].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockExif extends _i1.Mock implements _i41.Exif {
+class MockExif extends _i1.Mock implements _i14.Exif {
   MockExif() {
     _i1.throwOnMissingStub(this);
   }
@@ -5325,12 +4815,12 @@ class MockExif extends _i1.Mock implements _i41.Exif {
           as _i2.Future<DateTime?>);
 
   @override
-  _i2.Future<_i41.ExifLatLong?> getLatLong() =>
+  _i2.Future<_i14.ExifLatLong?> getLatLong() =>
       (super.noSuchMethod(
             Invocation.method(#getLatLong, []),
-            returnValue: _i2.Future<_i41.ExifLatLong?>.value(),
+            returnValue: _i2.Future<_i14.ExifLatLong?>.value(),
           )
-          as _i2.Future<_i41.ExifLatLong?>);
+          as _i2.Future<_i14.ExifLatLong?>);
 
   @override
   _i2.Future<void> close() =>
@@ -5346,7 +4836,7 @@ class MockExif extends _i1.Mock implements _i41.Exif {
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockFishingLicenseManager extends _i1.Mock
-    implements _i61.FishingLicenseManager {
+    implements _i42.FishingLicenseManager {
   MockFishingLicenseManager() {
     _i1.throwOnMissingStub(this);
   }
@@ -5355,7 +4845,7 @@ class MockFishingLicenseManager extends _i1.Mock
   String get tableName =>
       (super.noSuchMethod(
             Invocation.getter(#tableName),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#tableName),
             ),
@@ -5363,35 +4853,24 @@ class MockFishingLicenseManager extends _i1.Mock
           as String);
 
   @override
-  _i2.StreamController<_i56.EntityEvent<_i4.FishingLicense>> get controller =>
+  _i2.StreamController<_i30.EntityEvent<_i3.FishingLicense>> get controller =>
       (super.noSuchMethod(
             Invocation.getter(#controller),
             returnValue:
-                _FakeStreamController_0<_i56.EntityEvent<_i4.FishingLicense>>(
+                _FakeStreamController_0<_i30.EntityEvent<_i3.FishingLicense>>(
                   this,
                   Invocation.getter(#controller),
                 ),
           )
-          as _i2.StreamController<_i56.EntityEvent<_i4.FishingLicense>>);
+          as _i2.StreamController<_i30.EntityEvent<_i3.FishingLicense>>);
 
   @override
-  Map<_i4.Id, _i4.FishingLicense> get entities =>
+  Map<_i3.Id, _i3.FishingLicense> get entities =>
       (super.noSuchMethod(
             Invocation.getter(#entities),
-            returnValue: <_i4.Id, _i4.FishingLicense>{},
+            returnValue: <_i3.Id, _i3.FishingLicense>{},
           )
-          as Map<_i4.Id, _i4.FishingLicense>);
-
-  @override
-  _i3.AppManager get appManager =>
-      (super.noSuchMethod(
-            Invocation.getter(#appManager),
-            returnValue: _FakeAppManager_1(
-              this,
-              Invocation.getter(#appManager),
-            ),
-          )
-          as _i3.AppManager);
+          as Map<_i3.Id, _i3.FishingLicense>);
 
   @override
   int get entityCount =>
@@ -5404,38 +4883,38 @@ class MockFishingLicenseManager extends _i1.Mock
           as bool);
 
   @override
-  _i2.Stream<_i56.EntityEvent<_i4.FishingLicense>> get stream =>
+  _i2.Stream<_i30.EntityEvent<_i3.FishingLicense>> get stream =>
       (super.noSuchMethod(
             Invocation.getter(#stream),
             returnValue:
-                _i2.Stream<_i56.EntityEvent<_i4.FishingLicense>>.empty(),
+                _i2.Stream<_i30.EntityEvent<_i3.FishingLicense>>.empty(),
           )
-          as _i2.Stream<_i56.EntityEvent<_i4.FishingLicense>>);
+          as _i2.Stream<_i30.EntityEvent<_i3.FishingLicense>>);
 
   @override
-  _i4.FishingLicense entityFromBytes(List<int>? bytes) =>
+  _i3.FishingLicense entityFromBytes(List<int>? bytes) =>
       (super.noSuchMethod(
             Invocation.method(#entityFromBytes, [bytes]),
-            returnValue: _FakeFishingLicense_61(
+            returnValue: _FakeFishingLicense_34(
               this,
               Invocation.method(#entityFromBytes, [bytes]),
             ),
           )
-          as _i4.FishingLicense);
+          as _i3.FishingLicense);
 
   @override
-  _i4.Id id(_i4.FishingLicense? entity) =>
+  _i3.Id id(_i3.FishingLicense? entity) =>
       (super.noSuchMethod(
             Invocation.method(#id, [entity]),
-            returnValue: _FakeId_3(this, Invocation.method(#id, [entity])),
+            returnValue: _FakeId_2(this, Invocation.method(#id, [entity])),
           )
-          as _i4.Id);
+          as _i3.Id);
 
   @override
-  String name(_i4.FishingLicense? entity) =>
+  String name(_i3.FishingLicense? entity) =>
       (super.noSuchMethod(
             Invocation.method(#name, [entity]),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#name, [entity]),
             ),
@@ -5444,9 +4923,9 @@ class MockFishingLicenseManager extends _i1.Mock
 
   @override
   _i2.Future<bool> addOrUpdate(
-    _i4.FishingLicense? entity, {
-    _i39.File? frontImageFile,
-    _i39.File? backImageFile,
+    _i3.FishingLicense? entity, {
+    _i12.File? frontImageFile,
+    _i12.File? backImageFile,
     bool? compressImages = true,
     bool? notify = true,
   }) =>
@@ -5466,7 +4945,7 @@ class MockFishingLicenseManager extends _i1.Mock
           as _i2.Future<bool>);
 
   @override
-  List<String> imageNames(_i4.FishingLicense? license) =>
+  List<String> imageNames(_i3.FishingLicense? license) =>
       (super.noSuchMethod(
             Invocation.method(#imageNames, [license]),
             returnValue: <String>[],
@@ -5475,12 +4954,12 @@ class MockFishingLicenseManager extends _i1.Mock
 
   @override
   String deleteMessage(
-    _i54.BuildContext? context,
-    _i4.FishingLicense? license,
+    _i27.BuildContext? context,
+    _i3.FishingLicense? license,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#deleteMessage, [context, license]),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#deleteMessage, [context, license]),
             ),
@@ -5488,21 +4967,21 @@ class MockFishingLicenseManager extends _i1.Mock
           as String);
 
   @override
-  int Function(_i4.FishingLicense, _i4.FishingLicense) displayNameComparator(
-    _i54.BuildContext? context,
+  int Function(_i3.FishingLicense, _i3.FishingLicense) displayNameComparator(
+    _i27.BuildContext? context,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#displayNameComparator, [context]),
-            returnValue: (_i4.FishingLicense __p0, _i4.FishingLicense __p1) =>
+            returnValue: (_i3.FishingLicense __p0, _i3.FishingLicense __p1) =>
                 0,
           )
-          as int Function(_i4.FishingLicense, _i4.FishingLicense));
+          as int Function(_i3.FishingLicense, _i3.FishingLicense));
 
   @override
-  List<_i4.FishingLicense> listSortedByDisplayName(
-    _i54.BuildContext? context, {
+  List<_i3.FishingLicense> listSortedByDisplayName(
+    _i27.BuildContext? context, {
     String? filter,
-    Iterable<_i4.Id>? ids = const [],
+    Iterable<_i3.Id>? ids = const [],
   }) =>
       (super.noSuchMethod(
             Invocation.method(
@@ -5510,15 +4989,15 @@ class MockFishingLicenseManager extends _i1.Mock
               [context],
               {#filter: filter, #ids: ids},
             ),
-            returnValue: <_i4.FishingLicense>[],
+            returnValue: <_i3.FishingLicense>[],
           )
-          as List<_i4.FishingLicense>);
+          as List<_i3.FishingLicense>);
 
   @override
-  String displayName(_i54.BuildContext? context, _i4.FishingLicense? entity) =>
+  String displayName(_i27.BuildContext? context, _i3.FishingLicense? entity) =>
       (super.noSuchMethod(
             Invocation.method(#displayName, [context, entity]),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#displayName, [context, entity]),
             ),
@@ -5526,7 +5005,7 @@ class MockFishingLicenseManager extends _i1.Mock
           as String);
 
   @override
-  bool matchesFilter(_i4.Id? id, _i54.BuildContext? context, String? filter) =>
+  bool matchesFilter(_i3.Id? id, _i27.BuildContext? context, String? filter) =>
       (super.noSuchMethod(
             Invocation.method(#matchesFilter, [id, context, filter]),
             returnValue: false,
@@ -5542,7 +5021,7 @@ class MockFishingLicenseManager extends _i1.Mock
           as bool);
 
   @override
-  String? displayNameFromId(_i54.BuildContext? context, _i4.Id? id) =>
+  String? displayNameFromId(_i27.BuildContext? context, _i3.Id? id) =>
       (super.noSuchMethod(Invocation.method(#displayNameFromId, [context, id]))
           as String?);
 
@@ -5556,48 +5035,48 @@ class MockFishingLicenseManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  Set<_i4.Id> idSet({
-    Iterable<_i4.FishingLicense>? entities = const [],
-    Iterable<_i4.Id>? ids = const [],
+  Set<_i3.Id> idSet({
+    Iterable<_i3.FishingLicense>? entities = const [],
+    Iterable<_i3.Id>? ids = const [],
   }) =>
       (super.noSuchMethod(
             Invocation.method(#idSet, [], {#entities: entities, #ids: ids}),
-            returnValue: <_i4.Id>{},
+            returnValue: <_i3.Id>{},
           )
-          as Set<_i4.Id>);
+          as Set<_i3.Id>);
 
   @override
-  Iterable<MapEntry<String, _i4.FishingLicense>> uuidMapEntries() =>
+  Iterable<MapEntry<String, _i3.FishingLicense>> uuidMapEntries() =>
       (super.noSuchMethod(
             Invocation.method(#uuidMapEntries, []),
-            returnValue: <MapEntry<String, _i4.FishingLicense>>[],
+            returnValue: <MapEntry<String, _i3.FishingLicense>>[],
           )
-          as Iterable<MapEntry<String, _i4.FishingLicense>>);
+          as Iterable<MapEntry<String, _i3.FishingLicense>>);
 
   @override
-  List<_i4.FishingLicense> list([Iterable<_i4.Id>? ids = const []]) =>
+  List<_i3.FishingLicense> list([Iterable<_i3.Id>? ids = const []]) =>
       (super.noSuchMethod(
             Invocation.method(#list, [ids]),
-            returnValue: <_i4.FishingLicense>[],
+            returnValue: <_i3.FishingLicense>[],
           )
-          as List<_i4.FishingLicense>);
+          as List<_i3.FishingLicense>);
 
   @override
-  List<_i4.FishingLicense> filteredList(
-    _i54.BuildContext? context,
+  List<_i3.FishingLicense> filteredList(
+    _i27.BuildContext? context,
     String? filter, [
-    Iterable<_i4.Id>? ids = const [],
+    Iterable<_i3.Id>? ids = const [],
   ]) =>
       (super.noSuchMethod(
             Invocation.method(#filteredList, [context, filter, ids]),
-            returnValue: <_i4.FishingLicense>[],
+            returnValue: <_i3.FishingLicense>[],
           )
-          as List<_i4.FishingLicense>);
+          as List<_i3.FishingLicense>);
 
   @override
   bool idsMatchFilter(
-    Iterable<_i4.Id>? ids,
-    _i54.BuildContext? context,
+    Iterable<_i3.Id>? ids,
+    _i27.BuildContext? context,
     String? filter,
   ) =>
       (super.noSuchMethod(
@@ -5607,7 +5086,7 @@ class MockFishingLicenseManager extends _i1.Mock
           as bool);
 
   @override
-  bool entityExists(_i4.Id? id) =>
+  bool entityExists(_i3.Id? id) =>
       (super.noSuchMethod(
             Invocation.method(#entityExists, [id]),
             returnValue: false,
@@ -5616,8 +5095,8 @@ class MockFishingLicenseManager extends _i1.Mock
 
   @override
   List<String> displayNamesFromIds(
-    _i54.BuildContext? context,
-    List<_i4.Id>? ids,
+    _i27.BuildContext? context,
+    List<_i3.Id>? ids,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#displayNamesFromIds, [context, ids]),
@@ -5627,8 +5106,8 @@ class MockFishingLicenseManager extends _i1.Mock
 
   @override
   String formatDisplayNamesFromIds(
-    _i54.BuildContext? context,
-    List<_i4.Id>? ids, {
+    _i27.BuildContext? context,
+    List<_i3.Id>? ids, {
     String? emptyResult = '',
   }) =>
       (super.noSuchMethod(
@@ -5637,7 +5116,7 @@ class MockFishingLicenseManager extends _i1.Mock
               [context, ids],
               {#emptyResult: emptyResult},
             ),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(
                 #formatDisplayNamesFromIds,
@@ -5650,8 +5129,8 @@ class MockFishingLicenseManager extends _i1.Mock
 
   @override
   _i2.Future<int> updateAll({
-    required bool Function(_i4.FishingLicense)? where,
-    required _i2.Future<void> Function(_i4.FishingLicense)? apply,
+    required bool Function(_i3.FishingLicense)? where,
+    required _i2.Future<void> Function(_i3.FishingLicense)? apply,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#updateAll, [], {#where: where, #apply: apply}),
@@ -5660,7 +5139,7 @@ class MockFishingLicenseManager extends _i1.Mock
           as _i2.Future<int>);
 
   @override
-  _i2.Future<bool> delete(_i4.Id? entityId, {bool? notify = true}) =>
+  _i2.Future<bool> delete(_i3.Id? entityId, {bool? notify = true}) =>
       (super.noSuchMethod(
             Invocation.method(#delete, [entityId], {#notify: notify}),
             returnValue: _i2.Future<bool>.value(false),
@@ -5668,8 +5147,8 @@ class MockFishingLicenseManager extends _i1.Mock
           as _i2.Future<bool>);
 
   @override
-  int numberOf<E extends _i46.GeneratedMessage>(
-    _i4.Id? id,
+  int numberOf<E extends _i19.GeneratedMessage>(
+    _i3.Id? id,
     List<E>? items,
     bool Function(E)? matches, [
     int Function(E)? quantity,
@@ -5681,43 +5160,43 @@ class MockFishingLicenseManager extends _i1.Mock
           as int);
 
   @override
-  _i2.StreamSubscription<_i56.EntityEvent<_i4.FishingLicense>> listen(
-    _i56.EntityListener<_i4.FishingLicense>? listener,
+  _i2.StreamSubscription<_i30.EntityEvent<_i3.FishingLicense>> listen(
+    _i30.EntityListener<_i3.FishingLicense>? listener,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#listen, [listener]),
             returnValue:
-                _FakeStreamSubscription_4<_i56.EntityEvent<_i4.FishingLicense>>(
+                _FakeStreamSubscription_3<_i30.EntityEvent<_i3.FishingLicense>>(
                   this,
                   Invocation.method(#listen, [listener]),
                 ),
           )
-          as _i2.StreamSubscription<_i56.EntityEvent<_i4.FishingLicense>>);
+          as _i2.StreamSubscription<_i30.EntityEvent<_i3.FishingLicense>>);
 
   @override
-  void notifyAdd(_i4.FishingLicense? entity) => super.noSuchMethod(
+  void notifyAdd(_i3.FishingLicense? entity) => super.noSuchMethod(
     Invocation.method(#notifyAdd, [entity]),
     returnValueForMissingStub: null,
   );
 
   @override
-  void notifyDelete(_i4.FishingLicense? entity) => super.noSuchMethod(
+  void notifyDelete(_i3.FishingLicense? entity) => super.noSuchMethod(
     Invocation.method(#notifyDelete, [entity]),
     returnValueForMissingStub: null,
   );
 
   @override
-  void notifyUpdate(_i4.FishingLicense? entity) => super.noSuchMethod(
+  void notifyUpdate(_i3.FishingLicense? entity) => super.noSuchMethod(
     Invocation.method(#notifyUpdate, [entity]),
     returnValueForMissingStub: null,
   );
 
   @override
-  _i2.StreamSubscription<_i56.EntityEvent<_i4.FishingLicense>>
+  _i2.StreamSubscription<_i30.EntityEvent<_i3.FishingLicense>>
   addTypedListener({
-    void Function(_i4.FishingLicense)? onAdd,
-    void Function(_i4.FishingLicense)? onDelete,
-    void Function(_i4.FishingLicense)? onUpdate,
+    void Function(_i3.FishingLicense)? onAdd,
+    void Function(_i3.FishingLicense)? onDelete,
+    void Function(_i3.FishingLicense)? onUpdate,
     void Function()? onReset,
   }) =>
       (super.noSuchMethod(
@@ -5728,7 +5207,7 @@ class MockFishingLicenseManager extends _i1.Mock
               #onReset: onReset,
             }),
             returnValue:
-                _FakeStreamSubscription_4<_i56.EntityEvent<_i4.FishingLicense>>(
+                _FakeStreamSubscription_3<_i30.EntityEvent<_i3.FishingLicense>>(
                   this,
                   Invocation.method(#addTypedListener, [], {
                     #onAdd: onAdd,
@@ -5738,14 +5217,14 @@ class MockFishingLicenseManager extends _i1.Mock
                   }),
                 ),
           )
-          as _i2.StreamSubscription<_i56.EntityEvent<_i4.FishingLicense>>);
+          as _i2.StreamSubscription<_i30.EntityEvent<_i3.FishingLicense>>);
 }
 
 /// A class which mocks [FishingSpotManager].
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockFishingSpotManager extends _i1.Mock
-    implements _i62.FishingSpotManager {
+    implements _i43.FishingSpotManager {
   MockFishingSpotManager() {
     _i1.throwOnMissingStub(this);
   }
@@ -5754,7 +5233,7 @@ class MockFishingSpotManager extends _i1.Mock
   String get tableName =>
       (super.noSuchMethod(
             Invocation.getter(#tableName),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#tableName),
             ),
@@ -5762,35 +5241,24 @@ class MockFishingSpotManager extends _i1.Mock
           as String);
 
   @override
-  _i2.StreamController<_i56.EntityEvent<_i4.FishingSpot>> get controller =>
+  _i2.StreamController<_i30.EntityEvent<_i3.FishingSpot>> get controller =>
       (super.noSuchMethod(
             Invocation.getter(#controller),
             returnValue:
-                _FakeStreamController_0<_i56.EntityEvent<_i4.FishingSpot>>(
+                _FakeStreamController_0<_i30.EntityEvent<_i3.FishingSpot>>(
                   this,
                   Invocation.getter(#controller),
                 ),
           )
-          as _i2.StreamController<_i56.EntityEvent<_i4.FishingSpot>>);
+          as _i2.StreamController<_i30.EntityEvent<_i3.FishingSpot>>);
 
   @override
-  Map<_i4.Id, _i4.FishingSpot> get entities =>
+  Map<_i3.Id, _i3.FishingSpot> get entities =>
       (super.noSuchMethod(
             Invocation.getter(#entities),
-            returnValue: <_i4.Id, _i4.FishingSpot>{},
+            returnValue: <_i3.Id, _i3.FishingSpot>{},
           )
-          as Map<_i4.Id, _i4.FishingSpot>);
-
-  @override
-  _i3.AppManager get appManager =>
-      (super.noSuchMethod(
-            Invocation.getter(#appManager),
-            returnValue: _FakeAppManager_1(
-              this,
-              Invocation.getter(#appManager),
-            ),
-          )
-          as _i3.AppManager);
+          as Map<_i3.Id, _i3.FishingSpot>);
 
   @override
   int get entityCount =>
@@ -5803,37 +5271,37 @@ class MockFishingSpotManager extends _i1.Mock
           as bool);
 
   @override
-  _i2.Stream<_i56.EntityEvent<_i4.FishingSpot>> get stream =>
+  _i2.Stream<_i30.EntityEvent<_i3.FishingSpot>> get stream =>
       (super.noSuchMethod(
             Invocation.getter(#stream),
-            returnValue: _i2.Stream<_i56.EntityEvent<_i4.FishingSpot>>.empty(),
+            returnValue: _i2.Stream<_i30.EntityEvent<_i3.FishingSpot>>.empty(),
           )
-          as _i2.Stream<_i56.EntityEvent<_i4.FishingSpot>>);
+          as _i2.Stream<_i30.EntityEvent<_i3.FishingSpot>>);
 
   @override
-  _i4.FishingSpot entityFromBytes(List<int>? bytes) =>
+  _i3.FishingSpot entityFromBytes(List<int>? bytes) =>
       (super.noSuchMethod(
             Invocation.method(#entityFromBytes, [bytes]),
-            returnValue: _FakeFishingSpot_62(
+            returnValue: _FakeFishingSpot_35(
               this,
               Invocation.method(#entityFromBytes, [bytes]),
             ),
           )
-          as _i4.FishingSpot);
+          as _i3.FishingSpot);
 
   @override
-  _i4.Id id(_i4.FishingSpot? entity) =>
+  _i3.Id id(_i3.FishingSpot? entity) =>
       (super.noSuchMethod(
             Invocation.method(#id, [entity]),
-            returnValue: _FakeId_3(this, Invocation.method(#id, [entity])),
+            returnValue: _FakeId_2(this, Invocation.method(#id, [entity])),
           )
-          as _i4.Id);
+          as _i3.Id);
 
   @override
-  String name(_i4.FishingSpot? entity) =>
+  String name(_i3.FishingSpot? entity) =>
       (super.noSuchMethod(
             Invocation.method(#name, [entity]),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#name, [entity]),
             ),
@@ -5842,8 +5310,8 @@ class MockFishingSpotManager extends _i1.Mock
 
   @override
   String displayName(
-    _i54.BuildContext? context,
-    _i4.FishingSpot? entity, {
+    _i27.BuildContext? context,
+    _i3.FishingSpot? entity, {
     bool? useLatLngFallback = true,
     bool? includeLatLngLabels = true,
     bool? includeBodyOfWater = false,
@@ -5858,7 +5326,7 @@ class MockFishingSpotManager extends _i1.Mock
                 #includeBodyOfWater: includeBodyOfWater,
               },
             ),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(
                 #displayName,
@@ -5875,8 +5343,8 @@ class MockFishingSpotManager extends _i1.Mock
 
   @override
   String? displayNameFromId(
-    _i54.BuildContext? context,
-    _i4.Id? id, {
+    _i27.BuildContext? context,
+    _i3.Id? id, {
     bool? useLatLngFallback = true,
     bool? includeLatLngLabels = true,
     bool? includeBodyOfWater = false,
@@ -5895,20 +5363,20 @@ class MockFishingSpotManager extends _i1.Mock
           as String?);
 
   @override
-  void setImageName(_i4.FishingSpot? entity, String? imageName) =>
+  void setImageName(_i3.FishingSpot? entity, String? imageName) =>
       super.noSuchMethod(
         Invocation.method(#setImageName, [entity, imageName]),
         returnValueForMissingStub: null,
       );
 
   @override
-  void clearImageName(_i4.FishingSpot? entity) => super.noSuchMethod(
+  void clearImageName(_i3.FishingSpot? entity) => super.noSuchMethod(
     Invocation.method(#clearImageName, [entity]),
     returnValueForMissingStub: null,
   );
 
   @override
-  bool matchesFilter(_i4.Id? id, _i54.BuildContext? context, String? filter) =>
+  bool matchesFilter(_i3.Id? id, _i27.BuildContext? context, String? filter) =>
       (super.noSuchMethod(
             Invocation.method(#matchesFilter, [id, context, filter]),
             returnValue: false,
@@ -5916,10 +5384,10 @@ class MockFishingSpotManager extends _i1.Mock
           as bool);
 
   @override
-  List<_i4.FishingSpot> listSortedByDisplayName(
-    _i54.BuildContext? context, {
+  List<_i3.FishingSpot> listSortedByDisplayName(
+    _i27.BuildContext? context, {
     String? filter,
-    Iterable<_i4.Id>? ids = const [],
+    Iterable<_i3.Id>? ids = const [],
   }) =>
       (super.noSuchMethod(
             Invocation.method(
@@ -5927,12 +5395,12 @@ class MockFishingSpotManager extends _i1.Mock
               [context],
               {#filter: filter, #ids: ids},
             ),
-            returnValue: <_i4.FishingSpot>[],
+            returnValue: <_i3.FishingSpot>[],
           )
-          as List<_i4.FishingSpot>);
+          as List<_i3.FishingSpot>);
 
   @override
-  int numberOfCatches(_i4.Id? fishingSpotId) =>
+  int numberOfCatches(_i3.Id? fishingSpotId) =>
       (super.noSuchMethod(
             Invocation.method(#numberOfCatches, [fishingSpotId]),
             returnValue: 0,
@@ -5941,12 +5409,12 @@ class MockFishingSpotManager extends _i1.Mock
 
   @override
   String deleteMessage(
-    _i54.BuildContext? context,
-    _i4.FishingSpot? fishingSpot,
+    _i27.BuildContext? context,
+    _i3.FishingSpot? fishingSpot,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#deleteMessage, [context, fishingSpot]),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#deleteMessage, [context, fishingSpot]),
             ),
@@ -5955,8 +5423,8 @@ class MockFishingSpotManager extends _i1.Mock
 
   @override
   _i2.Future<bool> addOrUpdate(
-    _i4.FishingSpot? entity, {
-    _i39.File? imageFile,
+    _i3.FishingSpot? entity, {
+    _i12.File? imageFile,
     bool? compressImages = true,
     bool? notify = true,
   }) =>
@@ -5975,14 +5443,14 @@ class MockFishingSpotManager extends _i1.Mock
           as _i2.Future<bool>);
 
   @override
-  int Function(_i4.FishingSpot, _i4.FishingSpot) displayNameComparator(
-    _i54.BuildContext? context,
+  int Function(_i3.FishingSpot, _i3.FishingSpot) displayNameComparator(
+    _i27.BuildContext? context,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#displayNameComparator, [context]),
-            returnValue: (_i4.FishingSpot __p0, _i4.FishingSpot __p1) => 0,
+            returnValue: (_i3.FishingSpot __p0, _i3.FishingSpot __p1) => 0,
           )
-          as int Function(_i4.FishingSpot, _i4.FishingSpot));
+          as int Function(_i3.FishingSpot, _i3.FishingSpot));
 
   @override
   bool nameExists(String? name) =>
@@ -6002,48 +5470,48 @@ class MockFishingSpotManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  Set<_i4.Id> idSet({
-    Iterable<_i4.FishingSpot>? entities = const [],
-    Iterable<_i4.Id>? ids = const [],
+  Set<_i3.Id> idSet({
+    Iterable<_i3.FishingSpot>? entities = const [],
+    Iterable<_i3.Id>? ids = const [],
   }) =>
       (super.noSuchMethod(
             Invocation.method(#idSet, [], {#entities: entities, #ids: ids}),
-            returnValue: <_i4.Id>{},
+            returnValue: <_i3.Id>{},
           )
-          as Set<_i4.Id>);
+          as Set<_i3.Id>);
 
   @override
-  Iterable<MapEntry<String, _i4.FishingSpot>> uuidMapEntries() =>
+  Iterable<MapEntry<String, _i3.FishingSpot>> uuidMapEntries() =>
       (super.noSuchMethod(
             Invocation.method(#uuidMapEntries, []),
-            returnValue: <MapEntry<String, _i4.FishingSpot>>[],
+            returnValue: <MapEntry<String, _i3.FishingSpot>>[],
           )
-          as Iterable<MapEntry<String, _i4.FishingSpot>>);
+          as Iterable<MapEntry<String, _i3.FishingSpot>>);
 
   @override
-  List<_i4.FishingSpot> list([Iterable<_i4.Id>? ids = const []]) =>
+  List<_i3.FishingSpot> list([Iterable<_i3.Id>? ids = const []]) =>
       (super.noSuchMethod(
             Invocation.method(#list, [ids]),
-            returnValue: <_i4.FishingSpot>[],
+            returnValue: <_i3.FishingSpot>[],
           )
-          as List<_i4.FishingSpot>);
+          as List<_i3.FishingSpot>);
 
   @override
-  List<_i4.FishingSpot> filteredList(
-    _i54.BuildContext? context,
+  List<_i3.FishingSpot> filteredList(
+    _i27.BuildContext? context,
     String? filter, [
-    Iterable<_i4.Id>? ids = const [],
+    Iterable<_i3.Id>? ids = const [],
   ]) =>
       (super.noSuchMethod(
             Invocation.method(#filteredList, [context, filter, ids]),
-            returnValue: <_i4.FishingSpot>[],
+            returnValue: <_i3.FishingSpot>[],
           )
-          as List<_i4.FishingSpot>);
+          as List<_i3.FishingSpot>);
 
   @override
   bool idsMatchFilter(
-    Iterable<_i4.Id>? ids,
-    _i54.BuildContext? context,
+    Iterable<_i3.Id>? ids,
+    _i27.BuildContext? context,
     String? filter,
   ) =>
       (super.noSuchMethod(
@@ -6053,7 +5521,7 @@ class MockFishingSpotManager extends _i1.Mock
           as bool);
 
   @override
-  bool entityExists(_i4.Id? id) =>
+  bool entityExists(_i3.Id? id) =>
       (super.noSuchMethod(
             Invocation.method(#entityExists, [id]),
             returnValue: false,
@@ -6062,8 +5530,8 @@ class MockFishingSpotManager extends _i1.Mock
 
   @override
   List<String> displayNamesFromIds(
-    _i54.BuildContext? context,
-    List<_i4.Id>? ids,
+    _i27.BuildContext? context,
+    List<_i3.Id>? ids,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#displayNamesFromIds, [context, ids]),
@@ -6073,8 +5541,8 @@ class MockFishingSpotManager extends _i1.Mock
 
   @override
   String formatDisplayNamesFromIds(
-    _i54.BuildContext? context,
-    List<_i4.Id>? ids, {
+    _i27.BuildContext? context,
+    List<_i3.Id>? ids, {
     String? emptyResult = '',
   }) =>
       (super.noSuchMethod(
@@ -6083,7 +5551,7 @@ class MockFishingSpotManager extends _i1.Mock
               [context, ids],
               {#emptyResult: emptyResult},
             ),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(
                 #formatDisplayNamesFromIds,
@@ -6096,8 +5564,8 @@ class MockFishingSpotManager extends _i1.Mock
 
   @override
   _i2.Future<int> updateAll({
-    required bool Function(_i4.FishingSpot)? where,
-    required _i2.Future<void> Function(_i4.FishingSpot)? apply,
+    required bool Function(_i3.FishingSpot)? where,
+    required _i2.Future<void> Function(_i3.FishingSpot)? apply,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#updateAll, [], {#where: where, #apply: apply}),
@@ -6106,7 +5574,7 @@ class MockFishingSpotManager extends _i1.Mock
           as _i2.Future<int>);
 
   @override
-  _i2.Future<bool> delete(_i4.Id? entityId, {bool? notify = true}) =>
+  _i2.Future<bool> delete(_i3.Id? entityId, {bool? notify = true}) =>
       (super.noSuchMethod(
             Invocation.method(#delete, [entityId], {#notify: notify}),
             returnValue: _i2.Future<bool>.value(false),
@@ -6114,8 +5582,8 @@ class MockFishingSpotManager extends _i1.Mock
           as _i2.Future<bool>);
 
   @override
-  int numberOf<E extends _i46.GeneratedMessage>(
-    _i4.Id? id,
+  int numberOf<E extends _i19.GeneratedMessage>(
+    _i3.Id? id,
     List<E>? items,
     bool Function(E)? matches, [
     int Function(E)? quantity,
@@ -6127,42 +5595,42 @@ class MockFishingSpotManager extends _i1.Mock
           as int);
 
   @override
-  _i2.StreamSubscription<_i56.EntityEvent<_i4.FishingSpot>> listen(
-    _i56.EntityListener<_i4.FishingSpot>? listener,
+  _i2.StreamSubscription<_i30.EntityEvent<_i3.FishingSpot>> listen(
+    _i30.EntityListener<_i3.FishingSpot>? listener,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#listen, [listener]),
             returnValue:
-                _FakeStreamSubscription_4<_i56.EntityEvent<_i4.FishingSpot>>(
+                _FakeStreamSubscription_3<_i30.EntityEvent<_i3.FishingSpot>>(
                   this,
                   Invocation.method(#listen, [listener]),
                 ),
           )
-          as _i2.StreamSubscription<_i56.EntityEvent<_i4.FishingSpot>>);
+          as _i2.StreamSubscription<_i30.EntityEvent<_i3.FishingSpot>>);
 
   @override
-  void notifyAdd(_i4.FishingSpot? entity) => super.noSuchMethod(
+  void notifyAdd(_i3.FishingSpot? entity) => super.noSuchMethod(
     Invocation.method(#notifyAdd, [entity]),
     returnValueForMissingStub: null,
   );
 
   @override
-  void notifyDelete(_i4.FishingSpot? entity) => super.noSuchMethod(
+  void notifyDelete(_i3.FishingSpot? entity) => super.noSuchMethod(
     Invocation.method(#notifyDelete, [entity]),
     returnValueForMissingStub: null,
   );
 
   @override
-  void notifyUpdate(_i4.FishingSpot? entity) => super.noSuchMethod(
+  void notifyUpdate(_i3.FishingSpot? entity) => super.noSuchMethod(
     Invocation.method(#notifyUpdate, [entity]),
     returnValueForMissingStub: null,
   );
 
   @override
-  _i2.StreamSubscription<_i56.EntityEvent<_i4.FishingSpot>> addTypedListener({
-    void Function(_i4.FishingSpot)? onAdd,
-    void Function(_i4.FishingSpot)? onDelete,
-    void Function(_i4.FishingSpot)? onUpdate,
+  _i2.StreamSubscription<_i30.EntityEvent<_i3.FishingSpot>> addTypedListener({
+    void Function(_i3.FishingSpot)? onAdd,
+    void Function(_i3.FishingSpot)? onDelete,
+    void Function(_i3.FishingSpot)? onUpdate,
     void Function()? onReset,
   }) =>
       (super.noSuchMethod(
@@ -6173,7 +5641,7 @@ class MockFishingSpotManager extends _i1.Mock
               #onReset: onReset,
             }),
             returnValue:
-                _FakeStreamSubscription_4<_i56.EntityEvent<_i4.FishingSpot>>(
+                _FakeStreamSubscription_3<_i30.EntityEvent<_i3.FishingSpot>>(
                   this,
                   Invocation.method(#addTypedListener, [], {
                     #onAdd: onAdd,
@@ -6183,13 +5651,13 @@ class MockFishingSpotManager extends _i1.Mock
                   }),
                 ),
           )
-          as _i2.StreamSubscription<_i56.EntityEvent<_i4.FishingSpot>>);
+          as _i2.StreamSubscription<_i30.EntityEvent<_i3.FishingSpot>>);
 }
 
 /// A class which mocks [GearManager].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockGearManager extends _i1.Mock implements _i12.GearManager {
+class MockGearManager extends _i1.Mock implements _i44.GearManager {
   MockGearManager() {
     _i1.throwOnMissingStub(this);
   }
@@ -6198,7 +5666,7 @@ class MockGearManager extends _i1.Mock implements _i12.GearManager {
   String get tableName =>
       (super.noSuchMethod(
             Invocation.getter(#tableName),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#tableName),
             ),
@@ -6206,34 +5674,23 @@ class MockGearManager extends _i1.Mock implements _i12.GearManager {
           as String);
 
   @override
-  _i2.StreamController<_i56.EntityEvent<_i4.Gear>> get controller =>
+  _i2.StreamController<_i30.EntityEvent<_i3.Gear>> get controller =>
       (super.noSuchMethod(
             Invocation.getter(#controller),
-            returnValue: _FakeStreamController_0<_i56.EntityEvent<_i4.Gear>>(
+            returnValue: _FakeStreamController_0<_i30.EntityEvent<_i3.Gear>>(
               this,
               Invocation.getter(#controller),
             ),
           )
-          as _i2.StreamController<_i56.EntityEvent<_i4.Gear>>);
+          as _i2.StreamController<_i30.EntityEvent<_i3.Gear>>);
 
   @override
-  Map<_i4.Id, _i4.Gear> get entities =>
+  Map<_i3.Id, _i3.Gear> get entities =>
       (super.noSuchMethod(
             Invocation.getter(#entities),
-            returnValue: <_i4.Id, _i4.Gear>{},
+            returnValue: <_i3.Id, _i3.Gear>{},
           )
-          as Map<_i4.Id, _i4.Gear>);
-
-  @override
-  _i3.AppManager get appManager =>
-      (super.noSuchMethod(
-            Invocation.getter(#appManager),
-            returnValue: _FakeAppManager_1(
-              this,
-              Invocation.getter(#appManager),
-            ),
-          )
-          as _i3.AppManager);
+          as Map<_i3.Id, _i3.Gear>);
 
   @override
   int get entityCount =>
@@ -6246,37 +5703,37 @@ class MockGearManager extends _i1.Mock implements _i12.GearManager {
           as bool);
 
   @override
-  _i2.Stream<_i56.EntityEvent<_i4.Gear>> get stream =>
+  _i2.Stream<_i30.EntityEvent<_i3.Gear>> get stream =>
       (super.noSuchMethod(
             Invocation.getter(#stream),
-            returnValue: _i2.Stream<_i56.EntityEvent<_i4.Gear>>.empty(),
+            returnValue: _i2.Stream<_i30.EntityEvent<_i3.Gear>>.empty(),
           )
-          as _i2.Stream<_i56.EntityEvent<_i4.Gear>>);
+          as _i2.Stream<_i30.EntityEvent<_i3.Gear>>);
 
   @override
-  _i4.Gear entityFromBytes(List<int>? bytes) =>
+  _i3.Gear entityFromBytes(List<int>? bytes) =>
       (super.noSuchMethod(
             Invocation.method(#entityFromBytes, [bytes]),
-            returnValue: _FakeGear_63(
+            returnValue: _FakeGear_36(
               this,
               Invocation.method(#entityFromBytes, [bytes]),
             ),
           )
-          as _i4.Gear);
+          as _i3.Gear);
 
   @override
-  _i4.Id id(_i4.Gear? entity) =>
+  _i3.Id id(_i3.Gear? entity) =>
       (super.noSuchMethod(
             Invocation.method(#id, [entity]),
-            returnValue: _FakeId_3(this, Invocation.method(#id, [entity])),
+            returnValue: _FakeId_2(this, Invocation.method(#id, [entity])),
           )
-          as _i4.Id);
+          as _i3.Id);
 
   @override
-  String name(_i4.Gear? entity) =>
+  String name(_i3.Gear? entity) =>
       (super.noSuchMethod(
             Invocation.method(#name, [entity]),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#name, [entity]),
             ),
@@ -6284,13 +5741,13 @@ class MockGearManager extends _i1.Mock implements _i12.GearManager {
           as String);
 
   @override
-  void clearImageName(_i4.Gear? entity) => super.noSuchMethod(
+  void clearImageName(_i3.Gear? entity) => super.noSuchMethod(
     Invocation.method(#clearImageName, [entity]),
     returnValueForMissingStub: null,
   );
 
   @override
-  bool matchesFilter(_i4.Id? id, _i54.BuildContext? context, String? filter) =>
+  bool matchesFilter(_i3.Id? id, _i27.BuildContext? context, String? filter) =>
       (super.noSuchMethod(
             Invocation.method(#matchesFilter, [id, context, filter]),
             returnValue: false,
@@ -6298,13 +5755,13 @@ class MockGearManager extends _i1.Mock implements _i12.GearManager {
           as bool);
 
   @override
-  void setImageName(_i4.Gear? entity, String? imageName) => super.noSuchMethod(
+  void setImageName(_i3.Gear? entity, String? imageName) => super.noSuchMethod(
     Invocation.method(#setImageName, [entity, imageName]),
     returnValueForMissingStub: null,
   );
 
   @override
-  int numberOfCatches(_i4.Id? gearId) =>
+  int numberOfCatches(_i3.Id? gearId) =>
       (super.noSuchMethod(
             Invocation.method(#numberOfCatches, [gearId]),
             returnValue: 0,
@@ -6312,7 +5769,7 @@ class MockGearManager extends _i1.Mock implements _i12.GearManager {
           as int);
 
   @override
-  int numberOfCatchQuantities(_i4.Id? gearId) =>
+  int numberOfCatchQuantities(_i3.Id? gearId) =>
       (super.noSuchMethod(
             Invocation.method(#numberOfCatchQuantities, [gearId]),
             returnValue: 0,
@@ -6320,7 +5777,7 @@ class MockGearManager extends _i1.Mock implements _i12.GearManager {
           as int);
 
   @override
-  int numberOfCustomEntityValues(_i4.Id? customEntityId) =>
+  int numberOfCustomEntityValues(_i3.Id? customEntityId) =>
       (super.noSuchMethod(
             Invocation.method(#numberOfCustomEntityValues, [customEntityId]),
             returnValue: 0,
@@ -6328,10 +5785,10 @@ class MockGearManager extends _i1.Mock implements _i12.GearManager {
           as int);
 
   @override
-  String deleteMessage(_i54.BuildContext? context, _i4.Gear? gear) =>
+  String deleteMessage(_i27.BuildContext? context, _i3.Gear? gear) =>
       (super.noSuchMethod(
             Invocation.method(#deleteMessage, [context, gear]),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#deleteMessage, [context, gear]),
             ),
@@ -6340,8 +5797,8 @@ class MockGearManager extends _i1.Mock implements _i12.GearManager {
 
   @override
   _i2.Future<bool> addOrUpdate(
-    _i4.Gear? entity, {
-    _i39.File? imageFile,
+    _i3.Gear? entity, {
+    _i12.File? imageFile,
     bool? compressImages = true,
     bool? notify = true,
   }) =>
@@ -6360,20 +5817,20 @@ class MockGearManager extends _i1.Mock implements _i12.GearManager {
           as _i2.Future<bool>);
 
   @override
-  int Function(_i4.Gear, _i4.Gear) displayNameComparator(
-    _i54.BuildContext? context,
+  int Function(_i3.Gear, _i3.Gear) displayNameComparator(
+    _i27.BuildContext? context,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#displayNameComparator, [context]),
-            returnValue: (_i4.Gear __p0, _i4.Gear __p1) => 0,
+            returnValue: (_i3.Gear __p0, _i3.Gear __p1) => 0,
           )
-          as int Function(_i4.Gear, _i4.Gear));
+          as int Function(_i3.Gear, _i3.Gear));
 
   @override
-  List<_i4.Gear> listSortedByDisplayName(
-    _i54.BuildContext? context, {
+  List<_i3.Gear> listSortedByDisplayName(
+    _i27.BuildContext? context, {
     String? filter,
-    Iterable<_i4.Id>? ids = const [],
+    Iterable<_i3.Id>? ids = const [],
   }) =>
       (super.noSuchMethod(
             Invocation.method(
@@ -6381,15 +5838,15 @@ class MockGearManager extends _i1.Mock implements _i12.GearManager {
               [context],
               {#filter: filter, #ids: ids},
             ),
-            returnValue: <_i4.Gear>[],
+            returnValue: <_i3.Gear>[],
           )
-          as List<_i4.Gear>);
+          as List<_i3.Gear>);
 
   @override
-  String displayName(_i54.BuildContext? context, _i4.Gear? entity) =>
+  String displayName(_i27.BuildContext? context, _i3.Gear? entity) =>
       (super.noSuchMethod(
             Invocation.method(#displayName, [context, entity]),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#displayName, [context, entity]),
             ),
@@ -6405,7 +5862,7 @@ class MockGearManager extends _i1.Mock implements _i12.GearManager {
           as bool);
 
   @override
-  String? displayNameFromId(_i54.BuildContext? context, _i4.Id? id) =>
+  String? displayNameFromId(_i27.BuildContext? context, _i3.Id? id) =>
       (super.noSuchMethod(Invocation.method(#displayNameFromId, [context, id]))
           as String?);
 
@@ -6419,48 +5876,48 @@ class MockGearManager extends _i1.Mock implements _i12.GearManager {
           as _i2.Future<void>);
 
   @override
-  Set<_i4.Id> idSet({
-    Iterable<_i4.Gear>? entities = const [],
-    Iterable<_i4.Id>? ids = const [],
+  Set<_i3.Id> idSet({
+    Iterable<_i3.Gear>? entities = const [],
+    Iterable<_i3.Id>? ids = const [],
   }) =>
       (super.noSuchMethod(
             Invocation.method(#idSet, [], {#entities: entities, #ids: ids}),
-            returnValue: <_i4.Id>{},
+            returnValue: <_i3.Id>{},
           )
-          as Set<_i4.Id>);
+          as Set<_i3.Id>);
 
   @override
-  Iterable<MapEntry<String, _i4.Gear>> uuidMapEntries() =>
+  Iterable<MapEntry<String, _i3.Gear>> uuidMapEntries() =>
       (super.noSuchMethod(
             Invocation.method(#uuidMapEntries, []),
-            returnValue: <MapEntry<String, _i4.Gear>>[],
+            returnValue: <MapEntry<String, _i3.Gear>>[],
           )
-          as Iterable<MapEntry<String, _i4.Gear>>);
+          as Iterable<MapEntry<String, _i3.Gear>>);
 
   @override
-  List<_i4.Gear> list([Iterable<_i4.Id>? ids = const []]) =>
+  List<_i3.Gear> list([Iterable<_i3.Id>? ids = const []]) =>
       (super.noSuchMethod(
             Invocation.method(#list, [ids]),
-            returnValue: <_i4.Gear>[],
+            returnValue: <_i3.Gear>[],
           )
-          as List<_i4.Gear>);
+          as List<_i3.Gear>);
 
   @override
-  List<_i4.Gear> filteredList(
-    _i54.BuildContext? context,
+  List<_i3.Gear> filteredList(
+    _i27.BuildContext? context,
     String? filter, [
-    Iterable<_i4.Id>? ids = const [],
+    Iterable<_i3.Id>? ids = const [],
   ]) =>
       (super.noSuchMethod(
             Invocation.method(#filteredList, [context, filter, ids]),
-            returnValue: <_i4.Gear>[],
+            returnValue: <_i3.Gear>[],
           )
-          as List<_i4.Gear>);
+          as List<_i3.Gear>);
 
   @override
   bool idsMatchFilter(
-    Iterable<_i4.Id>? ids,
-    _i54.BuildContext? context,
+    Iterable<_i3.Id>? ids,
+    _i27.BuildContext? context,
     String? filter,
   ) =>
       (super.noSuchMethod(
@@ -6470,7 +5927,7 @@ class MockGearManager extends _i1.Mock implements _i12.GearManager {
           as bool);
 
   @override
-  bool entityExists(_i4.Id? id) =>
+  bool entityExists(_i3.Id? id) =>
       (super.noSuchMethod(
             Invocation.method(#entityExists, [id]),
             returnValue: false,
@@ -6479,8 +5936,8 @@ class MockGearManager extends _i1.Mock implements _i12.GearManager {
 
   @override
   List<String> displayNamesFromIds(
-    _i54.BuildContext? context,
-    List<_i4.Id>? ids,
+    _i27.BuildContext? context,
+    List<_i3.Id>? ids,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#displayNamesFromIds, [context, ids]),
@@ -6490,8 +5947,8 @@ class MockGearManager extends _i1.Mock implements _i12.GearManager {
 
   @override
   String formatDisplayNamesFromIds(
-    _i54.BuildContext? context,
-    List<_i4.Id>? ids, {
+    _i27.BuildContext? context,
+    List<_i3.Id>? ids, {
     String? emptyResult = '',
   }) =>
       (super.noSuchMethod(
@@ -6500,7 +5957,7 @@ class MockGearManager extends _i1.Mock implements _i12.GearManager {
               [context, ids],
               {#emptyResult: emptyResult},
             ),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(
                 #formatDisplayNamesFromIds,
@@ -6513,8 +5970,8 @@ class MockGearManager extends _i1.Mock implements _i12.GearManager {
 
   @override
   _i2.Future<int> updateAll({
-    required bool Function(_i4.Gear)? where,
-    required _i2.Future<void> Function(_i4.Gear)? apply,
+    required bool Function(_i3.Gear)? where,
+    required _i2.Future<void> Function(_i3.Gear)? apply,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#updateAll, [], {#where: where, #apply: apply}),
@@ -6523,7 +5980,7 @@ class MockGearManager extends _i1.Mock implements _i12.GearManager {
           as _i2.Future<int>);
 
   @override
-  _i2.Future<bool> delete(_i4.Id? entityId, {bool? notify = true}) =>
+  _i2.Future<bool> delete(_i3.Id? entityId, {bool? notify = true}) =>
       (super.noSuchMethod(
             Invocation.method(#delete, [entityId], {#notify: notify}),
             returnValue: _i2.Future<bool>.value(false),
@@ -6531,8 +5988,8 @@ class MockGearManager extends _i1.Mock implements _i12.GearManager {
           as _i2.Future<bool>);
 
   @override
-  int numberOf<E extends _i46.GeneratedMessage>(
-    _i4.Id? id,
+  int numberOf<E extends _i19.GeneratedMessage>(
+    _i3.Id? id,
     List<E>? items,
     bool Function(E)? matches, [
     int Function(E)? quantity,
@@ -6544,41 +6001,41 @@ class MockGearManager extends _i1.Mock implements _i12.GearManager {
           as int);
 
   @override
-  _i2.StreamSubscription<_i56.EntityEvent<_i4.Gear>> listen(
-    _i56.EntityListener<_i4.Gear>? listener,
+  _i2.StreamSubscription<_i30.EntityEvent<_i3.Gear>> listen(
+    _i30.EntityListener<_i3.Gear>? listener,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#listen, [listener]),
-            returnValue: _FakeStreamSubscription_4<_i56.EntityEvent<_i4.Gear>>(
+            returnValue: _FakeStreamSubscription_3<_i30.EntityEvent<_i3.Gear>>(
               this,
               Invocation.method(#listen, [listener]),
             ),
           )
-          as _i2.StreamSubscription<_i56.EntityEvent<_i4.Gear>>);
+          as _i2.StreamSubscription<_i30.EntityEvent<_i3.Gear>>);
 
   @override
-  void notifyAdd(_i4.Gear? entity) => super.noSuchMethod(
+  void notifyAdd(_i3.Gear? entity) => super.noSuchMethod(
     Invocation.method(#notifyAdd, [entity]),
     returnValueForMissingStub: null,
   );
 
   @override
-  void notifyDelete(_i4.Gear? entity) => super.noSuchMethod(
+  void notifyDelete(_i3.Gear? entity) => super.noSuchMethod(
     Invocation.method(#notifyDelete, [entity]),
     returnValueForMissingStub: null,
   );
 
   @override
-  void notifyUpdate(_i4.Gear? entity) => super.noSuchMethod(
+  void notifyUpdate(_i3.Gear? entity) => super.noSuchMethod(
     Invocation.method(#notifyUpdate, [entity]),
     returnValueForMissingStub: null,
   );
 
   @override
-  _i2.StreamSubscription<_i56.EntityEvent<_i4.Gear>> addTypedListener({
-    void Function(_i4.Gear)? onAdd,
-    void Function(_i4.Gear)? onDelete,
-    void Function(_i4.Gear)? onUpdate,
+  _i2.StreamSubscription<_i30.EntityEvent<_i3.Gear>> addTypedListener({
+    void Function(_i3.Gear)? onAdd,
+    void Function(_i3.Gear)? onDelete,
+    void Function(_i3.Gear)? onUpdate,
     void Function()? onReset,
   }) =>
       (super.noSuchMethod(
@@ -6588,7 +6045,7 @@ class MockGearManager extends _i1.Mock implements _i12.GearManager {
               #onUpdate: onUpdate,
               #onReset: onReset,
             }),
-            returnValue: _FakeStreamSubscription_4<_i56.EntityEvent<_i4.Gear>>(
+            returnValue: _FakeStreamSubscription_3<_i30.EntityEvent<_i3.Gear>>(
               this,
               Invocation.method(#addTypedListener, [], {
                 #onAdd: onAdd,
@@ -6598,43 +6055,43 @@ class MockGearManager extends _i1.Mock implements _i12.GearManager {
               }),
             ),
           )
-          as _i2.StreamSubscription<_i56.EntityEvent<_i4.Gear>>);
+          as _i2.StreamSubscription<_i30.EntityEvent<_i3.Gear>>);
 }
 
 /// A class which mocks [GeolocatorWrapper].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockGeolocatorWrapper extends _i1.Mock implements _i25.GeolocatorWrapper {
+class MockGeolocatorWrapper extends _i1.Mock implements _i45.GeolocatorWrapper {
   MockGeolocatorWrapper() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i2.Future<_i63.Position?> getLastKnownPosition() =>
+  _i2.Future<_i46.Position?> getLastKnownPosition() =>
       (super.noSuchMethod(
             Invocation.method(#getLastKnownPosition, []),
-            returnValue: _i2.Future<_i63.Position?>.value(),
+            returnValue: _i2.Future<_i46.Position?>.value(),
           )
-          as _i2.Future<_i63.Position?>);
+          as _i2.Future<_i46.Position?>);
 
   @override
-  _i2.Stream<_i63.Position> getPositionStream({
-    _i63.LocationSettings? locationSettings,
+  _i2.Stream<_i46.Position> getPositionStream({
+    _i46.LocationSettings? locationSettings,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#getPositionStream, [], {
               #locationSettings: locationSettings,
             }),
-            returnValue: _i2.Stream<_i63.Position>.empty(),
+            returnValue: _i2.Stream<_i46.Position>.empty(),
           )
-          as _i2.Stream<_i63.Position>);
+          as _i2.Stream<_i46.Position>);
 }
 
 /// A class which mocks [GoogleSignInAccount].
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockGoogleSignInAccount extends _i1.Mock
-    implements _i38.GoogleSignInAccount {
+    implements _i11.GoogleSignInAccount {
   MockGoogleSignInAccount() {
     _i1.throwOnMissingStub(this);
   }
@@ -6643,7 +6100,7 @@ class MockGoogleSignInAccount extends _i1.Mock
   String get email =>
       (super.noSuchMethod(
             Invocation.getter(#email),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#email),
             ),
@@ -6654,67 +6111,67 @@ class MockGoogleSignInAccount extends _i1.Mock
   String get id =>
       (super.noSuchMethod(
             Invocation.getter(#id),
-            returnValue: _i55.dummyValue<String>(this, Invocation.getter(#id)),
+            returnValue: _i29.dummyValue<String>(this, Invocation.getter(#id)),
           )
           as String);
 
   @override
-  _i38.GoogleSignInAuthentication get authentication =>
+  _i11.GoogleSignInAuthentication get authentication =>
       (super.noSuchMethod(
             Invocation.getter(#authentication),
-            returnValue: _FakeGoogleSignInAuthentication_64(
+            returnValue: _FakeGoogleSignInAuthentication_37(
               this,
               Invocation.getter(#authentication),
             ),
           )
-          as _i38.GoogleSignInAuthentication);
+          as _i11.GoogleSignInAuthentication);
 
   @override
-  _i38.GoogleSignInAuthorizationClient get authorizationClient =>
+  _i11.GoogleSignInAuthorizationClient get authorizationClient =>
       (super.noSuchMethod(
             Invocation.getter(#authorizationClient),
-            returnValue: _FakeGoogleSignInAuthorizationClient_65(
+            returnValue: _FakeGoogleSignInAuthorizationClient_38(
               this,
               Invocation.getter(#authorizationClient),
             ),
           )
-          as _i38.GoogleSignInAuthorizationClient);
+          as _i11.GoogleSignInAuthorizationClient);
 }
 
 /// A class which mocks [GoogleSignInAuthorizationClient].
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockGoogleSignInAuthorizationClient extends _i1.Mock
-    implements _i38.GoogleSignInAuthorizationClient {
+    implements _i11.GoogleSignInAuthorizationClient {
   MockGoogleSignInAuthorizationClient() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i2.Future<_i38.GoogleSignInClientAuthorization?> authorizationForScopes(
+  _i2.Future<_i11.GoogleSignInClientAuthorization?> authorizationForScopes(
     List<String>? scopes,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#authorizationForScopes, [scopes]),
             returnValue:
-                _i2.Future<_i38.GoogleSignInClientAuthorization?>.value(),
+                _i2.Future<_i11.GoogleSignInClientAuthorization?>.value(),
           )
-          as _i2.Future<_i38.GoogleSignInClientAuthorization?>);
+          as _i2.Future<_i11.GoogleSignInClientAuthorization?>);
 
   @override
-  _i2.Future<_i38.GoogleSignInClientAuthorization> authorizeScopes(
+  _i2.Future<_i11.GoogleSignInClientAuthorization> authorizeScopes(
     List<String>? scopes,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#authorizeScopes, [scopes]),
-            returnValue: _i2.Future<_i38.GoogleSignInClientAuthorization>.value(
-              _FakeGoogleSignInClientAuthorization_66(
+            returnValue: _i2.Future<_i11.GoogleSignInClientAuthorization>.value(
+              _FakeGoogleSignInClientAuthorization_39(
                 this,
                 Invocation.method(#authorizeScopes, [scopes]),
               ),
             ),
           )
-          as _i2.Future<_i38.GoogleSignInClientAuthorization>);
+          as _i2.Future<_i11.GoogleSignInClientAuthorization>);
 
   @override
   _i2.Future<Map<String, String>?> authorizationHeaders(
@@ -6732,15 +6189,15 @@ class MockGoogleSignInAuthorizationClient extends _i1.Mock
           as _i2.Future<Map<String, String>?>);
 
   @override
-  _i2.Future<_i38.GoogleSignInServerAuthorization?> authorizeServer(
+  _i2.Future<_i11.GoogleSignInServerAuthorization?> authorizeServer(
     List<String>? scopes,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#authorizeServer, [scopes]),
             returnValue:
-                _i2.Future<_i38.GoogleSignInServerAuthorization?>.value(),
+                _i2.Future<_i11.GoogleSignInServerAuthorization?>.value(),
           )
-          as _i2.Future<_i38.GoogleSignInServerAuthorization?>);
+          as _i2.Future<_i11.GoogleSignInServerAuthorization?>);
 
   @override
   _i2.Future<void> clearAuthorizationToken({required String? accessToken}) =>
@@ -6757,7 +6214,7 @@ class MockGoogleSignInAuthorizationClient extends _i1.Mock
 /// A class which mocks [GpsTrailManager].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockGpsTrailManager extends _i1.Mock implements _i13.GpsTrailManager {
+class MockGpsTrailManager extends _i1.Mock implements _i47.GpsTrailManager {
   MockGpsTrailManager() {
     _i1.throwOnMissingStub(this);
   }
@@ -6766,7 +6223,7 @@ class MockGpsTrailManager extends _i1.Mock implements _i13.GpsTrailManager {
   String get tableName =>
       (super.noSuchMethod(
             Invocation.getter(#tableName),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#tableName),
             ),
@@ -6782,35 +6239,24 @@ class MockGpsTrailManager extends _i1.Mock implements _i13.GpsTrailManager {
           as bool);
 
   @override
-  _i2.StreamController<_i56.EntityEvent<_i4.GpsTrail>> get controller =>
+  _i2.StreamController<_i30.EntityEvent<_i3.GpsTrail>> get controller =>
       (super.noSuchMethod(
             Invocation.getter(#controller),
             returnValue:
-                _FakeStreamController_0<_i56.EntityEvent<_i4.GpsTrail>>(
+                _FakeStreamController_0<_i30.EntityEvent<_i3.GpsTrail>>(
                   this,
                   Invocation.getter(#controller),
                 ),
           )
-          as _i2.StreamController<_i56.EntityEvent<_i4.GpsTrail>>);
+          as _i2.StreamController<_i30.EntityEvent<_i3.GpsTrail>>);
 
   @override
-  Map<_i4.Id, _i4.GpsTrail> get entities =>
+  Map<_i3.Id, _i3.GpsTrail> get entities =>
       (super.noSuchMethod(
             Invocation.getter(#entities),
-            returnValue: <_i4.Id, _i4.GpsTrail>{},
+            returnValue: <_i3.Id, _i3.GpsTrail>{},
           )
-          as Map<_i4.Id, _i4.GpsTrail>);
-
-  @override
-  _i3.AppManager get appManager =>
-      (super.noSuchMethod(
-            Invocation.getter(#appManager),
-            returnValue: _FakeAppManager_1(
-              this,
-              Invocation.getter(#appManager),
-            ),
-          )
-          as _i3.AppManager);
+          as Map<_i3.Id, _i3.GpsTrail>);
 
   @override
   int get entityCount =>
@@ -6823,12 +6269,12 @@ class MockGpsTrailManager extends _i1.Mock implements _i13.GpsTrailManager {
           as bool);
 
   @override
-  _i2.Stream<_i56.EntityEvent<_i4.GpsTrail>> get stream =>
+  _i2.Stream<_i30.EntityEvent<_i3.GpsTrail>> get stream =>
       (super.noSuchMethod(
             Invocation.getter(#stream),
-            returnValue: _i2.Stream<_i56.EntityEvent<_i4.GpsTrail>>.empty(),
+            returnValue: _i2.Stream<_i30.EntityEvent<_i3.GpsTrail>>.empty(),
           )
-          as _i2.Stream<_i56.EntityEvent<_i4.GpsTrail>>);
+          as _i2.Stream<_i30.EntityEvent<_i3.GpsTrail>>);
 
   @override
   _i2.Future<void> init() =>
@@ -6840,10 +6286,10 @@ class MockGpsTrailManager extends _i1.Mock implements _i13.GpsTrailManager {
           as _i2.Future<void>);
 
   @override
-  String displayName(_i54.BuildContext? context, _i4.GpsTrail? entity) =>
+  String displayName(_i27.BuildContext? context, _i3.GpsTrail? entity) =>
       (super.noSuchMethod(
             Invocation.method(#displayName, [context, entity]),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#displayName, [context, entity]),
             ),
@@ -6851,26 +6297,26 @@ class MockGpsTrailManager extends _i1.Mock implements _i13.GpsTrailManager {
           as String);
 
   @override
-  _i4.GpsTrail entityFromBytes(List<int>? bytes) =>
+  _i3.GpsTrail entityFromBytes(List<int>? bytes) =>
       (super.noSuchMethod(
             Invocation.method(#entityFromBytes, [bytes]),
-            returnValue: _FakeGpsTrail_67(
+            returnValue: _FakeGpsTrail_40(
               this,
               Invocation.method(#entityFromBytes, [bytes]),
             ),
           )
-          as _i4.GpsTrail);
+          as _i3.GpsTrail);
 
   @override
-  _i4.Id id(_i4.GpsTrail? entity) =>
+  _i3.Id id(_i3.GpsTrail? entity) =>
       (super.noSuchMethod(
             Invocation.method(#id, [entity]),
-            returnValue: _FakeId_3(this, Invocation.method(#id, [entity])),
+            returnValue: _FakeId_2(this, Invocation.method(#id, [entity])),
           )
-          as _i4.Id);
+          as _i3.Id);
 
   @override
-  bool matchesFilter(_i4.Id? id, _i54.BuildContext? context, String? filter) =>
+  bool matchesFilter(_i3.Id? id, _i27.BuildContext? context, String? filter) =>
       (super.noSuchMethod(
             Invocation.method(#matchesFilter, [id, context, filter]),
             returnValue: false,
@@ -6878,7 +6324,7 @@ class MockGpsTrailManager extends _i1.Mock implements _i13.GpsTrailManager {
           as bool);
 
   @override
-  _i2.Future<void> startTracking(_i54.BuildContext? context) =>
+  _i2.Future<void> startTracking(_i27.BuildContext? context) =>
       (super.noSuchMethod(
             Invocation.method(#startTracking, [context]),
             returnValue: _i2.Future<void>.value(),
@@ -6896,15 +6342,15 @@ class MockGpsTrailManager extends _i1.Mock implements _i13.GpsTrailManager {
           as _i2.Future<void>);
 
   @override
-  List<_i4.GpsTrail> gpsTrails(_i54.BuildContext? context, {String? filter}) =>
+  List<_i3.GpsTrail> gpsTrails(_i27.BuildContext? context, {String? filter}) =>
       (super.noSuchMethod(
             Invocation.method(#gpsTrails, [context], {#filter: filter}),
-            returnValue: <_i4.GpsTrail>[],
+            returnValue: <_i3.GpsTrail>[],
           )
-          as List<_i4.GpsTrail>);
+          as List<_i3.GpsTrail>);
 
   @override
-  int numberOfTrips(_i4.Id? trailId) =>
+  int numberOfTrips(_i3.Id? trailId) =>
       (super.noSuchMethod(
             Invocation.method(#numberOfTrips, [trailId]),
             returnValue: 0,
@@ -6912,10 +6358,10 @@ class MockGpsTrailManager extends _i1.Mock implements _i13.GpsTrailManager {
           as int);
 
   @override
-  String deleteMessage(_i54.BuildContext? context, _i4.GpsTrail? trail) =>
+  String deleteMessage(_i27.BuildContext? context, _i3.GpsTrail? trail) =>
       (super.noSuchMethod(
             Invocation.method(#deleteMessage, [context, trail]),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#deleteMessage, [context, trail]),
             ),
@@ -6923,53 +6369,53 @@ class MockGpsTrailManager extends _i1.Mock implements _i13.GpsTrailManager {
           as String);
 
   @override
-  String? displayNameFromId(_i54.BuildContext? context, _i4.Id? id) =>
+  String? displayNameFromId(_i27.BuildContext? context, _i3.Id? id) =>
       (super.noSuchMethod(Invocation.method(#displayNameFromId, [context, id]))
           as String?);
 
   @override
-  Set<_i4.Id> idSet({
-    Iterable<_i4.GpsTrail>? entities = const [],
-    Iterable<_i4.Id>? ids = const [],
+  Set<_i3.Id> idSet({
+    Iterable<_i3.GpsTrail>? entities = const [],
+    Iterable<_i3.Id>? ids = const [],
   }) =>
       (super.noSuchMethod(
             Invocation.method(#idSet, [], {#entities: entities, #ids: ids}),
-            returnValue: <_i4.Id>{},
+            returnValue: <_i3.Id>{},
           )
-          as Set<_i4.Id>);
+          as Set<_i3.Id>);
 
   @override
-  Iterable<MapEntry<String, _i4.GpsTrail>> uuidMapEntries() =>
+  Iterable<MapEntry<String, _i3.GpsTrail>> uuidMapEntries() =>
       (super.noSuchMethod(
             Invocation.method(#uuidMapEntries, []),
-            returnValue: <MapEntry<String, _i4.GpsTrail>>[],
+            returnValue: <MapEntry<String, _i3.GpsTrail>>[],
           )
-          as Iterable<MapEntry<String, _i4.GpsTrail>>);
+          as Iterable<MapEntry<String, _i3.GpsTrail>>);
 
   @override
-  List<_i4.GpsTrail> list([Iterable<_i4.Id>? ids = const []]) =>
+  List<_i3.GpsTrail> list([Iterable<_i3.Id>? ids = const []]) =>
       (super.noSuchMethod(
             Invocation.method(#list, [ids]),
-            returnValue: <_i4.GpsTrail>[],
+            returnValue: <_i3.GpsTrail>[],
           )
-          as List<_i4.GpsTrail>);
+          as List<_i3.GpsTrail>);
 
   @override
-  List<_i4.GpsTrail> filteredList(
-    _i54.BuildContext? context,
+  List<_i3.GpsTrail> filteredList(
+    _i27.BuildContext? context,
     String? filter, [
-    Iterable<_i4.Id>? ids = const [],
+    Iterable<_i3.Id>? ids = const [],
   ]) =>
       (super.noSuchMethod(
             Invocation.method(#filteredList, [context, filter, ids]),
-            returnValue: <_i4.GpsTrail>[],
+            returnValue: <_i3.GpsTrail>[],
           )
-          as List<_i4.GpsTrail>);
+          as List<_i3.GpsTrail>);
 
   @override
   bool idsMatchFilter(
-    Iterable<_i4.Id>? ids,
-    _i54.BuildContext? context,
+    Iterable<_i3.Id>? ids,
+    _i27.BuildContext? context,
     String? filter,
   ) =>
       (super.noSuchMethod(
@@ -6979,7 +6425,7 @@ class MockGpsTrailManager extends _i1.Mock implements _i13.GpsTrailManager {
           as bool);
 
   @override
-  bool entityExists(_i4.Id? id) =>
+  bool entityExists(_i3.Id? id) =>
       (super.noSuchMethod(
             Invocation.method(#entityExists, [id]),
             returnValue: false,
@@ -6988,8 +6434,8 @@ class MockGpsTrailManager extends _i1.Mock implements _i13.GpsTrailManager {
 
   @override
   List<String> displayNamesFromIds(
-    _i54.BuildContext? context,
-    List<_i4.Id>? ids,
+    _i27.BuildContext? context,
+    List<_i3.Id>? ids,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#displayNamesFromIds, [context, ids]),
@@ -6999,8 +6445,8 @@ class MockGpsTrailManager extends _i1.Mock implements _i13.GpsTrailManager {
 
   @override
   String formatDisplayNamesFromIds(
-    _i54.BuildContext? context,
-    List<_i4.Id>? ids, {
+    _i27.BuildContext? context,
+    List<_i3.Id>? ids, {
     String? emptyResult = '',
   }) =>
       (super.noSuchMethod(
@@ -7009,7 +6455,7 @@ class MockGpsTrailManager extends _i1.Mock implements _i13.GpsTrailManager {
               [context, ids],
               {#emptyResult: emptyResult},
             ),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(
                 #formatDisplayNamesFromIds,
@@ -7021,7 +6467,7 @@ class MockGpsTrailManager extends _i1.Mock implements _i13.GpsTrailManager {
           as String);
 
   @override
-  _i2.Future<bool> addOrUpdate(_i4.GpsTrail? entity, {bool? notify = true}) =>
+  _i2.Future<bool> addOrUpdate(_i3.GpsTrail? entity, {bool? notify = true}) =>
       (super.noSuchMethod(
             Invocation.method(#addOrUpdate, [entity], {#notify: notify}),
             returnValue: _i2.Future<bool>.value(false),
@@ -7030,8 +6476,8 @@ class MockGpsTrailManager extends _i1.Mock implements _i13.GpsTrailManager {
 
   @override
   _i2.Future<int> updateAll({
-    required bool Function(_i4.GpsTrail)? where,
-    required _i2.Future<void> Function(_i4.GpsTrail)? apply,
+    required bool Function(_i3.GpsTrail)? where,
+    required _i2.Future<void> Function(_i3.GpsTrail)? apply,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#updateAll, [], {#where: where, #apply: apply}),
@@ -7040,7 +6486,7 @@ class MockGpsTrailManager extends _i1.Mock implements _i13.GpsTrailManager {
           as _i2.Future<int>);
 
   @override
-  _i2.Future<bool> delete(_i4.Id? entityId, {bool? notify = true}) =>
+  _i2.Future<bool> delete(_i3.Id? entityId, {bool? notify = true}) =>
       (super.noSuchMethod(
             Invocation.method(#delete, [entityId], {#notify: notify}),
             returnValue: _i2.Future<bool>.value(false),
@@ -7048,8 +6494,8 @@ class MockGpsTrailManager extends _i1.Mock implements _i13.GpsTrailManager {
           as _i2.Future<bool>);
 
   @override
-  int numberOf<E extends _i46.GeneratedMessage>(
-    _i4.Id? id,
+  int numberOf<E extends _i19.GeneratedMessage>(
+    _i3.Id? id,
     List<E>? items,
     bool Function(E)? matches, [
     int Function(E)? quantity,
@@ -7061,42 +6507,42 @@ class MockGpsTrailManager extends _i1.Mock implements _i13.GpsTrailManager {
           as int);
 
   @override
-  _i2.StreamSubscription<_i56.EntityEvent<_i4.GpsTrail>> listen(
-    _i56.EntityListener<_i4.GpsTrail>? listener,
+  _i2.StreamSubscription<_i30.EntityEvent<_i3.GpsTrail>> listen(
+    _i30.EntityListener<_i3.GpsTrail>? listener,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#listen, [listener]),
             returnValue:
-                _FakeStreamSubscription_4<_i56.EntityEvent<_i4.GpsTrail>>(
+                _FakeStreamSubscription_3<_i30.EntityEvent<_i3.GpsTrail>>(
                   this,
                   Invocation.method(#listen, [listener]),
                 ),
           )
-          as _i2.StreamSubscription<_i56.EntityEvent<_i4.GpsTrail>>);
+          as _i2.StreamSubscription<_i30.EntityEvent<_i3.GpsTrail>>);
 
   @override
-  void notifyAdd(_i4.GpsTrail? entity) => super.noSuchMethod(
+  void notifyAdd(_i3.GpsTrail? entity) => super.noSuchMethod(
     Invocation.method(#notifyAdd, [entity]),
     returnValueForMissingStub: null,
   );
 
   @override
-  void notifyDelete(_i4.GpsTrail? entity) => super.noSuchMethod(
+  void notifyDelete(_i3.GpsTrail? entity) => super.noSuchMethod(
     Invocation.method(#notifyDelete, [entity]),
     returnValueForMissingStub: null,
   );
 
   @override
-  void notifyUpdate(_i4.GpsTrail? entity) => super.noSuchMethod(
+  void notifyUpdate(_i3.GpsTrail? entity) => super.noSuchMethod(
     Invocation.method(#notifyUpdate, [entity]),
     returnValueForMissingStub: null,
   );
 
   @override
-  _i2.StreamSubscription<_i56.EntityEvent<_i4.GpsTrail>> addTypedListener({
-    void Function(_i4.GpsTrail)? onAdd,
-    void Function(_i4.GpsTrail)? onDelete,
-    void Function(_i4.GpsTrail)? onUpdate,
+  _i2.StreamSubscription<_i30.EntityEvent<_i3.GpsTrail>> addTypedListener({
+    void Function(_i3.GpsTrail)? onAdd,
+    void Function(_i3.GpsTrail)? onDelete,
+    void Function(_i3.GpsTrail)? onUpdate,
     void Function()? onReset,
   }) =>
       (super.noSuchMethod(
@@ -7107,7 +6553,7 @@ class MockGpsTrailManager extends _i1.Mock implements _i13.GpsTrailManager {
               #onReset: onReset,
             }),
             returnValue:
-                _FakeStreamSubscription_4<_i56.EntityEvent<_i4.GpsTrail>>(
+                _FakeStreamSubscription_3<_i30.EntityEvent<_i3.GpsTrail>>(
                   this,
                   Invocation.method(#addTypedListener, [], {
                     #onAdd: onAdd,
@@ -7117,13 +6563,13 @@ class MockGpsTrailManager extends _i1.Mock implements _i13.GpsTrailManager {
                   }),
                 ),
           )
-          as _i2.StreamSubscription<_i56.EntityEvent<_i4.GpsTrail>>);
+          as _i2.StreamSubscription<_i30.EntityEvent<_i3.GpsTrail>>);
 }
 
 /// A class which mocks [ImageManager].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockImageManager extends _i1.Mock implements _i14.ImageManager {
+class MockImageManager extends _i1.Mock implements _i48.ImageManager {
   MockImageManager() {
     _i1.throwOnMissingStub(this);
   }
@@ -7149,7 +6595,7 @@ class MockImageManager extends _i1.Mock implements _i14.ImageManager {
   String imagePath(String? name) =>
       (super.noSuchMethod(
             Invocation.method(#imagePath, [name]),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#imagePath, [name]),
             ),
@@ -7157,26 +6603,26 @@ class MockImageManager extends _i1.Mock implements _i14.ImageManager {
           as String);
 
   @override
-  List<_i64.XFile> imageXFiles(List<String>? names) =>
+  List<_i49.XFile> imageXFiles(List<String>? names) =>
       (super.noSuchMethod(
             Invocation.method(#imageXFiles, [names]),
-            returnValue: <_i64.XFile>[],
+            returnValue: <_i49.XFile>[],
           )
-          as List<_i64.XFile>);
+          as List<_i49.XFile>);
 
   @override
-  _i39.File imageFile(String? name) =>
+  _i12.File imageFile(String? name) =>
       (super.noSuchMethod(
             Invocation.method(#imageFile, [name]),
-            returnValue: _FakeFile_68(
+            returnValue: _FakeFile_41(
               this,
               Invocation.method(#imageFile, [name]),
             ),
           )
-          as _i39.File);
+          as _i12.File);
 
   @override
-  _i2.Future<_i58.Uint8List?> image({
+  _i2.Future<_i33.Uint8List?> image({
     required String? fileName,
     double? size,
     double? devicePixelRatio,
@@ -7187,12 +6633,12 @@ class MockImageManager extends _i1.Mock implements _i14.ImageManager {
               #size: size,
               #devicePixelRatio: devicePixelRatio,
             }),
-            returnValue: _i2.Future<_i58.Uint8List?>.value(),
+            returnValue: _i2.Future<_i33.Uint8List?>.value(),
           )
-          as _i2.Future<_i58.Uint8List?>);
+          as _i2.Future<_i33.Uint8List?>);
 
   @override
-  _i2.Future<Map<_i39.File, _i58.Uint8List>> images({
+  _i2.Future<Map<_i12.File, _i33.Uint8List>> images({
     required List<String>? imageNames,
     double? size,
     double? devicePixelRatio,
@@ -7203,15 +6649,15 @@ class MockImageManager extends _i1.Mock implements _i14.ImageManager {
               #size: size,
               #devicePixelRatio: devicePixelRatio,
             }),
-            returnValue: _i2.Future<Map<_i39.File, _i58.Uint8List>>.value(
-              <_i39.File, _i58.Uint8List>{},
+            returnValue: _i2.Future<Map<_i12.File, _i33.Uint8List>>.value(
+              <_i12.File, _i33.Uint8List>{},
             ),
           )
-          as _i2.Future<Map<_i39.File, _i58.Uint8List>>);
+          as _i2.Future<Map<_i12.File, _i33.Uint8List>>);
 
   @override
   _i2.Future<List<String>> save(
-    List<_i39.File>? files, {
+    List<_i12.File>? files, {
     bool? compress = true,
   }) =>
       (super.noSuchMethod(
@@ -7221,7 +6667,7 @@ class MockImageManager extends _i1.Mock implements _i14.ImageManager {
           as _i2.Future<List<String>>);
 
   @override
-  _i2.Future<bool> saveImageBytes(_i58.Uint8List? bytes, String? imageName) =>
+  _i2.Future<bool> saveImageBytes(_i33.Uint8List? bytes, String? imageName) =>
       (super.noSuchMethod(
             Invocation.method(#saveImageBytes, [bytes, imageName]),
             returnValue: _i2.Future<bool>.value(false),
@@ -7233,7 +6679,7 @@ class MockImageManager extends _i1.Mock implements _i14.ImageManager {
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockInputController<T> extends _i1.Mock
-    implements _i53.InputController<T> {
+    implements _i26.InputController<T> {
   MockInputController() {
     _i1.throwOnMissingStub(this);
   }
@@ -7267,13 +6713,13 @@ class MockInputController<T> extends _i1.Mock
   );
 
   @override
-  void addListener(_i65.VoidCallback? listener) => super.noSuchMethod(
+  void addListener(_i50.VoidCallback? listener) => super.noSuchMethod(
     Invocation.method(#addListener, [listener]),
     returnValueForMissingStub: null,
   );
 
   @override
-  void removeListener(_i65.VoidCallback? listener) => super.noSuchMethod(
+  void removeListener(_i50.VoidCallback? listener) => super.noSuchMethod(
     Invocation.method(#removeListener, [listener]),
     returnValueForMissingStub: null,
   );
@@ -7294,18 +6740,18 @@ class MockInputController<T> extends _i1.Mock
 /// A class which mocks [IOSink].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockIOSink extends _i1.Mock implements _i39.IOSink {
+class MockIOSink extends _i1.Mock implements _i12.IOSink {
   MockIOSink() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i40.Encoding get encoding =>
+  _i13.Encoding get encoding =>
       (super.noSuchMethod(
             Invocation.getter(#encoding),
-            returnValue: _FakeEncoding_69(this, Invocation.getter(#encoding)),
+            returnValue: _FakeEncoding_42(this, Invocation.getter(#encoding)),
           )
-          as _i40.Encoding);
+          as _i13.Encoding);
 
   @override
   _i2.Future<dynamic> get done =>
@@ -7316,7 +6762,7 @@ class MockIOSink extends _i1.Mock implements _i39.IOSink {
           as _i2.Future<dynamic>);
 
   @override
-  set encoding(_i40.Encoding? value) => super.noSuchMethod(
+  set encoding(_i13.Encoding? value) => super.noSuchMethod(
     Invocation.setter(#encoding, value),
     returnValueForMissingStub: null,
   );
@@ -7387,13 +6833,13 @@ class MockIOSink extends _i1.Mock implements _i39.IOSink {
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockLocalDatabaseManager extends _i1.Mock
-    implements _i66.LocalDatabaseManager {
+    implements _i51.LocalDatabaseManager {
   MockLocalDatabaseManager() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i2.Future<void> init({_i49.Database? database}) =>
+  _i2.Future<void> init({_i22.Database? database}) =>
       (super.noSuchMethod(
             Invocation.method(#init, [], {#database: database}),
             returnValue: _i2.Future<void>.value(),
@@ -7423,7 +6869,7 @@ class MockLocalDatabaseManager extends _i1.Mock
   String databasePath() =>
       (super.noSuchMethod(
             Invocation.method(#databasePath, []),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#databasePath, []),
             ),
@@ -7431,7 +6877,7 @@ class MockLocalDatabaseManager extends _i1.Mock
           as String);
 
   @override
-  _i2.Future<List<dynamic>> commitBatch(void Function(_i49.Batch)? execute) =>
+  _i2.Future<List<dynamic>> commitBatch(void Function(_i22.Batch)? execute) =>
       (super.noSuchMethod(
             Invocation.method(#commitBatch, [execute]),
             returnValue: _i2.Future<List<dynamic>>.value(<dynamic>[]),
@@ -7450,7 +6896,7 @@ class MockLocalDatabaseManager extends _i1.Mock
   _i2.Future<bool> insertOrReplace(
     String? tableName,
     Map<String, dynamic>? values, [
-    _i49.Batch? batch,
+    _i22.Batch? batch,
   ]) =>
       (super.noSuchMethod(
             Invocation.method(#insertOrReplace, [tableName, values, batch]),
@@ -7505,9 +6951,9 @@ class MockLocalDatabaseManager extends _i1.Mock
 
   @override
   _i2.Future<bool> deleteEntity(
-    _i4.Id? entityId,
+    _i3.Id? entityId,
     String? tableName, [
-    _i49.Batch? batch,
+    _i22.Batch? batch,
   ]) =>
       (super.noSuchMethod(
             Invocation.method(#deleteEntity, [entityId, tableName, batch]),
@@ -7538,7 +6984,7 @@ class MockLocalDatabaseManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  _i2.Future<void> commitTransaction(void Function(_i49.Batch)? updateBatch) =>
+  _i2.Future<void> commitTransaction(void Function(_i22.Batch)? updateBatch) =>
       (super.noSuchMethod(
             Invocation.method(#commitTransaction, [updateBatch]),
             returnValue: _i2.Future<void>.value(),
@@ -7551,35 +6997,35 @@ class MockLocalDatabaseManager extends _i1.Mock
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockLocationDataFetcher<T> extends _i1.Mock
-    implements _i67.LocationDataFetcher<T> {
+    implements _i52.LocationDataFetcher<T> {
   MockLocationDataFetcher() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i2.Future<_i33.FetchInputResult<T?>?> fetch(_i54.BuildContext? context) =>
+  _i2.Future<_i6.FetchInputResult<T?>?> fetch(_i27.BuildContext? context) =>
       (super.noSuchMethod(
             Invocation.method(#fetch, [context]),
-            returnValue: _i2.Future<_i33.FetchInputResult<T?>?>.value(),
+            returnValue: _i2.Future<_i6.FetchInputResult<T?>?>.value(),
           )
-          as _i2.Future<_i33.FetchInputResult<T?>?>);
+          as _i2.Future<_i6.FetchInputResult<T?>?>);
 }
 
 /// A class which mocks [LocationMonitor].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockLocationMonitor extends _i1.Mock implements _i15.LocationMonitor {
+class MockLocationMonitor extends _i1.Mock implements _i53.LocationMonitor {
   MockLocationMonitor() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i2.Stream<_i15.LocationPoint> get stream =>
+  _i2.Stream<_i53.LocationPoint> get stream =>
       (super.noSuchMethod(
             Invocation.getter(#stream),
-            returnValue: _i2.Stream<_i15.LocationPoint>.empty(),
+            returnValue: _i2.Stream<_i53.LocationPoint>.empty(),
           )
-          as _i2.Stream<_i15.LocationPoint>);
+          as _i2.Stream<_i53.LocationPoint>);
 
   @override
   _i2.Future<void> initialize() =>
@@ -7609,7 +7055,7 @@ class MockLocationMonitor extends _i1.Mock implements _i15.LocationMonitor {
 /// A class which mocks [MethodManager].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockMethodManager extends _i1.Mock implements _i16.MethodManager {
+class MockMethodManager extends _i1.Mock implements _i54.MethodManager {
   MockMethodManager() {
     _i1.throwOnMissingStub(this);
   }
@@ -7618,7 +7064,7 @@ class MockMethodManager extends _i1.Mock implements _i16.MethodManager {
   String get tableName =>
       (super.noSuchMethod(
             Invocation.getter(#tableName),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#tableName),
             ),
@@ -7626,34 +7072,23 @@ class MockMethodManager extends _i1.Mock implements _i16.MethodManager {
           as String);
 
   @override
-  _i2.StreamController<_i56.EntityEvent<_i4.Method>> get controller =>
+  _i2.StreamController<_i30.EntityEvent<_i3.Method>> get controller =>
       (super.noSuchMethod(
             Invocation.getter(#controller),
-            returnValue: _FakeStreamController_0<_i56.EntityEvent<_i4.Method>>(
+            returnValue: _FakeStreamController_0<_i30.EntityEvent<_i3.Method>>(
               this,
               Invocation.getter(#controller),
             ),
           )
-          as _i2.StreamController<_i56.EntityEvent<_i4.Method>>);
+          as _i2.StreamController<_i30.EntityEvent<_i3.Method>>);
 
   @override
-  Map<_i4.Id, _i4.Method> get entities =>
+  Map<_i3.Id, _i3.Method> get entities =>
       (super.noSuchMethod(
             Invocation.getter(#entities),
-            returnValue: <_i4.Id, _i4.Method>{},
+            returnValue: <_i3.Id, _i3.Method>{},
           )
-          as Map<_i4.Id, _i4.Method>);
-
-  @override
-  _i3.AppManager get appManager =>
-      (super.noSuchMethod(
-            Invocation.getter(#appManager),
-            returnValue: _FakeAppManager_1(
-              this,
-              Invocation.getter(#appManager),
-            ),
-          )
-          as _i3.AppManager);
+          as Map<_i3.Id, _i3.Method>);
 
   @override
   int get entityCount =>
@@ -7666,37 +7101,37 @@ class MockMethodManager extends _i1.Mock implements _i16.MethodManager {
           as bool);
 
   @override
-  _i2.Stream<_i56.EntityEvent<_i4.Method>> get stream =>
+  _i2.Stream<_i30.EntityEvent<_i3.Method>> get stream =>
       (super.noSuchMethod(
             Invocation.getter(#stream),
-            returnValue: _i2.Stream<_i56.EntityEvent<_i4.Method>>.empty(),
+            returnValue: _i2.Stream<_i30.EntityEvent<_i3.Method>>.empty(),
           )
-          as _i2.Stream<_i56.EntityEvent<_i4.Method>>);
+          as _i2.Stream<_i30.EntityEvent<_i3.Method>>);
 
   @override
-  _i4.Method entityFromBytes(List<int>? bytes) =>
+  _i3.Method entityFromBytes(List<int>? bytes) =>
       (super.noSuchMethod(
             Invocation.method(#entityFromBytes, [bytes]),
-            returnValue: _FakeMethod_70(
+            returnValue: _FakeMethod_43(
               this,
               Invocation.method(#entityFromBytes, [bytes]),
             ),
           )
-          as _i4.Method);
+          as _i3.Method);
 
   @override
-  _i4.Id id(_i4.Method? entity) =>
+  _i3.Id id(_i3.Method? entity) =>
       (super.noSuchMethod(
             Invocation.method(#id, [entity]),
-            returnValue: _FakeId_3(this, Invocation.method(#id, [entity])),
+            returnValue: _FakeId_2(this, Invocation.method(#id, [entity])),
           )
-          as _i4.Id);
+          as _i3.Id);
 
   @override
-  String name(_i4.Method? entity) =>
+  String name(_i3.Method? entity) =>
       (super.noSuchMethod(
             Invocation.method(#name, [entity]),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#name, [entity]),
             ),
@@ -7704,7 +7139,7 @@ class MockMethodManager extends _i1.Mock implements _i16.MethodManager {
           as String);
 
   @override
-  int numberOfCatches(_i4.Id? methodId) =>
+  int numberOfCatches(_i3.Id? methodId) =>
       (super.noSuchMethod(
             Invocation.method(#numberOfCatches, [methodId]),
             returnValue: 0,
@@ -7712,10 +7147,10 @@ class MockMethodManager extends _i1.Mock implements _i16.MethodManager {
           as int);
 
   @override
-  String deleteMessage(_i54.BuildContext? context, _i4.Method? method) =>
+  String deleteMessage(_i27.BuildContext? context, _i3.Method? method) =>
       (super.noSuchMethod(
             Invocation.method(#deleteMessage, [context, method]),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#deleteMessage, [context, method]),
             ),
@@ -7723,20 +7158,20 @@ class MockMethodManager extends _i1.Mock implements _i16.MethodManager {
           as String);
 
   @override
-  int Function(_i4.Method, _i4.Method) displayNameComparator(
-    _i54.BuildContext? context,
+  int Function(_i3.Method, _i3.Method) displayNameComparator(
+    _i27.BuildContext? context,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#displayNameComparator, [context]),
-            returnValue: (_i4.Method __p0, _i4.Method __p1) => 0,
+            returnValue: (_i3.Method __p0, _i3.Method __p1) => 0,
           )
-          as int Function(_i4.Method, _i4.Method));
+          as int Function(_i3.Method, _i3.Method));
 
   @override
-  List<_i4.Method> listSortedByDisplayName(
-    _i54.BuildContext? context, {
+  List<_i3.Method> listSortedByDisplayName(
+    _i27.BuildContext? context, {
     String? filter,
-    Iterable<_i4.Id>? ids = const [],
+    Iterable<_i3.Id>? ids = const [],
   }) =>
       (super.noSuchMethod(
             Invocation.method(
@@ -7744,15 +7179,15 @@ class MockMethodManager extends _i1.Mock implements _i16.MethodManager {
               [context],
               {#filter: filter, #ids: ids},
             ),
-            returnValue: <_i4.Method>[],
+            returnValue: <_i3.Method>[],
           )
-          as List<_i4.Method>);
+          as List<_i3.Method>);
 
   @override
-  String displayName(_i54.BuildContext? context, _i4.Method? entity) =>
+  String displayName(_i27.BuildContext? context, _i3.Method? entity) =>
       (super.noSuchMethod(
             Invocation.method(#displayName, [context, entity]),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#displayName, [context, entity]),
             ),
@@ -7760,7 +7195,7 @@ class MockMethodManager extends _i1.Mock implements _i16.MethodManager {
           as String);
 
   @override
-  bool matchesFilter(_i4.Id? id, _i54.BuildContext? context, String? filter) =>
+  bool matchesFilter(_i3.Id? id, _i27.BuildContext? context, String? filter) =>
       (super.noSuchMethod(
             Invocation.method(#matchesFilter, [id, context, filter]),
             returnValue: false,
@@ -7776,7 +7211,7 @@ class MockMethodManager extends _i1.Mock implements _i16.MethodManager {
           as bool);
 
   @override
-  String? displayNameFromId(_i54.BuildContext? context, _i4.Id? id) =>
+  String? displayNameFromId(_i27.BuildContext? context, _i3.Id? id) =>
       (super.noSuchMethod(Invocation.method(#displayNameFromId, [context, id]))
           as String?);
 
@@ -7790,48 +7225,48 @@ class MockMethodManager extends _i1.Mock implements _i16.MethodManager {
           as _i2.Future<void>);
 
   @override
-  Set<_i4.Id> idSet({
-    Iterable<_i4.Method>? entities = const [],
-    Iterable<_i4.Id>? ids = const [],
+  Set<_i3.Id> idSet({
+    Iterable<_i3.Method>? entities = const [],
+    Iterable<_i3.Id>? ids = const [],
   }) =>
       (super.noSuchMethod(
             Invocation.method(#idSet, [], {#entities: entities, #ids: ids}),
-            returnValue: <_i4.Id>{},
+            returnValue: <_i3.Id>{},
           )
-          as Set<_i4.Id>);
+          as Set<_i3.Id>);
 
   @override
-  Iterable<MapEntry<String, _i4.Method>> uuidMapEntries() =>
+  Iterable<MapEntry<String, _i3.Method>> uuidMapEntries() =>
       (super.noSuchMethod(
             Invocation.method(#uuidMapEntries, []),
-            returnValue: <MapEntry<String, _i4.Method>>[],
+            returnValue: <MapEntry<String, _i3.Method>>[],
           )
-          as Iterable<MapEntry<String, _i4.Method>>);
+          as Iterable<MapEntry<String, _i3.Method>>);
 
   @override
-  List<_i4.Method> list([Iterable<_i4.Id>? ids = const []]) =>
+  List<_i3.Method> list([Iterable<_i3.Id>? ids = const []]) =>
       (super.noSuchMethod(
             Invocation.method(#list, [ids]),
-            returnValue: <_i4.Method>[],
+            returnValue: <_i3.Method>[],
           )
-          as List<_i4.Method>);
+          as List<_i3.Method>);
 
   @override
-  List<_i4.Method> filteredList(
-    _i54.BuildContext? context,
+  List<_i3.Method> filteredList(
+    _i27.BuildContext? context,
     String? filter, [
-    Iterable<_i4.Id>? ids = const [],
+    Iterable<_i3.Id>? ids = const [],
   ]) =>
       (super.noSuchMethod(
             Invocation.method(#filteredList, [context, filter, ids]),
-            returnValue: <_i4.Method>[],
+            returnValue: <_i3.Method>[],
           )
-          as List<_i4.Method>);
+          as List<_i3.Method>);
 
   @override
   bool idsMatchFilter(
-    Iterable<_i4.Id>? ids,
-    _i54.BuildContext? context,
+    Iterable<_i3.Id>? ids,
+    _i27.BuildContext? context,
     String? filter,
   ) =>
       (super.noSuchMethod(
@@ -7841,7 +7276,7 @@ class MockMethodManager extends _i1.Mock implements _i16.MethodManager {
           as bool);
 
   @override
-  bool entityExists(_i4.Id? id) =>
+  bool entityExists(_i3.Id? id) =>
       (super.noSuchMethod(
             Invocation.method(#entityExists, [id]),
             returnValue: false,
@@ -7850,8 +7285,8 @@ class MockMethodManager extends _i1.Mock implements _i16.MethodManager {
 
   @override
   List<String> displayNamesFromIds(
-    _i54.BuildContext? context,
-    List<_i4.Id>? ids,
+    _i27.BuildContext? context,
+    List<_i3.Id>? ids,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#displayNamesFromIds, [context, ids]),
@@ -7861,8 +7296,8 @@ class MockMethodManager extends _i1.Mock implements _i16.MethodManager {
 
   @override
   String formatDisplayNamesFromIds(
-    _i54.BuildContext? context,
-    List<_i4.Id>? ids, {
+    _i27.BuildContext? context,
+    List<_i3.Id>? ids, {
     String? emptyResult = '',
   }) =>
       (super.noSuchMethod(
@@ -7871,7 +7306,7 @@ class MockMethodManager extends _i1.Mock implements _i16.MethodManager {
               [context, ids],
               {#emptyResult: emptyResult},
             ),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(
                 #formatDisplayNamesFromIds,
@@ -7883,7 +7318,7 @@ class MockMethodManager extends _i1.Mock implements _i16.MethodManager {
           as String);
 
   @override
-  _i2.Future<bool> addOrUpdate(_i4.Method? entity, {bool? notify = true}) =>
+  _i2.Future<bool> addOrUpdate(_i3.Method? entity, {bool? notify = true}) =>
       (super.noSuchMethod(
             Invocation.method(#addOrUpdate, [entity], {#notify: notify}),
             returnValue: _i2.Future<bool>.value(false),
@@ -7892,8 +7327,8 @@ class MockMethodManager extends _i1.Mock implements _i16.MethodManager {
 
   @override
   _i2.Future<int> updateAll({
-    required bool Function(_i4.Method)? where,
-    required _i2.Future<void> Function(_i4.Method)? apply,
+    required bool Function(_i3.Method)? where,
+    required _i2.Future<void> Function(_i3.Method)? apply,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#updateAll, [], {#where: where, #apply: apply}),
@@ -7902,7 +7337,7 @@ class MockMethodManager extends _i1.Mock implements _i16.MethodManager {
           as _i2.Future<int>);
 
   @override
-  _i2.Future<bool> delete(_i4.Id? entityId, {bool? notify = true}) =>
+  _i2.Future<bool> delete(_i3.Id? entityId, {bool? notify = true}) =>
       (super.noSuchMethod(
             Invocation.method(#delete, [entityId], {#notify: notify}),
             returnValue: _i2.Future<bool>.value(false),
@@ -7910,8 +7345,8 @@ class MockMethodManager extends _i1.Mock implements _i16.MethodManager {
           as _i2.Future<bool>);
 
   @override
-  int numberOf<E extends _i46.GeneratedMessage>(
-    _i4.Id? id,
+  int numberOf<E extends _i19.GeneratedMessage>(
+    _i3.Id? id,
     List<E>? items,
     bool Function(E)? matches, [
     int Function(E)? quantity,
@@ -7923,42 +7358,42 @@ class MockMethodManager extends _i1.Mock implements _i16.MethodManager {
           as int);
 
   @override
-  _i2.StreamSubscription<_i56.EntityEvent<_i4.Method>> listen(
-    _i56.EntityListener<_i4.Method>? listener,
+  _i2.StreamSubscription<_i30.EntityEvent<_i3.Method>> listen(
+    _i30.EntityListener<_i3.Method>? listener,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#listen, [listener]),
             returnValue:
-                _FakeStreamSubscription_4<_i56.EntityEvent<_i4.Method>>(
+                _FakeStreamSubscription_3<_i30.EntityEvent<_i3.Method>>(
                   this,
                   Invocation.method(#listen, [listener]),
                 ),
           )
-          as _i2.StreamSubscription<_i56.EntityEvent<_i4.Method>>);
+          as _i2.StreamSubscription<_i30.EntityEvent<_i3.Method>>);
 
   @override
-  void notifyAdd(_i4.Method? entity) => super.noSuchMethod(
+  void notifyAdd(_i3.Method? entity) => super.noSuchMethod(
     Invocation.method(#notifyAdd, [entity]),
     returnValueForMissingStub: null,
   );
 
   @override
-  void notifyDelete(_i4.Method? entity) => super.noSuchMethod(
+  void notifyDelete(_i3.Method? entity) => super.noSuchMethod(
     Invocation.method(#notifyDelete, [entity]),
     returnValueForMissingStub: null,
   );
 
   @override
-  void notifyUpdate(_i4.Method? entity) => super.noSuchMethod(
+  void notifyUpdate(_i3.Method? entity) => super.noSuchMethod(
     Invocation.method(#notifyUpdate, [entity]),
     returnValueForMissingStub: null,
   );
 
   @override
-  _i2.StreamSubscription<_i56.EntityEvent<_i4.Method>> addTypedListener({
-    void Function(_i4.Method)? onAdd,
-    void Function(_i4.Method)? onDelete,
-    void Function(_i4.Method)? onUpdate,
+  _i2.StreamSubscription<_i30.EntityEvent<_i3.Method>> addTypedListener({
+    void Function(_i3.Method)? onAdd,
+    void Function(_i3.Method)? onDelete,
+    void Function(_i3.Method)? onUpdate,
     void Function()? onReset,
   }) =>
       (super.noSuchMethod(
@@ -7969,7 +7404,7 @@ class MockMethodManager extends _i1.Mock implements _i16.MethodManager {
               #onReset: onReset,
             }),
             returnValue:
-                _FakeStreamSubscription_4<_i56.EntityEvent<_i4.Method>>(
+                _FakeStreamSubscription_3<_i30.EntityEvent<_i3.Method>>(
                   this,
                   Invocation.method(#addTypedListener, [], {
                     #onAdd: onAdd,
@@ -7979,44 +7414,44 @@ class MockMethodManager extends _i1.Mock implements _i16.MethodManager {
                   }),
                 ),
           )
-          as _i2.StreamSubscription<_i56.EntityEvent<_i4.Method>>);
+          as _i2.StreamSubscription<_i30.EntityEvent<_i3.Method>>);
 }
 
 /// A class which mocks [NotificationManager].
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockNotificationManager extends _i1.Mock
-    implements _i17.NotificationManager {
+    implements _i55.NotificationManager {
   MockNotificationManager() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  List<_i17.LocalNotificationType> get activeNotifications =>
+  List<_i55.LocalNotificationType> get activeNotifications =>
       (super.noSuchMethod(
             Invocation.getter(#activeNotifications),
-            returnValue: <_i17.LocalNotificationType>[],
+            returnValue: <_i55.LocalNotificationType>[],
           )
-          as List<_i17.LocalNotificationType>);
+          as List<_i55.LocalNotificationType>);
 
   @override
-  _i2.Stream<_i17.LocalNotificationType> get stream =>
+  _i2.Stream<_i55.LocalNotificationType> get stream =>
       (super.noSuchMethod(
             Invocation.getter(#stream),
-            returnValue: _i2.Stream<_i17.LocalNotificationType>.empty(),
+            returnValue: _i2.Stream<_i55.LocalNotificationType>.empty(),
           )
-          as _i2.Stream<_i17.LocalNotificationType>);
+          as _i2.Stream<_i55.LocalNotificationType>);
 
   @override
-  List<_i42.DarwinNotificationCategory> get iosCategories =>
+  List<_i15.DarwinNotificationCategory> get iosCategories =>
       (super.noSuchMethod(
             Invocation.getter(#iosCategories),
-            returnValue: <_i42.DarwinNotificationCategory>[],
+            returnValue: <_i15.DarwinNotificationCategory>[],
           )
-          as List<_i42.DarwinNotificationCategory>);
+          as List<_i15.DarwinNotificationCategory>);
 
   @override
-  set onDidReceiveNotificationResponse(_i68.VoidCallback? value) =>
+  set onDidReceiveNotificationResponse(_i56.VoidCallback? value) =>
       super.noSuchMethod(
         Invocation.setter(#onDidReceiveNotificationResponse, value),
         returnValueForMissingStub: null,
@@ -8032,7 +7467,7 @@ class MockNotificationManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  _i2.Future<bool> requestPermission(_i54.BuildContext? context) =>
+  _i2.Future<bool> requestPermission(_i27.BuildContext? context) =>
       (super.noSuchMethod(
             Invocation.method(#requestPermission, [context]),
             returnValue: _i2.Future<bool>.value(false),
@@ -8041,7 +7476,7 @@ class MockNotificationManager extends _i1.Mock
 
   @override
   _i2.Future<bool> requestPermissionIfNeeded({
-    _i54.BuildContext? context,
+    _i27.BuildContext? context,
     String? userDescription = '',
     bool? showPermissionPage = true,
   }) =>
@@ -8060,7 +7495,7 @@ class MockNotificationManager extends _i1.Mock
     required int? id,
     String? title,
     String? body,
-    _i42.NotificationDetails? details,
+    _i15.NotificationDetails? details,
     String? payload,
   }) =>
       (super.noSuchMethod(
@@ -8081,9 +7516,9 @@ class MockNotificationManager extends _i1.Mock
     required int? id,
     String? title,
     String? body,
-    required _i32.TZDateTime? scheduledDate,
-    required _i42.NotificationDetails? details,
-    required _i42.AndroidScheduleMode? androidScheduleMode,
+    required _i5.TZDateTime? scheduledDate,
+    required _i15.NotificationDetails? details,
+    required _i15.AndroidScheduleMode? androidScheduleMode,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#zonedSchedule, [], {
@@ -8121,7 +7556,7 @@ class MockNotificationManager extends _i1.Mock
 /// A class which mocks [PlatformException].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockPlatformException extends _i1.Mock implements _i45.PlatformException {
+class MockPlatformException extends _i1.Mock implements _i18.PlatformException {
   MockPlatformException() {
     _i1.throwOnMissingStub(this);
   }
@@ -8130,7 +7565,7 @@ class MockPlatformException extends _i1.Mock implements _i45.PlatformException {
   String get code =>
       (super.noSuchMethod(
             Invocation.getter(#code),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#code),
             ),
@@ -8141,7 +7576,7 @@ class MockPlatformException extends _i1.Mock implements _i45.PlatformException {
 /// A class which mocks [PollManager].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockPollManager extends _i1.Mock implements _i69.PollManager {
+class MockPollManager extends _i1.Mock implements _i57.PollManager {
   MockPollManager() {
     _i1.throwOnMissingStub(this);
   }
@@ -8185,7 +7620,7 @@ class MockPollManager extends _i1.Mock implements _i69.PollManager {
           as bool);
 
   @override
-  set polls(_i70.Polls? value) => super.noSuchMethod(
+  set polls(_i58.Polls? value) => super.noSuchMethod(
     Invocation.setter(#polls, value),
     returnValueForMissingStub: null,
   );
@@ -8209,7 +7644,7 @@ class MockPollManager extends _i1.Mock implements _i69.PollManager {
           as _i2.Future<void>);
 
   @override
-  _i2.Future<bool> vote(_i70.Poll? poll, _i70.Option? option) =>
+  _i2.Future<bool> vote(_i58.Poll? poll, _i58.Option? option) =>
       (super.noSuchMethod(
             Invocation.method(#vote, [poll, option]),
             returnValue: _i2.Future<bool>.value(false),
@@ -8220,7 +7655,7 @@ class MockPollManager extends _i1.Mock implements _i69.PollManager {
 /// A class which mocks [PreferenceManager].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockPreferenceManager extends _i1.Mock implements _i71.PreferenceManager {
+class MockPreferenceManager extends _i1.Mock implements _i59.PreferenceManager {
   MockPreferenceManager() {
     _i1.throwOnMissingStub(this);
   }
@@ -8229,7 +7664,7 @@ class MockPreferenceManager extends _i1.Mock implements _i71.PreferenceManager {
   String get tableName =>
       (super.noSuchMethod(
             Invocation.getter(#tableName),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#tableName),
             ),
@@ -8297,7 +7732,7 @@ class MockPreferenceManager extends _i1.Mock implements _i71.PreferenceManager {
           as List<String>);
 
   @override
-  _i2.Future<void> putId(String? key, _i4.Id? value) =>
+  _i2.Future<void> putId(String? key, _i3.Id? value) =>
       (super.noSuchMethod(
             Invocation.method(#putId, [key, value]),
             returnValue: _i2.Future<void>.value(),
@@ -8306,11 +7741,11 @@ class MockPreferenceManager extends _i1.Mock implements _i71.PreferenceManager {
           as _i2.Future<void>);
 
   @override
-  _i4.Id? id(String? key) =>
-      (super.noSuchMethod(Invocation.method(#id, [key])) as _i4.Id?);
+  _i3.Id? id(String? key) =>
+      (super.noSuchMethod(Invocation.method(#id, [key])) as _i3.Id?);
 
   @override
-  _i2.Future<void> putIdCollection(String? key, Iterable<_i4.Id>? value) =>
+  _i2.Future<void> putIdCollection(String? key, Iterable<_i3.Id>? value) =>
       (super.noSuchMethod(
             Invocation.method(#putIdCollection, [key, value]),
             returnValue: _i2.Future<void>.value(),
@@ -8319,23 +7754,23 @@ class MockPreferenceManager extends _i1.Mock implements _i71.PreferenceManager {
           as _i2.Future<void>);
 
   @override
-  List<_i4.Id> idList(String? key) =>
+  List<_i3.Id> idList(String? key) =>
       (super.noSuchMethod(
             Invocation.method(#idList, [key]),
-            returnValue: <_i4.Id>[],
+            returnValue: <_i3.Id>[],
           )
-          as List<_i4.Id>);
+          as List<_i3.Id>);
 
   @override
-  Map<_i4.Id, T> idMap<T>(String? key) =>
+  Map<_i3.Id, T> idMap<T>(String? key) =>
       (super.noSuchMethod(
             Invocation.method(#idMap, [key]),
-            returnValue: <_i4.Id, T>{},
+            returnValue: <_i3.Id, T>{},
           )
-          as Map<_i4.Id, T>);
+          as Map<_i3.Id, T>);
 
   @override
-  _i2.Future<void> putIdMap<T>(String? key, Map<_i4.Id, T>? value) =>
+  _i2.Future<void> putIdMap<T>(String? key, Map<_i3.Id, T>? value) =>
       (super.noSuchMethod(
             Invocation.method(#putIdMap, [key, value]),
             returnValue: _i2.Future<void>.value(),
@@ -8347,7 +7782,7 @@ class MockPreferenceManager extends _i1.Mock implements _i71.PreferenceManager {
 /// A class which mocks [PropertiesManager].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockPropertiesManager extends _i1.Mock implements _i72.PropertiesManager {
+class MockPropertiesManager extends _i1.Mock implements _i60.PropertiesManager {
   MockPropertiesManager() {
     _i1.throwOnMissingStub(this);
   }
@@ -8356,7 +7791,7 @@ class MockPropertiesManager extends _i1.Mock implements _i72.PropertiesManager {
   String get visualCrossingApiKey =>
       (super.noSuchMethod(
             Invocation.getter(#visualCrossingApiKey),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#visualCrossingApiKey),
             ),
@@ -8367,7 +7802,7 @@ class MockPropertiesManager extends _i1.Mock implements _i72.PropertiesManager {
   String get mapboxApiKey =>
       (super.noSuchMethod(
             Invocation.getter(#mapboxApiKey),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#mapboxApiKey),
             ),
@@ -8378,7 +7813,7 @@ class MockPropertiesManager extends _i1.Mock implements _i72.PropertiesManager {
   String get worldTidesApiKey =>
       (super.noSuchMethod(
             Invocation.getter(#worldTidesApiKey),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#worldTidesApiKey),
             ),
@@ -8389,7 +7824,7 @@ class MockPropertiesManager extends _i1.Mock implements _i72.PropertiesManager {
   String get firebaseSecret =>
       (super.noSuchMethod(
             Invocation.getter(#firebaseSecret),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#firebaseSecret),
             ),
@@ -8400,7 +7835,7 @@ class MockPropertiesManager extends _i1.Mock implements _i72.PropertiesManager {
   String get googleSignInServerClientId =>
       (super.noSuchMethod(
             Invocation.getter(#googleSignInServerClientId),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#googleSignInServerClientId),
             ),
@@ -8411,7 +7846,7 @@ class MockPropertiesManager extends _i1.Mock implements _i72.PropertiesManager {
 /// A class which mocks [ReportManager].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockReportManager extends _i1.Mock implements _i18.ReportManager {
+class MockReportManager extends _i1.Mock implements _i61.ReportManager {
   MockReportManager() {
     _i1.throwOnMissingStub(this);
   }
@@ -8420,7 +7855,7 @@ class MockReportManager extends _i1.Mock implements _i18.ReportManager {
   String get tableName =>
       (super.noSuchMethod(
             Invocation.getter(#tableName),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#tableName),
             ),
@@ -8428,53 +7863,42 @@ class MockReportManager extends _i1.Mock implements _i18.ReportManager {
           as String);
 
   @override
-  List<_i4.Report> get defaultReports =>
+  List<_i3.Report> get defaultReports =>
       (super.noSuchMethod(
             Invocation.getter(#defaultReports),
-            returnValue: <_i4.Report>[],
+            returnValue: <_i3.Report>[],
           )
-          as List<_i4.Report>);
+          as List<_i3.Report>);
 
   @override
-  _i4.Report get defaultReport =>
+  _i3.Report get defaultReport =>
       (super.noSuchMethod(
             Invocation.getter(#defaultReport),
-            returnValue: _FakeReport_71(
+            returnValue: _FakeReport_44(
               this,
               Invocation.getter(#defaultReport),
             ),
           )
-          as _i4.Report);
+          as _i3.Report);
 
   @override
-  _i2.StreamController<_i56.EntityEvent<_i4.Report>> get controller =>
+  _i2.StreamController<_i30.EntityEvent<_i3.Report>> get controller =>
       (super.noSuchMethod(
             Invocation.getter(#controller),
-            returnValue: _FakeStreamController_0<_i56.EntityEvent<_i4.Report>>(
+            returnValue: _FakeStreamController_0<_i30.EntityEvent<_i3.Report>>(
               this,
               Invocation.getter(#controller),
             ),
           )
-          as _i2.StreamController<_i56.EntityEvent<_i4.Report>>);
+          as _i2.StreamController<_i30.EntityEvent<_i3.Report>>);
 
   @override
-  Map<_i4.Id, _i4.Report> get entities =>
+  Map<_i3.Id, _i3.Report> get entities =>
       (super.noSuchMethod(
             Invocation.getter(#entities),
-            returnValue: <_i4.Id, _i4.Report>{},
+            returnValue: <_i3.Id, _i3.Report>{},
           )
-          as Map<_i4.Id, _i4.Report>);
-
-  @override
-  _i3.AppManager get appManager =>
-      (super.noSuchMethod(
-            Invocation.getter(#appManager),
-            returnValue: _FakeAppManager_1(
-              this,
-              Invocation.getter(#appManager),
-            ),
-          )
-          as _i3.AppManager);
+          as Map<_i3.Id, _i3.Report>);
 
   @override
   int get entityCount =>
@@ -8487,12 +7911,12 @@ class MockReportManager extends _i1.Mock implements _i18.ReportManager {
           as bool);
 
   @override
-  _i2.Stream<_i56.EntityEvent<_i4.Report>> get stream =>
+  _i2.Stream<_i30.EntityEvent<_i3.Report>> get stream =>
       (super.noSuchMethod(
             Invocation.getter(#stream),
-            returnValue: _i2.Stream<_i56.EntityEvent<_i4.Report>>.empty(),
+            returnValue: _i2.Stream<_i30.EntityEvent<_i3.Report>>.empty(),
           )
-          as _i2.Stream<_i56.EntityEvent<_i4.Report>>);
+          as _i2.Stream<_i30.EntityEvent<_i3.Report>>);
 
   @override
   _i2.Future<void> init() =>
@@ -8504,29 +7928,29 @@ class MockReportManager extends _i1.Mock implements _i18.ReportManager {
           as _i2.Future<void>);
 
   @override
-  _i4.Report entityFromBytes(List<int>? bytes) =>
+  _i3.Report entityFromBytes(List<int>? bytes) =>
       (super.noSuchMethod(
             Invocation.method(#entityFromBytes, [bytes]),
-            returnValue: _FakeReport_71(
+            returnValue: _FakeReport_44(
               this,
               Invocation.method(#entityFromBytes, [bytes]),
             ),
           )
-          as _i4.Report);
+          as _i3.Report);
 
   @override
-  _i4.Id id(_i4.Report? entity) =>
+  _i3.Id id(_i3.Report? entity) =>
       (super.noSuchMethod(
             Invocation.method(#id, [entity]),
-            returnValue: _FakeId_3(this, Invocation.method(#id, [entity])),
+            returnValue: _FakeId_2(this, Invocation.method(#id, [entity])),
           )
-          as _i4.Id);
+          as _i3.Id);
 
   @override
-  String name(_i4.Report? entity) =>
+  String name(_i3.Report? entity) =>
       (super.noSuchMethod(
             Invocation.method(#name, [entity]),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#name, [entity]),
             ),
@@ -8534,10 +7958,10 @@ class MockReportManager extends _i1.Mock implements _i18.ReportManager {
           as String);
 
   @override
-  String displayName(_i54.BuildContext? context, _i4.Report? entity) =>
+  String displayName(_i27.BuildContext? context, _i3.Report? entity) =>
       (super.noSuchMethod(
             Invocation.method(#displayName, [context, entity]),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#displayName, [context, entity]),
             ),
@@ -8545,20 +7969,20 @@ class MockReportManager extends _i1.Mock implements _i18.ReportManager {
           as String);
 
   @override
-  int Function(_i4.Report, _i4.Report) displayNameComparator(
-    _i54.BuildContext? context,
+  int Function(_i3.Report, _i3.Report) displayNameComparator(
+    _i27.BuildContext? context,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#displayNameComparator, [context]),
-            returnValue: (_i4.Report __p0, _i4.Report __p1) => 0,
+            returnValue: (_i3.Report __p0, _i3.Report __p1) => 0,
           )
-          as int Function(_i4.Report, _i4.Report));
+          as int Function(_i3.Report, _i3.Report));
 
   @override
-  List<_i4.Report> listSortedByDisplayName(
-    _i54.BuildContext? context, {
+  List<_i3.Report> listSortedByDisplayName(
+    _i27.BuildContext? context, {
     String? filter,
-    Iterable<_i4.Id>? ids = const [],
+    Iterable<_i3.Id>? ids = const [],
   }) =>
       (super.noSuchMethod(
             Invocation.method(
@@ -8566,12 +7990,12 @@ class MockReportManager extends _i1.Mock implements _i18.ReportManager {
               [context],
               {#filter: filter, #ids: ids},
             ),
-            returnValue: <_i4.Report>[],
+            returnValue: <_i3.Report>[],
           )
-          as List<_i4.Report>);
+          as List<_i3.Report>);
 
   @override
-  bool matchesFilter(_i4.Id? id, _i54.BuildContext? context, String? filter) =>
+  bool matchesFilter(_i3.Id? id, _i27.BuildContext? context, String? filter) =>
       (super.noSuchMethod(
             Invocation.method(#matchesFilter, [id, context, filter]),
             returnValue: false,
@@ -8587,53 +8011,53 @@ class MockReportManager extends _i1.Mock implements _i18.ReportManager {
           as bool);
 
   @override
-  String? displayNameFromId(_i54.BuildContext? context, _i4.Id? id) =>
+  String? displayNameFromId(_i27.BuildContext? context, _i3.Id? id) =>
       (super.noSuchMethod(Invocation.method(#displayNameFromId, [context, id]))
           as String?);
 
   @override
-  Set<_i4.Id> idSet({
-    Iterable<_i4.Report>? entities = const [],
-    Iterable<_i4.Id>? ids = const [],
+  Set<_i3.Id> idSet({
+    Iterable<_i3.Report>? entities = const [],
+    Iterable<_i3.Id>? ids = const [],
   }) =>
       (super.noSuchMethod(
             Invocation.method(#idSet, [], {#entities: entities, #ids: ids}),
-            returnValue: <_i4.Id>{},
+            returnValue: <_i3.Id>{},
           )
-          as Set<_i4.Id>);
+          as Set<_i3.Id>);
 
   @override
-  Iterable<MapEntry<String, _i4.Report>> uuidMapEntries() =>
+  Iterable<MapEntry<String, _i3.Report>> uuidMapEntries() =>
       (super.noSuchMethod(
             Invocation.method(#uuidMapEntries, []),
-            returnValue: <MapEntry<String, _i4.Report>>[],
+            returnValue: <MapEntry<String, _i3.Report>>[],
           )
-          as Iterable<MapEntry<String, _i4.Report>>);
+          as Iterable<MapEntry<String, _i3.Report>>);
 
   @override
-  List<_i4.Report> list([Iterable<_i4.Id>? ids = const []]) =>
+  List<_i3.Report> list([Iterable<_i3.Id>? ids = const []]) =>
       (super.noSuchMethod(
             Invocation.method(#list, [ids]),
-            returnValue: <_i4.Report>[],
+            returnValue: <_i3.Report>[],
           )
-          as List<_i4.Report>);
+          as List<_i3.Report>);
 
   @override
-  List<_i4.Report> filteredList(
-    _i54.BuildContext? context,
+  List<_i3.Report> filteredList(
+    _i27.BuildContext? context,
     String? filter, [
-    Iterable<_i4.Id>? ids = const [],
+    Iterable<_i3.Id>? ids = const [],
   ]) =>
       (super.noSuchMethod(
             Invocation.method(#filteredList, [context, filter, ids]),
-            returnValue: <_i4.Report>[],
+            returnValue: <_i3.Report>[],
           )
-          as List<_i4.Report>);
+          as List<_i3.Report>);
 
   @override
   bool idsMatchFilter(
-    Iterable<_i4.Id>? ids,
-    _i54.BuildContext? context,
+    Iterable<_i3.Id>? ids,
+    _i27.BuildContext? context,
     String? filter,
   ) =>
       (super.noSuchMethod(
@@ -8643,7 +8067,7 @@ class MockReportManager extends _i1.Mock implements _i18.ReportManager {
           as bool);
 
   @override
-  bool entityExists(_i4.Id? id) =>
+  bool entityExists(_i3.Id? id) =>
       (super.noSuchMethod(
             Invocation.method(#entityExists, [id]),
             returnValue: false,
@@ -8652,8 +8076,8 @@ class MockReportManager extends _i1.Mock implements _i18.ReportManager {
 
   @override
   List<String> displayNamesFromIds(
-    _i54.BuildContext? context,
-    List<_i4.Id>? ids,
+    _i27.BuildContext? context,
+    List<_i3.Id>? ids,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#displayNamesFromIds, [context, ids]),
@@ -8663,8 +8087,8 @@ class MockReportManager extends _i1.Mock implements _i18.ReportManager {
 
   @override
   String formatDisplayNamesFromIds(
-    _i54.BuildContext? context,
-    List<_i4.Id>? ids, {
+    _i27.BuildContext? context,
+    List<_i3.Id>? ids, {
     String? emptyResult = '',
   }) =>
       (super.noSuchMethod(
@@ -8673,7 +8097,7 @@ class MockReportManager extends _i1.Mock implements _i18.ReportManager {
               [context, ids],
               {#emptyResult: emptyResult},
             ),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(
                 #formatDisplayNamesFromIds,
@@ -8685,7 +8109,7 @@ class MockReportManager extends _i1.Mock implements _i18.ReportManager {
           as String);
 
   @override
-  _i2.Future<bool> addOrUpdate(_i4.Report? entity, {bool? notify = true}) =>
+  _i2.Future<bool> addOrUpdate(_i3.Report? entity, {bool? notify = true}) =>
       (super.noSuchMethod(
             Invocation.method(#addOrUpdate, [entity], {#notify: notify}),
             returnValue: _i2.Future<bool>.value(false),
@@ -8694,8 +8118,8 @@ class MockReportManager extends _i1.Mock implements _i18.ReportManager {
 
   @override
   _i2.Future<int> updateAll({
-    required bool Function(_i4.Report)? where,
-    required _i2.Future<void> Function(_i4.Report)? apply,
+    required bool Function(_i3.Report)? where,
+    required _i2.Future<void> Function(_i3.Report)? apply,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#updateAll, [], {#where: where, #apply: apply}),
@@ -8704,7 +8128,7 @@ class MockReportManager extends _i1.Mock implements _i18.ReportManager {
           as _i2.Future<int>);
 
   @override
-  _i2.Future<bool> delete(_i4.Id? entityId, {bool? notify = true}) =>
+  _i2.Future<bool> delete(_i3.Id? entityId, {bool? notify = true}) =>
       (super.noSuchMethod(
             Invocation.method(#delete, [entityId], {#notify: notify}),
             returnValue: _i2.Future<bool>.value(false),
@@ -8712,8 +8136,8 @@ class MockReportManager extends _i1.Mock implements _i18.ReportManager {
           as _i2.Future<bool>);
 
   @override
-  int numberOf<E extends _i46.GeneratedMessage>(
-    _i4.Id? id,
+  int numberOf<E extends _i19.GeneratedMessage>(
+    _i3.Id? id,
     List<E>? items,
     bool Function(E)? matches, [
     int Function(E)? quantity,
@@ -8725,42 +8149,42 @@ class MockReportManager extends _i1.Mock implements _i18.ReportManager {
           as int);
 
   @override
-  _i2.StreamSubscription<_i56.EntityEvent<_i4.Report>> listen(
-    _i56.EntityListener<_i4.Report>? listener,
+  _i2.StreamSubscription<_i30.EntityEvent<_i3.Report>> listen(
+    _i30.EntityListener<_i3.Report>? listener,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#listen, [listener]),
             returnValue:
-                _FakeStreamSubscription_4<_i56.EntityEvent<_i4.Report>>(
+                _FakeStreamSubscription_3<_i30.EntityEvent<_i3.Report>>(
                   this,
                   Invocation.method(#listen, [listener]),
                 ),
           )
-          as _i2.StreamSubscription<_i56.EntityEvent<_i4.Report>>);
+          as _i2.StreamSubscription<_i30.EntityEvent<_i3.Report>>);
 
   @override
-  void notifyAdd(_i4.Report? entity) => super.noSuchMethod(
+  void notifyAdd(_i3.Report? entity) => super.noSuchMethod(
     Invocation.method(#notifyAdd, [entity]),
     returnValueForMissingStub: null,
   );
 
   @override
-  void notifyDelete(_i4.Report? entity) => super.noSuchMethod(
+  void notifyDelete(_i3.Report? entity) => super.noSuchMethod(
     Invocation.method(#notifyDelete, [entity]),
     returnValueForMissingStub: null,
   );
 
   @override
-  void notifyUpdate(_i4.Report? entity) => super.noSuchMethod(
+  void notifyUpdate(_i3.Report? entity) => super.noSuchMethod(
     Invocation.method(#notifyUpdate, [entity]),
     returnValueForMissingStub: null,
   );
 
   @override
-  _i2.StreamSubscription<_i56.EntityEvent<_i4.Report>> addTypedListener({
-    void Function(_i4.Report)? onAdd,
-    void Function(_i4.Report)? onDelete,
-    void Function(_i4.Report)? onUpdate,
+  _i2.StreamSubscription<_i30.EntityEvent<_i3.Report>> addTypedListener({
+    void Function(_i3.Report)? onAdd,
+    void Function(_i3.Report)? onDelete,
+    void Function(_i3.Report)? onUpdate,
     void Function()? onReset,
   }) =>
       (super.noSuchMethod(
@@ -8771,7 +8195,7 @@ class MockReportManager extends _i1.Mock implements _i18.ReportManager {
               #onReset: onReset,
             }),
             returnValue:
-                _FakeStreamSubscription_4<_i56.EntityEvent<_i4.Report>>(
+                _FakeStreamSubscription_3<_i30.EntityEvent<_i3.Report>>(
                   this,
                   Invocation.method(#addTypedListener, [], {
                     #onAdd: onAdd,
@@ -8781,13 +8205,13 @@ class MockReportManager extends _i1.Mock implements _i18.ReportManager {
                   }),
                 ),
           )
-          as _i2.StreamSubscription<_i56.EntityEvent<_i4.Report>>);
+          as _i2.StreamSubscription<_i30.EntityEvent<_i3.Report>>);
 }
 
 /// A class which mocks [SpeciesManager].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockSpeciesManager extends _i1.Mock implements _i19.SpeciesManager {
+class MockSpeciesManager extends _i1.Mock implements _i62.SpeciesManager {
   MockSpeciesManager() {
     _i1.throwOnMissingStub(this);
   }
@@ -8796,7 +8220,7 @@ class MockSpeciesManager extends _i1.Mock implements _i19.SpeciesManager {
   String get tableName =>
       (super.noSuchMethod(
             Invocation.getter(#tableName),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#tableName),
             ),
@@ -8804,34 +8228,23 @@ class MockSpeciesManager extends _i1.Mock implements _i19.SpeciesManager {
           as String);
 
   @override
-  _i2.StreamController<_i56.EntityEvent<_i4.Species>> get controller =>
+  _i2.StreamController<_i30.EntityEvent<_i3.Species>> get controller =>
       (super.noSuchMethod(
             Invocation.getter(#controller),
-            returnValue: _FakeStreamController_0<_i56.EntityEvent<_i4.Species>>(
+            returnValue: _FakeStreamController_0<_i30.EntityEvent<_i3.Species>>(
               this,
               Invocation.getter(#controller),
             ),
           )
-          as _i2.StreamController<_i56.EntityEvent<_i4.Species>>);
+          as _i2.StreamController<_i30.EntityEvent<_i3.Species>>);
 
   @override
-  Map<_i4.Id, _i4.Species> get entities =>
+  Map<_i3.Id, _i3.Species> get entities =>
       (super.noSuchMethod(
             Invocation.getter(#entities),
-            returnValue: <_i4.Id, _i4.Species>{},
+            returnValue: <_i3.Id, _i3.Species>{},
           )
-          as Map<_i4.Id, _i4.Species>);
-
-  @override
-  _i3.AppManager get appManager =>
-      (super.noSuchMethod(
-            Invocation.getter(#appManager),
-            returnValue: _FakeAppManager_1(
-              this,
-              Invocation.getter(#appManager),
-            ),
-          )
-          as _i3.AppManager);
+          as Map<_i3.Id, _i3.Species>);
 
   @override
   int get entityCount =>
@@ -8844,37 +8257,37 @@ class MockSpeciesManager extends _i1.Mock implements _i19.SpeciesManager {
           as bool);
 
   @override
-  _i2.Stream<_i56.EntityEvent<_i4.Species>> get stream =>
+  _i2.Stream<_i30.EntityEvent<_i3.Species>> get stream =>
       (super.noSuchMethod(
             Invocation.getter(#stream),
-            returnValue: _i2.Stream<_i56.EntityEvent<_i4.Species>>.empty(),
+            returnValue: _i2.Stream<_i30.EntityEvent<_i3.Species>>.empty(),
           )
-          as _i2.Stream<_i56.EntityEvent<_i4.Species>>);
+          as _i2.Stream<_i30.EntityEvent<_i3.Species>>);
 
   @override
-  _i4.Species entityFromBytes(List<int>? bytes) =>
+  _i3.Species entityFromBytes(List<int>? bytes) =>
       (super.noSuchMethod(
             Invocation.method(#entityFromBytes, [bytes]),
-            returnValue: _FakeSpecies_72(
+            returnValue: _FakeSpecies_45(
               this,
               Invocation.method(#entityFromBytes, [bytes]),
             ),
           )
-          as _i4.Species);
+          as _i3.Species);
 
   @override
-  _i4.Id id(_i4.Species? entity) =>
+  _i3.Id id(_i3.Species? entity) =>
       (super.noSuchMethod(
             Invocation.method(#id, [entity]),
-            returnValue: _FakeId_3(this, Invocation.method(#id, [entity])),
+            returnValue: _FakeId_2(this, Invocation.method(#id, [entity])),
           )
-          as _i4.Id);
+          as _i3.Id);
 
   @override
-  String name(_i4.Species? entity) =>
+  String name(_i3.Species? entity) =>
       (super.noSuchMethod(
             Invocation.method(#name, [entity]),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#name, [entity]),
             ),
@@ -8882,7 +8295,7 @@ class MockSpeciesManager extends _i1.Mock implements _i19.SpeciesManager {
           as String);
 
   @override
-  _i2.Future<bool> delete(_i4.Id? entityId, {bool? notify = true}) =>
+  _i2.Future<bool> delete(_i3.Id? entityId, {bool? notify = true}) =>
       (super.noSuchMethod(
             Invocation.method(#delete, [entityId], {#notify: notify}),
             returnValue: _i2.Future<bool>.value(false),
@@ -8890,7 +8303,7 @@ class MockSpeciesManager extends _i1.Mock implements _i19.SpeciesManager {
           as _i2.Future<bool>);
 
   @override
-  int numberOfCatches(_i4.Id? speciesId) =>
+  int numberOfCatches(_i3.Id? speciesId) =>
       (super.noSuchMethod(
             Invocation.method(#numberOfCatches, [speciesId]),
             returnValue: 0,
@@ -8898,20 +8311,20 @@ class MockSpeciesManager extends _i1.Mock implements _i19.SpeciesManager {
           as int);
 
   @override
-  int Function(_i4.Species, _i4.Species) displayNameComparator(
-    _i54.BuildContext? context,
+  int Function(_i3.Species, _i3.Species) displayNameComparator(
+    _i27.BuildContext? context,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#displayNameComparator, [context]),
-            returnValue: (_i4.Species __p0, _i4.Species __p1) => 0,
+            returnValue: (_i3.Species __p0, _i3.Species __p1) => 0,
           )
-          as int Function(_i4.Species, _i4.Species));
+          as int Function(_i3.Species, _i3.Species));
 
   @override
-  List<_i4.Species> listSortedByDisplayName(
-    _i54.BuildContext? context, {
+  List<_i3.Species> listSortedByDisplayName(
+    _i27.BuildContext? context, {
     String? filter,
-    Iterable<_i4.Id>? ids = const [],
+    Iterable<_i3.Id>? ids = const [],
   }) =>
       (super.noSuchMethod(
             Invocation.method(
@@ -8919,15 +8332,15 @@ class MockSpeciesManager extends _i1.Mock implements _i19.SpeciesManager {
               [context],
               {#filter: filter, #ids: ids},
             ),
-            returnValue: <_i4.Species>[],
+            returnValue: <_i3.Species>[],
           )
-          as List<_i4.Species>);
+          as List<_i3.Species>);
 
   @override
-  String displayName(_i54.BuildContext? context, _i4.Species? entity) =>
+  String displayName(_i27.BuildContext? context, _i3.Species? entity) =>
       (super.noSuchMethod(
             Invocation.method(#displayName, [context, entity]),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#displayName, [context, entity]),
             ),
@@ -8935,7 +8348,7 @@ class MockSpeciesManager extends _i1.Mock implements _i19.SpeciesManager {
           as String);
 
   @override
-  bool matchesFilter(_i4.Id? id, _i54.BuildContext? context, String? filter) =>
+  bool matchesFilter(_i3.Id? id, _i27.BuildContext? context, String? filter) =>
       (super.noSuchMethod(
             Invocation.method(#matchesFilter, [id, context, filter]),
             returnValue: false,
@@ -8951,7 +8364,7 @@ class MockSpeciesManager extends _i1.Mock implements _i19.SpeciesManager {
           as bool);
 
   @override
-  String? displayNameFromId(_i54.BuildContext? context, _i4.Id? id) =>
+  String? displayNameFromId(_i27.BuildContext? context, _i3.Id? id) =>
       (super.noSuchMethod(Invocation.method(#displayNameFromId, [context, id]))
           as String?);
 
@@ -8965,48 +8378,48 @@ class MockSpeciesManager extends _i1.Mock implements _i19.SpeciesManager {
           as _i2.Future<void>);
 
   @override
-  Set<_i4.Id> idSet({
-    Iterable<_i4.Species>? entities = const [],
-    Iterable<_i4.Id>? ids = const [],
+  Set<_i3.Id> idSet({
+    Iterable<_i3.Species>? entities = const [],
+    Iterable<_i3.Id>? ids = const [],
   }) =>
       (super.noSuchMethod(
             Invocation.method(#idSet, [], {#entities: entities, #ids: ids}),
-            returnValue: <_i4.Id>{},
+            returnValue: <_i3.Id>{},
           )
-          as Set<_i4.Id>);
+          as Set<_i3.Id>);
 
   @override
-  Iterable<MapEntry<String, _i4.Species>> uuidMapEntries() =>
+  Iterable<MapEntry<String, _i3.Species>> uuidMapEntries() =>
       (super.noSuchMethod(
             Invocation.method(#uuidMapEntries, []),
-            returnValue: <MapEntry<String, _i4.Species>>[],
+            returnValue: <MapEntry<String, _i3.Species>>[],
           )
-          as Iterable<MapEntry<String, _i4.Species>>);
+          as Iterable<MapEntry<String, _i3.Species>>);
 
   @override
-  List<_i4.Species> list([Iterable<_i4.Id>? ids = const []]) =>
+  List<_i3.Species> list([Iterable<_i3.Id>? ids = const []]) =>
       (super.noSuchMethod(
             Invocation.method(#list, [ids]),
-            returnValue: <_i4.Species>[],
+            returnValue: <_i3.Species>[],
           )
-          as List<_i4.Species>);
+          as List<_i3.Species>);
 
   @override
-  List<_i4.Species> filteredList(
-    _i54.BuildContext? context,
+  List<_i3.Species> filteredList(
+    _i27.BuildContext? context,
     String? filter, [
-    Iterable<_i4.Id>? ids = const [],
+    Iterable<_i3.Id>? ids = const [],
   ]) =>
       (super.noSuchMethod(
             Invocation.method(#filteredList, [context, filter, ids]),
-            returnValue: <_i4.Species>[],
+            returnValue: <_i3.Species>[],
           )
-          as List<_i4.Species>);
+          as List<_i3.Species>);
 
   @override
   bool idsMatchFilter(
-    Iterable<_i4.Id>? ids,
-    _i54.BuildContext? context,
+    Iterable<_i3.Id>? ids,
+    _i27.BuildContext? context,
     String? filter,
   ) =>
       (super.noSuchMethod(
@@ -9016,7 +8429,7 @@ class MockSpeciesManager extends _i1.Mock implements _i19.SpeciesManager {
           as bool);
 
   @override
-  bool entityExists(_i4.Id? id) =>
+  bool entityExists(_i3.Id? id) =>
       (super.noSuchMethod(
             Invocation.method(#entityExists, [id]),
             returnValue: false,
@@ -9025,8 +8438,8 @@ class MockSpeciesManager extends _i1.Mock implements _i19.SpeciesManager {
 
   @override
   List<String> displayNamesFromIds(
-    _i54.BuildContext? context,
-    List<_i4.Id>? ids,
+    _i27.BuildContext? context,
+    List<_i3.Id>? ids,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#displayNamesFromIds, [context, ids]),
@@ -9036,8 +8449,8 @@ class MockSpeciesManager extends _i1.Mock implements _i19.SpeciesManager {
 
   @override
   String formatDisplayNamesFromIds(
-    _i54.BuildContext? context,
-    List<_i4.Id>? ids, {
+    _i27.BuildContext? context,
+    List<_i3.Id>? ids, {
     String? emptyResult = '',
   }) =>
       (super.noSuchMethod(
@@ -9046,7 +8459,7 @@ class MockSpeciesManager extends _i1.Mock implements _i19.SpeciesManager {
               [context, ids],
               {#emptyResult: emptyResult},
             ),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(
                 #formatDisplayNamesFromIds,
@@ -9058,7 +8471,7 @@ class MockSpeciesManager extends _i1.Mock implements _i19.SpeciesManager {
           as String);
 
   @override
-  _i2.Future<bool> addOrUpdate(_i4.Species? entity, {bool? notify = true}) =>
+  _i2.Future<bool> addOrUpdate(_i3.Species? entity, {bool? notify = true}) =>
       (super.noSuchMethod(
             Invocation.method(#addOrUpdate, [entity], {#notify: notify}),
             returnValue: _i2.Future<bool>.value(false),
@@ -9067,8 +8480,8 @@ class MockSpeciesManager extends _i1.Mock implements _i19.SpeciesManager {
 
   @override
   _i2.Future<int> updateAll({
-    required bool Function(_i4.Species)? where,
-    required _i2.Future<void> Function(_i4.Species)? apply,
+    required bool Function(_i3.Species)? where,
+    required _i2.Future<void> Function(_i3.Species)? apply,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#updateAll, [], {#where: where, #apply: apply}),
@@ -9077,8 +8490,8 @@ class MockSpeciesManager extends _i1.Mock implements _i19.SpeciesManager {
           as _i2.Future<int>);
 
   @override
-  int numberOf<E extends _i46.GeneratedMessage>(
-    _i4.Id? id,
+  int numberOf<E extends _i19.GeneratedMessage>(
+    _i3.Id? id,
     List<E>? items,
     bool Function(E)? matches, [
     int Function(E)? quantity,
@@ -9090,42 +8503,42 @@ class MockSpeciesManager extends _i1.Mock implements _i19.SpeciesManager {
           as int);
 
   @override
-  _i2.StreamSubscription<_i56.EntityEvent<_i4.Species>> listen(
-    _i56.EntityListener<_i4.Species>? listener,
+  _i2.StreamSubscription<_i30.EntityEvent<_i3.Species>> listen(
+    _i30.EntityListener<_i3.Species>? listener,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#listen, [listener]),
             returnValue:
-                _FakeStreamSubscription_4<_i56.EntityEvent<_i4.Species>>(
+                _FakeStreamSubscription_3<_i30.EntityEvent<_i3.Species>>(
                   this,
                   Invocation.method(#listen, [listener]),
                 ),
           )
-          as _i2.StreamSubscription<_i56.EntityEvent<_i4.Species>>);
+          as _i2.StreamSubscription<_i30.EntityEvent<_i3.Species>>);
 
   @override
-  void notifyAdd(_i4.Species? entity) => super.noSuchMethod(
+  void notifyAdd(_i3.Species? entity) => super.noSuchMethod(
     Invocation.method(#notifyAdd, [entity]),
     returnValueForMissingStub: null,
   );
 
   @override
-  void notifyDelete(_i4.Species? entity) => super.noSuchMethod(
+  void notifyDelete(_i3.Species? entity) => super.noSuchMethod(
     Invocation.method(#notifyDelete, [entity]),
     returnValueForMissingStub: null,
   );
 
   @override
-  void notifyUpdate(_i4.Species? entity) => super.noSuchMethod(
+  void notifyUpdate(_i3.Species? entity) => super.noSuchMethod(
     Invocation.method(#notifyUpdate, [entity]),
     returnValueForMissingStub: null,
   );
 
   @override
-  _i2.StreamSubscription<_i56.EntityEvent<_i4.Species>> addTypedListener({
-    void Function(_i4.Species)? onAdd,
-    void Function(_i4.Species)? onDelete,
-    void Function(_i4.Species)? onUpdate,
+  _i2.StreamSubscription<_i30.EntityEvent<_i3.Species>> addTypedListener({
+    void Function(_i3.Species)? onAdd,
+    void Function(_i3.Species)? onDelete,
+    void Function(_i3.Species)? onUpdate,
     void Function()? onReset,
   }) =>
       (super.noSuchMethod(
@@ -9136,7 +8549,7 @@ class MockSpeciesManager extends _i1.Mock implements _i19.SpeciesManager {
               #onReset: onReset,
             }),
             returnValue:
-                _FakeStreamSubscription_4<_i56.EntityEvent<_i4.Species>>(
+                _FakeStreamSubscription_3<_i30.EntityEvent<_i3.Species>>(
                   this,
                   Invocation.method(#addTypedListener, [], {
                     #onAdd: onAdd,
@@ -9146,13 +8559,13 @@ class MockSpeciesManager extends _i1.Mock implements _i19.SpeciesManager {
                   }),
                 ),
           )
-          as _i2.StreamSubscription<_i56.EntityEvent<_i4.Species>>);
+          as _i2.StreamSubscription<_i30.EntityEvent<_i3.Species>>);
 }
 
 /// A class which mocks [TripManager].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockTripManager extends _i1.Mock implements _i20.TripManager {
+class MockTripManager extends _i1.Mock implements _i63.TripManager {
   MockTripManager() {
     _i1.throwOnMissingStub(this);
   }
@@ -9161,7 +8574,7 @@ class MockTripManager extends _i1.Mock implements _i20.TripManager {
   String get tableName =>
       (super.noSuchMethod(
             Invocation.getter(#tableName),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#tableName),
             ),
@@ -9169,34 +8582,23 @@ class MockTripManager extends _i1.Mock implements _i20.TripManager {
           as String);
 
   @override
-  _i2.StreamController<_i56.EntityEvent<_i4.Trip>> get controller =>
+  _i2.StreamController<_i30.EntityEvent<_i3.Trip>> get controller =>
       (super.noSuchMethod(
             Invocation.getter(#controller),
-            returnValue: _FakeStreamController_0<_i56.EntityEvent<_i4.Trip>>(
+            returnValue: _FakeStreamController_0<_i30.EntityEvent<_i3.Trip>>(
               this,
               Invocation.getter(#controller),
             ),
           )
-          as _i2.StreamController<_i56.EntityEvent<_i4.Trip>>);
+          as _i2.StreamController<_i30.EntityEvent<_i3.Trip>>);
 
   @override
-  Map<_i4.Id, _i4.Trip> get entities =>
+  Map<_i3.Id, _i3.Trip> get entities =>
       (super.noSuchMethod(
             Invocation.getter(#entities),
-            returnValue: <_i4.Id, _i4.Trip>{},
+            returnValue: <_i3.Id, _i3.Trip>{},
           )
-          as Map<_i4.Id, _i4.Trip>);
-
-  @override
-  _i3.AppManager get appManager =>
-      (super.noSuchMethod(
-            Invocation.getter(#appManager),
-            returnValue: _FakeAppManager_1(
-              this,
-              Invocation.getter(#appManager),
-            ),
-          )
-          as _i3.AppManager);
+          as Map<_i3.Id, _i3.Trip>);
 
   @override
   int get entityCount =>
@@ -9209,12 +8611,12 @@ class MockTripManager extends _i1.Mock implements _i20.TripManager {
           as bool);
 
   @override
-  _i2.Stream<_i56.EntityEvent<_i4.Trip>> get stream =>
+  _i2.Stream<_i30.EntityEvent<_i3.Trip>> get stream =>
       (super.noSuchMethod(
             Invocation.getter(#stream),
-            returnValue: _i2.Stream<_i56.EntityEvent<_i4.Trip>>.empty(),
+            returnValue: _i2.Stream<_i30.EntityEvent<_i3.Trip>>.empty(),
           )
-          as _i2.Stream<_i56.EntityEvent<_i4.Trip>>);
+          as _i2.Stream<_i30.EntityEvent<_i3.Trip>>);
 
   @override
   _i2.Future<void> init() =>
@@ -9226,29 +8628,29 @@ class MockTripManager extends _i1.Mock implements _i20.TripManager {
           as _i2.Future<void>);
 
   @override
-  _i4.Trip entityFromBytes(List<int>? bytes) =>
+  _i3.Trip entityFromBytes(List<int>? bytes) =>
       (super.noSuchMethod(
             Invocation.method(#entityFromBytes, [bytes]),
-            returnValue: _FakeTrip_73(
+            returnValue: _FakeTrip_46(
               this,
               Invocation.method(#entityFromBytes, [bytes]),
             ),
           )
-          as _i4.Trip);
+          as _i3.Trip);
 
   @override
-  _i4.Id id(_i4.Trip? entity) =>
+  _i3.Id id(_i3.Trip? entity) =>
       (super.noSuchMethod(
             Invocation.method(#id, [entity]),
-            returnValue: _FakeId_3(this, Invocation.method(#id, [entity])),
+            returnValue: _FakeId_2(this, Invocation.method(#id, [entity])),
           )
-          as _i4.Id);
+          as _i3.Id);
 
   @override
-  String name(_i4.Trip? entity) =>
+  String name(_i3.Trip? entity) =>
       (super.noSuchMethod(
             Invocation.method(#name, [entity]),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#name, [entity]),
             ),
@@ -9256,10 +8658,10 @@ class MockTripManager extends _i1.Mock implements _i20.TripManager {
           as String);
 
   @override
-  String displayName(_i54.BuildContext? context, _i4.Trip? entity) =>
+  String displayName(_i27.BuildContext? context, _i3.Trip? entity) =>
       (super.noSuchMethod(
             Invocation.method(#displayName, [context, entity]),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#displayName, [context, entity]),
             ),
@@ -9267,21 +8669,21 @@ class MockTripManager extends _i1.Mock implements _i20.TripManager {
           as String);
 
   @override
-  List<_i4.Trip> trips(
-    _i54.BuildContext? context, {
+  List<_i3.Trip> trips(
+    _i27.BuildContext? context, {
     String? filter,
-    _i4.TripFilterOptions? opt,
+    _i3.TripFilterOptions? opt,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#trips, [context], {#filter: filter, #opt: opt}),
-            returnValue: <_i4.Trip>[],
+            returnValue: <_i3.Trip>[],
           )
-          as List<_i4.Trip>);
+          as List<_i3.Trip>);
 
   @override
   _i2.Future<bool> addOrUpdate(
-    _i4.Trip? entity, {
-    List<_i39.File>? imageFiles = const [],
+    _i3.Trip? entity, {
+    List<_i12.File>? imageFiles = const [],
     bool? notify = true,
     bool? setImages = false,
   }) =>
@@ -9296,7 +8698,7 @@ class MockTripManager extends _i1.Mock implements _i20.TripManager {
           as _i2.Future<bool>);
 
   @override
-  bool matchesFilter(_i4.Id? id, _i54.BuildContext? context, String? filter) =>
+  bool matchesFilter(_i3.Id? id, _i27.BuildContext? context, String? filter) =>
       (super.noSuchMethod(
             Invocation.method(#matchesFilter, [id, context, filter]),
             returnValue: false,
@@ -9304,10 +8706,10 @@ class MockTripManager extends _i1.Mock implements _i20.TripManager {
           as bool);
 
   @override
-  String deleteMessage(_i54.BuildContext? context, _i4.Trip? trip) =>
+  String deleteMessage(_i27.BuildContext? context, _i3.Trip? trip) =>
       (super.noSuchMethod(
             Invocation.method(#deleteMessage, [context, trip]),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#deleteMessage, [context, trip]),
             ),
@@ -9315,7 +8717,7 @@ class MockTripManager extends _i1.Mock implements _i20.TripManager {
           as String);
 
   @override
-  int numberOfCustomEntityValues(_i4.Id? customEntityId) =>
+  int numberOfCustomEntityValues(_i3.Id? customEntityId) =>
       (super.noSuchMethod(
             Invocation.method(#numberOfCustomEntityValues, [customEntityId]),
             returnValue: 0,
@@ -9323,7 +8725,7 @@ class MockTripManager extends _i1.Mock implements _i20.TripManager {
           as int);
 
   @override
-  int numberOfCatches(_i4.Trip? trip) =>
+  int numberOfCatches(_i3.Trip? trip) =>
       (super.noSuchMethod(
             Invocation.method(#numberOfCatches, [trip]),
             returnValue: 0,
@@ -9331,7 +8733,7 @@ class MockTripManager extends _i1.Mock implements _i20.TripManager {
           as int);
 
   @override
-  bool isCatchIdInTrip(_i4.Id? id) =>
+  bool isCatchIdInTrip(_i3.Id? id) =>
       (super.noSuchMethod(
             Invocation.method(#isCatchIdInTrip, [id]),
             returnValue: false,
@@ -9339,20 +8741,20 @@ class MockTripManager extends _i1.Mock implements _i20.TripManager {
           as bool);
 
   @override
-  int Function(_i4.Trip, _i4.Trip) displayNameComparator(
-    _i54.BuildContext? context,
+  int Function(_i3.Trip, _i3.Trip) displayNameComparator(
+    _i27.BuildContext? context,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#displayNameComparator, [context]),
-            returnValue: (_i4.Trip __p0, _i4.Trip __p1) => 0,
+            returnValue: (_i3.Trip __p0, _i3.Trip __p1) => 0,
           )
-          as int Function(_i4.Trip, _i4.Trip));
+          as int Function(_i3.Trip, _i3.Trip));
 
   @override
-  List<_i4.Trip> listSortedByDisplayName(
-    _i54.BuildContext? context, {
+  List<_i3.Trip> listSortedByDisplayName(
+    _i27.BuildContext? context, {
     String? filter,
-    Iterable<_i4.Id>? ids = const [],
+    Iterable<_i3.Id>? ids = const [],
   }) =>
       (super.noSuchMethod(
             Invocation.method(
@@ -9360,9 +8762,9 @@ class MockTripManager extends _i1.Mock implements _i20.TripManager {
               [context],
               {#filter: filter, #ids: ids},
             ),
-            returnValue: <_i4.Trip>[],
+            returnValue: <_i3.Trip>[],
           )
-          as List<_i4.Trip>);
+          as List<_i3.Trip>);
 
   @override
   bool nameExists(String? name) =>
@@ -9373,53 +8775,53 @@ class MockTripManager extends _i1.Mock implements _i20.TripManager {
           as bool);
 
   @override
-  String? displayNameFromId(_i54.BuildContext? context, _i4.Id? id) =>
+  String? displayNameFromId(_i27.BuildContext? context, _i3.Id? id) =>
       (super.noSuchMethod(Invocation.method(#displayNameFromId, [context, id]))
           as String?);
 
   @override
-  Set<_i4.Id> idSet({
-    Iterable<_i4.Trip>? entities = const [],
-    Iterable<_i4.Id>? ids = const [],
+  Set<_i3.Id> idSet({
+    Iterable<_i3.Trip>? entities = const [],
+    Iterable<_i3.Id>? ids = const [],
   }) =>
       (super.noSuchMethod(
             Invocation.method(#idSet, [], {#entities: entities, #ids: ids}),
-            returnValue: <_i4.Id>{},
+            returnValue: <_i3.Id>{},
           )
-          as Set<_i4.Id>);
+          as Set<_i3.Id>);
 
   @override
-  Iterable<MapEntry<String, _i4.Trip>> uuidMapEntries() =>
+  Iterable<MapEntry<String, _i3.Trip>> uuidMapEntries() =>
       (super.noSuchMethod(
             Invocation.method(#uuidMapEntries, []),
-            returnValue: <MapEntry<String, _i4.Trip>>[],
+            returnValue: <MapEntry<String, _i3.Trip>>[],
           )
-          as Iterable<MapEntry<String, _i4.Trip>>);
+          as Iterable<MapEntry<String, _i3.Trip>>);
 
   @override
-  List<_i4.Trip> list([Iterable<_i4.Id>? ids = const []]) =>
+  List<_i3.Trip> list([Iterable<_i3.Id>? ids = const []]) =>
       (super.noSuchMethod(
             Invocation.method(#list, [ids]),
-            returnValue: <_i4.Trip>[],
+            returnValue: <_i3.Trip>[],
           )
-          as List<_i4.Trip>);
+          as List<_i3.Trip>);
 
   @override
-  List<_i4.Trip> filteredList(
-    _i54.BuildContext? context,
+  List<_i3.Trip> filteredList(
+    _i27.BuildContext? context,
     String? filter, [
-    Iterable<_i4.Id>? ids = const [],
+    Iterable<_i3.Id>? ids = const [],
   ]) =>
       (super.noSuchMethod(
             Invocation.method(#filteredList, [context, filter, ids]),
-            returnValue: <_i4.Trip>[],
+            returnValue: <_i3.Trip>[],
           )
-          as List<_i4.Trip>);
+          as List<_i3.Trip>);
 
   @override
   bool idsMatchFilter(
-    Iterable<_i4.Id>? ids,
-    _i54.BuildContext? context,
+    Iterable<_i3.Id>? ids,
+    _i27.BuildContext? context,
     String? filter,
   ) =>
       (super.noSuchMethod(
@@ -9429,7 +8831,7 @@ class MockTripManager extends _i1.Mock implements _i20.TripManager {
           as bool);
 
   @override
-  bool entityExists(_i4.Id? id) =>
+  bool entityExists(_i3.Id? id) =>
       (super.noSuchMethod(
             Invocation.method(#entityExists, [id]),
             returnValue: false,
@@ -9438,8 +8840,8 @@ class MockTripManager extends _i1.Mock implements _i20.TripManager {
 
   @override
   List<String> displayNamesFromIds(
-    _i54.BuildContext? context,
-    List<_i4.Id>? ids,
+    _i27.BuildContext? context,
+    List<_i3.Id>? ids,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#displayNamesFromIds, [context, ids]),
@@ -9449,8 +8851,8 @@ class MockTripManager extends _i1.Mock implements _i20.TripManager {
 
   @override
   String formatDisplayNamesFromIds(
-    _i54.BuildContext? context,
-    List<_i4.Id>? ids, {
+    _i27.BuildContext? context,
+    List<_i3.Id>? ids, {
     String? emptyResult = '',
   }) =>
       (super.noSuchMethod(
@@ -9459,7 +8861,7 @@ class MockTripManager extends _i1.Mock implements _i20.TripManager {
               [context, ids],
               {#emptyResult: emptyResult},
             ),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(
                 #formatDisplayNamesFromIds,
@@ -9472,8 +8874,8 @@ class MockTripManager extends _i1.Mock implements _i20.TripManager {
 
   @override
   _i2.Future<int> updateAll({
-    required bool Function(_i4.Trip)? where,
-    required _i2.Future<void> Function(_i4.Trip)? apply,
+    required bool Function(_i3.Trip)? where,
+    required _i2.Future<void> Function(_i3.Trip)? apply,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#updateAll, [], {#where: where, #apply: apply}),
@@ -9482,7 +8884,7 @@ class MockTripManager extends _i1.Mock implements _i20.TripManager {
           as _i2.Future<int>);
 
   @override
-  _i2.Future<bool> delete(_i4.Id? entityId, {bool? notify = true}) =>
+  _i2.Future<bool> delete(_i3.Id? entityId, {bool? notify = true}) =>
       (super.noSuchMethod(
             Invocation.method(#delete, [entityId], {#notify: notify}),
             returnValue: _i2.Future<bool>.value(false),
@@ -9490,8 +8892,8 @@ class MockTripManager extends _i1.Mock implements _i20.TripManager {
           as _i2.Future<bool>);
 
   @override
-  int numberOf<E extends _i46.GeneratedMessage>(
-    _i4.Id? id,
+  int numberOf<E extends _i19.GeneratedMessage>(
+    _i3.Id? id,
     List<E>? items,
     bool Function(E)? matches, [
     int Function(E)? quantity,
@@ -9503,41 +8905,41 @@ class MockTripManager extends _i1.Mock implements _i20.TripManager {
           as int);
 
   @override
-  _i2.StreamSubscription<_i56.EntityEvent<_i4.Trip>> listen(
-    _i56.EntityListener<_i4.Trip>? listener,
+  _i2.StreamSubscription<_i30.EntityEvent<_i3.Trip>> listen(
+    _i30.EntityListener<_i3.Trip>? listener,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#listen, [listener]),
-            returnValue: _FakeStreamSubscription_4<_i56.EntityEvent<_i4.Trip>>(
+            returnValue: _FakeStreamSubscription_3<_i30.EntityEvent<_i3.Trip>>(
               this,
               Invocation.method(#listen, [listener]),
             ),
           )
-          as _i2.StreamSubscription<_i56.EntityEvent<_i4.Trip>>);
+          as _i2.StreamSubscription<_i30.EntityEvent<_i3.Trip>>);
 
   @override
-  void notifyAdd(_i4.Trip? entity) => super.noSuchMethod(
+  void notifyAdd(_i3.Trip? entity) => super.noSuchMethod(
     Invocation.method(#notifyAdd, [entity]),
     returnValueForMissingStub: null,
   );
 
   @override
-  void notifyDelete(_i4.Trip? entity) => super.noSuchMethod(
+  void notifyDelete(_i3.Trip? entity) => super.noSuchMethod(
     Invocation.method(#notifyDelete, [entity]),
     returnValueForMissingStub: null,
   );
 
   @override
-  void notifyUpdate(_i4.Trip? entity) => super.noSuchMethod(
+  void notifyUpdate(_i3.Trip? entity) => super.noSuchMethod(
     Invocation.method(#notifyUpdate, [entity]),
     returnValueForMissingStub: null,
   );
 
   @override
-  _i2.StreamSubscription<_i56.EntityEvent<_i4.Trip>> addTypedListener({
-    void Function(_i4.Trip)? onAdd,
-    void Function(_i4.Trip)? onDelete,
-    void Function(_i4.Trip)? onUpdate,
+  _i2.StreamSubscription<_i30.EntityEvent<_i3.Trip>> addTypedListener({
+    void Function(_i3.Trip)? onAdd,
+    void Function(_i3.Trip)? onDelete,
+    void Function(_i3.Trip)? onUpdate,
     void Function()? onReset,
   }) =>
       (super.noSuchMethod(
@@ -9547,7 +8949,7 @@ class MockTripManager extends _i1.Mock implements _i20.TripManager {
               #onUpdate: onUpdate,
               #onReset: onReset,
             }),
-            returnValue: _FakeStreamSubscription_4<_i56.EntityEvent<_i4.Trip>>(
+            returnValue: _FakeStreamSubscription_3<_i30.EntityEvent<_i3.Trip>>(
               this,
               Invocation.method(#addTypedListener, [], {
                 #onAdd: onAdd,
@@ -9557,14 +8959,14 @@ class MockTripManager extends _i1.Mock implements _i20.TripManager {
               }),
             ),
           )
-          as _i2.StreamSubscription<_i56.EntityEvent<_i4.Trip>>);
+          as _i2.StreamSubscription<_i30.EntityEvent<_i3.Trip>>);
 }
 
 /// A class which mocks [UserPreferenceManager].
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockUserPreferenceManager extends _i1.Mock
-    implements _i73.UserPreferenceManager {
+    implements _i64.UserPreferenceManager {
   MockUserPreferenceManager() {
     _i1.throwOnMissingStub(this);
   }
@@ -9573,7 +8975,7 @@ class MockUserPreferenceManager extends _i1.Mock
   String get tableName =>
       (super.noSuchMethod(
             Invocation.getter(#tableName),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#tableName),
             ),
@@ -9581,44 +8983,44 @@ class MockUserPreferenceManager extends _i1.Mock
           as String);
 
   @override
-  List<_i4.Id> get atmosphereFieldIds =>
+  List<_i3.Id> get atmosphereFieldIds =>
       (super.noSuchMethod(
             Invocation.getter(#atmosphereFieldIds),
-            returnValue: <_i4.Id>[],
+            returnValue: <_i3.Id>[],
           )
-          as List<_i4.Id>);
+          as List<_i3.Id>);
 
   @override
-  List<_i4.Id> get baitVariantFieldIds =>
+  List<_i3.Id> get baitVariantFieldIds =>
       (super.noSuchMethod(
             Invocation.getter(#baitVariantFieldIds),
-            returnValue: <_i4.Id>[],
+            returnValue: <_i3.Id>[],
           )
-          as List<_i4.Id>);
+          as List<_i3.Id>);
 
   @override
-  List<_i4.Id> get catchFieldIds =>
+  List<_i3.Id> get catchFieldIds =>
       (super.noSuchMethod(
             Invocation.getter(#catchFieldIds),
-            returnValue: <_i4.Id>[],
+            returnValue: <_i3.Id>[],
           )
-          as List<_i4.Id>);
+          as List<_i3.Id>);
 
   @override
-  List<_i4.Id> get tripFieldIds =>
+  List<_i3.Id> get tripFieldIds =>
       (super.noSuchMethod(
             Invocation.getter(#tripFieldIds),
-            returnValue: <_i4.Id>[],
+            returnValue: <_i3.Id>[],
           )
-          as List<_i4.Id>);
+          as List<_i3.Id>);
 
   @override
-  List<_i4.Id> get gearFieldIds =>
+  List<_i3.Id> get gearFieldIds =>
       (super.noSuchMethod(
             Invocation.getter(#gearFieldIds),
-            returnValue: <_i4.Id>[],
+            returnValue: <_i3.Id>[],
           )
-          as List<_i4.Id>);
+          as List<_i3.Id>);
 
   @override
   bool get autoSetTripFields =>
@@ -9637,158 +9039,158 @@ class MockUserPreferenceManager extends _i1.Mock
           as bool);
 
   @override
-  _i4.MeasurementSystem get tideHeightSystem =>
+  _i3.MeasurementSystem get tideHeightSystem =>
       (super.noSuchMethod(
             Invocation.getter(#tideHeightSystem),
-            returnValue: _FakeMeasurementSystem_74(
+            returnValue: _FakeMeasurementSystem_47(
               this,
               Invocation.getter(#tideHeightSystem),
             ),
           )
-          as _i4.MeasurementSystem);
+          as _i3.MeasurementSystem);
 
   @override
-  _i4.MeasurementSystem get catchLengthSystem =>
+  _i3.MeasurementSystem get catchLengthSystem =>
       (super.noSuchMethod(
             Invocation.getter(#catchLengthSystem),
-            returnValue: _FakeMeasurementSystem_74(
+            returnValue: _FakeMeasurementSystem_47(
               this,
               Invocation.getter(#catchLengthSystem),
             ),
           )
-          as _i4.MeasurementSystem);
+          as _i3.MeasurementSystem);
 
   @override
-  _i4.MeasurementSystem get catchWeightSystem =>
+  _i3.MeasurementSystem get catchWeightSystem =>
       (super.noSuchMethod(
             Invocation.getter(#catchWeightSystem),
-            returnValue: _FakeMeasurementSystem_74(
+            returnValue: _FakeMeasurementSystem_47(
               this,
               Invocation.getter(#catchWeightSystem),
             ),
           )
-          as _i4.MeasurementSystem);
+          as _i3.MeasurementSystem);
 
   @override
-  _i4.MeasurementSystem get waterDepthSystem =>
+  _i3.MeasurementSystem get waterDepthSystem =>
       (super.noSuchMethod(
             Invocation.getter(#waterDepthSystem),
-            returnValue: _FakeMeasurementSystem_74(
+            returnValue: _FakeMeasurementSystem_47(
               this,
               Invocation.getter(#waterDepthSystem),
             ),
           )
-          as _i4.MeasurementSystem);
+          as _i3.MeasurementSystem);
 
   @override
-  _i4.MeasurementSystem get waterTemperatureSystem =>
+  _i3.MeasurementSystem get waterTemperatureSystem =>
       (super.noSuchMethod(
             Invocation.getter(#waterTemperatureSystem),
-            returnValue: _FakeMeasurementSystem_74(
+            returnValue: _FakeMeasurementSystem_47(
               this,
               Invocation.getter(#waterTemperatureSystem),
             ),
           )
-          as _i4.MeasurementSystem);
+          as _i3.MeasurementSystem);
 
   @override
-  _i4.MeasurementSystem get airTemperatureSystem =>
+  _i3.MeasurementSystem get airTemperatureSystem =>
       (super.noSuchMethod(
             Invocation.getter(#airTemperatureSystem),
-            returnValue: _FakeMeasurementSystem_74(
+            returnValue: _FakeMeasurementSystem_47(
               this,
               Invocation.getter(#airTemperatureSystem),
             ),
           )
-          as _i4.MeasurementSystem);
+          as _i3.MeasurementSystem);
 
   @override
-  _i4.MeasurementSystem get airPressureSystem =>
+  _i3.MeasurementSystem get airPressureSystem =>
       (super.noSuchMethod(
             Invocation.getter(#airPressureSystem),
-            returnValue: _FakeMeasurementSystem_74(
+            returnValue: _FakeMeasurementSystem_47(
               this,
               Invocation.getter(#airPressureSystem),
             ),
           )
-          as _i4.MeasurementSystem);
+          as _i3.MeasurementSystem);
 
   @override
-  _i4.Unit get airPressureImperialUnit =>
+  _i3.Unit get airPressureImperialUnit =>
       (super.noSuchMethod(
             Invocation.getter(#airPressureImperialUnit),
-            returnValue: _FakeUnit_75(
+            returnValue: _FakeUnit_48(
               this,
               Invocation.getter(#airPressureImperialUnit),
             ),
           )
-          as _i4.Unit);
+          as _i3.Unit);
 
   @override
-  _i4.MeasurementSystem get airVisibilitySystem =>
+  _i3.MeasurementSystem get airVisibilitySystem =>
       (super.noSuchMethod(
             Invocation.getter(#airVisibilitySystem),
-            returnValue: _FakeMeasurementSystem_74(
+            returnValue: _FakeMeasurementSystem_47(
               this,
               Invocation.getter(#airVisibilitySystem),
             ),
           )
-          as _i4.MeasurementSystem);
+          as _i3.MeasurementSystem);
 
   @override
-  _i4.MeasurementSystem get windSpeedSystem =>
+  _i3.MeasurementSystem get windSpeedSystem =>
       (super.noSuchMethod(
             Invocation.getter(#windSpeedSystem),
-            returnValue: _FakeMeasurementSystem_74(
+            returnValue: _FakeMeasurementSystem_47(
               this,
               Invocation.getter(#windSpeedSystem),
             ),
           )
-          as _i4.MeasurementSystem);
+          as _i3.MeasurementSystem);
 
   @override
-  _i4.Unit get windSpeedMetricUnit =>
+  _i3.Unit get windSpeedMetricUnit =>
       (super.noSuchMethod(
             Invocation.getter(#windSpeedMetricUnit),
-            returnValue: _FakeUnit_75(
+            returnValue: _FakeUnit_48(
               this,
               Invocation.getter(#windSpeedMetricUnit),
             ),
           )
-          as _i4.Unit);
+          as _i3.Unit);
 
   @override
-  _i4.MeasurementSystem get rodLengthSystem =>
+  _i3.MeasurementSystem get rodLengthSystem =>
       (super.noSuchMethod(
             Invocation.getter(#rodLengthSystem),
-            returnValue: _FakeMeasurementSystem_74(
+            returnValue: _FakeMeasurementSystem_47(
               this,
               Invocation.getter(#rodLengthSystem),
             ),
           )
-          as _i4.MeasurementSystem);
+          as _i3.MeasurementSystem);
 
   @override
-  _i4.MeasurementSystem get leaderLengthSystem =>
+  _i3.MeasurementSystem get leaderLengthSystem =>
       (super.noSuchMethod(
             Invocation.getter(#leaderLengthSystem),
-            returnValue: _FakeMeasurementSystem_74(
+            returnValue: _FakeMeasurementSystem_47(
               this,
               Invocation.getter(#leaderLengthSystem),
             ),
           )
-          as _i4.MeasurementSystem);
+          as _i3.MeasurementSystem);
 
   @override
-  _i4.MeasurementSystem get tippetLengthSystem =>
+  _i3.MeasurementSystem get tippetLengthSystem =>
       (super.noSuchMethod(
             Invocation.getter(#tippetLengthSystem),
-            returnValue: _FakeMeasurementSystem_74(
+            returnValue: _FakeMeasurementSystem_47(
               this,
               Invocation.getter(#tippetLengthSystem),
             ),
           )
-          as _i4.MeasurementSystem);
+          as _i3.MeasurementSystem);
 
   @override
   bool get autoFetchAtmosphere =>
@@ -9812,26 +9214,26 @@ class MockUserPreferenceManager extends _i1.Mock
           as bool);
 
   @override
-  _i4.MultiMeasurement get fishingSpotDistance =>
+  _i3.MultiMeasurement get fishingSpotDistance =>
       (super.noSuchMethod(
             Invocation.getter(#fishingSpotDistance),
-            returnValue: _FakeMultiMeasurement_76(
+            returnValue: _FakeMultiMeasurement_49(
               this,
               Invocation.getter(#fishingSpotDistance),
             ),
           )
-          as _i4.MultiMeasurement);
+          as _i3.MultiMeasurement);
 
   @override
-  _i4.MultiMeasurement get minGpsTrailDistance =>
+  _i3.MultiMeasurement get minGpsTrailDistance =>
       (super.noSuchMethod(
             Invocation.getter(#minGpsTrailDistance),
-            returnValue: _FakeMultiMeasurement_76(
+            returnValue: _FakeMultiMeasurement_49(
               this,
               Invocation.getter(#minGpsTrailDistance),
             ),
           )
-          as _i4.MultiMeasurement);
+          as _i3.MultiMeasurement);
 
   @override
   bool get didOnboard =>
@@ -9852,20 +9254,20 @@ class MockUserPreferenceManager extends _i1.Mock
           as bool);
 
   @override
-  _i74.ThemeMode get themeMode =>
+  _i65.ThemeMode get themeMode =>
       (super.noSuchMethod(
             Invocation.getter(#themeMode),
-            returnValue: _i74.ThemeMode.system,
+            returnValue: _i65.ThemeMode.system,
           )
-          as _i74.ThemeMode);
+          as _i65.ThemeMode);
 
   @override
-  Map<_i4.Id, int> get speciesCounter =>
+  Map<_i3.Id, int> get speciesCounter =>
       (super.noSuchMethod(
             Invocation.getter(#speciesCounter),
-            returnValue: <_i4.Id, int>{},
+            returnValue: <_i3.Id, int>{},
           )
-          as Map<_i4.Id, int>);
+          as Map<_i3.Id, int>);
 
   @override
   bool get didShowTranslationWarning =>
@@ -10017,7 +9419,7 @@ class MockUserPreferenceManager extends _i1.Mock
       super.noSuchMethod(Invocation.method(#preference, [key]));
 
   @override
-  _i2.Future<void> setAtmosphereFieldIds(List<_i4.Id>? ids) =>
+  _i2.Future<void> setAtmosphereFieldIds(List<_i3.Id>? ids) =>
       (super.noSuchMethod(
             Invocation.method(#setAtmosphereFieldIds, [ids]),
             returnValue: _i2.Future<void>.value(),
@@ -10026,7 +9428,7 @@ class MockUserPreferenceManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  _i2.Future<void> setBaitVariantFieldIds(List<_i4.Id>? ids) =>
+  _i2.Future<void> setBaitVariantFieldIds(List<_i3.Id>? ids) =>
       (super.noSuchMethod(
             Invocation.method(#setBaitVariantFieldIds, [ids]),
             returnValue: _i2.Future<void>.value(),
@@ -10035,7 +9437,7 @@ class MockUserPreferenceManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  _i2.Future<void> setCatchFieldIds(List<_i4.Id>? ids) =>
+  _i2.Future<void> setCatchFieldIds(List<_i3.Id>? ids) =>
       (super.noSuchMethod(
             Invocation.method(#setCatchFieldIds, [ids]),
             returnValue: _i2.Future<void>.value(),
@@ -10044,7 +9446,7 @@ class MockUserPreferenceManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  _i2.Future<void> setTripFieldIds(List<_i4.Id>? ids) =>
+  _i2.Future<void> setTripFieldIds(List<_i3.Id>? ids) =>
       (super.noSuchMethod(
             Invocation.method(#setTripFieldIds, [ids]),
             returnValue: _i2.Future<void>.value(),
@@ -10053,7 +9455,7 @@ class MockUserPreferenceManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  _i2.Future<void> setGearFieldIds(List<_i4.Id>? ids) =>
+  _i2.Future<void> setGearFieldIds(List<_i3.Id>? ids) =>
       (super.noSuchMethod(
             Invocation.method(#setGearFieldIds, [ids]),
             returnValue: _i2.Future<void>.value(),
@@ -10080,7 +9482,7 @@ class MockUserPreferenceManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  _i2.Future<void> setTideHeightSystem(_i4.MeasurementSystem? system) =>
+  _i2.Future<void> setTideHeightSystem(_i3.MeasurementSystem? system) =>
       (super.noSuchMethod(
             Invocation.method(#setTideHeightSystem, [system]),
             returnValue: _i2.Future<void>.value(),
@@ -10089,7 +9491,7 @@ class MockUserPreferenceManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  _i2.Future<void> setCatchLengthSystem(_i4.MeasurementSystem? system) =>
+  _i2.Future<void> setCatchLengthSystem(_i3.MeasurementSystem? system) =>
       (super.noSuchMethod(
             Invocation.method(#setCatchLengthSystem, [system]),
             returnValue: _i2.Future<void>.value(),
@@ -10098,7 +9500,7 @@ class MockUserPreferenceManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  _i2.Future<void> setCatchWeightSystem(_i4.MeasurementSystem? system) =>
+  _i2.Future<void> setCatchWeightSystem(_i3.MeasurementSystem? system) =>
       (super.noSuchMethod(
             Invocation.method(#setCatchWeightSystem, [system]),
             returnValue: _i2.Future<void>.value(),
@@ -10107,7 +9509,7 @@ class MockUserPreferenceManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  _i2.Future<void> setWaterDepthSystem(_i4.MeasurementSystem? system) =>
+  _i2.Future<void> setWaterDepthSystem(_i3.MeasurementSystem? system) =>
       (super.noSuchMethod(
             Invocation.method(#setWaterDepthSystem, [system]),
             returnValue: _i2.Future<void>.value(),
@@ -10116,7 +9518,7 @@ class MockUserPreferenceManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  _i2.Future<void> setWaterTemperatureSystem(_i4.MeasurementSystem? system) =>
+  _i2.Future<void> setWaterTemperatureSystem(_i3.MeasurementSystem? system) =>
       (super.noSuchMethod(
             Invocation.method(#setWaterTemperatureSystem, [system]),
             returnValue: _i2.Future<void>.value(),
@@ -10125,7 +9527,7 @@ class MockUserPreferenceManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  _i2.Future<void> setAirTemperatureSystem(_i4.MeasurementSystem? system) =>
+  _i2.Future<void> setAirTemperatureSystem(_i3.MeasurementSystem? system) =>
       (super.noSuchMethod(
             Invocation.method(#setAirTemperatureSystem, [system]),
             returnValue: _i2.Future<void>.value(),
@@ -10134,7 +9536,7 @@ class MockUserPreferenceManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  _i2.Future<void> setAirPressureSystem(_i4.MeasurementSystem? system) =>
+  _i2.Future<void> setAirPressureSystem(_i3.MeasurementSystem? system) =>
       (super.noSuchMethod(
             Invocation.method(#setAirPressureSystem, [system]),
             returnValue: _i2.Future<void>.value(),
@@ -10143,7 +9545,7 @@ class MockUserPreferenceManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  _i2.Future<void> setAirPressureImperialUnit(_i4.Unit? unit) =>
+  _i2.Future<void> setAirPressureImperialUnit(_i3.Unit? unit) =>
       (super.noSuchMethod(
             Invocation.method(#setAirPressureImperialUnit, [unit]),
             returnValue: _i2.Future<void>.value(),
@@ -10152,7 +9554,7 @@ class MockUserPreferenceManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  _i2.Future<void> setAirVisibilitySystem(_i4.MeasurementSystem? system) =>
+  _i2.Future<void> setAirVisibilitySystem(_i3.MeasurementSystem? system) =>
       (super.noSuchMethod(
             Invocation.method(#setAirVisibilitySystem, [system]),
             returnValue: _i2.Future<void>.value(),
@@ -10161,7 +9563,7 @@ class MockUserPreferenceManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  _i2.Future<void> setWindSpeedSystem(_i4.MeasurementSystem? system) =>
+  _i2.Future<void> setWindSpeedSystem(_i3.MeasurementSystem? system) =>
       (super.noSuchMethod(
             Invocation.method(#setWindSpeedSystem, [system]),
             returnValue: _i2.Future<void>.value(),
@@ -10170,7 +9572,7 @@ class MockUserPreferenceManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  _i2.Future<void> setWindSpeedMetricUnit(_i4.Unit? unit) =>
+  _i2.Future<void> setWindSpeedMetricUnit(_i3.Unit? unit) =>
       (super.noSuchMethod(
             Invocation.method(#setWindSpeedMetricUnit, [unit]),
             returnValue: _i2.Future<void>.value(),
@@ -10179,7 +9581,7 @@ class MockUserPreferenceManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  _i2.Future<void> setRodLengthSystem(_i4.MeasurementSystem? system) =>
+  _i2.Future<void> setRodLengthSystem(_i3.MeasurementSystem? system) =>
       (super.noSuchMethod(
             Invocation.method(#setRodLengthSystem, [system]),
             returnValue: _i2.Future<void>.value(),
@@ -10188,7 +9590,7 @@ class MockUserPreferenceManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  _i2.Future<void> setLeaderLengthSystem(_i4.MeasurementSystem? system) =>
+  _i2.Future<void> setLeaderLengthSystem(_i3.MeasurementSystem? system) =>
       (super.noSuchMethod(
             Invocation.method(#setLeaderLengthSystem, [system]),
             returnValue: _i2.Future<void>.value(),
@@ -10197,7 +9599,7 @@ class MockUserPreferenceManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  _i2.Future<void> setTippetLengthSystem(_i4.MeasurementSystem? system) =>
+  _i2.Future<void> setTippetLengthSystem(_i3.MeasurementSystem? system) =>
       (super.noSuchMethod(
             Invocation.method(#setTippetLengthSystem, [system]),
             returnValue: _i2.Future<void>.value(),
@@ -10233,7 +9635,7 @@ class MockUserPreferenceManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  _i2.Future<void> setFishingSpotDistance(_i4.MultiMeasurement? distance) =>
+  _i2.Future<void> setFishingSpotDistance(_i3.MultiMeasurement? distance) =>
       (super.noSuchMethod(
             Invocation.method(#setFishingSpotDistance, [distance]),
             returnValue: _i2.Future<void>.value(),
@@ -10242,7 +9644,7 @@ class MockUserPreferenceManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  _i2.Future<void> setMinGpsTrailDistance(_i4.MultiMeasurement? distance) =>
+  _i2.Future<void> setMinGpsTrailDistance(_i3.MultiMeasurement? distance) =>
       (super.noSuchMethod(
             Invocation.method(#setMinGpsTrailDistance, [distance]),
             returnValue: _i2.Future<void>.value(),
@@ -10296,7 +9698,7 @@ class MockUserPreferenceManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  _i2.Future<void> setSelectedReportId(_i4.Id? id) =>
+  _i2.Future<void> setSelectedReportId(_i3.Id? id) =>
       (super.noSuchMethod(
             Invocation.method(#setSelectedReportId, [id]),
             returnValue: _i2.Future<void>.value(),
@@ -10323,7 +9725,7 @@ class MockUserPreferenceManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  _i2.Future<void> setStatsDateRange(_i75.DateRange? dateRange) =>
+  _i2.Future<void> setStatsDateRange(_i66.DateRange? dateRange) =>
       (super.noSuchMethod(
             Invocation.method(#setStatsDateRange, [dateRange]),
             returnValue: _i2.Future<void>.value(),
@@ -10332,7 +9734,7 @@ class MockUserPreferenceManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  _i2.Future<void> setThemeMode(_i74.ThemeMode? themeMode) =>
+  _i2.Future<void> setThemeMode(_i65.ThemeMode? themeMode) =>
       (super.noSuchMethod(
             Invocation.method(#setThemeMode, [themeMode]),
             returnValue: _i2.Future<void>.value(),
@@ -10341,7 +9743,7 @@ class MockUserPreferenceManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  _i2.Future<void> setCatchListItemSubtitleFieldId(_i4.Id? id) =>
+  _i2.Future<void> setCatchListItemSubtitleFieldId(_i3.Id? id) =>
       (super.noSuchMethod(
             Invocation.method(#setCatchListItemSubtitleFieldId, [id]),
             returnValue: _i2.Future<void>.value(),
@@ -10368,7 +9770,7 @@ class MockUserPreferenceManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  _i2.Future<void> setSpeciesCounter(Map<_i4.Id, int>? counts) =>
+  _i2.Future<void> setSpeciesCounter(Map<_i3.Id, int>? counts) =>
       (super.noSuchMethod(
             Invocation.method(#setSpeciesCounter, [counts]),
             returnValue: _i2.Future<void>.value(),
@@ -10421,7 +9823,7 @@ class MockUserPreferenceManager extends _i1.Mock
           as List<String>);
 
   @override
-  _i2.Future<void> putId(String? key, _i4.Id? value) =>
+  _i2.Future<void> putId(String? key, _i3.Id? value) =>
       (super.noSuchMethod(
             Invocation.method(#putId, [key, value]),
             returnValue: _i2.Future<void>.value(),
@@ -10430,11 +9832,11 @@ class MockUserPreferenceManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  _i4.Id? id(String? key) =>
-      (super.noSuchMethod(Invocation.method(#id, [key])) as _i4.Id?);
+  _i3.Id? id(String? key) =>
+      (super.noSuchMethod(Invocation.method(#id, [key])) as _i3.Id?);
 
   @override
-  _i2.Future<void> putIdCollection(String? key, Iterable<_i4.Id>? value) =>
+  _i2.Future<void> putIdCollection(String? key, Iterable<_i3.Id>? value) =>
       (super.noSuchMethod(
             Invocation.method(#putIdCollection, [key, value]),
             returnValue: _i2.Future<void>.value(),
@@ -10443,23 +9845,23 @@ class MockUserPreferenceManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  List<_i4.Id> idList(String? key) =>
+  List<_i3.Id> idList(String? key) =>
       (super.noSuchMethod(
             Invocation.method(#idList, [key]),
-            returnValue: <_i4.Id>[],
+            returnValue: <_i3.Id>[],
           )
-          as List<_i4.Id>);
+          as List<_i3.Id>);
 
   @override
-  Map<_i4.Id, T> idMap<T>(String? key) =>
+  Map<_i3.Id, T> idMap<T>(String? key) =>
       (super.noSuchMethod(
             Invocation.method(#idMap, [key]),
-            returnValue: <_i4.Id, T>{},
+            returnValue: <_i3.Id, T>{},
           )
-          as Map<_i4.Id, T>);
+          as Map<_i3.Id, T>);
 
   @override
-  _i2.Future<void> putIdMap<T>(String? key, Map<_i4.Id, T>? value) =>
+  _i2.Future<void> putIdMap<T>(String? key, Map<_i3.Id, T>? value) =>
       (super.noSuchMethod(
             Invocation.method(#putIdMap, [key, value]),
             returnValue: _i2.Future<void>.value(),
@@ -10472,7 +9874,7 @@ class MockUserPreferenceManager extends _i1.Mock
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockWaterClarityManager extends _i1.Mock
-    implements _i21.WaterClarityManager {
+    implements _i67.WaterClarityManager {
   MockWaterClarityManager() {
     _i1.throwOnMissingStub(this);
   }
@@ -10481,7 +9883,7 @@ class MockWaterClarityManager extends _i1.Mock
   String get tableName =>
       (super.noSuchMethod(
             Invocation.getter(#tableName),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#tableName),
             ),
@@ -10489,35 +9891,24 @@ class MockWaterClarityManager extends _i1.Mock
           as String);
 
   @override
-  _i2.StreamController<_i56.EntityEvent<_i4.WaterClarity>> get controller =>
+  _i2.StreamController<_i30.EntityEvent<_i3.WaterClarity>> get controller =>
       (super.noSuchMethod(
             Invocation.getter(#controller),
             returnValue:
-                _FakeStreamController_0<_i56.EntityEvent<_i4.WaterClarity>>(
+                _FakeStreamController_0<_i30.EntityEvent<_i3.WaterClarity>>(
                   this,
                   Invocation.getter(#controller),
                 ),
           )
-          as _i2.StreamController<_i56.EntityEvent<_i4.WaterClarity>>);
+          as _i2.StreamController<_i30.EntityEvent<_i3.WaterClarity>>);
 
   @override
-  Map<_i4.Id, _i4.WaterClarity> get entities =>
+  Map<_i3.Id, _i3.WaterClarity> get entities =>
       (super.noSuchMethod(
             Invocation.getter(#entities),
-            returnValue: <_i4.Id, _i4.WaterClarity>{},
+            returnValue: <_i3.Id, _i3.WaterClarity>{},
           )
-          as Map<_i4.Id, _i4.WaterClarity>);
-
-  @override
-  _i3.AppManager get appManager =>
-      (super.noSuchMethod(
-            Invocation.getter(#appManager),
-            returnValue: _FakeAppManager_1(
-              this,
-              Invocation.getter(#appManager),
-            ),
-          )
-          as _i3.AppManager);
+          as Map<_i3.Id, _i3.WaterClarity>);
 
   @override
   int get entityCount =>
@@ -10530,37 +9921,37 @@ class MockWaterClarityManager extends _i1.Mock
           as bool);
 
   @override
-  _i2.Stream<_i56.EntityEvent<_i4.WaterClarity>> get stream =>
+  _i2.Stream<_i30.EntityEvent<_i3.WaterClarity>> get stream =>
       (super.noSuchMethod(
             Invocation.getter(#stream),
-            returnValue: _i2.Stream<_i56.EntityEvent<_i4.WaterClarity>>.empty(),
+            returnValue: _i2.Stream<_i30.EntityEvent<_i3.WaterClarity>>.empty(),
           )
-          as _i2.Stream<_i56.EntityEvent<_i4.WaterClarity>>);
+          as _i2.Stream<_i30.EntityEvent<_i3.WaterClarity>>);
 
   @override
-  _i4.WaterClarity entityFromBytes(List<int>? bytes) =>
+  _i3.WaterClarity entityFromBytes(List<int>? bytes) =>
       (super.noSuchMethod(
             Invocation.method(#entityFromBytes, [bytes]),
-            returnValue: _FakeWaterClarity_77(
+            returnValue: _FakeWaterClarity_50(
               this,
               Invocation.method(#entityFromBytes, [bytes]),
             ),
           )
-          as _i4.WaterClarity);
+          as _i3.WaterClarity);
 
   @override
-  _i4.Id id(_i4.WaterClarity? entity) =>
+  _i3.Id id(_i3.WaterClarity? entity) =>
       (super.noSuchMethod(
             Invocation.method(#id, [entity]),
-            returnValue: _FakeId_3(this, Invocation.method(#id, [entity])),
+            returnValue: _FakeId_2(this, Invocation.method(#id, [entity])),
           )
-          as _i4.Id);
+          as _i3.Id);
 
   @override
-  String name(_i4.WaterClarity? entity) =>
+  String name(_i3.WaterClarity? entity) =>
       (super.noSuchMethod(
             Invocation.method(#name, [entity]),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#name, [entity]),
             ),
@@ -10568,7 +9959,7 @@ class MockWaterClarityManager extends _i1.Mock
           as String);
 
   @override
-  int numberOfCatches(_i4.Id? clarityId) =>
+  int numberOfCatches(_i3.Id? clarityId) =>
       (super.noSuchMethod(
             Invocation.method(#numberOfCatches, [clarityId]),
             returnValue: 0,
@@ -10576,10 +9967,10 @@ class MockWaterClarityManager extends _i1.Mock
           as int);
 
   @override
-  String deleteMessage(_i54.BuildContext? context, _i4.WaterClarity? clarity) =>
+  String deleteMessage(_i27.BuildContext? context, _i3.WaterClarity? clarity) =>
       (super.noSuchMethod(
             Invocation.method(#deleteMessage, [context, clarity]),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#deleteMessage, [context, clarity]),
             ),
@@ -10587,20 +9978,20 @@ class MockWaterClarityManager extends _i1.Mock
           as String);
 
   @override
-  int Function(_i4.WaterClarity, _i4.WaterClarity) displayNameComparator(
-    _i54.BuildContext? context,
+  int Function(_i3.WaterClarity, _i3.WaterClarity) displayNameComparator(
+    _i27.BuildContext? context,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#displayNameComparator, [context]),
-            returnValue: (_i4.WaterClarity __p0, _i4.WaterClarity __p1) => 0,
+            returnValue: (_i3.WaterClarity __p0, _i3.WaterClarity __p1) => 0,
           )
-          as int Function(_i4.WaterClarity, _i4.WaterClarity));
+          as int Function(_i3.WaterClarity, _i3.WaterClarity));
 
   @override
-  List<_i4.WaterClarity> listSortedByDisplayName(
-    _i54.BuildContext? context, {
+  List<_i3.WaterClarity> listSortedByDisplayName(
+    _i27.BuildContext? context, {
     String? filter,
-    Iterable<_i4.Id>? ids = const [],
+    Iterable<_i3.Id>? ids = const [],
   }) =>
       (super.noSuchMethod(
             Invocation.method(
@@ -10608,15 +9999,15 @@ class MockWaterClarityManager extends _i1.Mock
               [context],
               {#filter: filter, #ids: ids},
             ),
-            returnValue: <_i4.WaterClarity>[],
+            returnValue: <_i3.WaterClarity>[],
           )
-          as List<_i4.WaterClarity>);
+          as List<_i3.WaterClarity>);
 
   @override
-  String displayName(_i54.BuildContext? context, _i4.WaterClarity? entity) =>
+  String displayName(_i27.BuildContext? context, _i3.WaterClarity? entity) =>
       (super.noSuchMethod(
             Invocation.method(#displayName, [context, entity]),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#displayName, [context, entity]),
             ),
@@ -10624,7 +10015,7 @@ class MockWaterClarityManager extends _i1.Mock
           as String);
 
   @override
-  bool matchesFilter(_i4.Id? id, _i54.BuildContext? context, String? filter) =>
+  bool matchesFilter(_i3.Id? id, _i27.BuildContext? context, String? filter) =>
       (super.noSuchMethod(
             Invocation.method(#matchesFilter, [id, context, filter]),
             returnValue: false,
@@ -10640,7 +10031,7 @@ class MockWaterClarityManager extends _i1.Mock
           as bool);
 
   @override
-  String? displayNameFromId(_i54.BuildContext? context, _i4.Id? id) =>
+  String? displayNameFromId(_i27.BuildContext? context, _i3.Id? id) =>
       (super.noSuchMethod(Invocation.method(#displayNameFromId, [context, id]))
           as String?);
 
@@ -10654,48 +10045,48 @@ class MockWaterClarityManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  Set<_i4.Id> idSet({
-    Iterable<_i4.WaterClarity>? entities = const [],
-    Iterable<_i4.Id>? ids = const [],
+  Set<_i3.Id> idSet({
+    Iterable<_i3.WaterClarity>? entities = const [],
+    Iterable<_i3.Id>? ids = const [],
   }) =>
       (super.noSuchMethod(
             Invocation.method(#idSet, [], {#entities: entities, #ids: ids}),
-            returnValue: <_i4.Id>{},
+            returnValue: <_i3.Id>{},
           )
-          as Set<_i4.Id>);
+          as Set<_i3.Id>);
 
   @override
-  Iterable<MapEntry<String, _i4.WaterClarity>> uuidMapEntries() =>
+  Iterable<MapEntry<String, _i3.WaterClarity>> uuidMapEntries() =>
       (super.noSuchMethod(
             Invocation.method(#uuidMapEntries, []),
-            returnValue: <MapEntry<String, _i4.WaterClarity>>[],
+            returnValue: <MapEntry<String, _i3.WaterClarity>>[],
           )
-          as Iterable<MapEntry<String, _i4.WaterClarity>>);
+          as Iterable<MapEntry<String, _i3.WaterClarity>>);
 
   @override
-  List<_i4.WaterClarity> list([Iterable<_i4.Id>? ids = const []]) =>
+  List<_i3.WaterClarity> list([Iterable<_i3.Id>? ids = const []]) =>
       (super.noSuchMethod(
             Invocation.method(#list, [ids]),
-            returnValue: <_i4.WaterClarity>[],
+            returnValue: <_i3.WaterClarity>[],
           )
-          as List<_i4.WaterClarity>);
+          as List<_i3.WaterClarity>);
 
   @override
-  List<_i4.WaterClarity> filteredList(
-    _i54.BuildContext? context,
+  List<_i3.WaterClarity> filteredList(
+    _i27.BuildContext? context,
     String? filter, [
-    Iterable<_i4.Id>? ids = const [],
+    Iterable<_i3.Id>? ids = const [],
   ]) =>
       (super.noSuchMethod(
             Invocation.method(#filteredList, [context, filter, ids]),
-            returnValue: <_i4.WaterClarity>[],
+            returnValue: <_i3.WaterClarity>[],
           )
-          as List<_i4.WaterClarity>);
+          as List<_i3.WaterClarity>);
 
   @override
   bool idsMatchFilter(
-    Iterable<_i4.Id>? ids,
-    _i54.BuildContext? context,
+    Iterable<_i3.Id>? ids,
+    _i27.BuildContext? context,
     String? filter,
   ) =>
       (super.noSuchMethod(
@@ -10705,7 +10096,7 @@ class MockWaterClarityManager extends _i1.Mock
           as bool);
 
   @override
-  bool entityExists(_i4.Id? id) =>
+  bool entityExists(_i3.Id? id) =>
       (super.noSuchMethod(
             Invocation.method(#entityExists, [id]),
             returnValue: false,
@@ -10714,8 +10105,8 @@ class MockWaterClarityManager extends _i1.Mock
 
   @override
   List<String> displayNamesFromIds(
-    _i54.BuildContext? context,
-    List<_i4.Id>? ids,
+    _i27.BuildContext? context,
+    List<_i3.Id>? ids,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#displayNamesFromIds, [context, ids]),
@@ -10725,8 +10116,8 @@ class MockWaterClarityManager extends _i1.Mock
 
   @override
   String formatDisplayNamesFromIds(
-    _i54.BuildContext? context,
-    List<_i4.Id>? ids, {
+    _i27.BuildContext? context,
+    List<_i3.Id>? ids, {
     String? emptyResult = '',
   }) =>
       (super.noSuchMethod(
@@ -10735,7 +10126,7 @@ class MockWaterClarityManager extends _i1.Mock
               [context, ids],
               {#emptyResult: emptyResult},
             ),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(
                 #formatDisplayNamesFromIds,
@@ -10748,7 +10139,7 @@ class MockWaterClarityManager extends _i1.Mock
 
   @override
   _i2.Future<bool> addOrUpdate(
-    _i4.WaterClarity? entity, {
+    _i3.WaterClarity? entity, {
     bool? notify = true,
   }) =>
       (super.noSuchMethod(
@@ -10759,8 +10150,8 @@ class MockWaterClarityManager extends _i1.Mock
 
   @override
   _i2.Future<int> updateAll({
-    required bool Function(_i4.WaterClarity)? where,
-    required _i2.Future<void> Function(_i4.WaterClarity)? apply,
+    required bool Function(_i3.WaterClarity)? where,
+    required _i2.Future<void> Function(_i3.WaterClarity)? apply,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#updateAll, [], {#where: where, #apply: apply}),
@@ -10769,7 +10160,7 @@ class MockWaterClarityManager extends _i1.Mock
           as _i2.Future<int>);
 
   @override
-  _i2.Future<bool> delete(_i4.Id? entityId, {bool? notify = true}) =>
+  _i2.Future<bool> delete(_i3.Id? entityId, {bool? notify = true}) =>
       (super.noSuchMethod(
             Invocation.method(#delete, [entityId], {#notify: notify}),
             returnValue: _i2.Future<bool>.value(false),
@@ -10777,8 +10168,8 @@ class MockWaterClarityManager extends _i1.Mock
           as _i2.Future<bool>);
 
   @override
-  int numberOf<E extends _i46.GeneratedMessage>(
-    _i4.Id? id,
+  int numberOf<E extends _i19.GeneratedMessage>(
+    _i3.Id? id,
     List<E>? items,
     bool Function(E)? matches, [
     int Function(E)? quantity,
@@ -10790,42 +10181,42 @@ class MockWaterClarityManager extends _i1.Mock
           as int);
 
   @override
-  _i2.StreamSubscription<_i56.EntityEvent<_i4.WaterClarity>> listen(
-    _i56.EntityListener<_i4.WaterClarity>? listener,
+  _i2.StreamSubscription<_i30.EntityEvent<_i3.WaterClarity>> listen(
+    _i30.EntityListener<_i3.WaterClarity>? listener,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#listen, [listener]),
             returnValue:
-                _FakeStreamSubscription_4<_i56.EntityEvent<_i4.WaterClarity>>(
+                _FakeStreamSubscription_3<_i30.EntityEvent<_i3.WaterClarity>>(
                   this,
                   Invocation.method(#listen, [listener]),
                 ),
           )
-          as _i2.StreamSubscription<_i56.EntityEvent<_i4.WaterClarity>>);
+          as _i2.StreamSubscription<_i30.EntityEvent<_i3.WaterClarity>>);
 
   @override
-  void notifyAdd(_i4.WaterClarity? entity) => super.noSuchMethod(
+  void notifyAdd(_i3.WaterClarity? entity) => super.noSuchMethod(
     Invocation.method(#notifyAdd, [entity]),
     returnValueForMissingStub: null,
   );
 
   @override
-  void notifyDelete(_i4.WaterClarity? entity) => super.noSuchMethod(
+  void notifyDelete(_i3.WaterClarity? entity) => super.noSuchMethod(
     Invocation.method(#notifyDelete, [entity]),
     returnValueForMissingStub: null,
   );
 
   @override
-  void notifyUpdate(_i4.WaterClarity? entity) => super.noSuchMethod(
+  void notifyUpdate(_i3.WaterClarity? entity) => super.noSuchMethod(
     Invocation.method(#notifyUpdate, [entity]),
     returnValueForMissingStub: null,
   );
 
   @override
-  _i2.StreamSubscription<_i56.EntityEvent<_i4.WaterClarity>> addTypedListener({
-    void Function(_i4.WaterClarity)? onAdd,
-    void Function(_i4.WaterClarity)? onDelete,
-    void Function(_i4.WaterClarity)? onUpdate,
+  _i2.StreamSubscription<_i30.EntityEvent<_i3.WaterClarity>> addTypedListener({
+    void Function(_i3.WaterClarity)? onAdd,
+    void Function(_i3.WaterClarity)? onDelete,
+    void Function(_i3.WaterClarity)? onUpdate,
     void Function()? onReset,
   }) =>
       (super.noSuchMethod(
@@ -10836,7 +10227,7 @@ class MockWaterClarityManager extends _i1.Mock
               #onReset: onReset,
             }),
             returnValue:
-                _FakeStreamSubscription_4<_i56.EntityEvent<_i4.WaterClarity>>(
+                _FakeStreamSubscription_3<_i30.EntityEvent<_i3.WaterClarity>>(
                   this,
                   Invocation.method(#addTypedListener, [], {
                     #onAdd: onAdd,
@@ -10846,13 +10237,13 @@ class MockWaterClarityManager extends _i1.Mock
                   }),
                 ),
           )
-          as _i2.StreamSubscription<_i56.EntityEvent<_i4.WaterClarity>>);
+          as _i2.StreamSubscription<_i30.EntityEvent<_i3.WaterClarity>>);
 }
 
 /// A class which mocks [CsvWrapper].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockCsvWrapper extends _i1.Mock implements _i22.CsvWrapper {
+class MockCsvWrapper extends _i1.Mock implements _i68.CsvWrapper {
   MockCsvWrapper() {
     _i1.throwOnMissingStub(this);
   }
@@ -10861,7 +10252,7 @@ class MockCsvWrapper extends _i1.Mock implements _i22.CsvWrapper {
   String convert(List<List<dynamic>?>? rows) =>
       (super.noSuchMethod(
             Invocation.method(#convert, [rows]),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#convert, [rows]),
             ),
@@ -10872,27 +10263,27 @@ class MockCsvWrapper extends _i1.Mock implements _i22.CsvWrapper {
 /// A class which mocks [ExifWrapper].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockExifWrapper extends _i1.Mock implements _i24.ExifWrapper {
+class MockExifWrapper extends _i1.Mock implements _i69.ExifWrapper {
   MockExifWrapper() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i2.Future<_i41.Exif> fromPath(String? path) =>
+  _i2.Future<_i14.Exif> fromPath(String? path) =>
       (super.noSuchMethod(
             Invocation.method(#fromPath, [path]),
-            returnValue: _i2.Future<_i41.Exif>.value(
-              _FakeExif_78(this, Invocation.method(#fromPath, [path])),
+            returnValue: _i2.Future<_i14.Exif>.value(
+              _FakeExif_51(this, Invocation.method(#fromPath, [path])),
             ),
           )
-          as _i2.Future<_i41.Exif>);
+          as _i2.Future<_i14.Exif>);
 }
 
 /// A class which mocks [GlobalKey].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockGlobalKey<T extends _i54.State<_i54.StatefulWidget>> extends _i1.Mock
-    implements _i54.GlobalKey<T> {
+class MockGlobalKey<T extends _i27.State<_i27.StatefulWidget>> extends _i1.Mock
+    implements _i27.GlobalKey<T> {
   MockGlobalKey() {
     _i1.throwOnMissingStub(this);
   }
@@ -10902,7 +10293,7 @@ class MockGlobalKey<T extends _i54.State<_i54.StatefulWidget>> extends _i1.Mock
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockGoogleSignInWrapper extends _i1.Mock
-    implements _i26.GoogleSignInWrapper {
+    implements _i70.GoogleSignInWrapper {
   MockGoogleSignInWrapper() {
     _i1.throwOnMissingStub(this);
   }
@@ -10919,17 +10310,17 @@ class MockGoogleSignInWrapper extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  _i2.Future<_i38.GoogleSignInAccount> authenticate() =>
+  _i2.Future<_i11.GoogleSignInAccount> authenticate() =>
       (super.noSuchMethod(
             Invocation.method(#authenticate, []),
-            returnValue: _i2.Future<_i38.GoogleSignInAccount>.value(
-              _FakeGoogleSignInAccount_79(
+            returnValue: _i2.Future<_i11.GoogleSignInAccount>.value(
+              _FakeGoogleSignInAccount_52(
                 this,
                 Invocation.method(#authenticate, []),
               ),
             ),
           )
-          as _i2.Future<_i38.GoogleSignInAccount>);
+          as _i2.Future<_i11.GoogleSignInAccount>);
 
   @override
   _i2.Future<void> signOut() =>
@@ -10954,24 +10345,24 @@ class MockGoogleSignInWrapper extends _i1.Mock
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockImageCompressWrapper extends _i1.Mock
-    implements _i27.ImageCompressWrapper {
+    implements _i71.ImageCompressWrapper {
   MockImageCompressWrapper() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i2.Future<_i58.Uint8List?> compress(String? path, int? quality, int? size) =>
+  _i2.Future<_i33.Uint8List?> compress(String? path, int? quality, int? size) =>
       (super.noSuchMethod(
             Invocation.method(#compress, [path, quality, size]),
-            returnValue: _i2.Future<_i58.Uint8List?>.value(),
+            returnValue: _i2.Future<_i33.Uint8List?>.value(),
           )
-          as _i2.Future<_i58.Uint8List?>);
+          as _i2.Future<_i33.Uint8List?>);
 }
 
 /// A class which mocks [IsolatesWrapper].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockIsolatesWrapper extends _i1.Mock implements _i29.IsolatesWrapper {
+class MockIsolatesWrapper extends _i1.Mock implements _i72.IsolatesWrapper {
   MockIsolatesWrapper() {
     _i1.throwOnMissingStub(this);
   }
@@ -10992,33 +10383,33 @@ class MockIsolatesWrapper extends _i1.Mock implements _i29.IsolatesWrapper {
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockLocalNotificationsWrapper extends _i1.Mock
-    implements _i76.LocalNotificationsWrapper {
+    implements _i73.LocalNotificationsWrapper {
   MockLocalNotificationsWrapper() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i42.FlutterLocalNotificationsPlugin newInstance() =>
+  _i15.FlutterLocalNotificationsPlugin newInstance() =>
       (super.noSuchMethod(
             Invocation.method(#newInstance, []),
-            returnValue: _FakeFlutterLocalNotificationsPlugin_80(
+            returnValue: _FakeFlutterLocalNotificationsPlugin_53(
               this,
               Invocation.method(#newInstance, []),
             ),
           )
-          as _i42.FlutterLocalNotificationsPlugin);
+          as _i15.FlutterLocalNotificationsPlugin);
 }
 
 /// A class which mocks [AnnotationManager].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockAnnotationManager extends _i1.Mock implements _i43.AnnotationManager {
+class MockAnnotationManager extends _i1.Mock implements _i16.AnnotationManager {
   MockAnnotationManager() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i2.Future<_i43.PointAnnotationManager> createPointAnnotationManager({
+  _i2.Future<_i16.PointAnnotationManager> createPointAnnotationManager({
     String? id,
     String? below,
   }) =>
@@ -11027,8 +10418,8 @@ class MockAnnotationManager extends _i1.Mock implements _i43.AnnotationManager {
               #id: id,
               #below: below,
             }),
-            returnValue: _i2.Future<_i43.PointAnnotationManager>.value(
-              _FakePointAnnotationManager_81(
+            returnValue: _i2.Future<_i16.PointAnnotationManager>.value(
+              _FakePointAnnotationManager_54(
                 this,
                 Invocation.method(#createPointAnnotationManager, [], {
                   #id: id,
@@ -11037,10 +10428,10 @@ class MockAnnotationManager extends _i1.Mock implements _i43.AnnotationManager {
               ),
             ),
           )
-          as _i2.Future<_i43.PointAnnotationManager>);
+          as _i2.Future<_i16.PointAnnotationManager>);
 
   @override
-  _i2.Future<_i43.CircleAnnotationManager> createCircleAnnotationManager({
+  _i2.Future<_i16.CircleAnnotationManager> createCircleAnnotationManager({
     String? id,
     String? below,
   }) =>
@@ -11049,8 +10440,8 @@ class MockAnnotationManager extends _i1.Mock implements _i43.AnnotationManager {
               #id: id,
               #below: below,
             }),
-            returnValue: _i2.Future<_i43.CircleAnnotationManager>.value(
-              _FakeCircleAnnotationManager_82(
+            returnValue: _i2.Future<_i16.CircleAnnotationManager>.value(
+              _FakeCircleAnnotationManager_55(
                 this,
                 Invocation.method(#createCircleAnnotationManager, [], {
                   #id: id,
@@ -11059,10 +10450,10 @@ class MockAnnotationManager extends _i1.Mock implements _i43.AnnotationManager {
               ),
             ),
           )
-          as _i2.Future<_i43.CircleAnnotationManager>);
+          as _i2.Future<_i16.CircleAnnotationManager>);
 
   @override
-  _i2.Future<_i43.PolylineAnnotationManager> createPolylineAnnotationManager({
+  _i2.Future<_i16.PolylineAnnotationManager> createPolylineAnnotationManager({
     String? id,
     String? below,
   }) =>
@@ -11071,8 +10462,8 @@ class MockAnnotationManager extends _i1.Mock implements _i43.AnnotationManager {
               #id: id,
               #below: below,
             }),
-            returnValue: _i2.Future<_i43.PolylineAnnotationManager>.value(
-              _FakePolylineAnnotationManager_83(
+            returnValue: _i2.Future<_i16.PolylineAnnotationManager>.value(
+              _FakePolylineAnnotationManager_56(
                 this,
                 Invocation.method(#createPolylineAnnotationManager, [], {
                   #id: id,
@@ -11081,10 +10472,10 @@ class MockAnnotationManager extends _i1.Mock implements _i43.AnnotationManager {
               ),
             ),
           )
-          as _i2.Future<_i43.PolylineAnnotationManager>);
+          as _i2.Future<_i16.PolylineAnnotationManager>);
 
   @override
-  _i2.Future<_i43.PolygonAnnotationManager> createPolygonAnnotationManager({
+  _i2.Future<_i16.PolygonAnnotationManager> createPolygonAnnotationManager({
     String? id,
     String? below,
   }) =>
@@ -11093,8 +10484,8 @@ class MockAnnotationManager extends _i1.Mock implements _i43.AnnotationManager {
               #id: id,
               #below: below,
             }),
-            returnValue: _i2.Future<_i43.PolygonAnnotationManager>.value(
-              _FakePolygonAnnotationManager_84(
+            returnValue: _i2.Future<_i16.PolygonAnnotationManager>.value(
+              _FakePolygonAnnotationManager_57(
                 this,
                 Invocation.method(#createPolygonAnnotationManager, [], {
                   #id: id,
@@ -11103,11 +10494,11 @@ class MockAnnotationManager extends _i1.Mock implements _i43.AnnotationManager {
               ),
             ),
           )
-          as _i2.Future<_i43.PolygonAnnotationManager>);
+          as _i2.Future<_i16.PolygonAnnotationManager>);
 
   @override
   _i2.Future<void> removeAnnotationManager(
-    _i43.BaseAnnotationManager? manager,
+    _i16.BaseAnnotationManager? manager,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#removeAnnotationManager, [manager]),
@@ -11130,7 +10521,7 @@ class MockAnnotationManager extends _i1.Mock implements _i43.AnnotationManager {
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockAttributionSettingsInterface extends _i1.Mock
-    implements _i43.AttributionSettingsInterface {
+    implements _i16.AttributionSettingsInterface {
   MockAttributionSettingsInterface() {
     _i1.throwOnMissingStub(this);
   }
@@ -11139,7 +10530,7 @@ class MockAttributionSettingsInterface extends _i1.Mock
   String get pigeonVar_messageChannelSuffix =>
       (super.noSuchMethod(
             Invocation.getter(#pigeonVar_messageChannelSuffix),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#pigeonVar_messageChannelSuffix),
             ),
@@ -11147,20 +10538,20 @@ class MockAttributionSettingsInterface extends _i1.Mock
           as String);
 
   @override
-  _i2.Future<_i43.AttributionSettings> getSettings() =>
+  _i2.Future<_i16.AttributionSettings> getSettings() =>
       (super.noSuchMethod(
             Invocation.method(#getSettings, []),
-            returnValue: _i2.Future<_i43.AttributionSettings>.value(
-              _FakeAttributionSettings_85(
+            returnValue: _i2.Future<_i16.AttributionSettings>.value(
+              _FakeAttributionSettings_58(
                 this,
                 Invocation.method(#getSettings, []),
               ),
             ),
           )
-          as _i2.Future<_i43.AttributionSettings>);
+          as _i2.Future<_i16.AttributionSettings>);
 
   @override
-  _i2.Future<void> updateSettings(_i43.AttributionSettings? settings) =>
+  _i2.Future<void> updateSettings(_i16.AttributionSettings? settings) =>
       (super.noSuchMethod(
             Invocation.method(#updateSettings, [settings]),
             returnValue: _i2.Future<void>.value(),
@@ -11172,32 +10563,32 @@ class MockAttributionSettingsInterface extends _i1.Mock
 /// A class which mocks [CameraState].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockCameraState extends _i1.Mock implements _i43.CameraState {
+class MockCameraState extends _i1.Mock implements _i16.CameraState {
   MockCameraState() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i43.Point get center =>
+  _i16.Point get center =>
       (super.noSuchMethod(
             Invocation.getter(#center),
-            returnValue: _i55.dummyValue<_i43.Point>(
+            returnValue: _i29.dummyValue<_i16.Point>(
               this,
               Invocation.getter(#center),
             ),
           )
-          as _i43.Point);
+          as _i16.Point);
 
   @override
-  _i43.MbxEdgeInsets get padding =>
+  _i16.MbxEdgeInsets get padding =>
       (super.noSuchMethod(
             Invocation.getter(#padding),
-            returnValue: _FakeMbxEdgeInsets_86(
+            returnValue: _FakeMbxEdgeInsets_59(
               this,
               Invocation.getter(#padding),
             ),
           )
-          as _i43.MbxEdgeInsets);
+          as _i16.MbxEdgeInsets);
 
   @override
   double get zoom =>
@@ -11215,13 +10606,13 @@ class MockCameraState extends _i1.Mock implements _i43.CameraState {
           as double);
 
   @override
-  set center(_i43.Point? value) => super.noSuchMethod(
+  set center(_i16.Point? value) => super.noSuchMethod(
     Invocation.setter(#center, value),
     returnValueForMissingStub: null,
   );
 
   @override
-  set padding(_i43.MbxEdgeInsets? value) => super.noSuchMethod(
+  set padding(_i16.MbxEdgeInsets? value) => super.noSuchMethod(
     Invocation.setter(#padding, value),
     returnValueForMissingStub: null,
   );
@@ -11248,7 +10639,7 @@ class MockCameraState extends _i1.Mock implements _i43.CameraState {
   Object encode() =>
       (super.noSuchMethod(
             Invocation.method(#encode, []),
-            returnValue: _FakeObject_55(this, Invocation.method(#encode, [])),
+            returnValue: _FakeObject_28(this, Invocation.method(#encode, [])),
           )
           as Object);
 }
@@ -11256,7 +10647,7 @@ class MockCameraState extends _i1.Mock implements _i43.CameraState {
 /// A class which mocks [Cancelable].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockCancelable extends _i1.Mock implements _i43.Cancelable {
+class MockCancelable extends _i1.Mock implements _i16.Cancelable {
   MockCancelable() {
     _i1.throwOnMissingStub(this);
   }
@@ -11272,7 +10663,7 @@ class MockCancelable extends _i1.Mock implements _i43.Cancelable {
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockCompassSettingsInterface extends _i1.Mock
-    implements _i43.CompassSettingsInterface {
+    implements _i16.CompassSettingsInterface {
   MockCompassSettingsInterface() {
     _i1.throwOnMissingStub(this);
   }
@@ -11281,7 +10672,7 @@ class MockCompassSettingsInterface extends _i1.Mock
   String get pigeonVar_messageChannelSuffix =>
       (super.noSuchMethod(
             Invocation.getter(#pigeonVar_messageChannelSuffix),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#pigeonVar_messageChannelSuffix),
             ),
@@ -11289,20 +10680,20 @@ class MockCompassSettingsInterface extends _i1.Mock
           as String);
 
   @override
-  _i2.Future<_i43.CompassSettings> getSettings() =>
+  _i2.Future<_i16.CompassSettings> getSettings() =>
       (super.noSuchMethod(
             Invocation.method(#getSettings, []),
-            returnValue: _i2.Future<_i43.CompassSettings>.value(
-              _FakeCompassSettings_87(
+            returnValue: _i2.Future<_i16.CompassSettings>.value(
+              _FakeCompassSettings_60(
                 this,
                 Invocation.method(#getSettings, []),
               ),
             ),
           )
-          as _i2.Future<_i43.CompassSettings>);
+          as _i2.Future<_i16.CompassSettings>);
 
   @override
-  _i2.Future<void> updateSettings(_i43.CompassSettings? settings) =>
+  _i2.Future<void> updateSettings(_i16.CompassSettings? settings) =>
       (super.noSuchMethod(
             Invocation.method(#updateSettings, [settings]),
             returnValue: _i2.Future<void>.value(),
@@ -11315,7 +10706,7 @@ class MockCompassSettingsInterface extends _i1.Mock
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockLogoSettingsInterface extends _i1.Mock
-    implements _i43.LogoSettingsInterface {
+    implements _i16.LogoSettingsInterface {
   MockLogoSettingsInterface() {
     _i1.throwOnMissingStub(this);
   }
@@ -11324,7 +10715,7 @@ class MockLogoSettingsInterface extends _i1.Mock
   String get pigeonVar_messageChannelSuffix =>
       (super.noSuchMethod(
             Invocation.getter(#pigeonVar_messageChannelSuffix),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#pigeonVar_messageChannelSuffix),
             ),
@@ -11332,17 +10723,17 @@ class MockLogoSettingsInterface extends _i1.Mock
           as String);
 
   @override
-  _i2.Future<_i43.LogoSettings> getSettings() =>
+  _i2.Future<_i16.LogoSettings> getSettings() =>
       (super.noSuchMethod(
             Invocation.method(#getSettings, []),
-            returnValue: _i2.Future<_i43.LogoSettings>.value(
-              _FakeLogoSettings_88(this, Invocation.method(#getSettings, [])),
+            returnValue: _i2.Future<_i16.LogoSettings>.value(
+              _FakeLogoSettings_61(this, Invocation.method(#getSettings, [])),
             ),
           )
-          as _i2.Future<_i43.LogoSettings>);
+          as _i2.Future<_i16.LogoSettings>);
 
   @override
-  _i2.Future<void> updateSettings(_i43.LogoSettings? settings) =>
+  _i2.Future<void> updateSettings(_i16.LogoSettings? settings) =>
       (super.noSuchMethod(
             Invocation.method(#updateSettings, [settings]),
             returnValue: _i2.Future<void>.value(),
@@ -11354,26 +10745,26 @@ class MockLogoSettingsInterface extends _i1.Mock
 /// A class which mocks [LocationSettings].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockLocationSettings extends _i1.Mock implements _i43.LocationSettings {
+class MockLocationSettings extends _i1.Mock implements _i16.LocationSettings {
   MockLocationSettings() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i2.Future<_i43.LocationComponentSettings> getSettings() =>
+  _i2.Future<_i16.LocationComponentSettings> getSettings() =>
       (super.noSuchMethod(
             Invocation.method(#getSettings, []),
-            returnValue: _i2.Future<_i43.LocationComponentSettings>.value(
-              _FakeLocationComponentSettings_89(
+            returnValue: _i2.Future<_i16.LocationComponentSettings>.value(
+              _FakeLocationComponentSettings_62(
                 this,
                 Invocation.method(#getSettings, []),
               ),
             ),
           )
-          as _i2.Future<_i43.LocationComponentSettings>);
+          as _i2.Future<_i16.LocationComponentSettings>);
 
   @override
-  _i2.Future<void> updateSettings(_i43.LocationComponentSettings? settings) =>
+  _i2.Future<void> updateSettings(_i16.LocationComponentSettings? settings) =>
       (super.noSuchMethod(
             Invocation.method(#updateSettings, [settings]),
             returnValue: _i2.Future<void>.value(),
@@ -11385,168 +10776,168 @@ class MockLocationSettings extends _i1.Mock implements _i43.LocationSettings {
 /// A class which mocks [MapboxMap].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockMapboxMap extends _i1.Mock implements _i43.MapboxMap {
+class MockMapboxMap extends _i1.Mock implements _i16.MapboxMap {
   MockMapboxMap() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i43.StyleManager get style =>
+  _i16.StyleManager get style =>
       (super.noSuchMethod(
             Invocation.getter(#style),
-            returnValue: _FakeStyleManager_90(this, Invocation.getter(#style)),
+            returnValue: _FakeStyleManager_63(this, Invocation.getter(#style)),
           )
-          as _i43.StyleManager);
+          as _i16.StyleManager);
 
   @override
-  _i43.LocationSettings get location =>
+  _i16.LocationSettings get location =>
       (super.noSuchMethod(
             Invocation.getter(#location),
-            returnValue: _FakeLocationSettings_91(
+            returnValue: _FakeLocationSettings_64(
               this,
               Invocation.getter(#location),
             ),
           )
-          as _i43.LocationSettings);
+          as _i16.LocationSettings);
 
   @override
-  _i43.AnnotationManager get annotations =>
+  _i16.AnnotationManager get annotations =>
       (super.noSuchMethod(
             Invocation.getter(#annotations),
-            returnValue: _FakeAnnotationManager_92(
+            returnValue: _FakeAnnotationManager_65(
               this,
               Invocation.getter(#annotations),
             ),
           )
-          as _i43.AnnotationManager);
+          as _i16.AnnotationManager);
 
   @override
-  _i43.MapRecorder get recorder =>
+  _i16.MapRecorder get recorder =>
       (super.noSuchMethod(
             Invocation.getter(#recorder),
-            returnValue: _FakeMapRecorder_93(
+            returnValue: _FakeMapRecorder_66(
               this,
               Invocation.getter(#recorder),
             ),
           )
-          as _i43.MapRecorder);
+          as _i16.MapRecorder);
 
   @override
-  _i43.Projection get projection =>
+  _i16.Projection get projection =>
       (super.noSuchMethod(
             Invocation.getter(#projection),
-            returnValue: _FakeProjection_94(
+            returnValue: _FakeProjection_67(
               this,
               Invocation.getter(#projection),
             ),
           )
-          as _i43.Projection);
+          as _i16.Projection);
 
   @override
-  _i43.GesturesSettingsInterface get gestures =>
+  _i16.GesturesSettingsInterface get gestures =>
       (super.noSuchMethod(
             Invocation.getter(#gestures),
-            returnValue: _FakeGesturesSettingsInterface_95(
+            returnValue: _FakeGesturesSettingsInterface_68(
               this,
               Invocation.getter(#gestures),
             ),
           )
-          as _i43.GesturesSettingsInterface);
+          as _i16.GesturesSettingsInterface);
 
   @override
-  _i43.LogoSettingsInterface get logo =>
+  _i16.LogoSettingsInterface get logo =>
       (super.noSuchMethod(
             Invocation.getter(#logo),
-            returnValue: _FakeLogoSettingsInterface_96(
+            returnValue: _FakeLogoSettingsInterface_69(
               this,
               Invocation.getter(#logo),
             ),
           )
-          as _i43.LogoSettingsInterface);
+          as _i16.LogoSettingsInterface);
 
   @override
-  _i43.CompassSettingsInterface get compass =>
+  _i16.CompassSettingsInterface get compass =>
       (super.noSuchMethod(
             Invocation.getter(#compass),
-            returnValue: _FakeCompassSettingsInterface_97(
+            returnValue: _FakeCompassSettingsInterface_70(
               this,
               Invocation.getter(#compass),
             ),
           )
-          as _i43.CompassSettingsInterface);
+          as _i16.CompassSettingsInterface);
 
   @override
-  _i43.ScaleBarSettingsInterface get scaleBar =>
+  _i16.ScaleBarSettingsInterface get scaleBar =>
       (super.noSuchMethod(
             Invocation.getter(#scaleBar),
-            returnValue: _FakeScaleBarSettingsInterface_98(
+            returnValue: _FakeScaleBarSettingsInterface_71(
               this,
               Invocation.getter(#scaleBar),
             ),
           )
-          as _i43.ScaleBarSettingsInterface);
+          as _i16.ScaleBarSettingsInterface);
 
   @override
-  _i43.AttributionSettingsInterface get attribution =>
+  _i16.AttributionSettingsInterface get attribution =>
       (super.noSuchMethod(
             Invocation.getter(#attribution),
-            returnValue: _FakeAttributionSettingsInterface_99(
+            returnValue: _FakeAttributionSettingsInterface_72(
               this,
               Invocation.getter(#attribution),
             ),
           )
-          as _i43.AttributionSettingsInterface);
+          as _i16.AttributionSettingsInterface);
 
   @override
-  _i43.IndoorSelectorSettingsInterface get indoorSelector =>
+  _i16.IndoorSelectorSettingsInterface get indoorSelector =>
       (super.noSuchMethod(
             Invocation.getter(#indoorSelector),
-            returnValue: _FakeIndoorSelectorSettingsInterface_100(
+            returnValue: _FakeIndoorSelectorSettingsInterface_73(
               this,
               Invocation.getter(#indoorSelector),
             ),
           )
-          as _i43.IndoorSelectorSettingsInterface);
+          as _i16.IndoorSelectorSettingsInterface);
 
   @override
-  _i43.MapboxHttpService get httpService =>
+  _i16.MapboxHttpService get httpService =>
       (super.noSuchMethod(
             Invocation.getter(#httpService),
-            returnValue: _FakeMapboxHttpService_101(
+            returnValue: _FakeMapboxHttpService_74(
               this,
               Invocation.getter(#httpService),
             ),
           )
-          as _i43.MapboxHttpService);
+          as _i16.MapboxHttpService);
 
   @override
-  set annotations(_i43.AnnotationManager? value) => super.noSuchMethod(
+  set annotations(_i16.AnnotationManager? value) => super.noSuchMethod(
     Invocation.setter(#annotations, value),
     returnValueForMissingStub: null,
   );
 
   @override
-  set onMapTapListener(_i43.OnMapTapListener? value) => super.noSuchMethod(
+  set onMapTapListener(_i16.OnMapTapListener? value) => super.noSuchMethod(
     Invocation.setter(#onMapTapListener, value),
     returnValueForMissingStub: null,
   );
 
   @override
-  set onMapLongTapListener(_i43.OnMapLongTapListener? value) =>
+  set onMapLongTapListener(_i16.OnMapLongTapListener? value) =>
       super.noSuchMethod(
         Invocation.setter(#onMapLongTapListener, value),
         returnValueForMissingStub: null,
       );
 
   @override
-  set onMapScrollListener(_i43.OnMapScrollListener? value) =>
+  set onMapScrollListener(_i16.OnMapScrollListener? value) =>
       super.noSuchMethod(
         Invocation.setter(#onMapScrollListener, value),
         returnValueForMissingStub: null,
       );
 
   @override
-  set onMapZoomListener(_i43.OnMapZoomListener? value) => super.noSuchMethod(
+  set onMapZoomListener(_i16.OnMapZoomListener? value) => super.noSuchMethod(
     Invocation.setter(#onMapZoomListener, value),
     returnValueForMissingStub: null,
   );
@@ -11563,12 +10954,12 @@ class MockMapboxMap extends _i1.Mock implements _i43.MapboxMap {
   );
 
   @override
-  _i2.Future<_i43.CameraOptions> cameraForCoordinatesPadding(
-    List<_i43.Point>? coordinates,
-    _i43.CameraOptions? camera,
-    _i43.MbxEdgeInsets? coordinatesPadding,
+  _i2.Future<_i16.CameraOptions> cameraForCoordinatesPadding(
+    List<_i16.Point>? coordinates,
+    _i16.CameraOptions? camera,
+    _i16.MbxEdgeInsets? coordinatesPadding,
     double? maxZoom,
-    _i43.ScreenCoordinate? offset,
+    _i16.ScreenCoordinate? offset,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#cameraForCoordinatesPadding, [
@@ -11578,8 +10969,8 @@ class MockMapboxMap extends _i1.Mock implements _i43.MapboxMap {
               maxZoom,
               offset,
             ]),
-            returnValue: _i2.Future<_i43.CameraOptions>.value(
-              _FakeCameraOptions_102(
+            returnValue: _i2.Future<_i16.CameraOptions>.value(
+              _FakeCameraOptions_75(
                 this,
                 Invocation.method(#cameraForCoordinatesPadding, [
                   coordinates,
@@ -11591,16 +10982,16 @@ class MockMapboxMap extends _i1.Mock implements _i43.MapboxMap {
               ),
             ),
           )
-          as _i2.Future<_i43.CameraOptions>);
+          as _i2.Future<_i16.CameraOptions>);
 
   @override
-  _i2.Future<_i43.CameraOptions> cameraForCoordinateBounds(
-    _i43.CoordinateBounds? bounds,
-    _i43.MbxEdgeInsets? padding,
+  _i2.Future<_i16.CameraOptions> cameraForCoordinateBounds(
+    _i16.CoordinateBounds? bounds,
+    _i16.MbxEdgeInsets? padding,
     double? bearing,
     double? pitch,
     double? maxZoom,
-    _i43.ScreenCoordinate? offset,
+    _i16.ScreenCoordinate? offset,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#cameraForCoordinateBounds, [
@@ -11611,8 +11002,8 @@ class MockMapboxMap extends _i1.Mock implements _i43.MapboxMap {
               maxZoom,
               offset,
             ]),
-            returnValue: _i2.Future<_i43.CameraOptions>.value(
-              _FakeCameraOptions_102(
+            returnValue: _i2.Future<_i16.CameraOptions>.value(
+              _FakeCameraOptions_75(
                 this,
                 Invocation.method(#cameraForCoordinateBounds, [
                   bounds,
@@ -11625,12 +11016,12 @@ class MockMapboxMap extends _i1.Mock implements _i43.MapboxMap {
               ),
             ),
           )
-          as _i2.Future<_i43.CameraOptions>);
+          as _i2.Future<_i16.CameraOptions>);
 
   @override
-  _i2.Future<_i43.CameraOptions> cameraForCoordinates(
-    List<_i43.Point>? coordinates,
-    _i43.MbxEdgeInsets? padding,
+  _i2.Future<_i16.CameraOptions> cameraForCoordinates(
+    List<_i16.Point>? coordinates,
+    _i16.MbxEdgeInsets? padding,
     double? bearing,
     double? pitch,
   ) =>
@@ -11641,8 +11032,8 @@ class MockMapboxMap extends _i1.Mock implements _i43.MapboxMap {
               bearing,
               pitch,
             ]),
-            returnValue: _i2.Future<_i43.CameraOptions>.value(
-              _FakeCameraOptions_102(
+            returnValue: _i2.Future<_i16.CameraOptions>.value(
+              _FakeCameraOptions_75(
                 this,
                 Invocation.method(#cameraForCoordinates, [
                   coordinates,
@@ -11653,13 +11044,13 @@ class MockMapboxMap extends _i1.Mock implements _i43.MapboxMap {
               ),
             ),
           )
-          as _i2.Future<_i43.CameraOptions>);
+          as _i2.Future<_i16.CameraOptions>);
 
   @override
-  _i2.Future<_i43.CameraOptions> cameraForCoordinatesCameraOptions(
-    List<_i43.Point>? coordinates,
-    _i43.CameraOptions? camera,
-    _i43.ScreenBox? box,
+  _i2.Future<_i16.CameraOptions> cameraForCoordinatesCameraOptions(
+    List<_i16.Point>? coordinates,
+    _i16.CameraOptions? camera,
+    _i16.ScreenBox? box,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#cameraForCoordinatesCameraOptions, [
@@ -11667,8 +11058,8 @@ class MockMapboxMap extends _i1.Mock implements _i43.MapboxMap {
               camera,
               box,
             ]),
-            returnValue: _i2.Future<_i43.CameraOptions>.value(
-              _FakeCameraOptions_102(
+            returnValue: _i2.Future<_i16.CameraOptions>.value(
+              _FakeCameraOptions_75(
                 this,
                 Invocation.method(#cameraForCoordinatesCameraOptions, [
                   coordinates,
@@ -11678,12 +11069,12 @@ class MockMapboxMap extends _i1.Mock implements _i43.MapboxMap {
               ),
             ),
           )
-          as _i2.Future<_i43.CameraOptions>);
+          as _i2.Future<_i16.CameraOptions>);
 
   @override
-  _i2.Future<_i43.CameraOptions> cameraForGeometry(
+  _i2.Future<_i16.CameraOptions> cameraForGeometry(
     Map<String?, Object?>? geometry,
-    _i43.MbxEdgeInsets? padding,
+    _i16.MbxEdgeInsets? padding,
     double? bearing,
     double? pitch,
   ) =>
@@ -11694,8 +11085,8 @@ class MockMapboxMap extends _i1.Mock implements _i43.MapboxMap {
               bearing,
               pitch,
             ]),
-            returnValue: _i2.Future<_i43.CameraOptions>.value(
-              _FakeCameraOptions_102(
+            returnValue: _i2.Future<_i16.CameraOptions>.value(
+              _FakeCameraOptions_75(
                 this,
                 Invocation.method(#cameraForGeometry, [
                   geometry,
@@ -11706,31 +11097,31 @@ class MockMapboxMap extends _i1.Mock implements _i43.MapboxMap {
               ),
             ),
           )
-          as _i2.Future<_i43.CameraOptions>);
+          as _i2.Future<_i16.CameraOptions>);
 
   @override
-  _i2.Future<_i43.CoordinateBounds> coordinateBoundsForCamera(
-    _i43.CameraOptions? camera,
+  _i2.Future<_i16.CoordinateBounds> coordinateBoundsForCamera(
+    _i16.CameraOptions? camera,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#coordinateBoundsForCamera, [camera]),
-            returnValue: _i2.Future<_i43.CoordinateBounds>.value(
-              _FakeCoordinateBounds_103(
+            returnValue: _i2.Future<_i16.CoordinateBounds>.value(
+              _FakeCoordinateBounds_76(
                 this,
                 Invocation.method(#coordinateBoundsForCamera, [camera]),
               ),
             ),
           )
-          as _i2.Future<_i43.CoordinateBounds>);
+          as _i2.Future<_i16.CoordinateBounds>);
 
   @override
-  _i2.Future<_i43.CoordinateBounds> coordinateBoundsForCameraUnwrapped(
-    _i43.CameraOptions? camera,
+  _i2.Future<_i16.CoordinateBounds> coordinateBoundsForCameraUnwrapped(
+    _i16.CameraOptions? camera,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#coordinateBoundsForCameraUnwrapped, [camera]),
-            returnValue: _i2.Future<_i43.CoordinateBounds>.value(
-              _FakeCoordinateBounds_103(
+            returnValue: _i2.Future<_i16.CoordinateBounds>.value(
+              _FakeCoordinateBounds_76(
                 this,
                 Invocation.method(#coordinateBoundsForCameraUnwrapped, [
                   camera,
@@ -11738,33 +11129,33 @@ class MockMapboxMap extends _i1.Mock implements _i43.MapboxMap {
               ),
             ),
           )
-          as _i2.Future<_i43.CoordinateBounds>);
+          as _i2.Future<_i16.CoordinateBounds>);
 
   @override
-  _i2.Future<_i43.CoordinateBoundsZoom> coordinateBoundsZoomForCamera(
-    _i43.CameraOptions? camera,
+  _i2.Future<_i16.CoordinateBoundsZoom> coordinateBoundsZoomForCamera(
+    _i16.CameraOptions? camera,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#coordinateBoundsZoomForCamera, [camera]),
-            returnValue: _i2.Future<_i43.CoordinateBoundsZoom>.value(
-              _FakeCoordinateBoundsZoom_104(
+            returnValue: _i2.Future<_i16.CoordinateBoundsZoom>.value(
+              _FakeCoordinateBoundsZoom_77(
                 this,
                 Invocation.method(#coordinateBoundsZoomForCamera, [camera]),
               ),
             ),
           )
-          as _i2.Future<_i43.CoordinateBoundsZoom>);
+          as _i2.Future<_i16.CoordinateBoundsZoom>);
 
   @override
-  _i2.Future<_i43.CoordinateBoundsZoom> coordinateBoundsZoomForCameraUnwrapped(
-    _i43.CameraOptions? camera,
+  _i2.Future<_i16.CoordinateBoundsZoom> coordinateBoundsZoomForCameraUnwrapped(
+    _i16.CameraOptions? camera,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#coordinateBoundsZoomForCameraUnwrapped, [
               camera,
             ]),
-            returnValue: _i2.Future<_i43.CoordinateBoundsZoom>.value(
-              _FakeCoordinateBoundsZoom_104(
+            returnValue: _i2.Future<_i16.CoordinateBoundsZoom>.value(
+              _FakeCoordinateBoundsZoom_77(
                 this,
                 Invocation.method(#coordinateBoundsZoomForCameraUnwrapped, [
                   camera,
@@ -11772,60 +11163,60 @@ class MockMapboxMap extends _i1.Mock implements _i43.MapboxMap {
               ),
             ),
           )
-          as _i2.Future<_i43.CoordinateBoundsZoom>);
+          as _i2.Future<_i16.CoordinateBoundsZoom>);
 
   @override
-  _i2.Future<_i43.ScreenCoordinate> pixelForCoordinate(
-    _i43.Point? coordinate,
+  _i2.Future<_i16.ScreenCoordinate> pixelForCoordinate(
+    _i16.Point? coordinate,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#pixelForCoordinate, [coordinate]),
-            returnValue: _i2.Future<_i43.ScreenCoordinate>.value(
-              _FakeScreenCoordinate_105(
+            returnValue: _i2.Future<_i16.ScreenCoordinate>.value(
+              _FakeScreenCoordinate_78(
                 this,
                 Invocation.method(#pixelForCoordinate, [coordinate]),
               ),
             ),
           )
-          as _i2.Future<_i43.ScreenCoordinate>);
+          as _i2.Future<_i16.ScreenCoordinate>);
 
   @override
-  _i2.Future<_i43.Point> coordinateForPixel(_i43.ScreenCoordinate? pixel) =>
+  _i2.Future<_i16.Point> coordinateForPixel(_i16.ScreenCoordinate? pixel) =>
       (super.noSuchMethod(
             Invocation.method(#coordinateForPixel, [pixel]),
-            returnValue: _i2.Future<_i43.Point>.value(
-              _i55.dummyValue<_i43.Point>(
+            returnValue: _i2.Future<_i16.Point>.value(
+              _i29.dummyValue<_i16.Point>(
                 this,
                 Invocation.method(#coordinateForPixel, [pixel]),
               ),
             ),
           )
-          as _i2.Future<_i43.Point>);
+          as _i2.Future<_i16.Point>);
 
   @override
-  _i2.Future<List<_i43.ScreenCoordinate?>> pixelsForCoordinates(
-    List<_i43.Point>? coordinates,
+  _i2.Future<List<_i16.ScreenCoordinate?>> pixelsForCoordinates(
+    List<_i16.Point>? coordinates,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#pixelsForCoordinates, [coordinates]),
-            returnValue: _i2.Future<List<_i43.ScreenCoordinate?>>.value(
-              <_i43.ScreenCoordinate?>[],
+            returnValue: _i2.Future<List<_i16.ScreenCoordinate?>>.value(
+              <_i16.ScreenCoordinate?>[],
             ),
           )
-          as _i2.Future<List<_i43.ScreenCoordinate?>>);
+          as _i2.Future<List<_i16.ScreenCoordinate?>>);
 
   @override
-  _i2.Future<List<_i43.Point?>> coordinatesForPixels(
-    List<_i43.ScreenCoordinate?>? pixels,
+  _i2.Future<List<_i16.Point?>> coordinatesForPixels(
+    List<_i16.ScreenCoordinate?>? pixels,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#coordinatesForPixels, [pixels]),
-            returnValue: _i2.Future<List<_i43.Point?>>.value(<_i43.Point?>[]),
+            returnValue: _i2.Future<List<_i16.Point?>>.value(<_i16.Point?>[]),
           )
-          as _i2.Future<List<_i43.Point?>>);
+          as _i2.Future<List<_i16.Point?>>);
 
   @override
-  _i2.Future<void> setCamera(_i43.CameraOptions? cameraOptions) =>
+  _i2.Future<void> setCamera(_i16.CameraOptions? cameraOptions) =>
       (super.noSuchMethod(
             Invocation.method(#setCamera, [cameraOptions]),
             returnValue: _i2.Future<void>.value(),
@@ -11834,20 +11225,17 @@ class MockMapboxMap extends _i1.Mock implements _i43.MapboxMap {
           as _i2.Future<void>);
 
   @override
-  _i2.Future<_i43.CameraState> getCameraState() =>
+  _i2.Future<_i16.CameraState> getCameraState() =>
       (super.noSuchMethod(
             Invocation.method(#getCameraState, []),
-            returnValue: _i2.Future<_i43.CameraState>.value(
-              _FakeCameraState_106(
-                this,
-                Invocation.method(#getCameraState, []),
-              ),
+            returnValue: _i2.Future<_i16.CameraState>.value(
+              _FakeCameraState_79(this, Invocation.method(#getCameraState, [])),
             ),
           )
-          as _i2.Future<_i43.CameraState>);
+          as _i2.Future<_i16.CameraState>);
 
   @override
-  _i2.Future<void> setBounds(_i43.CameraBoundsOptions? options) =>
+  _i2.Future<void> setBounds(_i16.CameraBoundsOptions? options) =>
       (super.noSuchMethod(
             Invocation.method(#setBounds, [options]),
             returnValue: _i2.Future<void>.value(),
@@ -11856,24 +11244,24 @@ class MockMapboxMap extends _i1.Mock implements _i43.MapboxMap {
           as _i2.Future<void>);
 
   @override
-  _i2.Future<_i43.CameraBounds> getBounds() =>
+  _i2.Future<_i16.CameraBounds> getBounds() =>
       (super.noSuchMethod(
             Invocation.method(#getBounds, []),
-            returnValue: _i2.Future<_i43.CameraBounds>.value(
-              _FakeCameraBounds_107(this, Invocation.method(#getBounds, [])),
+            returnValue: _i2.Future<_i16.CameraBounds>.value(
+              _FakeCameraBounds_80(this, Invocation.method(#getBounds, [])),
             ),
           )
-          as _i2.Future<_i43.CameraBounds>);
+          as _i2.Future<_i16.CameraBounds>);
 
   @override
-  _i2.Future<_i43.Size> getSize() =>
+  _i2.Future<_i16.Size> getSize() =>
       (super.noSuchMethod(
             Invocation.method(#getSize, []),
-            returnValue: _i2.Future<_i43.Size>.value(
-              _FakeSize_108(this, Invocation.method(#getSize, [])),
+            returnValue: _i2.Future<_i16.Size>.value(
+              _FakeSize_81(this, Invocation.method(#getSize, [])),
             ),
           )
-          as _i2.Future<_i43.Size>);
+          as _i2.Future<_i16.Size>);
 
   @override
   _i2.Future<void> triggerRepaint() =>
@@ -11904,7 +11292,7 @@ class MockMapboxMap extends _i1.Mock implements _i43.MapboxMap {
   @override
   _i2.Future<void> dispatch(
     String? gesture,
-    _i43.ScreenCoordinate? screenCoordinate,
+    _i16.ScreenCoordinate? screenCoordinate,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#dispatch, [gesture, screenCoordinate]),
@@ -11948,7 +11336,7 @@ class MockMapboxMap extends _i1.Mock implements _i43.MapboxMap {
           as _i2.Future<int>);
 
   @override
-  _i2.Future<void> setNorthOrientation(_i43.NorthOrientation? orientation) =>
+  _i2.Future<void> setNorthOrientation(_i16.NorthOrientation? orientation) =>
       (super.noSuchMethod(
             Invocation.method(#setNorthOrientation, [orientation]),
             returnValue: _i2.Future<void>.value(),
@@ -11957,7 +11345,7 @@ class MockMapboxMap extends _i1.Mock implements _i43.MapboxMap {
           as _i2.Future<void>);
 
   @override
-  _i2.Future<void> setConstrainMode(_i43.ConstrainMode? mode) =>
+  _i2.Future<void> setConstrainMode(_i16.ConstrainMode? mode) =>
       (super.noSuchMethod(
             Invocation.method(#setConstrainMode, [mode]),
             returnValue: _i2.Future<void>.value(),
@@ -11966,7 +11354,7 @@ class MockMapboxMap extends _i1.Mock implements _i43.MapboxMap {
           as _i2.Future<void>);
 
   @override
-  _i2.Future<void> setViewportMode(_i43.ViewportMode? mode) =>
+  _i2.Future<void> setViewportMode(_i16.ViewportMode? mode) =>
       (super.noSuchMethod(
             Invocation.method(#setViewportMode, [mode]),
             returnValue: _i2.Future<void>.value(),
@@ -11975,21 +11363,21 @@ class MockMapboxMap extends _i1.Mock implements _i43.MapboxMap {
           as _i2.Future<void>);
 
   @override
-  _i2.Future<_i43.MapOptions> getMapOptions() =>
+  _i2.Future<_i16.MapOptions> getMapOptions() =>
       (super.noSuchMethod(
             Invocation.method(#getMapOptions, []),
-            returnValue: _i2.Future<_i43.MapOptions>.value(
-              _FakeMapOptions_109(this, Invocation.method(#getMapOptions, [])),
+            returnValue: _i2.Future<_i16.MapOptions>.value(
+              _FakeMapOptions_82(this, Invocation.method(#getMapOptions, [])),
             ),
           )
-          as _i2.Future<_i43.MapOptions>);
+          as _i2.Future<_i16.MapOptions>);
 
   @override
   _i2.Future<String> styleGlyphURL() =>
       (super.noSuchMethod(
             Invocation.method(#styleGlyphURL, []),
             returnValue: _i2.Future<String>.value(
-              _i55.dummyValue<String>(
+              _i29.dummyValue<String>(
                 this,
                 Invocation.method(#styleGlyphURL, []),
               ),
@@ -12007,18 +11395,18 @@ class MockMapboxMap extends _i1.Mock implements _i43.MapboxMap {
           as _i2.Future<void>);
 
   @override
-  _i2.Future<List<_i43.MapWidgetDebugOptions>> getDebugOptions() =>
+  _i2.Future<List<_i16.MapWidgetDebugOptions>> getDebugOptions() =>
       (super.noSuchMethod(
             Invocation.method(#getDebugOptions, []),
-            returnValue: _i2.Future<List<_i43.MapWidgetDebugOptions>>.value(
-              <_i43.MapWidgetDebugOptions>[],
+            returnValue: _i2.Future<List<_i16.MapWidgetDebugOptions>>.value(
+              <_i16.MapWidgetDebugOptions>[],
             ),
           )
-          as _i2.Future<List<_i43.MapWidgetDebugOptions>>);
+          as _i2.Future<List<_i16.MapWidgetDebugOptions>>);
 
   @override
   _i2.Future<void> setDebugOptions(
-    List<_i43.MapWidgetDebugOptions>? debugOptions,
+    List<_i16.MapWidgetDebugOptions>? debugOptions,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#setDebugOptions, [debugOptions]),
@@ -12028,18 +11416,18 @@ class MockMapboxMap extends _i1.Mock implements _i43.MapboxMap {
           as _i2.Future<void>);
 
   @override
-  _i2.Future<List<_i43.MapDebugOptions?>> getDebug() =>
+  _i2.Future<List<_i16.MapDebugOptions?>> getDebug() =>
       (super.noSuchMethod(
             Invocation.method(#getDebug, []),
-            returnValue: _i2.Future<List<_i43.MapDebugOptions?>>.value(
-              <_i43.MapDebugOptions?>[],
+            returnValue: _i2.Future<List<_i16.MapDebugOptions?>>.value(
+              <_i16.MapDebugOptions?>[],
             ),
           )
-          as _i2.Future<List<_i43.MapDebugOptions?>>);
+          as _i2.Future<List<_i16.MapDebugOptions?>>);
 
   @override
   _i2.Future<void> setDebug(
-    List<_i43.MapDebugOptions?>? debugOptions,
+    List<_i16.MapDebugOptions?>? debugOptions,
     bool? value,
   ) =>
       (super.noSuchMethod(
@@ -12050,22 +11438,22 @@ class MockMapboxMap extends _i1.Mock implements _i43.MapboxMap {
           as _i2.Future<void>);
 
   @override
-  _i2.Future<List<_i43.QueriedRenderedFeature?>> queryRenderedFeatures(
-    _i43.RenderedQueryGeometry? geometry,
-    _i43.RenderedQueryOptions? options,
+  _i2.Future<List<_i16.QueriedRenderedFeature?>> queryRenderedFeatures(
+    _i16.RenderedQueryGeometry? geometry,
+    _i16.RenderedQueryOptions? options,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#queryRenderedFeatures, [geometry, options]),
-            returnValue: _i2.Future<List<_i43.QueriedRenderedFeature?>>.value(
-              <_i43.QueriedRenderedFeature?>[],
+            returnValue: _i2.Future<List<_i16.QueriedRenderedFeature?>>.value(
+              <_i16.QueriedRenderedFeature?>[],
             ),
           )
-          as _i2.Future<List<_i43.QueriedRenderedFeature?>>);
+          as _i2.Future<List<_i16.QueriedRenderedFeature?>>);
 
   @override
-  _i2.Future<List<_i43.FeaturesetFeature>> queryRenderedFeaturesForFeatureset({
-    required _i43.FeaturesetDescriptor? featureset,
-    _i43.RenderedQueryGeometry? geometry,
+  _i2.Future<List<_i16.FeaturesetFeature>> queryRenderedFeaturesForFeatureset({
+    required _i16.FeaturesetDescriptor? featureset,
+    _i16.RenderedQueryGeometry? geometry,
     String? filter,
   }) =>
       (super.noSuchMethod(
@@ -12074,27 +11462,27 @@ class MockMapboxMap extends _i1.Mock implements _i43.MapboxMap {
               #geometry: geometry,
               #filter: filter,
             }),
-            returnValue: _i2.Future<List<_i43.FeaturesetFeature>>.value(
-              <_i43.FeaturesetFeature>[],
+            returnValue: _i2.Future<List<_i16.FeaturesetFeature>>.value(
+              <_i16.FeaturesetFeature>[],
             ),
           )
-          as _i2.Future<List<_i43.FeaturesetFeature>>);
+          as _i2.Future<List<_i16.FeaturesetFeature>>);
 
   @override
-  _i2.Future<List<_i43.QueriedSourceFeature?>> querySourceFeatures(
+  _i2.Future<List<_i16.QueriedSourceFeature?>> querySourceFeatures(
     String? sourceId,
-    _i43.SourceQueryOptions? options,
+    _i16.SourceQueryOptions? options,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#querySourceFeatures, [sourceId, options]),
-            returnValue: _i2.Future<List<_i43.QueriedSourceFeature?>>.value(
-              <_i43.QueriedSourceFeature?>[],
+            returnValue: _i2.Future<List<_i16.QueriedSourceFeature?>>.value(
+              <_i16.QueriedSourceFeature?>[],
             ),
           )
-          as _i2.Future<List<_i43.QueriedSourceFeature?>>);
+          as _i2.Future<List<_i16.QueriedSourceFeature?>>);
 
   @override
-  _i2.Future<_i43.FeatureExtensionValue> getGeoJsonClusterLeaves(
+  _i2.Future<_i16.FeatureExtensionValue> getGeoJsonClusterLeaves(
     String? sourceIdentifier,
     Map<String?, Object?>? cluster,
     int? limit,
@@ -12107,8 +11495,8 @@ class MockMapboxMap extends _i1.Mock implements _i43.MapboxMap {
               limit,
               offset,
             ]),
-            returnValue: _i2.Future<_i43.FeatureExtensionValue>.value(
-              _FakeFeatureExtensionValue_110(
+            returnValue: _i2.Future<_i16.FeatureExtensionValue>.value(
+              _FakeFeatureExtensionValue_83(
                 this,
                 Invocation.method(#getGeoJsonClusterLeaves, [
                   sourceIdentifier,
@@ -12119,10 +11507,10 @@ class MockMapboxMap extends _i1.Mock implements _i43.MapboxMap {
               ),
             ),
           )
-          as _i2.Future<_i43.FeatureExtensionValue>);
+          as _i2.Future<_i16.FeatureExtensionValue>);
 
   @override
-  _i2.Future<_i43.FeatureExtensionValue> getGeoJsonClusterChildren(
+  _i2.Future<_i16.FeatureExtensionValue> getGeoJsonClusterChildren(
     String? sourceIdentifier,
     Map<String?, Object?>? cluster,
   ) =>
@@ -12131,8 +11519,8 @@ class MockMapboxMap extends _i1.Mock implements _i43.MapboxMap {
               sourceIdentifier,
               cluster,
             ]),
-            returnValue: _i2.Future<_i43.FeatureExtensionValue>.value(
-              _FakeFeatureExtensionValue_110(
+            returnValue: _i2.Future<_i16.FeatureExtensionValue>.value(
+              _FakeFeatureExtensionValue_83(
                 this,
                 Invocation.method(#getGeoJsonClusterChildren, [
                   sourceIdentifier,
@@ -12141,10 +11529,10 @@ class MockMapboxMap extends _i1.Mock implements _i43.MapboxMap {
               ),
             ),
           )
-          as _i2.Future<_i43.FeatureExtensionValue>);
+          as _i2.Future<_i16.FeatureExtensionValue>);
 
   @override
-  _i2.Future<_i43.FeatureExtensionValue> getGeoJsonClusterExpansionZoom(
+  _i2.Future<_i16.FeatureExtensionValue> getGeoJsonClusterExpansionZoom(
     String? sourceIdentifier,
     Map<String?, Object?>? cluster,
   ) =>
@@ -12153,8 +11541,8 @@ class MockMapboxMap extends _i1.Mock implements _i43.MapboxMap {
               sourceIdentifier,
               cluster,
             ]),
-            returnValue: _i2.Future<_i43.FeatureExtensionValue>.value(
-              _FakeFeatureExtensionValue_110(
+            returnValue: _i2.Future<_i16.FeatureExtensionValue>.value(
+              _FakeFeatureExtensionValue_83(
                 this,
                 Invocation.method(#getGeoJsonClusterExpansionZoom, [
                   sourceIdentifier,
@@ -12163,7 +11551,7 @@ class MockMapboxMap extends _i1.Mock implements _i43.MapboxMap {
               ),
             ),
           )
-          as _i2.Future<_i43.FeatureExtensionValue>);
+          as _i2.Future<_i16.FeatureExtensionValue>);
 
   @override
   _i2.Future<void> setFeatureState(
@@ -12186,9 +11574,9 @@ class MockMapboxMap extends _i1.Mock implements _i43.MapboxMap {
 
   @override
   _i2.Future<void> setFeatureStateForFeaturesetDescriptor(
-    _i43.FeaturesetDescriptor? featureset,
-    _i43.FeaturesetFeatureId? featureId,
-    _i43.FeatureState? state,
+    _i16.FeaturesetDescriptor? featureset,
+    _i16.FeaturesetFeatureId? featureId,
+    _i16.FeatureState? state,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#setFeatureStateForFeaturesetDescriptor, [
@@ -12203,8 +11591,8 @@ class MockMapboxMap extends _i1.Mock implements _i43.MapboxMap {
 
   @override
   _i2.Future<void> setFeatureStateForFeaturesetFeature(
-    _i43.FeaturesetFeature? feature,
-    _i43.FeatureState? state,
+    _i16.FeaturesetFeature? feature,
+    _i16.FeatureState? state,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#setFeatureStateForFeaturesetFeature, [
@@ -12229,7 +11617,7 @@ class MockMapboxMap extends _i1.Mock implements _i43.MapboxMap {
               featureId,
             ]),
             returnValue: _i2.Future<String>.value(
-              _i55.dummyValue<String>(
+              _i29.dummyValue<String>(
                 this,
                 Invocation.method(#getFeatureState, [
                   sourceId,
@@ -12243,8 +11631,8 @@ class MockMapboxMap extends _i1.Mock implements _i43.MapboxMap {
 
   @override
   _i2.Future<Map<String, Object?>> getFeatureStateForFeaturesetDescriptor(
-    _i43.FeaturesetDescriptor? featureset,
-    _i43.FeaturesetFeatureId? featureId,
+    _i16.FeaturesetDescriptor? featureset,
+    _i16.FeaturesetFeatureId? featureId,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#getFeatureStateForFeaturesetDescriptor, [
@@ -12259,7 +11647,7 @@ class MockMapboxMap extends _i1.Mock implements _i43.MapboxMap {
 
   @override
   _i2.Future<Map<String, Object?>> getFeatureStateForFeaturesetFeature(
-    _i43.FeaturesetFeature? feature,
+    _i16.FeaturesetFeature? feature,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#getFeatureStateForFeaturesetFeature, [feature]),
@@ -12290,8 +11678,8 @@ class MockMapboxMap extends _i1.Mock implements _i43.MapboxMap {
 
   @override
   _i2.Future<void> removeFeatureStateForFeaturesetDescriptor({
-    required _i43.FeaturesetDescriptor? featureset,
-    required _i43.FeaturesetFeatureId? featureId,
+    required _i16.FeaturesetDescriptor? featureset,
+    required _i16.FeaturesetFeatureId? featureId,
     String? stateKey,
   }) =>
       (super.noSuchMethod(
@@ -12307,7 +11695,7 @@ class MockMapboxMap extends _i1.Mock implements _i43.MapboxMap {
 
   @override
   _i2.Future<void> removeFeatureStateForFeaturesetFeature({
-    required _i43.FeaturesetFeature? feature,
+    required _i16.FeaturesetFeature? feature,
     String? stateKey,
   }) =>
       (super.noSuchMethod(
@@ -12322,7 +11710,7 @@ class MockMapboxMap extends _i1.Mock implements _i43.MapboxMap {
 
   @override
   _i2.Future<void> resetFeatureStatesForFeatureset(
-    _i43.FeaturesetDescriptor? featureset,
+    _i16.FeaturesetDescriptor? featureset,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#resetFeatureStatesForFeatureset, [featureset]),
@@ -12333,8 +11721,8 @@ class MockMapboxMap extends _i1.Mock implements _i43.MapboxMap {
 
   @override
   void addInteraction<
-    T extends _i43.TypedFeaturesetFeature<_i43.FeaturesetDescriptor>
-  >(_i43.TypedInteraction<T>? interaction, {String? interactionID}) =>
+    T extends _i16.TypedFeaturesetFeature<_i16.FeaturesetDescriptor>
+  >(_i16.TypedInteraction<T>? interaction, {String? interactionID}) =>
       super.noSuchMethod(
         Invocation.method(
           #addInteraction,
@@ -12360,7 +11748,7 @@ class MockMapboxMap extends _i1.Mock implements _i43.MapboxMap {
           as _i2.Future<void>);
 
   @override
-  _i2.Future<double?> getElevation(_i43.Point? coordinate) =>
+  _i2.Future<double?> getElevation(_i16.Point? coordinate) =>
       (super.noSuchMethod(
             Invocation.method(#getElevation, [coordinate]),
             returnValue: _i2.Future<double?>.value(),
@@ -12396,8 +11784,8 @@ class MockMapboxMap extends _i1.Mock implements _i43.MapboxMap {
 
   @override
   _i2.Future<void> setTileCacheBudget(
-    _i43.TileCacheBudgetInMegabytes? tileCacheBudgetInMegabytes,
-    _i43.TileCacheBudgetInTiles? tileCacheBudgetInTiles,
+    _i16.TileCacheBudgetInMegabytes? tileCacheBudgetInMegabytes,
+    _i16.TileCacheBudgetInTiles? tileCacheBudgetInTiles,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#setTileCacheBudget, [
@@ -12411,8 +11799,8 @@ class MockMapboxMap extends _i1.Mock implements _i43.MapboxMap {
 
   @override
   _i2.Future<void> easeTo(
-    _i43.CameraOptions? cameraOptions,
-    _i43.MapAnimationOptions? mapAnimationOptions,
+    _i16.CameraOptions? cameraOptions,
+    _i16.MapAnimationOptions? mapAnimationOptions,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#easeTo, [cameraOptions, mapAnimationOptions]),
@@ -12423,8 +11811,8 @@ class MockMapboxMap extends _i1.Mock implements _i43.MapboxMap {
 
   @override
   _i2.Future<void> flyTo(
-    _i43.CameraOptions? cameraOptions,
-    _i43.MapAnimationOptions? mapAnimationOptions,
+    _i16.CameraOptions? cameraOptions,
+    _i16.MapAnimationOptions? mapAnimationOptions,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#flyTo, [cameraOptions, mapAnimationOptions]),
@@ -12436,7 +11824,7 @@ class MockMapboxMap extends _i1.Mock implements _i43.MapboxMap {
   @override
   _i2.Future<void> pitchBy(
     double? pitch,
-    _i43.MapAnimationOptions? mapAnimationOptions,
+    _i16.MapAnimationOptions? mapAnimationOptions,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#pitchBy, [pitch, mapAnimationOptions]),
@@ -12448,8 +11836,8 @@ class MockMapboxMap extends _i1.Mock implements _i43.MapboxMap {
   @override
   _i2.Future<void> scaleBy(
     double? amount,
-    _i43.ScreenCoordinate? screenCoordinate,
-    _i43.MapAnimationOptions? mapAnimationOptions,
+    _i16.ScreenCoordinate? screenCoordinate,
+    _i16.MapAnimationOptions? mapAnimationOptions,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#scaleBy, [
@@ -12464,8 +11852,8 @@ class MockMapboxMap extends _i1.Mock implements _i43.MapboxMap {
 
   @override
   _i2.Future<void> moveBy(
-    _i43.ScreenCoordinate? screenCoordinate,
-    _i43.MapAnimationOptions? mapAnimationOptions,
+    _i16.ScreenCoordinate? screenCoordinate,
+    _i16.MapAnimationOptions? mapAnimationOptions,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#moveBy, [screenCoordinate, mapAnimationOptions]),
@@ -12476,9 +11864,9 @@ class MockMapboxMap extends _i1.Mock implements _i43.MapboxMap {
 
   @override
   _i2.Future<void> rotateBy(
-    _i43.ScreenCoordinate? first,
-    _i43.ScreenCoordinate? second,
-    _i43.MapAnimationOptions? mapAnimationOptions,
+    _i16.ScreenCoordinate? first,
+    _i16.ScreenCoordinate? second,
+    _i16.MapAnimationOptions? mapAnimationOptions,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#rotateBy, [first, second, mapAnimationOptions]),
@@ -12498,8 +11886,8 @@ class MockMapboxMap extends _i1.Mock implements _i43.MapboxMap {
 
   @override
   void startPerformanceStatisticsCollection(
-    _i43.PerformanceStatisticsOptions? options,
-    _i43.PerformanceStatisticsListener? listener,
+    _i16.PerformanceStatisticsOptions? options,
+    _i16.PerformanceStatisticsListener? listener,
   ) => super.noSuchMethod(
     Invocation.method(#startPerformanceStatisticsCollection, [
       options,
@@ -12515,7 +11903,7 @@ class MockMapboxMap extends _i1.Mock implements _i43.MapboxMap {
   );
 
   @override
-  void setOnMapTapListener(_i43.OnMapTapListener? onMapTapListener) =>
+  void setOnMapTapListener(_i16.OnMapTapListener? onMapTapListener) =>
       super.noSuchMethod(
         Invocation.method(#setOnMapTapListener, [onMapTapListener]),
         returnValueForMissingStub: null,
@@ -12523,33 +11911,33 @@ class MockMapboxMap extends _i1.Mock implements _i43.MapboxMap {
 
   @override
   void setOnMapLongTapListener(
-    _i43.OnMapLongTapListener? onMapLongTapListener,
+    _i16.OnMapLongTapListener? onMapLongTapListener,
   ) => super.noSuchMethod(
     Invocation.method(#setOnMapLongTapListener, [onMapLongTapListener]),
     returnValueForMissingStub: null,
   );
 
   @override
-  void setOnMapMoveListener(_i43.OnMapScrollListener? onMapScrollListener) =>
+  void setOnMapMoveListener(_i16.OnMapScrollListener? onMapScrollListener) =>
       super.noSuchMethod(
         Invocation.method(#setOnMapMoveListener, [onMapScrollListener]),
         returnValueForMissingStub: null,
       );
 
   @override
-  void setOnMapZoomListener(_i43.OnMapZoomListener? onMapZoomListener) =>
+  void setOnMapZoomListener(_i16.OnMapZoomListener? onMapZoomListener) =>
       super.noSuchMethod(
         Invocation.method(#setOnMapZoomListener, [onMapZoomListener]),
         returnValueForMissingStub: null,
       );
 
   @override
-  _i2.Future<_i58.Uint8List> snapshot() =>
+  _i2.Future<_i33.Uint8List> snapshot() =>
       (super.noSuchMethod(
             Invocation.method(#snapshot, []),
-            returnValue: _i2.Future<_i58.Uint8List>.value(_i58.Uint8List(0)),
+            returnValue: _i2.Future<_i33.Uint8List>.value(_i33.Uint8List(0)),
           )
-          as _i2.Future<_i58.Uint8List>);
+          as _i2.Future<_i33.Uint8List>);
 
   @override
   _i2.Future<void> setSnapshotLegacyMode(bool? enable) =>
@@ -12570,13 +11958,13 @@ class MockMapboxMap extends _i1.Mock implements _i43.MapboxMap {
           as _i2.Future<void>);
 
   @override
-  void addListener(_i65.VoidCallback? listener) => super.noSuchMethod(
+  void addListener(_i50.VoidCallback? listener) => super.noSuchMethod(
     Invocation.method(#addListener, [listener]),
     returnValueForMissingStub: null,
   );
 
   @override
-  void removeListener(_i65.VoidCallback? listener) => super.noSuchMethod(
+  void removeListener(_i50.VoidCallback? listener) => super.noSuchMethod(
     Invocation.method(#removeListener, [listener]),
     returnValueForMissingStub: null,
   );
@@ -12592,7 +11980,7 @@ class MockMapboxMap extends _i1.Mock implements _i43.MapboxMap {
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockPointAnnotationManager extends _i1.Mock
-    implements _i43.PointAnnotationManager {
+    implements _i16.PointAnnotationManager {
   MockPointAnnotationManager() {
     _i1.throwOnMissingStub(this);
   }
@@ -12601,53 +11989,53 @@ class MockPointAnnotationManager extends _i1.Mock
   String get id =>
       (super.noSuchMethod(
             Invocation.getter(#id),
-            returnValue: _i55.dummyValue<String>(this, Invocation.getter(#id)),
+            returnValue: _i29.dummyValue<String>(this, Invocation.getter(#id)),
           )
           as String);
 
   @override
   void addOnPointAnnotationClickListener(
-    _i43.OnPointAnnotationClickListener? listener,
+    _i16.OnPointAnnotationClickListener? listener,
   ) => super.noSuchMethod(
     Invocation.method(#addOnPointAnnotationClickListener, [listener]),
     returnValueForMissingStub: null,
   );
 
   @override
-  _i43.Cancelable tapEvents({
-    required dynamic Function(_i43.PointAnnotation)? onTap,
+  _i16.Cancelable tapEvents({
+    required dynamic Function(_i16.PointAnnotation)? onTap,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#tapEvents, [], {#onTap: onTap}),
-            returnValue: _FakeCancelable_111(
+            returnValue: _FakeCancelable_84(
               this,
               Invocation.method(#tapEvents, [], {#onTap: onTap}),
             ),
           )
-          as _i43.Cancelable);
+          as _i16.Cancelable);
 
   @override
-  _i43.Cancelable longPressEvents({
-    required dynamic Function(_i43.PointAnnotation)? onLongPress,
+  _i16.Cancelable longPressEvents({
+    required dynamic Function(_i16.PointAnnotation)? onLongPress,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#longPressEvents, [], {
               #onLongPress: onLongPress,
             }),
-            returnValue: _FakeCancelable_111(
+            returnValue: _FakeCancelable_84(
               this,
               Invocation.method(#longPressEvents, [], {
                 #onLongPress: onLongPress,
               }),
             ),
           )
-          as _i43.Cancelable);
+          as _i16.Cancelable);
 
   @override
-  _i43.Cancelable dragEvents({
-    dynamic Function(_i43.PointAnnotation)? onBegin,
-    dynamic Function(_i43.PointAnnotation)? onChanged,
-    dynamic Function(_i43.PointAnnotation)? onEnd,
+  _i16.Cancelable dragEvents({
+    dynamic Function(_i16.PointAnnotation)? onBegin,
+    dynamic Function(_i16.PointAnnotation)? onChanged,
+    dynamic Function(_i16.PointAnnotation)? onEnd,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#dragEvents, [], {
@@ -12655,7 +12043,7 @@ class MockPointAnnotationManager extends _i1.Mock
               #onChanged: onChanged,
               #onEnd: onEnd,
             }),
-            returnValue: _FakeCancelable_111(
+            returnValue: _FakeCancelable_84(
               this,
               Invocation.method(#dragEvents, [], {
                 #onBegin: onBegin,
@@ -12664,47 +12052,47 @@ class MockPointAnnotationManager extends _i1.Mock
               }),
             ),
           )
-          as _i43.Cancelable);
+          as _i16.Cancelable);
 
   @override
-  _i2.Future<List<_i43.PointAnnotation>> getAnnotations() =>
+  _i2.Future<List<_i16.PointAnnotation>> getAnnotations() =>
       (super.noSuchMethod(
             Invocation.method(#getAnnotations, []),
-            returnValue: _i2.Future<List<_i43.PointAnnotation>>.value(
-              <_i43.PointAnnotation>[],
+            returnValue: _i2.Future<List<_i16.PointAnnotation>>.value(
+              <_i16.PointAnnotation>[],
             ),
           )
-          as _i2.Future<List<_i43.PointAnnotation>>);
+          as _i2.Future<List<_i16.PointAnnotation>>);
 
   @override
-  _i2.Future<_i43.PointAnnotation> create(
-    _i43.PointAnnotationOptions? annotation,
+  _i2.Future<_i16.PointAnnotation> create(
+    _i16.PointAnnotationOptions? annotation,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#create, [annotation]),
-            returnValue: _i2.Future<_i43.PointAnnotation>.value(
-              _FakePointAnnotation_112(
+            returnValue: _i2.Future<_i16.PointAnnotation>.value(
+              _FakePointAnnotation_85(
                 this,
                 Invocation.method(#create, [annotation]),
               ),
             ),
           )
-          as _i2.Future<_i43.PointAnnotation>);
+          as _i2.Future<_i16.PointAnnotation>);
 
   @override
-  _i2.Future<List<_i43.PointAnnotation?>> createMulti(
-    List<_i43.PointAnnotationOptions>? annotations,
+  _i2.Future<List<_i16.PointAnnotation?>> createMulti(
+    List<_i16.PointAnnotationOptions>? annotations,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#createMulti, [annotations]),
-            returnValue: _i2.Future<List<_i43.PointAnnotation?>>.value(
-              <_i43.PointAnnotation?>[],
+            returnValue: _i2.Future<List<_i16.PointAnnotation?>>.value(
+              <_i16.PointAnnotation?>[],
             ),
           )
-          as _i2.Future<List<_i43.PointAnnotation?>>);
+          as _i2.Future<List<_i16.PointAnnotation?>>);
 
   @override
-  _i2.Future<void> update(_i43.PointAnnotation? annotation) =>
+  _i2.Future<void> update(_i16.PointAnnotation? annotation) =>
       (super.noSuchMethod(
             Invocation.method(#update, [annotation]),
             returnValue: _i2.Future<void>.value(),
@@ -12713,7 +12101,7 @@ class MockPointAnnotationManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  _i2.Future<void> delete(_i43.PointAnnotation? annotation) =>
+  _i2.Future<void> delete(_i16.PointAnnotation? annotation) =>
       (super.noSuchMethod(
             Invocation.method(#delete, [annotation]),
             returnValue: _i2.Future<void>.value(),
@@ -12731,7 +12119,7 @@ class MockPointAnnotationManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  _i2.Future<void> deleteMulti(List<_i43.PointAnnotation>? annotations) =>
+  _i2.Future<void> deleteMulti(List<_i16.PointAnnotation>? annotations) =>
       (super.noSuchMethod(
             Invocation.method(#deleteMulti, [annotations]),
             returnValue: _i2.Future<void>.value(),
@@ -12757,7 +12145,7 @@ class MockPointAnnotationManager extends _i1.Mock
           as _i2.Future<bool?>);
 
   @override
-  _i2.Future<void> setIconAnchor(_i43.IconAnchor? iconAnchor) =>
+  _i2.Future<void> setIconAnchor(_i16.IconAnchor? iconAnchor) =>
       (super.noSuchMethod(
             Invocation.method(#setIconAnchor, [iconAnchor]),
             returnValue: _i2.Future<void>.value(),
@@ -12766,12 +12154,12 @@ class MockPointAnnotationManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  _i2.Future<_i43.IconAnchor?> getIconAnchor() =>
+  _i2.Future<_i16.IconAnchor?> getIconAnchor() =>
       (super.noSuchMethod(
             Invocation.method(#getIconAnchor, []),
-            returnValue: _i2.Future<_i43.IconAnchor?>.value(),
+            returnValue: _i2.Future<_i16.IconAnchor?>.value(),
           )
-          as _i2.Future<_i43.IconAnchor?>);
+          as _i2.Future<_i16.IconAnchor?>);
 
   @override
   _i2.Future<void> setIconIgnorePlacement(bool? iconIgnorePlacement) =>
@@ -12877,7 +12265,7 @@ class MockPointAnnotationManager extends _i1.Mock
 
   @override
   _i2.Future<void> setIconPitchAlignment(
-    _i43.IconPitchAlignment? iconPitchAlignment,
+    _i16.IconPitchAlignment? iconPitchAlignment,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#setIconPitchAlignment, [iconPitchAlignment]),
@@ -12887,12 +12275,12 @@ class MockPointAnnotationManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  _i2.Future<_i43.IconPitchAlignment?> getIconPitchAlignment() =>
+  _i2.Future<_i16.IconPitchAlignment?> getIconPitchAlignment() =>
       (super.noSuchMethod(
             Invocation.method(#getIconPitchAlignment, []),
-            returnValue: _i2.Future<_i43.IconPitchAlignment?>.value(),
+            returnValue: _i2.Future<_i16.IconPitchAlignment?>.value(),
           )
-          as _i2.Future<_i43.IconPitchAlignment?>);
+          as _i2.Future<_i16.IconPitchAlignment?>);
 
   @override
   _i2.Future<void> setIconRotate(double? iconRotate) =>
@@ -12913,7 +12301,7 @@ class MockPointAnnotationManager extends _i1.Mock
 
   @override
   _i2.Future<void> setIconRotationAlignment(
-    _i43.IconRotationAlignment? iconRotationAlignment,
+    _i16.IconRotationAlignment? iconRotationAlignment,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#setIconRotationAlignment, [
@@ -12925,12 +12313,12 @@ class MockPointAnnotationManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  _i2.Future<_i43.IconRotationAlignment?> getIconRotationAlignment() =>
+  _i2.Future<_i16.IconRotationAlignment?> getIconRotationAlignment() =>
       (super.noSuchMethod(
             Invocation.method(#getIconRotationAlignment, []),
-            returnValue: _i2.Future<_i43.IconRotationAlignment?>.value(),
+            returnValue: _i2.Future<_i16.IconRotationAlignment?>.value(),
           )
-          as _i2.Future<_i43.IconRotationAlignment?>);
+          as _i2.Future<_i16.IconRotationAlignment?>);
 
   @override
   _i2.Future<void> setIconSize(double? iconSize) =>
@@ -12967,7 +12355,7 @@ class MockPointAnnotationManager extends _i1.Mock
           as _i2.Future<List<double?>?>);
 
   @override
-  _i2.Future<void> setIconTextFit(_i43.IconTextFit? iconTextFit) =>
+  _i2.Future<void> setIconTextFit(_i16.IconTextFit? iconTextFit) =>
       (super.noSuchMethod(
             Invocation.method(#setIconTextFit, [iconTextFit]),
             returnValue: _i2.Future<void>.value(),
@@ -12976,12 +12364,12 @@ class MockPointAnnotationManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  _i2.Future<_i43.IconTextFit?> getIconTextFit() =>
+  _i2.Future<_i16.IconTextFit?> getIconTextFit() =>
       (super.noSuchMethod(
             Invocation.method(#getIconTextFit, []),
-            returnValue: _i2.Future<_i43.IconTextFit?>.value(),
+            returnValue: _i2.Future<_i16.IconTextFit?>.value(),
           )
-          as _i2.Future<_i43.IconTextFit?>);
+          as _i2.Future<_i16.IconTextFit?>);
 
   @override
   _i2.Future<void> setIconTextFitPadding(List<double?>? iconTextFitPadding) =>
@@ -13019,7 +12407,7 @@ class MockPointAnnotationManager extends _i1.Mock
 
   @override
   _i2.Future<void> setSymbolElevationReference(
-    _i43.SymbolElevationReference? symbolElevationReference,
+    _i16.SymbolElevationReference? symbolElevationReference,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#setSymbolElevationReference, [
@@ -13031,15 +12419,15 @@ class MockPointAnnotationManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  _i2.Future<_i43.SymbolElevationReference?> getSymbolElevationReference() =>
+  _i2.Future<_i16.SymbolElevationReference?> getSymbolElevationReference() =>
       (super.noSuchMethod(
             Invocation.method(#getSymbolElevationReference, []),
-            returnValue: _i2.Future<_i43.SymbolElevationReference?>.value(),
+            returnValue: _i2.Future<_i16.SymbolElevationReference?>.value(),
           )
-          as _i2.Future<_i43.SymbolElevationReference?>);
+          as _i2.Future<_i16.SymbolElevationReference?>);
 
   @override
-  _i2.Future<void> setSymbolPlacement(_i43.SymbolPlacement? symbolPlacement) =>
+  _i2.Future<void> setSymbolPlacement(_i16.SymbolPlacement? symbolPlacement) =>
       (super.noSuchMethod(
             Invocation.method(#setSymbolPlacement, [symbolPlacement]),
             returnValue: _i2.Future<void>.value(),
@@ -13048,12 +12436,12 @@ class MockPointAnnotationManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  _i2.Future<_i43.SymbolPlacement?> getSymbolPlacement() =>
+  _i2.Future<_i16.SymbolPlacement?> getSymbolPlacement() =>
       (super.noSuchMethod(
             Invocation.method(#getSymbolPlacement, []),
-            returnValue: _i2.Future<_i43.SymbolPlacement?>.value(),
+            returnValue: _i2.Future<_i16.SymbolPlacement?>.value(),
           )
-          as _i2.Future<_i43.SymbolPlacement?>);
+          as _i2.Future<_i16.SymbolPlacement?>);
 
   @override
   _i2.Future<void> setSymbolSortKey(double? symbolSortKey) =>
@@ -13107,7 +12495,7 @@ class MockPointAnnotationManager extends _i1.Mock
           as _i2.Future<bool?>);
 
   @override
-  _i2.Future<void> setSymbolZOrder(_i43.SymbolZOrder? symbolZOrder) =>
+  _i2.Future<void> setSymbolZOrder(_i16.SymbolZOrder? symbolZOrder) =>
       (super.noSuchMethod(
             Invocation.method(#setSymbolZOrder, [symbolZOrder]),
             returnValue: _i2.Future<void>.value(),
@@ -13116,12 +12504,12 @@ class MockPointAnnotationManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  _i2.Future<_i43.SymbolZOrder?> getSymbolZOrder() =>
+  _i2.Future<_i16.SymbolZOrder?> getSymbolZOrder() =>
       (super.noSuchMethod(
             Invocation.method(#getSymbolZOrder, []),
-            returnValue: _i2.Future<_i43.SymbolZOrder?>.value(),
+            returnValue: _i2.Future<_i16.SymbolZOrder?>.value(),
           )
-          as _i2.Future<_i43.SymbolZOrder?>);
+          as _i2.Future<_i16.SymbolZOrder?>);
 
   @override
   _i2.Future<void> setTextAllowOverlap(bool? textAllowOverlap) =>
@@ -13141,7 +12529,7 @@ class MockPointAnnotationManager extends _i1.Mock
           as _i2.Future<bool?>);
 
   @override
-  _i2.Future<void> setTextAnchor(_i43.TextAnchor? textAnchor) =>
+  _i2.Future<void> setTextAnchor(_i16.TextAnchor? textAnchor) =>
       (super.noSuchMethod(
             Invocation.method(#setTextAnchor, [textAnchor]),
             returnValue: _i2.Future<void>.value(),
@@ -13150,12 +12538,12 @@ class MockPointAnnotationManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  _i2.Future<_i43.TextAnchor?> getTextAnchor() =>
+  _i2.Future<_i16.TextAnchor?> getTextAnchor() =>
       (super.noSuchMethod(
             Invocation.method(#getTextAnchor, []),
-            returnValue: _i2.Future<_i43.TextAnchor?>.value(),
+            returnValue: _i2.Future<_i16.TextAnchor?>.value(),
           )
-          as _i2.Future<_i43.TextAnchor?>);
+          as _i2.Future<_i16.TextAnchor?>);
 
   @override
   _i2.Future<void> setTextField(String? textField) =>
@@ -13209,7 +12597,7 @@ class MockPointAnnotationManager extends _i1.Mock
           as _i2.Future<bool?>);
 
   @override
-  _i2.Future<void> setTextJustify(_i43.TextJustify? textJustify) =>
+  _i2.Future<void> setTextJustify(_i16.TextJustify? textJustify) =>
       (super.noSuchMethod(
             Invocation.method(#setTextJustify, [textJustify]),
             returnValue: _i2.Future<void>.value(),
@@ -13218,12 +12606,12 @@ class MockPointAnnotationManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  _i2.Future<_i43.TextJustify?> getTextJustify() =>
+  _i2.Future<_i16.TextJustify?> getTextJustify() =>
       (super.noSuchMethod(
             Invocation.method(#getTextJustify, []),
-            returnValue: _i2.Future<_i43.TextJustify?>.value(),
+            returnValue: _i2.Future<_i16.TextJustify?>.value(),
           )
-          as _i2.Future<_i43.TextJustify?>);
+          as _i2.Future<_i16.TextJustify?>);
 
   @override
   _i2.Future<void> setTextKeepUpright(bool? textKeepUpright) =>
@@ -13363,7 +12751,7 @@ class MockPointAnnotationManager extends _i1.Mock
 
   @override
   _i2.Future<void> setTextPitchAlignment(
-    _i43.TextPitchAlignment? textPitchAlignment,
+    _i16.TextPitchAlignment? textPitchAlignment,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#setTextPitchAlignment, [textPitchAlignment]),
@@ -13373,12 +12761,12 @@ class MockPointAnnotationManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  _i2.Future<_i43.TextPitchAlignment?> getTextPitchAlignment() =>
+  _i2.Future<_i16.TextPitchAlignment?> getTextPitchAlignment() =>
       (super.noSuchMethod(
             Invocation.method(#getTextPitchAlignment, []),
-            returnValue: _i2.Future<_i43.TextPitchAlignment?>.value(),
+            returnValue: _i2.Future<_i16.TextPitchAlignment?>.value(),
           )
-          as _i2.Future<_i43.TextPitchAlignment?>);
+          as _i2.Future<_i16.TextPitchAlignment?>);
 
   @override
   _i2.Future<void> setTextRadialOffset(double? textRadialOffset) =>
@@ -13416,7 +12804,7 @@ class MockPointAnnotationManager extends _i1.Mock
 
   @override
   _i2.Future<void> setTextRotationAlignment(
-    _i43.TextRotationAlignment? textRotationAlignment,
+    _i16.TextRotationAlignment? textRotationAlignment,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#setTextRotationAlignment, [
@@ -13428,12 +12816,12 @@ class MockPointAnnotationManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  _i2.Future<_i43.TextRotationAlignment?> getTextRotationAlignment() =>
+  _i2.Future<_i16.TextRotationAlignment?> getTextRotationAlignment() =>
       (super.noSuchMethod(
             Invocation.method(#getTextRotationAlignment, []),
-            returnValue: _i2.Future<_i43.TextRotationAlignment?>.value(),
+            returnValue: _i2.Future<_i16.TextRotationAlignment?>.value(),
           )
-          as _i2.Future<_i43.TextRotationAlignment?>);
+          as _i2.Future<_i16.TextRotationAlignment?>);
 
   @override
   _i2.Future<void> setTextSize(double? textSize) =>
@@ -13470,7 +12858,7 @@ class MockPointAnnotationManager extends _i1.Mock
           as _i2.Future<List<double?>?>);
 
   @override
-  _i2.Future<void> setTextTransform(_i43.TextTransform? textTransform) =>
+  _i2.Future<void> setTextTransform(_i16.TextTransform? textTransform) =>
       (super.noSuchMethod(
             Invocation.method(#setTextTransform, [textTransform]),
             returnValue: _i2.Future<void>.value(),
@@ -13479,12 +12867,12 @@ class MockPointAnnotationManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  _i2.Future<_i43.TextTransform?> getTextTransform() =>
+  _i2.Future<_i16.TextTransform?> getTextTransform() =>
       (super.noSuchMethod(
             Invocation.method(#getTextTransform, []),
-            returnValue: _i2.Future<_i43.TextTransform?>.value(),
+            returnValue: _i2.Future<_i16.TextTransform?>.value(),
           )
-          as _i2.Future<_i43.TextTransform?>);
+          as _i2.Future<_i16.TextTransform?>);
 
   @override
   _i2.Future<void> setIconColor(int? iconColor) =>
@@ -13713,7 +13101,7 @@ class MockPointAnnotationManager extends _i1.Mock
 
   @override
   _i2.Future<void> setIconTranslateAnchor(
-    _i43.IconTranslateAnchor? iconTranslateAnchor,
+    _i16.IconTranslateAnchor? iconTranslateAnchor,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#setIconTranslateAnchor, [iconTranslateAnchor]),
@@ -13723,16 +13111,16 @@ class MockPointAnnotationManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  _i2.Future<_i43.IconTranslateAnchor?> getIconTranslateAnchor() =>
+  _i2.Future<_i16.IconTranslateAnchor?> getIconTranslateAnchor() =>
       (super.noSuchMethod(
             Invocation.method(#getIconTranslateAnchor, []),
-            returnValue: _i2.Future<_i43.IconTranslateAnchor?>.value(),
+            returnValue: _i2.Future<_i16.IconTranslateAnchor?>.value(),
           )
-          as _i2.Future<_i43.IconTranslateAnchor?>);
+          as _i2.Future<_i16.IconTranslateAnchor?>);
 
   @override
   _i2.Future<void> setOcclusionOpacityMode(
-    _i43.OcclusionOpacityMode? occlusionOpacityMode,
+    _i16.OcclusionOpacityMode? occlusionOpacityMode,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#setOcclusionOpacityMode, [occlusionOpacityMode]),
@@ -13742,12 +13130,12 @@ class MockPointAnnotationManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  _i2.Future<_i43.OcclusionOpacityMode?> getOcclusionOpacityMode() =>
+  _i2.Future<_i16.OcclusionOpacityMode?> getOcclusionOpacityMode() =>
       (super.noSuchMethod(
             Invocation.method(#getOcclusionOpacityMode, []),
-            returnValue: _i2.Future<_i43.OcclusionOpacityMode?>.value(),
+            returnValue: _i2.Future<_i16.OcclusionOpacityMode?>.value(),
           )
-          as _i2.Future<_i43.OcclusionOpacityMode?>);
+          as _i2.Future<_i16.OcclusionOpacityMode?>);
 
   @override
   _i2.Future<void> setSymbolZOffset(double? symbolZOffset) =>
@@ -13904,7 +13292,7 @@ class MockPointAnnotationManager extends _i1.Mock
 
   @override
   _i2.Future<void> setTextTranslateAnchor(
-    _i43.TextTranslateAnchor? textTranslateAnchor,
+    _i16.TextTranslateAnchor? textTranslateAnchor,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#setTextTranslateAnchor, [textTranslateAnchor]),
@@ -13914,19 +13302,19 @@ class MockPointAnnotationManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  _i2.Future<_i43.TextTranslateAnchor?> getTextTranslateAnchor() =>
+  _i2.Future<_i16.TextTranslateAnchor?> getTextTranslateAnchor() =>
       (super.noSuchMethod(
             Invocation.method(#getTextTranslateAnchor, []),
-            returnValue: _i2.Future<_i43.TextTranslateAnchor?>.value(),
+            returnValue: _i2.Future<_i16.TextTranslateAnchor?>.value(),
           )
-          as _i2.Future<_i43.TextTranslateAnchor?>);
+          as _i2.Future<_i16.TextTranslateAnchor?>);
 }
 
 /// A class which mocks [ScaleBarSettingsInterface].
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockScaleBarSettingsInterface extends _i1.Mock
-    implements _i43.ScaleBarSettingsInterface {
+    implements _i16.ScaleBarSettingsInterface {
   MockScaleBarSettingsInterface() {
     _i1.throwOnMissingStub(this);
   }
@@ -13935,7 +13323,7 @@ class MockScaleBarSettingsInterface extends _i1.Mock
   String get pigeonVar_messageChannelSuffix =>
       (super.noSuchMethod(
             Invocation.getter(#pigeonVar_messageChannelSuffix),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#pigeonVar_messageChannelSuffix),
             ),
@@ -13943,20 +13331,20 @@ class MockScaleBarSettingsInterface extends _i1.Mock
           as String);
 
   @override
-  _i2.Future<_i43.ScaleBarSettings> getSettings() =>
+  _i2.Future<_i16.ScaleBarSettings> getSettings() =>
       (super.noSuchMethod(
             Invocation.method(#getSettings, []),
-            returnValue: _i2.Future<_i43.ScaleBarSettings>.value(
-              _FakeScaleBarSettings_113(
+            returnValue: _i2.Future<_i16.ScaleBarSettings>.value(
+              _FakeScaleBarSettings_86(
                 this,
                 Invocation.method(#getSettings, []),
               ),
             ),
           )
-          as _i2.Future<_i43.ScaleBarSettings>);
+          as _i2.Future<_i16.ScaleBarSettings>);
 
   @override
-  _i2.Future<void> updateSettings(_i43.ScaleBarSettings? settings) =>
+  _i2.Future<void> updateSettings(_i16.ScaleBarSettings? settings) =>
       (super.noSuchMethod(
             Invocation.method(#updateSettings, [settings]),
             returnValue: _i2.Future<void>.value(),
@@ -13968,7 +13356,7 @@ class MockScaleBarSettingsInterface extends _i1.Mock
 /// A class which mocks [MapboxWrapper].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockMapboxWrapper extends _i1.Mock implements _i77.MapboxWrapper {
+class MockMapboxWrapper extends _i1.Mock implements _i74.MapboxWrapper {
   MockMapboxWrapper() {
     _i1.throwOnMissingStub(this);
   }
@@ -13983,7 +13371,7 @@ class MockMapboxWrapper extends _i1.Mock implements _i77.MapboxWrapper {
 /// A class which mocks [MapController].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockMapController extends _i1.Mock implements _i78.MapController {
+class MockMapController extends _i1.Mock implements _i75.MapController {
   MockMapController() {
     _i1.throwOnMissingStub(this);
   }
@@ -13997,51 +13385,51 @@ class MockMapController extends _i1.Mock implements _i78.MapController {
           as bool);
 
   @override
-  List<_i4.Symbol> get symbols =>
+  List<_i3.Symbol> get symbols =>
       (super.noSuchMethod(
             Invocation.getter(#symbols),
-            returnValue: <_i4.Symbol>[],
+            returnValue: <_i3.Symbol>[],
           )
-          as List<_i4.Symbol>);
+          as List<_i3.Symbol>);
 
   @override
-  List<_i78.OnSymbolTappedCallback> get onSymbolTappedCallbacks =>
+  List<_i75.OnSymbolTappedCallback> get onSymbolTappedCallbacks =>
       (super.noSuchMethod(
             Invocation.getter(#onSymbolTappedCallbacks),
-            returnValue: <_i78.OnSymbolTappedCallback>[],
+            returnValue: <_i75.OnSymbolTappedCallback>[],
           )
-          as List<_i78.OnSymbolTappedCallback>);
+          as List<_i75.OnSymbolTappedCallback>);
 
   @override
-  Iterable<_i4.Symbol> get fishingSpotSymbols =>
+  Iterable<_i3.Symbol> get fishingSpotSymbols =>
       (super.noSuchMethod(
             Invocation.getter(#fishingSpotSymbols),
-            returnValue: <_i4.Symbol>[],
+            returnValue: <_i3.Symbol>[],
           )
-          as Iterable<_i4.Symbol>);
+          as Iterable<_i3.Symbol>);
 
   @override
-  set onMapMoveCallback(_i68.VoidCallback? callback) => super.noSuchMethod(
+  set onMapMoveCallback(_i56.VoidCallback? callback) => super.noSuchMethod(
     Invocation.setter(#onMapMoveCallback, callback),
     returnValueForMissingStub: null,
   );
 
   @override
-  void addOnSymbolTapped(_i78.OnSymbolTappedCallback? onSymbolTapped) =>
+  void addOnSymbolTapped(_i75.OnSymbolTappedCallback? onSymbolTapped) =>
       super.noSuchMethod(
         Invocation.method(#addOnSymbolTapped, [onSymbolTapped]),
         returnValueForMissingStub: null,
       );
 
   @override
-  void removeOnSymbolTapped(_i78.OnSymbolTappedCallback? onSymbolTapped) =>
+  void removeOnSymbolTapped(_i75.OnSymbolTappedCallback? onSymbolTapped) =>
       super.noSuchMethod(
         Invocation.method(#removeOnSymbolTapped, [onSymbolTapped]),
         returnValueForMissingStub: null,
       );
 
   @override
-  _i2.Future<void> addSymbols(Iterable<_i4.Symbol>? symbols) =>
+  _i2.Future<void> addSymbols(Iterable<_i3.Symbol>? symbols) =>
       (super.noSuchMethod(
             Invocation.method(#addSymbols, [symbols]),
             returnValue: _i2.Future<void>.value(),
@@ -14050,7 +13438,7 @@ class MockMapController extends _i1.Mock implements _i78.MapController {
           as _i2.Future<void>);
 
   @override
-  _i2.Future<void> addSymbol(_i4.Symbol? symbol) =>
+  _i2.Future<void> addSymbol(_i3.Symbol? symbol) =>
       (super.noSuchMethod(
             Invocation.method(#addSymbol, [symbol]),
             returnValue: _i2.Future<void>.value(),
@@ -14059,7 +13447,7 @@ class MockMapController extends _i1.Mock implements _i78.MapController {
           as _i2.Future<void>);
 
   @override
-  _i2.Future<void> removeSymbols(Iterable<_i4.Symbol>? symbols) =>
+  _i2.Future<void> removeSymbols(Iterable<_i3.Symbol>? symbols) =>
       (super.noSuchMethod(
             Invocation.method(#removeSymbols, [symbols]),
             returnValue: _i2.Future<void>.value(),
@@ -14068,7 +13456,7 @@ class MockMapController extends _i1.Mock implements _i78.MapController {
           as _i2.Future<void>);
 
   @override
-  _i2.Future<void> removeSymbol(_i4.Symbol? symbol) =>
+  _i2.Future<void> removeSymbol(_i3.Symbol? symbol) =>
       (super.noSuchMethod(
             Invocation.method(#removeSymbol, [symbol]),
             returnValue: _i2.Future<void>.value(),
@@ -14086,7 +13474,7 @@ class MockMapController extends _i1.Mock implements _i78.MapController {
           as _i2.Future<void>);
 
   @override
-  _i2.Future<void> updateSymbol(_i4.Symbol? symbol) =>
+  _i2.Future<void> updateSymbol(_i3.Symbol? symbol) =>
       (super.noSuchMethod(
             Invocation.method(#updateSymbol, [symbol]),
             returnValue: _i2.Future<void>.value(),
@@ -14104,16 +13492,16 @@ class MockMapController extends _i1.Mock implements _i78.MapController {
           as _i2.Future<void>);
 
   @override
-  _i2.Future<_i4.CameraPosition?> cameraPosition() =>
+  _i2.Future<_i3.CameraPosition?> cameraPosition() =>
       (super.noSuchMethod(
             Invocation.method(#cameraPosition, []),
-            returnValue: _i2.Future<_i4.CameraPosition?>.value(),
+            returnValue: _i2.Future<_i3.CameraPosition?>.value(),
           )
-          as _i2.Future<_i4.CameraPosition?>);
+          as _i2.Future<_i3.CameraPosition?>);
 
   @override
   _i2.Future<void> animateCamera(
-    _i4.CameraPosition? position, {
+    _i3.CameraPosition? position, {
     bool? easeIn = false,
   }) =>
       (super.noSuchMethod(
@@ -14124,7 +13512,7 @@ class MockMapController extends _i1.Mock implements _i78.MapController {
           as _i2.Future<void>);
 
   @override
-  _i2.Future<void> moveCamera(_i4.CameraPosition? position) =>
+  _i2.Future<void> moveCamera(_i3.CameraPosition? position) =>
       (super.noSuchMethod(
             Invocation.method(#moveCamera, [position]),
             returnValue: _i2.Future<void>.value(),
@@ -14133,7 +13521,7 @@ class MockMapController extends _i1.Mock implements _i78.MapController {
           as _i2.Future<void>);
 
   @override
-  _i2.Future<void> animateToBounds(_i4.LatLngBounds? bounds) =>
+  _i2.Future<void> animateToBounds(_i3.LatLngBounds? bounds) =>
       (super.noSuchMethod(
             Invocation.method(#animateToBounds, [bounds]),
             returnValue: _i2.Future<void>.value(),
@@ -14170,7 +13558,7 @@ class MockMapController extends _i1.Mock implements _i78.MapController {
           as _i2.Future<void>);
 
   @override
-  _i2.Future<void> setMapType(_i79.MapType? type) =>
+  _i2.Future<void> setMapType(_i76.MapType? type) =>
       (super.noSuchMethod(
             Invocation.method(#setMapType, [type]),
             returnValue: _i2.Future<void>.value(),
@@ -14192,7 +13580,7 @@ class MockMapController extends _i1.Mock implements _i78.MapController {
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockPermissionHandlerWrapper extends _i1.Mock
-    implements _i80.PermissionHandlerWrapper {
+    implements _i77.PermissionHandlerWrapper {
   MockPermissionHandlerWrapper() {
     _i1.throwOnMissingStub(this);
   }
@@ -14290,46 +13678,46 @@ class MockPermissionHandlerWrapper extends _i1.Mock
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockPhotoManagerWrapper extends _i1.Mock
-    implements _i30.PhotoManagerWrapper {
+    implements _i78.PhotoManagerWrapper {
   MockPhotoManagerWrapper() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i2.Future<_i48.AssetPathEntity?> getAllAssetPathEntity(
-    _i48.RequestType? type,
+  _i2.Future<_i21.AssetPathEntity?> getAllAssetPathEntity(
+    _i21.RequestType? type,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#getAllAssetPathEntity, [type]),
-            returnValue: _i2.Future<_i48.AssetPathEntity?>.value(),
+            returnValue: _i2.Future<_i21.AssetPathEntity?>.value(),
           )
-          as _i2.Future<_i48.AssetPathEntity?>);
+          as _i2.Future<_i21.AssetPathEntity?>);
 }
 
 /// A class which mocks [RegionManager].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockRegionManager extends _i1.Mock implements _i81.RegionManager {
+class MockRegionManager extends _i1.Mock implements _i79.RegionManager {
   MockRegionManager() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i44.RegionSettings get settings =>
+  _i17.RegionSettings get settings =>
       (super.noSuchMethod(
             Invocation.getter(#settings),
-            returnValue: _FakeRegionSettings_114(
+            returnValue: _FakeRegionSettings_87(
               this,
               Invocation.getter(#settings),
             ),
           )
-          as _i44.RegionSettings);
+          as _i17.RegionSettings);
 
   @override
   String get decimalFormat =>
       (super.noSuchMethod(
             Invocation.getter(#decimalFormat),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#decimalFormat),
             ),
@@ -14337,7 +13725,7 @@ class MockRegionManager extends _i1.Mock implements _i81.RegionManager {
           as String);
 
   @override
-  set settings(_i44.RegionSettings? value) => super.noSuchMethod(
+  set settings(_i17.RegionSettings? value) => super.noSuchMethod(
     Invocation.setter(#settings, value),
     returnValueForMissingStub: null,
   );
@@ -14356,107 +13744,104 @@ class MockRegionManager extends _i1.Mock implements _i81.RegionManager {
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockRegionSettingsWrapper extends _i1.Mock
-    implements _i82.RegionSettingsWrapper {
+    implements _i80.RegionSettingsWrapper {
   MockRegionSettingsWrapper() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i44.RegionSettings get settings =>
+  _i17.RegionSettings get settings =>
       (super.noSuchMethod(
             Invocation.getter(#settings),
-            returnValue: _FakeRegionSettings_114(
+            returnValue: _FakeRegionSettings_87(
               this,
               Invocation.getter(#settings),
             ),
           )
-          as _i44.RegionSettings);
+          as _i17.RegionSettings);
 
   @override
-  set settings(_i44.RegionSettings? value) => super.noSuchMethod(
+  set settings(_i17.RegionSettings? value) => super.noSuchMethod(
     Invocation.setter(#settings, value),
     returnValueForMissingStub: null,
   );
 
   @override
-  _i2.Future<_i44.RegionSettings> getSettings() =>
+  _i2.Future<_i17.RegionSettings> getSettings() =>
       (super.noSuchMethod(
             Invocation.method(#getSettings, []),
-            returnValue: _i2.Future<_i44.RegionSettings>.value(
-              _FakeRegionSettings_114(
-                this,
-                Invocation.method(#getSettings, []),
-              ),
+            returnValue: _i2.Future<_i17.RegionSettings>.value(
+              _FakeRegionSettings_87(this, Invocation.method(#getSettings, [])),
             ),
           )
-          as _i2.Future<_i44.RegionSettings>);
+          as _i2.Future<_i17.RegionSettings>);
 }
 
 /// A class which mocks [ServicesWrapper].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockServicesWrapper extends _i1.Mock implements _i31.ServicesWrapper {
+class MockServicesWrapper extends _i1.Mock implements _i81.ServicesWrapper {
   MockServicesWrapper() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i45.MethodChannel methodChannel(String? name) =>
+  _i18.MethodChannel methodChannel(String? name) =>
       (super.noSuchMethod(
             Invocation.method(#methodChannel, [name]),
-            returnValue: _FakeMethodChannel_115(
+            returnValue: _FakeMethodChannel_88(
               this,
               Invocation.method(#methodChannel, [name]),
             ),
           )
-          as _i45.MethodChannel);
+          as _i18.MethodChannel);
 }
 
 /// A class which mocks [Symbol].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockSymbol extends _i1.Mock implements _i4.Symbol {
+class MockSymbol extends _i1.Mock implements _i3.Symbol {
   MockSymbol() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i46.BuilderInfo get info_ =>
+  _i19.BuilderInfo get info_ =>
       (super.noSuchMethod(
             Invocation.getter(#info_),
-            returnValue: _FakeBuilderInfo_116(this, Invocation.getter(#info_)),
+            returnValue: _FakeBuilderInfo_89(this, Invocation.getter(#info_)),
           )
-          as _i46.BuilderInfo);
+          as _i19.BuilderInfo);
 
   @override
   String get id =>
       (super.noSuchMethod(
             Invocation.getter(#id),
-            returnValue: _i55.dummyValue<String>(this, Invocation.getter(#id)),
+            returnValue: _i29.dummyValue<String>(this, Invocation.getter(#id)),
           )
           as String);
 
   @override
-  _i4.SymbolOptions get options =>
+  _i3.SymbolOptions get options =>
       (super.noSuchMethod(
             Invocation.getter(#options),
-            returnValue: _FakeSymbolOptions_117(
+            returnValue: _FakeSymbolOptions_90(
               this,
               Invocation.getter(#options),
             ),
           )
-          as _i4.SymbolOptions);
+          as _i3.SymbolOptions);
 
   @override
-  _i4.SymbolMetadata get metadata =>
+  _i3.SymbolMetadata get metadata =>
       (super.noSuchMethod(
             Invocation.getter(#metadata),
-            returnValue: _FakeSymbolMetadata_118(
+            returnValue: _FakeSymbolMetadata_91(
               this,
               Invocation.getter(#metadata),
             ),
           )
-          as _i4.SymbolMetadata);
+          as _i3.SymbolMetadata);
 
   @override
   set id(String? value) => super.noSuchMethod(
@@ -14465,27 +13850,27 @@ class MockSymbol extends _i1.Mock implements _i4.Symbol {
   );
 
   @override
-  set options(_i4.SymbolOptions? value) => super.noSuchMethod(
+  set options(_i3.SymbolOptions? value) => super.noSuchMethod(
     Invocation.setter(#options, value),
     returnValueForMissingStub: null,
   );
 
   @override
-  set metadata(_i4.SymbolMetadata? value) => super.noSuchMethod(
+  set metadata(_i3.SymbolMetadata? value) => super.noSuchMethod(
     Invocation.setter(#metadata, value),
     returnValueForMissingStub: null,
   );
 
   @override
-  _i46.UnknownFieldSet get unknownFields =>
+  _i19.UnknownFieldSet get unknownFields =>
       (super.noSuchMethod(
             Invocation.getter(#unknownFields),
-            returnValue: _FakeUnknownFieldSet_119(
+            returnValue: _FakeUnknownFieldSet_92(
               this,
               Invocation.getter(#unknownFields),
             ),
           )
-          as _i46.UnknownFieldSet);
+          as _i19.UnknownFieldSet);
 
   @override
   bool get isFrozen =>
@@ -14493,34 +13878,34 @@ class MockSymbol extends _i1.Mock implements _i4.Symbol {
           as bool);
 
   @override
-  _i4.Symbol clone() =>
+  _i3.Symbol clone() =>
       (super.noSuchMethod(
             Invocation.method(#clone, []),
-            returnValue: _FakeSymbol_120(this, Invocation.method(#clone, [])),
+            returnValue: _FakeSymbol_93(this, Invocation.method(#clone, [])),
           )
-          as _i4.Symbol);
+          as _i3.Symbol);
 
   @override
-  _i4.Symbol copyWith(void Function(_i4.Symbol)? updates) =>
+  _i3.Symbol copyWith(void Function(_i3.Symbol)? updates) =>
       (super.noSuchMethod(
             Invocation.method(#copyWith, [updates]),
-            returnValue: _FakeSymbol_120(
+            returnValue: _FakeSymbol_93(
               this,
               Invocation.method(#copyWith, [updates]),
             ),
           )
-          as _i4.Symbol);
+          as _i3.Symbol);
 
   @override
-  _i4.Symbol createEmptyInstance() =>
+  _i3.Symbol createEmptyInstance() =>
       (super.noSuchMethod(
             Invocation.method(#createEmptyInstance, []),
-            returnValue: _FakeSymbol_120(
+            returnValue: _FakeSymbol_93(
               this,
               Invocation.method(#createEmptyInstance, []),
             ),
           )
-          as _i4.Symbol);
+          as _i3.Symbol);
 
   @override
   bool hasId() =>
@@ -14548,15 +13933,15 @@ class MockSymbol extends _i1.Mock implements _i4.Symbol {
   );
 
   @override
-  _i4.SymbolOptions ensureOptions() =>
+  _i3.SymbolOptions ensureOptions() =>
       (super.noSuchMethod(
             Invocation.method(#ensureOptions, []),
-            returnValue: _FakeSymbolOptions_117(
+            returnValue: _FakeSymbolOptions_90(
               this,
               Invocation.method(#ensureOptions, []),
             ),
           )
-          as _i4.SymbolOptions);
+          as _i3.SymbolOptions);
 
   @override
   bool hasMetadata() =>
@@ -14573,37 +13958,37 @@ class MockSymbol extends _i1.Mock implements _i4.Symbol {
   );
 
   @override
-  _i4.SymbolMetadata ensureMetadata() =>
+  _i3.SymbolMetadata ensureMetadata() =>
       (super.noSuchMethod(
             Invocation.method(#ensureMetadata, []),
-            returnValue: _FakeSymbolMetadata_118(
+            returnValue: _FakeSymbolMetadata_91(
               this,
               Invocation.method(#ensureMetadata, []),
             ),
           )
-          as _i4.SymbolMetadata);
+          as _i3.SymbolMetadata);
 
   @override
-  _i46.GeneratedMessage freeze() =>
+  _i19.GeneratedMessage freeze() =>
       (super.noSuchMethod(
             Invocation.method(#freeze, []),
-            returnValue: _FakeGeneratedMessage_121(
+            returnValue: _FakeGeneratedMessage_94(
               this,
               Invocation.method(#freeze, []),
             ),
           )
-          as _i46.GeneratedMessage);
+          as _i19.GeneratedMessage);
 
   @override
-  _i46.GeneratedMessage toBuilder() =>
+  _i19.GeneratedMessage toBuilder() =>
       (super.noSuchMethod(
             Invocation.method(#toBuilder, []),
-            returnValue: _FakeGeneratedMessage_121(
+            returnValue: _FakeGeneratedMessage_94(
               this,
               Invocation.method(#toBuilder, []),
             ),
           )
-          as _i46.GeneratedMessage);
+          as _i19.GeneratedMessage);
 
   @override
   bool hasRequiredFields() =>
@@ -14636,7 +14021,7 @@ class MockSymbol extends _i1.Mock implements _i4.Symbol {
   String toDebugString() =>
       (super.noSuchMethod(
             Invocation.method(#toDebugString, []),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#toDebugString, []),
             ),
@@ -14650,15 +14035,15 @@ class MockSymbol extends _i1.Mock implements _i4.Symbol {
   );
 
   @override
-  _i58.Uint8List writeToBuffer() =>
+  _i33.Uint8List writeToBuffer() =>
       (super.noSuchMethod(
             Invocation.method(#writeToBuffer, []),
-            returnValue: _i58.Uint8List(0),
+            returnValue: _i33.Uint8List(0),
           )
-          as _i58.Uint8List);
+          as _i33.Uint8List);
 
   @override
-  void writeToCodedBufferWriter(_i46.CodedBufferWriter? output) =>
+  void writeToCodedBufferWriter(_i19.CodedBufferWriter? output) =>
       super.noSuchMethod(
         Invocation.method(#writeToCodedBufferWriter, [output]),
         returnValueForMissingStub: null,
@@ -14666,8 +14051,8 @@ class MockSymbol extends _i1.Mock implements _i4.Symbol {
 
   @override
   void mergeFromCodedBufferReader(
-    _i46.CodedBufferReader? input, [
-    _i46.ExtensionRegistry? extensionRegistry = _i46.ExtensionRegistry.EMPTY,
+    _i19.CodedBufferReader? input, [
+    _i19.ExtensionRegistry? extensionRegistry = _i19.ExtensionRegistry.EMPTY,
   ]) => super.noSuchMethod(
     Invocation.method(#mergeFromCodedBufferReader, [input, extensionRegistry]),
     returnValueForMissingStub: null,
@@ -14676,7 +14061,7 @@ class MockSymbol extends _i1.Mock implements _i4.Symbol {
   @override
   void mergeFromBuffer(
     List<int>? input, [
-    _i46.ExtensionRegistry? extensionRegistry = _i46.ExtensionRegistry.EMPTY,
+    _i19.ExtensionRegistry? extensionRegistry = _i19.ExtensionRegistry.EMPTY,
   ]) => super.noSuchMethod(
     Invocation.method(#mergeFromBuffer, [input, extensionRegistry]),
     returnValueForMissingStub: null,
@@ -14694,7 +14079,7 @@ class MockSymbol extends _i1.Mock implements _i4.Symbol {
   String writeToJson() =>
       (super.noSuchMethod(
             Invocation.method(#writeToJson, []),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#writeToJson, []),
             ),
@@ -14703,7 +14088,7 @@ class MockSymbol extends _i1.Mock implements _i4.Symbol {
 
   @override
   Object? toProto3Json({
-    _i46.TypeRegistry? typeRegistry = const _i46.TypeRegistry.empty(),
+    _i19.TypeRegistry? typeRegistry = const _i19.TypeRegistry.empty(),
   }) =>
       (super.noSuchMethod(
             Invocation.method(#toProto3Json, [], {#typeRegistry: typeRegistry}),
@@ -14713,7 +14098,7 @@ class MockSymbol extends _i1.Mock implements _i4.Symbol {
   @override
   void mergeFromProto3Json(
     Object? json, {
-    _i46.TypeRegistry? typeRegistry = const _i46.TypeRegistry.empty(),
+    _i19.TypeRegistry? typeRegistry = const _i19.TypeRegistry.empty(),
     bool? ignoreUnknownFields = false,
     bool? supportNamesWithUnderscores = true,
     bool? permissiveEnums = false,
@@ -14734,7 +14119,7 @@ class MockSymbol extends _i1.Mock implements _i4.Symbol {
   @override
   void mergeFromJson(
     String? data, [
-    _i46.ExtensionRegistry? extensionRegistry = _i46.ExtensionRegistry.EMPTY,
+    _i19.ExtensionRegistry? extensionRegistry = _i19.ExtensionRegistry.EMPTY,
   ]) => super.noSuchMethod(
     Invocation.method(#mergeFromJson, [data, extensionRegistry]),
     returnValueForMissingStub: null,
@@ -14743,21 +14128,21 @@ class MockSymbol extends _i1.Mock implements _i4.Symbol {
   @override
   void mergeFromJsonMap(
     Map<String, dynamic>? json, [
-    _i46.ExtensionRegistry? extensionRegistry = _i46.ExtensionRegistry.EMPTY,
+    _i19.ExtensionRegistry? extensionRegistry = _i19.ExtensionRegistry.EMPTY,
   ]) => super.noSuchMethod(
     Invocation.method(#mergeFromJsonMap, [json, extensionRegistry]),
     returnValueForMissingStub: null,
   );
 
   @override
-  void addExtension(_i46.Extension<dynamic>? extension, Object? value) =>
+  void addExtension(_i19.Extension<dynamic>? extension, Object? value) =>
       super.noSuchMethod(
         Invocation.method(#addExtension, [extension, value]),
         returnValueForMissingStub: null,
       );
 
   @override
-  void clearExtension(_i46.Extension<dynamic>? extension) => super.noSuchMethod(
+  void clearExtension(_i19.Extension<dynamic>? extension) => super.noSuchMethod(
     Invocation.method(#clearExtension, [extension]),
     returnValueForMissingStub: null,
   );
@@ -14785,7 +14170,7 @@ class MockSymbol extends _i1.Mock implements _i4.Symbol {
           as bool);
 
   @override
-  dynamic getExtension(_i46.Extension<dynamic>? extension) =>
+  dynamic getExtension(_i19.Extension<dynamic>? extension) =>
       super.noSuchMethod(Invocation.method(#getExtension, [extension]));
 
   @override
@@ -14801,7 +14186,7 @@ class MockSymbol extends _i1.Mock implements _i4.Symbol {
       super.noSuchMethod(Invocation.method(#getDefaultForField, [tagNumber]));
 
   @override
-  bool hasExtension(_i46.Extension<dynamic>? extension) =>
+  bool hasExtension(_i19.Extension<dynamic>? extension) =>
       (super.noSuchMethod(
             Invocation.method(#hasExtension, [extension]),
             returnValue: false,
@@ -14817,20 +14202,20 @@ class MockSymbol extends _i1.Mock implements _i4.Symbol {
           as bool);
 
   @override
-  void mergeFromMessage(_i46.GeneratedMessage? other) => super.noSuchMethod(
+  void mergeFromMessage(_i19.GeneratedMessage? other) => super.noSuchMethod(
     Invocation.method(#mergeFromMessage, [other]),
     returnValueForMissingStub: null,
   );
 
   @override
-  void mergeUnknownFields(_i46.UnknownFieldSet? unknownFieldSet) =>
+  void mergeUnknownFields(_i19.UnknownFieldSet? unknownFieldSet) =>
       super.noSuchMethod(
         Invocation.method(#mergeUnknownFields, [unknownFieldSet]),
         returnValueForMissingStub: null,
       );
 
   @override
-  void setExtension(_i46.Extension<dynamic>? extension, Object? value) =>
+  void setExtension(_i19.Extension<dynamic>? extension, Object? value) =>
       super.noSuchMethod(
         Invocation.method(#setExtension, [extension, value]),
         returnValueForMissingStub: null,
@@ -14846,7 +14231,7 @@ class MockSymbol extends _i1.Mock implements _i4.Symbol {
   T $_get<T>(int? index, T? defaultValue) =>
       (super.noSuchMethod(
             Invocation.method(#$_get, [index, defaultValue]),
-            returnValue: _i55.dummyValue<T>(
+            returnValue: _i29.dummyValue<T>(
               this,
               Invocation.method(#$_get, [index, defaultValue]),
             ),
@@ -14857,7 +14242,7 @@ class MockSymbol extends _i1.Mock implements _i4.Symbol {
   T $_getN<T>(int? index) =>
       (super.noSuchMethod(
             Invocation.method(#$_getN, [index]),
-            returnValue: _i55.dummyValue<T>(
+            returnValue: _i29.dummyValue<T>(
               this,
               Invocation.method(#$_getN, [index]),
             ),
@@ -14868,7 +14253,7 @@ class MockSymbol extends _i1.Mock implements _i4.Symbol {
   T $_ensure<T>(int? index) =>
       (super.noSuchMethod(
             Invocation.method(#$_ensure, [index]),
-            returnValue: _i55.dummyValue<T>(
+            returnValue: _i29.dummyValue<T>(
               this,
               Invocation.method(#$_ensure, [index]),
             ),
@@ -14876,26 +14261,26 @@ class MockSymbol extends _i1.Mock implements _i4.Symbol {
           as T);
 
   @override
-  _i46.PbList<T> $_getList<T>(int? index) =>
+  _i19.PbList<T> $_getList<T>(int? index) =>
       (super.noSuchMethod(
             Invocation.method(#$_getList, [index]),
-            returnValue: _FakePbList_122<T>(
+            returnValue: _FakePbList_95<T>(
               this,
               Invocation.method(#$_getList, [index]),
             ),
           )
-          as _i46.PbList<T>);
+          as _i19.PbList<T>);
 
   @override
-  _i46.PbMap<K, V> $_getMap<K, V>(int? index) =>
+  _i19.PbMap<K, V> $_getMap<K, V>(int? index) =>
       (super.noSuchMethod(
             Invocation.method(#$_getMap, [index]),
-            returnValue: _FakePbMap_123<K, V>(
+            returnValue: _FakePbMap_96<K, V>(
               this,
               Invocation.method(#$_getMap, [index]),
             ),
           )
-          as _i46.PbMap<K, V>);
+          as _i19.PbMap<K, V>);
 
   @override
   bool $_getB(int? index, bool? defaultValue) =>
@@ -14930,7 +14315,7 @@ class MockSymbol extends _i1.Mock implements _i4.Symbol {
   String $_getS(int? index, String? defaultValue) =>
       (super.noSuchMethod(
             Invocation.method(#$_getS, [index, defaultValue]),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#$_getS, [index, defaultValue]),
             ),
@@ -14941,7 +14326,7 @@ class MockSymbol extends _i1.Mock implements _i4.Symbol {
   String $_getSZ(int? index) =>
       (super.noSuchMethod(
             Invocation.method(#$_getSZ, [index]),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#$_getSZ, [index]),
             ),
@@ -14949,15 +14334,15 @@ class MockSymbol extends _i1.Mock implements _i4.Symbol {
           as String);
 
   @override
-  _i47.Int64 $_getI64(int? index) =>
+  _i20.Int64 $_getI64(int? index) =>
       (super.noSuchMethod(
             Invocation.method(#$_getI64, [index]),
-            returnValue: _FakeInt64_124(
+            returnValue: _FakeInt64_97(
               this,
               Invocation.method(#$_getI64, [index]),
             ),
           )
-          as _i47.Int64);
+          as _i20.Int64);
 
   @override
   bool $_has(int? index) =>
@@ -15010,7 +14395,7 @@ class MockSymbol extends _i1.Mock implements _i4.Symbol {
   );
 
   @override
-  void $_setInt64(int? index, _i47.Int64? value) => super.noSuchMethod(
+  void $_setInt64(int? index, _i20.Int64? value) => super.noSuchMethod(
     Invocation.method(#$_setInt64, [index, value]),
     returnValueForMissingStub: null,
   );
@@ -15031,60 +14416,60 @@ class MockSymbol extends _i1.Mock implements _i4.Symbol {
 /// A class which mocks [SymbolMetadata].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockSymbolMetadata extends _i1.Mock implements _i4.SymbolMetadata {
+class MockSymbolMetadata extends _i1.Mock implements _i3.SymbolMetadata {
   MockSymbolMetadata() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i46.BuilderInfo get info_ =>
+  _i19.BuilderInfo get info_ =>
       (super.noSuchMethod(
             Invocation.getter(#info_),
-            returnValue: _FakeBuilderInfo_116(this, Invocation.getter(#info_)),
+            returnValue: _FakeBuilderInfo_89(this, Invocation.getter(#info_)),
           )
-          as _i46.BuilderInfo);
+          as _i19.BuilderInfo);
 
   @override
-  _i4.FishingSpot get fishingSpot =>
+  _i3.FishingSpot get fishingSpot =>
       (super.noSuchMethod(
             Invocation.getter(#fishingSpot),
-            returnValue: _FakeFishingSpot_62(
+            returnValue: _FakeFishingSpot_35(
               this,
               Invocation.getter(#fishingSpot),
             ),
           )
-          as _i4.FishingSpot);
+          as _i3.FishingSpot);
 
   @override
-  _i4.Id get catchId =>
+  _i3.Id get catchId =>
       (super.noSuchMethod(
             Invocation.getter(#catchId),
-            returnValue: _FakeId_3(this, Invocation.getter(#catchId)),
+            returnValue: _FakeId_2(this, Invocation.getter(#catchId)),
           )
-          as _i4.Id);
+          as _i3.Id);
 
   @override
-  set fishingSpot(_i4.FishingSpot? value) => super.noSuchMethod(
+  set fishingSpot(_i3.FishingSpot? value) => super.noSuchMethod(
     Invocation.setter(#fishingSpot, value),
     returnValueForMissingStub: null,
   );
 
   @override
-  set catchId(_i4.Id? value) => super.noSuchMethod(
+  set catchId(_i3.Id? value) => super.noSuchMethod(
     Invocation.setter(#catchId, value),
     returnValueForMissingStub: null,
   );
 
   @override
-  _i46.UnknownFieldSet get unknownFields =>
+  _i19.UnknownFieldSet get unknownFields =>
       (super.noSuchMethod(
             Invocation.getter(#unknownFields),
-            returnValue: _FakeUnknownFieldSet_119(
+            returnValue: _FakeUnknownFieldSet_92(
               this,
               Invocation.getter(#unknownFields),
             ),
           )
-          as _i46.UnknownFieldSet);
+          as _i19.UnknownFieldSet);
 
   @override
   bool get isFrozen =>
@@ -15092,37 +14477,37 @@ class MockSymbolMetadata extends _i1.Mock implements _i4.SymbolMetadata {
           as bool);
 
   @override
-  _i4.SymbolMetadata clone() =>
+  _i3.SymbolMetadata clone() =>
       (super.noSuchMethod(
             Invocation.method(#clone, []),
-            returnValue: _FakeSymbolMetadata_118(
+            returnValue: _FakeSymbolMetadata_91(
               this,
               Invocation.method(#clone, []),
             ),
           )
-          as _i4.SymbolMetadata);
+          as _i3.SymbolMetadata);
 
   @override
-  _i4.SymbolMetadata copyWith(void Function(_i4.SymbolMetadata)? updates) =>
+  _i3.SymbolMetadata copyWith(void Function(_i3.SymbolMetadata)? updates) =>
       (super.noSuchMethod(
             Invocation.method(#copyWith, [updates]),
-            returnValue: _FakeSymbolMetadata_118(
+            returnValue: _FakeSymbolMetadata_91(
               this,
               Invocation.method(#copyWith, [updates]),
             ),
           )
-          as _i4.SymbolMetadata);
+          as _i3.SymbolMetadata);
 
   @override
-  _i4.SymbolMetadata createEmptyInstance() =>
+  _i3.SymbolMetadata createEmptyInstance() =>
       (super.noSuchMethod(
             Invocation.method(#createEmptyInstance, []),
-            returnValue: _FakeSymbolMetadata_118(
+            returnValue: _FakeSymbolMetadata_91(
               this,
               Invocation.method(#createEmptyInstance, []),
             ),
           )
-          as _i4.SymbolMetadata);
+          as _i3.SymbolMetadata);
 
   @override
   bool hasFishingSpot() =>
@@ -15139,15 +14524,15 @@ class MockSymbolMetadata extends _i1.Mock implements _i4.SymbolMetadata {
   );
 
   @override
-  _i4.FishingSpot ensureFishingSpot() =>
+  _i3.FishingSpot ensureFishingSpot() =>
       (super.noSuchMethod(
             Invocation.method(#ensureFishingSpot, []),
-            returnValue: _FakeFishingSpot_62(
+            returnValue: _FakeFishingSpot_35(
               this,
               Invocation.method(#ensureFishingSpot, []),
             ),
           )
-          as _i4.FishingSpot);
+          as _i3.FishingSpot);
 
   @override
   bool hasCatchId() =>
@@ -15164,34 +14549,34 @@ class MockSymbolMetadata extends _i1.Mock implements _i4.SymbolMetadata {
   );
 
   @override
-  _i4.Id ensureCatchId() =>
+  _i3.Id ensureCatchId() =>
       (super.noSuchMethod(
             Invocation.method(#ensureCatchId, []),
-            returnValue: _FakeId_3(this, Invocation.method(#ensureCatchId, [])),
+            returnValue: _FakeId_2(this, Invocation.method(#ensureCatchId, [])),
           )
-          as _i4.Id);
+          as _i3.Id);
 
   @override
-  _i46.GeneratedMessage freeze() =>
+  _i19.GeneratedMessage freeze() =>
       (super.noSuchMethod(
             Invocation.method(#freeze, []),
-            returnValue: _FakeGeneratedMessage_121(
+            returnValue: _FakeGeneratedMessage_94(
               this,
               Invocation.method(#freeze, []),
             ),
           )
-          as _i46.GeneratedMessage);
+          as _i19.GeneratedMessage);
 
   @override
-  _i46.GeneratedMessage toBuilder() =>
+  _i19.GeneratedMessage toBuilder() =>
       (super.noSuchMethod(
             Invocation.method(#toBuilder, []),
-            returnValue: _FakeGeneratedMessage_121(
+            returnValue: _FakeGeneratedMessage_94(
               this,
               Invocation.method(#toBuilder, []),
             ),
           )
-          as _i46.GeneratedMessage);
+          as _i19.GeneratedMessage);
 
   @override
   bool hasRequiredFields() =>
@@ -15224,7 +14609,7 @@ class MockSymbolMetadata extends _i1.Mock implements _i4.SymbolMetadata {
   String toDebugString() =>
       (super.noSuchMethod(
             Invocation.method(#toDebugString, []),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#toDebugString, []),
             ),
@@ -15238,15 +14623,15 @@ class MockSymbolMetadata extends _i1.Mock implements _i4.SymbolMetadata {
   );
 
   @override
-  _i58.Uint8List writeToBuffer() =>
+  _i33.Uint8List writeToBuffer() =>
       (super.noSuchMethod(
             Invocation.method(#writeToBuffer, []),
-            returnValue: _i58.Uint8List(0),
+            returnValue: _i33.Uint8List(0),
           )
-          as _i58.Uint8List);
+          as _i33.Uint8List);
 
   @override
-  void writeToCodedBufferWriter(_i46.CodedBufferWriter? output) =>
+  void writeToCodedBufferWriter(_i19.CodedBufferWriter? output) =>
       super.noSuchMethod(
         Invocation.method(#writeToCodedBufferWriter, [output]),
         returnValueForMissingStub: null,
@@ -15254,8 +14639,8 @@ class MockSymbolMetadata extends _i1.Mock implements _i4.SymbolMetadata {
 
   @override
   void mergeFromCodedBufferReader(
-    _i46.CodedBufferReader? input, [
-    _i46.ExtensionRegistry? extensionRegistry = _i46.ExtensionRegistry.EMPTY,
+    _i19.CodedBufferReader? input, [
+    _i19.ExtensionRegistry? extensionRegistry = _i19.ExtensionRegistry.EMPTY,
   ]) => super.noSuchMethod(
     Invocation.method(#mergeFromCodedBufferReader, [input, extensionRegistry]),
     returnValueForMissingStub: null,
@@ -15264,7 +14649,7 @@ class MockSymbolMetadata extends _i1.Mock implements _i4.SymbolMetadata {
   @override
   void mergeFromBuffer(
     List<int>? input, [
-    _i46.ExtensionRegistry? extensionRegistry = _i46.ExtensionRegistry.EMPTY,
+    _i19.ExtensionRegistry? extensionRegistry = _i19.ExtensionRegistry.EMPTY,
   ]) => super.noSuchMethod(
     Invocation.method(#mergeFromBuffer, [input, extensionRegistry]),
     returnValueForMissingStub: null,
@@ -15282,7 +14667,7 @@ class MockSymbolMetadata extends _i1.Mock implements _i4.SymbolMetadata {
   String writeToJson() =>
       (super.noSuchMethod(
             Invocation.method(#writeToJson, []),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#writeToJson, []),
             ),
@@ -15291,7 +14676,7 @@ class MockSymbolMetadata extends _i1.Mock implements _i4.SymbolMetadata {
 
   @override
   Object? toProto3Json({
-    _i46.TypeRegistry? typeRegistry = const _i46.TypeRegistry.empty(),
+    _i19.TypeRegistry? typeRegistry = const _i19.TypeRegistry.empty(),
   }) =>
       (super.noSuchMethod(
             Invocation.method(#toProto3Json, [], {#typeRegistry: typeRegistry}),
@@ -15301,7 +14686,7 @@ class MockSymbolMetadata extends _i1.Mock implements _i4.SymbolMetadata {
   @override
   void mergeFromProto3Json(
     Object? json, {
-    _i46.TypeRegistry? typeRegistry = const _i46.TypeRegistry.empty(),
+    _i19.TypeRegistry? typeRegistry = const _i19.TypeRegistry.empty(),
     bool? ignoreUnknownFields = false,
     bool? supportNamesWithUnderscores = true,
     bool? permissiveEnums = false,
@@ -15322,7 +14707,7 @@ class MockSymbolMetadata extends _i1.Mock implements _i4.SymbolMetadata {
   @override
   void mergeFromJson(
     String? data, [
-    _i46.ExtensionRegistry? extensionRegistry = _i46.ExtensionRegistry.EMPTY,
+    _i19.ExtensionRegistry? extensionRegistry = _i19.ExtensionRegistry.EMPTY,
   ]) => super.noSuchMethod(
     Invocation.method(#mergeFromJson, [data, extensionRegistry]),
     returnValueForMissingStub: null,
@@ -15331,21 +14716,21 @@ class MockSymbolMetadata extends _i1.Mock implements _i4.SymbolMetadata {
   @override
   void mergeFromJsonMap(
     Map<String, dynamic>? json, [
-    _i46.ExtensionRegistry? extensionRegistry = _i46.ExtensionRegistry.EMPTY,
+    _i19.ExtensionRegistry? extensionRegistry = _i19.ExtensionRegistry.EMPTY,
   ]) => super.noSuchMethod(
     Invocation.method(#mergeFromJsonMap, [json, extensionRegistry]),
     returnValueForMissingStub: null,
   );
 
   @override
-  void addExtension(_i46.Extension<dynamic>? extension, Object? value) =>
+  void addExtension(_i19.Extension<dynamic>? extension, Object? value) =>
       super.noSuchMethod(
         Invocation.method(#addExtension, [extension, value]),
         returnValueForMissingStub: null,
       );
 
   @override
-  void clearExtension(_i46.Extension<dynamic>? extension) => super.noSuchMethod(
+  void clearExtension(_i19.Extension<dynamic>? extension) => super.noSuchMethod(
     Invocation.method(#clearExtension, [extension]),
     returnValueForMissingStub: null,
   );
@@ -15373,7 +14758,7 @@ class MockSymbolMetadata extends _i1.Mock implements _i4.SymbolMetadata {
           as bool);
 
   @override
-  dynamic getExtension(_i46.Extension<dynamic>? extension) =>
+  dynamic getExtension(_i19.Extension<dynamic>? extension) =>
       super.noSuchMethod(Invocation.method(#getExtension, [extension]));
 
   @override
@@ -15389,7 +14774,7 @@ class MockSymbolMetadata extends _i1.Mock implements _i4.SymbolMetadata {
       super.noSuchMethod(Invocation.method(#getDefaultForField, [tagNumber]));
 
   @override
-  bool hasExtension(_i46.Extension<dynamic>? extension) =>
+  bool hasExtension(_i19.Extension<dynamic>? extension) =>
       (super.noSuchMethod(
             Invocation.method(#hasExtension, [extension]),
             returnValue: false,
@@ -15405,20 +14790,20 @@ class MockSymbolMetadata extends _i1.Mock implements _i4.SymbolMetadata {
           as bool);
 
   @override
-  void mergeFromMessage(_i46.GeneratedMessage? other) => super.noSuchMethod(
+  void mergeFromMessage(_i19.GeneratedMessage? other) => super.noSuchMethod(
     Invocation.method(#mergeFromMessage, [other]),
     returnValueForMissingStub: null,
   );
 
   @override
-  void mergeUnknownFields(_i46.UnknownFieldSet? unknownFieldSet) =>
+  void mergeUnknownFields(_i19.UnknownFieldSet? unknownFieldSet) =>
       super.noSuchMethod(
         Invocation.method(#mergeUnknownFields, [unknownFieldSet]),
         returnValueForMissingStub: null,
       );
 
   @override
-  void setExtension(_i46.Extension<dynamic>? extension, Object? value) =>
+  void setExtension(_i19.Extension<dynamic>? extension, Object? value) =>
       super.noSuchMethod(
         Invocation.method(#setExtension, [extension, value]),
         returnValueForMissingStub: null,
@@ -15434,7 +14819,7 @@ class MockSymbolMetadata extends _i1.Mock implements _i4.SymbolMetadata {
   T $_get<T>(int? index, T? defaultValue) =>
       (super.noSuchMethod(
             Invocation.method(#$_get, [index, defaultValue]),
-            returnValue: _i55.dummyValue<T>(
+            returnValue: _i29.dummyValue<T>(
               this,
               Invocation.method(#$_get, [index, defaultValue]),
             ),
@@ -15445,7 +14830,7 @@ class MockSymbolMetadata extends _i1.Mock implements _i4.SymbolMetadata {
   T $_getN<T>(int? index) =>
       (super.noSuchMethod(
             Invocation.method(#$_getN, [index]),
-            returnValue: _i55.dummyValue<T>(
+            returnValue: _i29.dummyValue<T>(
               this,
               Invocation.method(#$_getN, [index]),
             ),
@@ -15456,7 +14841,7 @@ class MockSymbolMetadata extends _i1.Mock implements _i4.SymbolMetadata {
   T $_ensure<T>(int? index) =>
       (super.noSuchMethod(
             Invocation.method(#$_ensure, [index]),
-            returnValue: _i55.dummyValue<T>(
+            returnValue: _i29.dummyValue<T>(
               this,
               Invocation.method(#$_ensure, [index]),
             ),
@@ -15464,26 +14849,26 @@ class MockSymbolMetadata extends _i1.Mock implements _i4.SymbolMetadata {
           as T);
 
   @override
-  _i46.PbList<T> $_getList<T>(int? index) =>
+  _i19.PbList<T> $_getList<T>(int? index) =>
       (super.noSuchMethod(
             Invocation.method(#$_getList, [index]),
-            returnValue: _FakePbList_122<T>(
+            returnValue: _FakePbList_95<T>(
               this,
               Invocation.method(#$_getList, [index]),
             ),
           )
-          as _i46.PbList<T>);
+          as _i19.PbList<T>);
 
   @override
-  _i46.PbMap<K, V> $_getMap<K, V>(int? index) =>
+  _i19.PbMap<K, V> $_getMap<K, V>(int? index) =>
       (super.noSuchMethod(
             Invocation.method(#$_getMap, [index]),
-            returnValue: _FakePbMap_123<K, V>(
+            returnValue: _FakePbMap_96<K, V>(
               this,
               Invocation.method(#$_getMap, [index]),
             ),
           )
-          as _i46.PbMap<K, V>);
+          as _i19.PbMap<K, V>);
 
   @override
   bool $_getB(int? index, bool? defaultValue) =>
@@ -15518,7 +14903,7 @@ class MockSymbolMetadata extends _i1.Mock implements _i4.SymbolMetadata {
   String $_getS(int? index, String? defaultValue) =>
       (super.noSuchMethod(
             Invocation.method(#$_getS, [index, defaultValue]),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#$_getS, [index, defaultValue]),
             ),
@@ -15529,7 +14914,7 @@ class MockSymbolMetadata extends _i1.Mock implements _i4.SymbolMetadata {
   String $_getSZ(int? index) =>
       (super.noSuchMethod(
             Invocation.method(#$_getSZ, [index]),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#$_getSZ, [index]),
             ),
@@ -15537,15 +14922,15 @@ class MockSymbolMetadata extends _i1.Mock implements _i4.SymbolMetadata {
           as String);
 
   @override
-  _i47.Int64 $_getI64(int? index) =>
+  _i20.Int64 $_getI64(int? index) =>
       (super.noSuchMethod(
             Invocation.method(#$_getI64, [index]),
-            returnValue: _FakeInt64_124(
+            returnValue: _FakeInt64_97(
               this,
               Invocation.method(#$_getI64, [index]),
             ),
           )
-          as _i47.Int64);
+          as _i20.Int64);
 
   @override
   bool $_has(int? index) =>
@@ -15598,7 +14983,7 @@ class MockSymbolMetadata extends _i1.Mock implements _i4.SymbolMetadata {
   );
 
   @override
-  void $_setInt64(int? index, _i47.Int64? value) => super.noSuchMethod(
+  void $_setInt64(int? index, _i20.Int64? value) => super.noSuchMethod(
     Invocation.method(#$_setInt64, [index, value]),
     returnValueForMissingStub: null,
   );
@@ -15619,7 +15004,7 @@ class MockSymbolMetadata extends _i1.Mock implements _i4.SymbolMetadata {
 /// A class which mocks [AssetPathEntity].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockAssetPathEntity extends _i1.Mock implements _i48.AssetPathEntity {
+class MockAssetPathEntity extends _i1.Mock implements _i21.AssetPathEntity {
   MockAssetPathEntity() {
     _i1.throwOnMissingStub(this);
   }
@@ -15628,7 +15013,7 @@ class MockAssetPathEntity extends _i1.Mock implements _i48.AssetPathEntity {
   String get id =>
       (super.noSuchMethod(
             Invocation.getter(#id),
-            returnValue: _i55.dummyValue<String>(this, Invocation.getter(#id)),
+            returnValue: _i29.dummyValue<String>(this, Invocation.getter(#id)),
           )
           as String);
 
@@ -15636,7 +15021,7 @@ class MockAssetPathEntity extends _i1.Mock implements _i48.AssetPathEntity {
   String get name =>
       (super.noSuchMethod(
             Invocation.getter(#name),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#name),
             ),
@@ -15657,12 +15042,12 @@ class MockAssetPathEntity extends _i1.Mock implements _i48.AssetPathEntity {
           as int);
 
   @override
-  _i48.RequestType get type =>
+  _i21.RequestType get type =>
       (super.noSuchMethod(
             Invocation.getter(#type),
-            returnValue: _FakeRequestType_125(this, Invocation.getter(#type)),
+            returnValue: _FakeRequestType_98(this, Invocation.getter(#type)),
           )
-          as _i48.RequestType);
+          as _i21.RequestType);
 
   @override
   bool get isAll =>
@@ -15678,26 +15063,26 @@ class MockAssetPathEntity extends _i1.Mock implements _i48.AssetPathEntity {
           as _i2.Future<String?>);
 
   @override
-  _i48.DarwinAssetPath get darwin =>
+  _i21.DarwinAssetPath get darwin =>
       (super.noSuchMethod(
             Invocation.getter(#darwin),
-            returnValue: _FakeDarwinAssetPath_126(
+            returnValue: _FakeDarwinAssetPath_99(
               this,
               Invocation.getter(#darwin),
             ),
           )
-          as _i48.DarwinAssetPath);
+          as _i21.DarwinAssetPath);
 
   @override
-  _i2.Future<_i48.AssetPathEntity> obtainForNewProperties({
+  _i2.Future<_i21.AssetPathEntity> obtainForNewProperties({
     bool? maxDateTimeToNow = true,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#obtainForNewProperties, [], {
               #maxDateTimeToNow: maxDateTimeToNow,
             }),
-            returnValue: _i2.Future<_i48.AssetPathEntity>.value(
-              _FakeAssetPathEntity_127(
+            returnValue: _i2.Future<_i21.AssetPathEntity>.value(
+              _FakeAssetPathEntity_100(
                 this,
                 Invocation.method(#obtainForNewProperties, [], {
                   #maxDateTimeToNow: maxDateTimeToNow,
@@ -15705,13 +15090,13 @@ class MockAssetPathEntity extends _i1.Mock implements _i48.AssetPathEntity {
               ),
             ),
           )
-          as _i2.Future<_i48.AssetPathEntity>);
+          as _i2.Future<_i21.AssetPathEntity>);
 
   @override
-  _i2.Future<List<_i48.AssetEntity>> getAssetListPaged({
+  _i2.Future<List<_i21.AssetEntity>> getAssetListPaged({
     required int? page,
     required int? size,
-    _i48.RequestType? type,
+    _i21.RequestType? type,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#getAssetListPaged, [], {
@@ -15719,17 +15104,17 @@ class MockAssetPathEntity extends _i1.Mock implements _i48.AssetPathEntity {
               #size: size,
               #type: type,
             }),
-            returnValue: _i2.Future<List<_i48.AssetEntity>>.value(
-              <_i48.AssetEntity>[],
+            returnValue: _i2.Future<List<_i21.AssetEntity>>.value(
+              <_i21.AssetEntity>[],
             ),
           )
-          as _i2.Future<List<_i48.AssetEntity>>);
+          as _i2.Future<List<_i21.AssetEntity>>);
 
   @override
-  _i2.Future<List<_i48.AssetEntity>> getAssetListRange({
+  _i2.Future<List<_i21.AssetEntity>> getAssetListRange({
     required int? start,
     required int? end,
-    _i48.RequestType? type,
+    _i21.RequestType? type,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#getAssetListRange, [], {
@@ -15737,46 +15122,46 @@ class MockAssetPathEntity extends _i1.Mock implements _i48.AssetPathEntity {
               #end: end,
               #type: type,
             }),
-            returnValue: _i2.Future<List<_i48.AssetEntity>>.value(
-              <_i48.AssetEntity>[],
+            returnValue: _i2.Future<List<_i21.AssetEntity>>.value(
+              <_i21.AssetEntity>[],
             ),
           )
-          as _i2.Future<List<_i48.AssetEntity>>);
+          as _i2.Future<List<_i21.AssetEntity>>);
 
   @override
-  _i2.Future<List<_i48.AssetPathEntity>> getSubPathList() =>
+  _i2.Future<List<_i21.AssetPathEntity>> getSubPathList() =>
       (super.noSuchMethod(
             Invocation.method(#getSubPathList, []),
-            returnValue: _i2.Future<List<_i48.AssetPathEntity>>.value(
-              <_i48.AssetPathEntity>[],
+            returnValue: _i2.Future<List<_i21.AssetPathEntity>>.value(
+              <_i21.AssetPathEntity>[],
             ),
           )
-          as _i2.Future<List<_i48.AssetPathEntity>>);
+          as _i2.Future<List<_i21.AssetPathEntity>>);
 
   @override
-  _i2.Future<_i48.AssetPathEntity?> fetchPathProperties({
-    _i48.FilterOptionGroup? filterOptionGroup,
+  _i2.Future<_i21.AssetPathEntity?> fetchPathProperties({
+    _i21.FilterOptionGroup? filterOptionGroup,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#fetchPathProperties, [], {
               #filterOptionGroup: filterOptionGroup,
             }),
-            returnValue: _i2.Future<_i48.AssetPathEntity?>.value(),
+            returnValue: _i2.Future<_i21.AssetPathEntity?>.value(),
           )
-          as _i2.Future<_i48.AssetPathEntity?>);
+          as _i2.Future<_i21.AssetPathEntity?>);
 
   @override
-  _i48.AssetPathEntity copyWith({
+  _i21.AssetPathEntity copyWith({
     String? id,
     String? name,
     int? albumType = 1,
     DateTime? lastModified,
-    _i48.RequestType? type,
+    _i21.RequestType? type,
     bool? isAll,
-    _i48.PMFilter? filterOption,
-    _i48.PMDarwinAssetCollectionType? darwinType,
-    _i48.PMDarwinAssetCollectionSubtype? darwinSubtype,
-    _i48.AlbumType? albumTypeEx,
+    _i21.PMFilter? filterOption,
+    _i21.PMDarwinAssetCollectionType? darwinType,
+    _i21.PMDarwinAssetCollectionSubtype? darwinSubtype,
+    _i21.AlbumType? albumTypeEx,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#copyWith, [], {
@@ -15791,7 +15176,7 @@ class MockAssetPathEntity extends _i1.Mock implements _i48.AssetPathEntity {
               #darwinSubtype: darwinSubtype,
               #albumTypeEx: albumTypeEx,
             }),
-            returnValue: _FakeAssetPathEntity_127(
+            returnValue: _FakeAssetPathEntity_100(
               this,
               Invocation.method(#copyWith, [], {
                 #id: id,
@@ -15807,13 +15192,13 @@ class MockAssetPathEntity extends _i1.Mock implements _i48.AssetPathEntity {
               }),
             ),
           )
-          as _i48.AssetPathEntity);
+          as _i21.AssetPathEntity);
 }
 
 /// A class which mocks [Batch].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockBatch extends _i1.Mock implements _i49.Batch {
+class MockBatch extends _i1.Mock implements _i22.Batch {
   MockBatch() {
     _i1.throwOnMissingStub(this);
   }
@@ -15860,7 +15245,7 @@ class MockBatch extends _i1.Mock implements _i49.Batch {
     String? table,
     Map<String, Object?>? values, {
     String? nullColumnHack,
-    _i49.ConflictAlgorithm? conflictAlgorithm,
+    _i22.ConflictAlgorithm? conflictAlgorithm,
   }) => super.noSuchMethod(
     Invocation.method(
       #insert,
@@ -15882,7 +15267,7 @@ class MockBatch extends _i1.Mock implements _i49.Batch {
     Map<String, Object?>? values, {
     String? where,
     List<Object?>? whereArgs,
-    _i49.ConflictAlgorithm? conflictAlgorithm,
+    _i22.ConflictAlgorithm? conflictAlgorithm,
   }) => super.noSuchMethod(
     Invocation.method(
       #update,
@@ -15970,11 +15355,11 @@ class MockCompleter<T> extends _i1.Mock implements _i2.Completer<T> {
       (super.noSuchMethod(
             Invocation.getter(#future),
             returnValue:
-                _i55.ifNotNull(
-                  _i55.dummyValueOrNull<T>(this, Invocation.getter(#future)),
+                _i29.ifNotNull(
+                  _i29.dummyValueOrNull<T>(this, Invocation.getter(#future)),
                   (T v) => _i2.Future<T>.value(v),
                 ) ??
-                _FakeFuture_128<T>(this, Invocation.getter(#future)),
+                _FakeFuture_101<T>(this, Invocation.getter(#future)),
           )
           as _i2.Future<T>);
 
@@ -16000,7 +15385,7 @@ class MockCompleter<T> extends _i1.Mock implements _i2.Completer<T> {
 /// A class which mocks [Database].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockDatabase extends _i1.Mock implements _i49.Database {
+class MockDatabase extends _i1.Mock implements _i22.Database {
   MockDatabase() {
     _i1.throwOnMissingStub(this);
   }
@@ -16009,7 +15394,7 @@ class MockDatabase extends _i1.Mock implements _i49.Database {
   String get path =>
       (super.noSuchMethod(
             Invocation.getter(#path),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#path),
             ),
@@ -16022,12 +15407,12 @@ class MockDatabase extends _i1.Mock implements _i49.Database {
           as bool);
 
   @override
-  _i49.Database get database =>
+  _i22.Database get database =>
       (super.noSuchMethod(
             Invocation.getter(#database),
-            returnValue: _FakeDatabase_129(this, Invocation.getter(#database)),
+            returnValue: _FakeDatabase_102(this, Invocation.getter(#database)),
           )
-          as _i49.Database);
+          as _i22.Database);
 
   @override
   _i2.Future<void> close() =>
@@ -16040,14 +15425,14 @@ class MockDatabase extends _i1.Mock implements _i49.Database {
 
   @override
   _i2.Future<T> transaction<T>(
-    _i2.Future<T> Function(_i49.Transaction)? action, {
+    _i2.Future<T> Function(_i22.Transaction)? action, {
     bool? exclusive,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#transaction, [action], {#exclusive: exclusive}),
             returnValue:
-                _i55.ifNotNull(
-                  _i55.dummyValueOrNull<T>(
+                _i29.ifNotNull(
+                  _i29.dummyValueOrNull<T>(
                     this,
                     Invocation.method(
                       #transaction,
@@ -16057,7 +15442,7 @@ class MockDatabase extends _i1.Mock implements _i49.Database {
                   ),
                   (T v) => _i2.Future<T>.value(v),
                 ) ??
-                _FakeFuture_128<T>(
+                _FakeFuture_101<T>(
                   this,
                   Invocation.method(
                     #transaction,
@@ -16070,19 +15455,19 @@ class MockDatabase extends _i1.Mock implements _i49.Database {
 
   @override
   _i2.Future<T> readTransaction<T>(
-    _i2.Future<T> Function(_i49.Transaction)? action,
+    _i2.Future<T> Function(_i22.Transaction)? action,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#readTransaction, [action]),
             returnValue:
-                _i55.ifNotNull(
-                  _i55.dummyValueOrNull<T>(
+                _i29.ifNotNull(
+                  _i29.dummyValueOrNull<T>(
                     this,
                     Invocation.method(#readTransaction, [action]),
                   ),
                   (T v) => _i2.Future<T>.value(v),
                 ) ??
-                _FakeFuture_128<T>(
+                _FakeFuture_101<T>(
                   this,
                   Invocation.method(#readTransaction, [action]),
                 ),
@@ -16094,14 +15479,14 @@ class MockDatabase extends _i1.Mock implements _i49.Database {
       (super.noSuchMethod(
             Invocation.method(#devInvokeMethod, [method, arguments]),
             returnValue:
-                _i55.ifNotNull(
-                  _i55.dummyValueOrNull<T>(
+                _i29.ifNotNull(
+                  _i29.dummyValueOrNull<T>(
                     this,
                     Invocation.method(#devInvokeMethod, [method, arguments]),
                   ),
                   (T v) => _i2.Future<T>.value(v),
                 ) ??
-                _FakeFuture_128<T>(
+                _FakeFuture_101<T>(
                   this,
                   Invocation.method(#devInvokeMethod, [method, arguments]),
                 ),
@@ -16117,8 +15502,8 @@ class MockDatabase extends _i1.Mock implements _i49.Database {
       (super.noSuchMethod(
             Invocation.method(#devInvokeSqlMethod, [method, sql, arguments]),
             returnValue:
-                _i55.ifNotNull(
-                  _i55.dummyValueOrNull<T>(
+                _i29.ifNotNull(
+                  _i29.dummyValueOrNull<T>(
                     this,
                     Invocation.method(#devInvokeSqlMethod, [
                       method,
@@ -16128,7 +15513,7 @@ class MockDatabase extends _i1.Mock implements _i49.Database {
                   ),
                   (T v) => _i2.Future<T>.value(v),
                 ) ??
-                _FakeFuture_128<T>(
+                _FakeFuture_101<T>(
                   this,
                   Invocation.method(#devInvokeSqlMethod, [
                     method,
@@ -16161,7 +15546,7 @@ class MockDatabase extends _i1.Mock implements _i49.Database {
     String? table,
     Map<String, Object?>? values, {
     String? nullColumnHack,
-    _i49.ConflictAlgorithm? conflictAlgorithm,
+    _i22.ConflictAlgorithm? conflictAlgorithm,
   }) =>
       (super.noSuchMethod(
             Invocation.method(
@@ -16225,7 +15610,7 @@ class MockDatabase extends _i1.Mock implements _i49.Database {
           as _i2.Future<List<Map<String, Object?>>>);
 
   @override
-  _i2.Future<_i49.QueryCursor> rawQueryCursor(
+  _i2.Future<_i22.QueryCursor> rawQueryCursor(
     String? sql,
     List<Object?>? arguments, {
     int? bufferSize,
@@ -16236,8 +15621,8 @@ class MockDatabase extends _i1.Mock implements _i49.Database {
               [sql, arguments],
               {#bufferSize: bufferSize},
             ),
-            returnValue: _i2.Future<_i49.QueryCursor>.value(
-              _FakeQueryCursor_130(
+            returnValue: _i2.Future<_i22.QueryCursor>.value(
+              _FakeQueryCursor_103(
                 this,
                 Invocation.method(
                   #rawQueryCursor,
@@ -16247,10 +15632,10 @@ class MockDatabase extends _i1.Mock implements _i49.Database {
               ),
             ),
           )
-          as _i2.Future<_i49.QueryCursor>);
+          as _i2.Future<_i22.QueryCursor>);
 
   @override
-  _i2.Future<_i49.QueryCursor> queryCursor(
+  _i2.Future<_i22.QueryCursor> queryCursor(
     String? table, {
     bool? distinct,
     List<String>? columns,
@@ -16280,8 +15665,8 @@ class MockDatabase extends _i1.Mock implements _i49.Database {
                 #bufferSize: bufferSize,
               },
             ),
-            returnValue: _i2.Future<_i49.QueryCursor>.value(
-              _FakeQueryCursor_130(
+            returnValue: _i2.Future<_i22.QueryCursor>.value(
+              _FakeQueryCursor_103(
                 this,
                 Invocation.method(
                   #queryCursor,
@@ -16302,7 +15687,7 @@ class MockDatabase extends _i1.Mock implements _i49.Database {
               ),
             ),
           )
-          as _i2.Future<_i49.QueryCursor>);
+          as _i2.Future<_i22.QueryCursor>);
 
   @override
   _i2.Future<int> rawUpdate(String? sql, [List<Object?>? arguments]) =>
@@ -16318,7 +15703,7 @@ class MockDatabase extends _i1.Mock implements _i49.Database {
     Map<String, Object?>? values, {
     String? where,
     List<Object?>? whereArgs,
-    _i49.ConflictAlgorithm? conflictAlgorithm,
+    _i22.ConflictAlgorithm? conflictAlgorithm,
   }) =>
       (super.noSuchMethod(
             Invocation.method(
@@ -16359,18 +15744,18 @@ class MockDatabase extends _i1.Mock implements _i49.Database {
           as _i2.Future<int>);
 
   @override
-  _i49.Batch batch() =>
+  _i22.Batch batch() =>
       (super.noSuchMethod(
             Invocation.method(#batch, []),
-            returnValue: _FakeBatch_131(this, Invocation.method(#batch, [])),
+            returnValue: _FakeBatch_104(this, Invocation.method(#batch, [])),
           )
-          as _i49.Batch);
+          as _i22.Batch);
 }
 
 /// A class which mocks [Directory].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockDirectory extends _i1.Mock implements _i39.Directory {
+class MockDirectory extends _i1.Mock implements _i12.Directory {
   MockDirectory() {
     _i1.throwOnMissingStub(this);
   }
@@ -16379,7 +15764,7 @@ class MockDirectory extends _i1.Mock implements _i39.Directory {
   String get path =>
       (super.noSuchMethod(
             Invocation.getter(#path),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#path),
             ),
@@ -16390,17 +15775,17 @@ class MockDirectory extends _i1.Mock implements _i39.Directory {
   Uri get uri =>
       (super.noSuchMethod(
             Invocation.getter(#uri),
-            returnValue: _FakeUri_132(this, Invocation.getter(#uri)),
+            returnValue: _FakeUri_105(this, Invocation.getter(#uri)),
           )
           as Uri);
 
   @override
-  _i39.Directory get absolute =>
+  _i12.Directory get absolute =>
       (super.noSuchMethod(
             Invocation.getter(#absolute),
-            returnValue: _FakeDirectory_133(this, Invocation.getter(#absolute)),
+            returnValue: _FakeDirectory_106(this, Invocation.getter(#absolute)),
           )
-          as _i39.Directory);
+          as _i12.Directory);
 
   @override
   bool get isAbsolute =>
@@ -16408,25 +15793,25 @@ class MockDirectory extends _i1.Mock implements _i39.Directory {
           as bool);
 
   @override
-  _i39.Directory get parent =>
+  _i12.Directory get parent =>
       (super.noSuchMethod(
             Invocation.getter(#parent),
-            returnValue: _FakeDirectory_133(this, Invocation.getter(#parent)),
+            returnValue: _FakeDirectory_106(this, Invocation.getter(#parent)),
           )
-          as _i39.Directory);
+          as _i12.Directory);
 
   @override
-  _i2.Future<_i39.Directory> create({bool? recursive = false}) =>
+  _i2.Future<_i12.Directory> create({bool? recursive = false}) =>
       (super.noSuchMethod(
             Invocation.method(#create, [], {#recursive: recursive}),
-            returnValue: _i2.Future<_i39.Directory>.value(
-              _FakeDirectory_133(
+            returnValue: _i2.Future<_i12.Directory>.value(
+              _FakeDirectory_106(
                 this,
                 Invocation.method(#create, [], {#recursive: recursive}),
               ),
             ),
           )
-          as _i2.Future<_i39.Directory>);
+          as _i2.Future<_i12.Directory>);
 
   @override
   void createSync({bool? recursive = false}) => super.noSuchMethod(
@@ -16435,35 +15820,35 @@ class MockDirectory extends _i1.Mock implements _i39.Directory {
   );
 
   @override
-  _i2.Future<_i39.Directory> createTemp([String? prefix]) =>
+  _i2.Future<_i12.Directory> createTemp([String? prefix]) =>
       (super.noSuchMethod(
             Invocation.method(#createTemp, [prefix]),
-            returnValue: _i2.Future<_i39.Directory>.value(
-              _FakeDirectory_133(
+            returnValue: _i2.Future<_i12.Directory>.value(
+              _FakeDirectory_106(
                 this,
                 Invocation.method(#createTemp, [prefix]),
               ),
             ),
           )
-          as _i2.Future<_i39.Directory>);
+          as _i2.Future<_i12.Directory>);
 
   @override
-  _i39.Directory createTempSync([String? prefix]) =>
+  _i12.Directory createTempSync([String? prefix]) =>
       (super.noSuchMethod(
             Invocation.method(#createTempSync, [prefix]),
-            returnValue: _FakeDirectory_133(
+            returnValue: _FakeDirectory_106(
               this,
               Invocation.method(#createTempSync, [prefix]),
             ),
           )
-          as _i39.Directory);
+          as _i12.Directory);
 
   @override
   _i2.Future<String> resolveSymbolicLinks() =>
       (super.noSuchMethod(
             Invocation.method(#resolveSymbolicLinks, []),
             returnValue: _i2.Future<String>.value(
-              _i55.dummyValue<String>(
+              _i29.dummyValue<String>(
                 this,
                 Invocation.method(#resolveSymbolicLinks, []),
               ),
@@ -16475,7 +15860,7 @@ class MockDirectory extends _i1.Mock implements _i39.Directory {
   String resolveSymbolicLinksSync() =>
       (super.noSuchMethod(
             Invocation.method(#resolveSymbolicLinksSync, []),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#resolveSymbolicLinksSync, []),
             ),
@@ -16483,38 +15868,38 @@ class MockDirectory extends _i1.Mock implements _i39.Directory {
           as String);
 
   @override
-  _i2.Future<_i39.Directory> rename(String? newPath) =>
+  _i2.Future<_i12.Directory> rename(String? newPath) =>
       (super.noSuchMethod(
             Invocation.method(#rename, [newPath]),
-            returnValue: _i2.Future<_i39.Directory>.value(
-              _FakeDirectory_133(this, Invocation.method(#rename, [newPath])),
+            returnValue: _i2.Future<_i12.Directory>.value(
+              _FakeDirectory_106(this, Invocation.method(#rename, [newPath])),
             ),
           )
-          as _i2.Future<_i39.Directory>);
+          as _i2.Future<_i12.Directory>);
 
   @override
-  _i39.Directory renameSync(String? newPath) =>
+  _i12.Directory renameSync(String? newPath) =>
       (super.noSuchMethod(
             Invocation.method(#renameSync, [newPath]),
-            returnValue: _FakeDirectory_133(
+            returnValue: _FakeDirectory_106(
               this,
               Invocation.method(#renameSync, [newPath]),
             ),
           )
-          as _i39.Directory);
+          as _i12.Directory);
 
   @override
-  _i2.Future<_i39.FileSystemEntity> delete({bool? recursive = false}) =>
+  _i2.Future<_i12.FileSystemEntity> delete({bool? recursive = false}) =>
       (super.noSuchMethod(
             Invocation.method(#delete, [], {#recursive: recursive}),
-            returnValue: _i2.Future<_i39.FileSystemEntity>.value(
-              _FakeFileSystemEntity_134(
+            returnValue: _i2.Future<_i12.FileSystemEntity>.value(
+              _FakeFileSystemEntity_107(
                 this,
                 Invocation.method(#delete, [], {#recursive: recursive}),
               ),
             ),
           )
-          as _i2.Future<_i39.FileSystemEntity>);
+          as _i2.Future<_i12.FileSystemEntity>);
 
   @override
   void deleteSync({bool? recursive = false}) => super.noSuchMethod(
@@ -16523,7 +15908,7 @@ class MockDirectory extends _i1.Mock implements _i39.Directory {
   );
 
   @override
-  _i2.Stream<_i39.FileSystemEntity> list({
+  _i2.Stream<_i12.FileSystemEntity> list({
     bool? recursive = false,
     bool? followLinks = true,
   }) =>
@@ -16532,12 +15917,12 @@ class MockDirectory extends _i1.Mock implements _i39.Directory {
               #recursive: recursive,
               #followLinks: followLinks,
             }),
-            returnValue: _i2.Stream<_i39.FileSystemEntity>.empty(),
+            returnValue: _i2.Stream<_i12.FileSystemEntity>.empty(),
           )
-          as _i2.Stream<_i39.FileSystemEntity>);
+          as _i2.Stream<_i12.FileSystemEntity>);
 
   @override
-  List<_i39.FileSystemEntity> listSync({
+  List<_i12.FileSystemEntity> listSync({
     bool? recursive = false,
     bool? followLinks = true,
   }) =>
@@ -16546,9 +15931,9 @@ class MockDirectory extends _i1.Mock implements _i39.Directory {
               #recursive: recursive,
               #followLinks: followLinks,
             }),
-            returnValue: <_i39.FileSystemEntity>[],
+            returnValue: <_i12.FileSystemEntity>[],
           )
-          as List<_i39.FileSystemEntity>);
+          as List<_i12.FileSystemEntity>);
 
   @override
   _i2.Future<bool> exists() =>
@@ -16567,28 +15952,28 @@ class MockDirectory extends _i1.Mock implements _i39.Directory {
           as bool);
 
   @override
-  _i2.Future<_i39.FileStat> stat() =>
+  _i2.Future<_i12.FileStat> stat() =>
       (super.noSuchMethod(
             Invocation.method(#stat, []),
-            returnValue: _i2.Future<_i39.FileStat>.value(
-              _FakeFileStat_135(this, Invocation.method(#stat, [])),
+            returnValue: _i2.Future<_i12.FileStat>.value(
+              _FakeFileStat_108(this, Invocation.method(#stat, [])),
             ),
           )
-          as _i2.Future<_i39.FileStat>);
+          as _i2.Future<_i12.FileStat>);
 
   @override
-  _i39.FileStat statSync() =>
+  _i12.FileStat statSync() =>
       (super.noSuchMethod(
             Invocation.method(#statSync, []),
-            returnValue: _FakeFileStat_135(
+            returnValue: _FakeFileStat_108(
               this,
               Invocation.method(#statSync, []),
             ),
           )
-          as _i39.FileStat);
+          as _i12.FileStat);
 
   @override
-  _i2.Stream<_i39.FileSystemEvent> watch({
+  _i2.Stream<_i12.FileSystemEvent> watch({
     int? events = 15,
     bool? recursive = false,
   }) =>
@@ -16597,15 +15982,15 @@ class MockDirectory extends _i1.Mock implements _i39.Directory {
               #events: events,
               #recursive: recursive,
             }),
-            returnValue: _i2.Stream<_i39.FileSystemEvent>.empty(),
+            returnValue: _i2.Stream<_i12.FileSystemEvent>.empty(),
           )
-          as _i2.Stream<_i39.FileSystemEvent>);
+          as _i2.Stream<_i12.FileSystemEvent>);
 }
 
 /// A class which mocks [EntitlementInfo].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockEntitlementInfo extends _i1.Mock implements _i83.EntitlementInfo {
+class MockEntitlementInfo extends _i1.Mock implements _i82.EntitlementInfo {
   MockEntitlementInfo() {
     _i1.throwOnMissingStub(this);
   }
@@ -16614,7 +15999,7 @@ class MockEntitlementInfo extends _i1.Mock implements _i83.EntitlementInfo {
   String get identifier =>
       (super.noSuchMethod(
             Invocation.getter(#identifier),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#identifier),
             ),
@@ -16635,7 +16020,7 @@ class MockEntitlementInfo extends _i1.Mock implements _i83.EntitlementInfo {
   String get latestPurchaseDate =>
       (super.noSuchMethod(
             Invocation.getter(#latestPurchaseDate),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#latestPurchaseDate),
             ),
@@ -16646,7 +16031,7 @@ class MockEntitlementInfo extends _i1.Mock implements _i83.EntitlementInfo {
   String get originalPurchaseDate =>
       (super.noSuchMethod(
             Invocation.getter(#originalPurchaseDate),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#originalPurchaseDate),
             ),
@@ -16657,7 +16042,7 @@ class MockEntitlementInfo extends _i1.Mock implements _i83.EntitlementInfo {
   String get productIdentifier =>
       (super.noSuchMethod(
             Invocation.getter(#productIdentifier),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#productIdentifier),
             ),
@@ -16670,36 +16055,36 @@ class MockEntitlementInfo extends _i1.Mock implements _i83.EntitlementInfo {
           as bool);
 
   @override
-  _i83.OwnershipType get ownershipType =>
+  _i82.OwnershipType get ownershipType =>
       (super.noSuchMethod(
             Invocation.getter(#ownershipType),
-            returnValue: _i83.OwnershipType.purchased,
+            returnValue: _i82.OwnershipType.purchased,
           )
-          as _i83.OwnershipType);
+          as _i82.OwnershipType);
 
   @override
-  _i84.Store get store =>
+  _i83.Store get store =>
       (super.noSuchMethod(
             Invocation.getter(#store),
-            returnValue: _i84.Store.appStore,
+            returnValue: _i83.Store.appStore,
           )
-          as _i84.Store);
+          as _i83.Store);
 
   @override
-  _i83.PeriodType get periodType =>
+  _i82.PeriodType get periodType =>
       (super.noSuchMethod(
             Invocation.getter(#periodType),
-            returnValue: _i83.PeriodType.intro,
+            returnValue: _i82.PeriodType.intro,
           )
-          as _i83.PeriodType);
+          as _i82.PeriodType);
 
   @override
-  _i85.VerificationResult get verification =>
+  _i84.VerificationResult get verification =>
       (super.noSuchMethod(
             Invocation.getter(#verification),
-            returnValue: _i85.VerificationResult.notRequested,
+            returnValue: _i84.VerificationResult.notRequested,
           )
-          as _i85.VerificationResult);
+          as _i84.VerificationResult);
 
   @override
   List<Object?> get props =>
@@ -16710,34 +16095,34 @@ class MockEntitlementInfo extends _i1.Mock implements _i83.EntitlementInfo {
 /// A class which mocks [EntitlementInfos].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockEntitlementInfos extends _i1.Mock implements _i52.EntitlementInfos {
+class MockEntitlementInfos extends _i1.Mock implements _i25.EntitlementInfos {
   MockEntitlementInfos() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  Map<String, _i83.EntitlementInfo> get all =>
+  Map<String, _i82.EntitlementInfo> get all =>
       (super.noSuchMethod(
             Invocation.getter(#all),
-            returnValue: <String, _i83.EntitlementInfo>{},
+            returnValue: <String, _i82.EntitlementInfo>{},
           )
-          as Map<String, _i83.EntitlementInfo>);
+          as Map<String, _i82.EntitlementInfo>);
 
   @override
-  Map<String, _i83.EntitlementInfo> get active =>
+  Map<String, _i82.EntitlementInfo> get active =>
       (super.noSuchMethod(
             Invocation.getter(#active),
-            returnValue: <String, _i83.EntitlementInfo>{},
+            returnValue: <String, _i82.EntitlementInfo>{},
           )
-          as Map<String, _i83.EntitlementInfo>);
+          as Map<String, _i82.EntitlementInfo>);
 
   @override
-  _i85.VerificationResult get verification =>
+  _i84.VerificationResult get verification =>
       (super.noSuchMethod(
             Invocation.getter(#verification),
-            returnValue: _i85.VerificationResult.notRequested,
+            returnValue: _i84.VerificationResult.notRequested,
           )
-          as _i85.VerificationResult);
+          as _i84.VerificationResult);
 
   @override
   List<Object?> get props =>
@@ -16748,7 +16133,7 @@ class MockEntitlementInfos extends _i1.Mock implements _i52.EntitlementInfos {
 /// A class which mocks [EntityListener].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockEntityListener<T> extends _i1.Mock implements _i56.EntityListener<T> {
+class MockEntityListener<T> extends _i1.Mock implements _i30.EntityListener<T> {
   MockEntityListener() {
     _i1.throwOnMissingStub(this);
   }
@@ -16781,7 +16166,7 @@ class MockEntityListener<T> extends _i1.Mock implements _i56.EntityListener<T> {
 /// A class which mocks [FileSystemEntity].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockFileSystemEntity extends _i1.Mock implements _i39.FileSystemEntity {
+class MockFileSystemEntity extends _i1.Mock implements _i12.FileSystemEntity {
   MockFileSystemEntity() {
     _i1.throwOnMissingStub(this);
   }
@@ -16790,7 +16175,7 @@ class MockFileSystemEntity extends _i1.Mock implements _i39.FileSystemEntity {
   String get path =>
       (super.noSuchMethod(
             Invocation.getter(#path),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#path),
             ),
@@ -16801,7 +16186,7 @@ class MockFileSystemEntity extends _i1.Mock implements _i39.FileSystemEntity {
   Uri get uri =>
       (super.noSuchMethod(
             Invocation.getter(#uri),
-            returnValue: _FakeUri_132(this, Invocation.getter(#uri)),
+            returnValue: _FakeUri_105(this, Invocation.getter(#uri)),
           )
           as Uri);
 
@@ -16811,23 +16196,23 @@ class MockFileSystemEntity extends _i1.Mock implements _i39.FileSystemEntity {
           as bool);
 
   @override
-  _i39.FileSystemEntity get absolute =>
+  _i12.FileSystemEntity get absolute =>
       (super.noSuchMethod(
             Invocation.getter(#absolute),
-            returnValue: _FakeFileSystemEntity_134(
+            returnValue: _FakeFileSystemEntity_107(
               this,
               Invocation.getter(#absolute),
             ),
           )
-          as _i39.FileSystemEntity);
+          as _i12.FileSystemEntity);
 
   @override
-  _i39.Directory get parent =>
+  _i12.Directory get parent =>
       (super.noSuchMethod(
             Invocation.getter(#parent),
-            returnValue: _FakeDirectory_133(this, Invocation.getter(#parent)),
+            returnValue: _FakeDirectory_106(this, Invocation.getter(#parent)),
           )
-          as _i39.Directory);
+          as _i12.Directory);
 
   @override
   _i2.Future<bool> exists() =>
@@ -16846,35 +16231,35 @@ class MockFileSystemEntity extends _i1.Mock implements _i39.FileSystemEntity {
           as bool);
 
   @override
-  _i2.Future<_i39.FileSystemEntity> rename(String? newPath) =>
+  _i2.Future<_i12.FileSystemEntity> rename(String? newPath) =>
       (super.noSuchMethod(
             Invocation.method(#rename, [newPath]),
-            returnValue: _i2.Future<_i39.FileSystemEntity>.value(
-              _FakeFileSystemEntity_134(
+            returnValue: _i2.Future<_i12.FileSystemEntity>.value(
+              _FakeFileSystemEntity_107(
                 this,
                 Invocation.method(#rename, [newPath]),
               ),
             ),
           )
-          as _i2.Future<_i39.FileSystemEntity>);
+          as _i2.Future<_i12.FileSystemEntity>);
 
   @override
-  _i39.FileSystemEntity renameSync(String? newPath) =>
+  _i12.FileSystemEntity renameSync(String? newPath) =>
       (super.noSuchMethod(
             Invocation.method(#renameSync, [newPath]),
-            returnValue: _FakeFileSystemEntity_134(
+            returnValue: _FakeFileSystemEntity_107(
               this,
               Invocation.method(#renameSync, [newPath]),
             ),
           )
-          as _i39.FileSystemEntity);
+          as _i12.FileSystemEntity);
 
   @override
   _i2.Future<String> resolveSymbolicLinks() =>
       (super.noSuchMethod(
             Invocation.method(#resolveSymbolicLinks, []),
             returnValue: _i2.Future<String>.value(
-              _i55.dummyValue<String>(
+              _i29.dummyValue<String>(
                 this,
                 Invocation.method(#resolveSymbolicLinks, []),
               ),
@@ -16886,7 +16271,7 @@ class MockFileSystemEntity extends _i1.Mock implements _i39.FileSystemEntity {
   String resolveSymbolicLinksSync() =>
       (super.noSuchMethod(
             Invocation.method(#resolveSymbolicLinksSync, []),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.method(#resolveSymbolicLinksSync, []),
             ),
@@ -16894,38 +16279,38 @@ class MockFileSystemEntity extends _i1.Mock implements _i39.FileSystemEntity {
           as String);
 
   @override
-  _i2.Future<_i39.FileStat> stat() =>
+  _i2.Future<_i12.FileStat> stat() =>
       (super.noSuchMethod(
             Invocation.method(#stat, []),
-            returnValue: _i2.Future<_i39.FileStat>.value(
-              _FakeFileStat_135(this, Invocation.method(#stat, [])),
+            returnValue: _i2.Future<_i12.FileStat>.value(
+              _FakeFileStat_108(this, Invocation.method(#stat, [])),
             ),
           )
-          as _i2.Future<_i39.FileStat>);
+          as _i2.Future<_i12.FileStat>);
 
   @override
-  _i39.FileStat statSync() =>
+  _i12.FileStat statSync() =>
       (super.noSuchMethod(
             Invocation.method(#statSync, []),
-            returnValue: _FakeFileStat_135(
+            returnValue: _FakeFileStat_108(
               this,
               Invocation.method(#statSync, []),
             ),
           )
-          as _i39.FileStat);
+          as _i12.FileStat);
 
   @override
-  _i2.Future<_i39.FileSystemEntity> delete({bool? recursive = false}) =>
+  _i2.Future<_i12.FileSystemEntity> delete({bool? recursive = false}) =>
       (super.noSuchMethod(
             Invocation.method(#delete, [], {#recursive: recursive}),
-            returnValue: _i2.Future<_i39.FileSystemEntity>.value(
-              _FakeFileSystemEntity_134(
+            returnValue: _i2.Future<_i12.FileSystemEntity>.value(
+              _FakeFileSystemEntity_107(
                 this,
                 Invocation.method(#delete, [], {#recursive: recursive}),
               ),
             ),
           )
-          as _i2.Future<_i39.FileSystemEntity>);
+          as _i2.Future<_i12.FileSystemEntity>);
 
   @override
   void deleteSync({bool? recursive = false}) => super.noSuchMethod(
@@ -16934,7 +16319,7 @@ class MockFileSystemEntity extends _i1.Mock implements _i39.FileSystemEntity {
   );
 
   @override
-  _i2.Stream<_i39.FileSystemEvent> watch({
+  _i2.Stream<_i12.FileSystemEvent> watch({
     int? events = 15,
     bool? recursive = false,
   }) =>
@@ -16943,15 +16328,15 @@ class MockFileSystemEntity extends _i1.Mock implements _i39.FileSystemEntity {
               #events: events,
               #recursive: recursive,
             }),
-            returnValue: _i2.Stream<_i39.FileSystemEvent>.empty(),
+            returnValue: _i2.Stream<_i12.FileSystemEvent>.empty(),
           )
-          as _i2.Stream<_i39.FileSystemEvent>);
+          as _i2.Stream<_i12.FileSystemEvent>);
 }
 
 /// A class which mocks [LegacyImporter].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockLegacyImporter extends _i1.Mock implements _i86.LegacyImporter {
+class MockLegacyImporter extends _i1.Mock implements _i85.LegacyImporter {
   MockLegacyImporter() {
     _i1.throwOnMissingStub(this);
   }
@@ -16969,7 +16354,7 @@ class MockLegacyImporter extends _i1.Mock implements _i86.LegacyImporter {
 /// A class which mocks [LogInResult].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockLogInResult extends _i1.Mock implements _i87.LogInResult {
+class MockLogInResult extends _i1.Mock implements _i86.LogInResult {
   MockLogInResult() {
     _i1.throwOnMissingStub(this);
   }
@@ -16980,21 +16365,21 @@ class MockLogInResult extends _i1.Mock implements _i87.LogInResult {
           as bool);
 
   @override
-  _i50.CustomerInfo get customerInfo =>
+  _i23.CustomerInfo get customerInfo =>
       (super.noSuchMethod(
             Invocation.getter(#customerInfo),
-            returnValue: _FakeCustomerInfo_136(
+            returnValue: _FakeCustomerInfo_109(
               this,
               Invocation.getter(#customerInfo),
             ),
           )
-          as _i50.CustomerInfo);
+          as _i23.CustomerInfo);
 }
 
 /// A class which mocks [MethodChannel].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockMethodChannel extends _i1.Mock implements _i45.MethodChannel {
+class MockMethodChannel extends _i1.Mock implements _i18.MethodChannel {
   MockMethodChannel() {
     _i1.throwOnMissingStub(this);
   }
@@ -17003,7 +16388,7 @@ class MockMethodChannel extends _i1.Mock implements _i45.MethodChannel {
   String get name =>
       (super.noSuchMethod(
             Invocation.getter(#name),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#name),
             ),
@@ -17011,23 +16396,23 @@ class MockMethodChannel extends _i1.Mock implements _i45.MethodChannel {
           as String);
 
   @override
-  _i45.MethodCodec get codec =>
+  _i18.MethodCodec get codec =>
       (super.noSuchMethod(
             Invocation.getter(#codec),
-            returnValue: _FakeMethodCodec_137(this, Invocation.getter(#codec)),
+            returnValue: _FakeMethodCodec_110(this, Invocation.getter(#codec)),
           )
-          as _i45.MethodCodec);
+          as _i18.MethodCodec);
 
   @override
-  _i45.BinaryMessenger get binaryMessenger =>
+  _i18.BinaryMessenger get binaryMessenger =>
       (super.noSuchMethod(
             Invocation.getter(#binaryMessenger),
-            returnValue: _FakeBinaryMessenger_138(
+            returnValue: _FakeBinaryMessenger_111(
               this,
               Invocation.getter(#binaryMessenger),
             ),
           )
-          as _i45.BinaryMessenger);
+          as _i18.BinaryMessenger);
 
   @override
   _i2.Future<T?> invokeMethod<T>(String? method, [dynamic arguments]) =>
@@ -17061,7 +16446,7 @@ class MockMethodChannel extends _i1.Mock implements _i45.MethodChannel {
 
   @override
   void setMethodCallHandler(
-    _i2.Future<dynamic> Function(_i45.MethodCall)? handler,
+    _i2.Future<dynamic> Function(_i18.MethodCall)? handler,
   ) => super.noSuchMethod(
     Invocation.method(#setMethodCallHandler, [handler]),
     returnValueForMissingStub: null,
@@ -17071,36 +16456,36 @@ class MockMethodChannel extends _i1.Mock implements _i45.MethodChannel {
 /// A class which mocks [NameValidator].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockNameValidator extends _i1.Mock implements _i88.NameValidator {
+class MockNameValidator extends _i1.Mock implements _i87.NameValidator {
   MockNameValidator() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i88.ValidationCallback? run(_i54.BuildContext? context, String? newName) =>
+  _i87.ValidationCallback? run(_i27.BuildContext? context, String? newName) =>
       (super.noSuchMethod(Invocation.method(#run, [context, newName]))
-          as _i88.ValidationCallback?);
+          as _i87.ValidationCallback?);
 }
 
 /// A class which mocks [NavigatorObserver].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockNavigatorObserver extends _i1.Mock implements _i54.NavigatorObserver {
+class MockNavigatorObserver extends _i1.Mock implements _i27.NavigatorObserver {
   MockNavigatorObserver() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
   void didPush(
-    _i54.Route<dynamic>? route,
-    _i54.Route<dynamic>? previousRoute,
+    _i27.Route<dynamic>? route,
+    _i27.Route<dynamic>? previousRoute,
   ) => super.noSuchMethod(
     Invocation.method(#didPush, [route, previousRoute]),
     returnValueForMissingStub: null,
   );
 
   @override
-  void didPop(_i54.Route<dynamic>? route, _i54.Route<dynamic>? previousRoute) =>
+  void didPop(_i27.Route<dynamic>? route, _i27.Route<dynamic>? previousRoute) =>
       super.noSuchMethod(
         Invocation.method(#didPop, [route, previousRoute]),
         returnValueForMissingStub: null,
@@ -17108,8 +16493,8 @@ class MockNavigatorObserver extends _i1.Mock implements _i54.NavigatorObserver {
 
   @override
   void didRemove(
-    _i54.Route<dynamic>? route,
-    _i54.Route<dynamic>? previousRoute,
+    _i27.Route<dynamic>? route,
+    _i27.Route<dynamic>? previousRoute,
   ) => super.noSuchMethod(
     Invocation.method(#didRemove, [route, previousRoute]),
     returnValueForMissingStub: null,
@@ -17117,8 +16502,8 @@ class MockNavigatorObserver extends _i1.Mock implements _i54.NavigatorObserver {
 
   @override
   void didReplace({
-    _i54.Route<dynamic>? newRoute,
-    _i54.Route<dynamic>? oldRoute,
+    _i27.Route<dynamic>? newRoute,
+    _i27.Route<dynamic>? oldRoute,
   }) => super.noSuchMethod(
     Invocation.method(#didReplace, [], {
       #newRoute: newRoute,
@@ -17129,8 +16514,8 @@ class MockNavigatorObserver extends _i1.Mock implements _i54.NavigatorObserver {
 
   @override
   void didChangeTop(
-    _i54.Route<dynamic>? topRoute,
-    _i54.Route<dynamic>? previousTopRoute,
+    _i27.Route<dynamic>? topRoute,
+    _i27.Route<dynamic>? previousTopRoute,
   ) => super.noSuchMethod(
     Invocation.method(#didChangeTop, [topRoute, previousTopRoute]),
     returnValueForMissingStub: null,
@@ -17138,8 +16523,8 @@ class MockNavigatorObserver extends _i1.Mock implements _i54.NavigatorObserver {
 
   @override
   void didStartUserGesture(
-    _i54.Route<dynamic>? route,
-    _i54.Route<dynamic>? previousRoute,
+    _i27.Route<dynamic>? route,
+    _i27.Route<dynamic>? previousRoute,
   ) => super.noSuchMethod(
     Invocation.method(#didStartUserGesture, [route, previousRoute]),
     returnValueForMissingStub: null,
@@ -17155,7 +16540,7 @@ class MockNavigatorObserver extends _i1.Mock implements _i54.NavigatorObserver {
 /// A class which mocks [Offering].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockOffering extends _i1.Mock implements _i89.Offering {
+class MockOffering extends _i1.Mock implements _i88.Offering {
   MockOffering() {
     _i1.throwOnMissingStub(this);
   }
@@ -17164,7 +16549,7 @@ class MockOffering extends _i1.Mock implements _i89.Offering {
   String get identifier =>
       (super.noSuchMethod(
             Invocation.getter(#identifier),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#identifier),
             ),
@@ -17175,7 +16560,7 @@ class MockOffering extends _i1.Mock implements _i89.Offering {
   String get serverDescription =>
       (super.noSuchMethod(
             Invocation.getter(#serverDescription),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#serverDescription),
             ),
@@ -17191,12 +16576,12 @@ class MockOffering extends _i1.Mock implements _i89.Offering {
           as Map<String, Object>);
 
   @override
-  List<_i90.Package> get availablePackages =>
+  List<_i89.Package> get availablePackages =>
       (super.noSuchMethod(
             Invocation.getter(#availablePackages),
-            returnValue: <_i90.Package>[],
+            returnValue: <_i89.Package>[],
           )
-          as List<_i90.Package>);
+          as List<_i89.Package>);
 
   @override
   List<Object?> get props =>
@@ -17204,26 +16589,26 @@ class MockOffering extends _i1.Mock implements _i89.Offering {
           as List<Object?>);
 
   @override
-  _i90.Package? getPackage(String? identifier) =>
+  _i89.Package? getPackage(String? identifier) =>
       (super.noSuchMethod(Invocation.method(#getPackage, [identifier]))
-          as _i90.Package?);
+          as _i89.Package?);
 }
 
 /// A class which mocks [Offerings].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockOfferings extends _i1.Mock implements _i50.Offerings {
+class MockOfferings extends _i1.Mock implements _i23.Offerings {
   MockOfferings() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  Map<String, _i89.Offering> get all =>
+  Map<String, _i88.Offering> get all =>
       (super.noSuchMethod(
             Invocation.getter(#all),
-            returnValue: <String, _i89.Offering>{},
+            returnValue: <String, _i88.Offering>{},
           )
-          as Map<String, _i89.Offering>);
+          as Map<String, _i88.Offering>);
 
   @override
   List<Object?> get props =>
@@ -17231,15 +16616,15 @@ class MockOfferings extends _i1.Mock implements _i50.Offerings {
           as List<Object?>);
 
   @override
-  _i89.Offering? getOffering(String? identifier) =>
+  _i88.Offering? getOffering(String? identifier) =>
       (super.noSuchMethod(Invocation.method(#getOffering, [identifier]))
-          as _i89.Offering?);
+          as _i88.Offering?);
 }
 
 /// A class which mocks [Package].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockPackage extends _i1.Mock implements _i90.Package {
+class MockPackage extends _i1.Mock implements _i89.Package {
   MockPackage() {
     _i1.throwOnMissingStub(this);
   }
@@ -17248,7 +16633,7 @@ class MockPackage extends _i1.Mock implements _i90.Package {
   String get identifier =>
       (super.noSuchMethod(
             Invocation.getter(#identifier),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#identifier),
             ),
@@ -17256,34 +16641,34 @@ class MockPackage extends _i1.Mock implements _i90.Package {
           as String);
 
   @override
-  _i90.PackageType get packageType =>
+  _i89.PackageType get packageType =>
       (super.noSuchMethod(
             Invocation.getter(#packageType),
-            returnValue: _i90.PackageType.unknown,
+            returnValue: _i89.PackageType.unknown,
           )
-          as _i90.PackageType);
+          as _i89.PackageType);
 
   @override
-  _i50.StoreProduct get storeProduct =>
+  _i23.StoreProduct get storeProduct =>
       (super.noSuchMethod(
             Invocation.getter(#storeProduct),
-            returnValue: _FakeStoreProduct_139(
+            returnValue: _FakeStoreProduct_112(
               this,
               Invocation.getter(#storeProduct),
             ),
           )
-          as _i50.StoreProduct);
+          as _i23.StoreProduct);
 
   @override
-  _i51.PresentedOfferingContext get presentedOfferingContext =>
+  _i24.PresentedOfferingContext get presentedOfferingContext =>
       (super.noSuchMethod(
             Invocation.getter(#presentedOfferingContext),
-            returnValue: _FakePresentedOfferingContext_140(
+            returnValue: _FakePresentedOfferingContext_113(
               this,
               Invocation.getter(#presentedOfferingContext),
             ),
           )
-          as _i51.PresentedOfferingContext);
+          as _i24.PresentedOfferingContext);
 
   @override
   List<Object?> get props =>
@@ -17294,7 +16679,7 @@ class MockPackage extends _i1.Mock implements _i90.Package {
 /// A class which mocks [PackageInfo].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockPackageInfo extends _i1.Mock implements _i91.PackageInfo {
+class MockPackageInfo extends _i1.Mock implements _i90.PackageInfo {
   MockPackageInfo() {
     _i1.throwOnMissingStub(this);
   }
@@ -17303,7 +16688,7 @@ class MockPackageInfo extends _i1.Mock implements _i91.PackageInfo {
   String get appName =>
       (super.noSuchMethod(
             Invocation.getter(#appName),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#appName),
             ),
@@ -17314,7 +16699,7 @@ class MockPackageInfo extends _i1.Mock implements _i91.PackageInfo {
   String get packageName =>
       (super.noSuchMethod(
             Invocation.getter(#packageName),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#packageName),
             ),
@@ -17325,7 +16710,7 @@ class MockPackageInfo extends _i1.Mock implements _i91.PackageInfo {
   String get version =>
       (super.noSuchMethod(
             Invocation.getter(#version),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#version),
             ),
@@ -17336,7 +16721,7 @@ class MockPackageInfo extends _i1.Mock implements _i91.PackageInfo {
   String get buildNumber =>
       (super.noSuchMethod(
             Invocation.getter(#buildNumber),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#buildNumber),
             ),
@@ -17347,7 +16732,7 @@ class MockPackageInfo extends _i1.Mock implements _i91.PackageInfo {
   String get buildSignature =>
       (super.noSuchMethod(
             Invocation.getter(#buildSignature),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#buildSignature),
             ),
@@ -17366,7 +16751,7 @@ class MockPackageInfo extends _i1.Mock implements _i91.PackageInfo {
 /// A class which mocks [StoreProduct].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockStoreProduct extends _i1.Mock implements _i50.StoreProduct {
+class MockStoreProduct extends _i1.Mock implements _i23.StoreProduct {
   MockStoreProduct() {
     _i1.throwOnMissingStub(this);
   }
@@ -17375,7 +16760,7 @@ class MockStoreProduct extends _i1.Mock implements _i50.StoreProduct {
   String get identifier =>
       (super.noSuchMethod(
             Invocation.getter(#identifier),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#identifier),
             ),
@@ -17386,7 +16771,7 @@ class MockStoreProduct extends _i1.Mock implements _i50.StoreProduct {
   String get description =>
       (super.noSuchMethod(
             Invocation.getter(#description),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#description),
             ),
@@ -17397,7 +16782,7 @@ class MockStoreProduct extends _i1.Mock implements _i50.StoreProduct {
   String get title =>
       (super.noSuchMethod(
             Invocation.getter(#title),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#title),
             ),
@@ -17413,7 +16798,7 @@ class MockStoreProduct extends _i1.Mock implements _i50.StoreProduct {
   String get priceString =>
       (super.noSuchMethod(
             Invocation.getter(#priceString),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#priceString),
             ),
@@ -17424,7 +16809,7 @@ class MockStoreProduct extends _i1.Mock implements _i50.StoreProduct {
   String get currencyCode =>
       (super.noSuchMethod(
             Invocation.getter(#currencyCode),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#currencyCode),
             ),
@@ -17440,21 +16825,21 @@ class MockStoreProduct extends _i1.Mock implements _i50.StoreProduct {
 /// A class which mocks [CustomerInfo].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockCustomerInfo extends _i1.Mock implements _i50.CustomerInfo {
+class MockCustomerInfo extends _i1.Mock implements _i23.CustomerInfo {
   MockCustomerInfo() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i52.EntitlementInfos get entitlements =>
+  _i25.EntitlementInfos get entitlements =>
       (super.noSuchMethod(
             Invocation.getter(#entitlements),
-            returnValue: _FakeEntitlementInfos_141(
+            returnValue: _FakeEntitlementInfos_114(
               this,
               Invocation.getter(#entitlements),
             ),
           )
-          as _i52.EntitlementInfos);
+          as _i25.EntitlementInfos);
 
   @override
   Map<String, String?> get allPurchaseDates =>
@@ -17481,18 +16866,18 @@ class MockCustomerInfo extends _i1.Mock implements _i50.CustomerInfo {
           as List<String>);
 
   @override
-  List<_i92.StoreTransaction> get nonSubscriptionTransactions =>
+  List<_i91.StoreTransaction> get nonSubscriptionTransactions =>
       (super.noSuchMethod(
             Invocation.getter(#nonSubscriptionTransactions),
-            returnValue: <_i92.StoreTransaction>[],
+            returnValue: <_i91.StoreTransaction>[],
           )
-          as List<_i92.StoreTransaction>);
+          as List<_i91.StoreTransaction>);
 
   @override
   String get firstSeen =>
       (super.noSuchMethod(
             Invocation.getter(#firstSeen),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#firstSeen),
             ),
@@ -17503,7 +16888,7 @@ class MockCustomerInfo extends _i1.Mock implements _i50.CustomerInfo {
   String get originalAppUserId =>
       (super.noSuchMethod(
             Invocation.getter(#originalAppUserId),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#originalAppUserId),
             ),
@@ -17522,7 +16907,7 @@ class MockCustomerInfo extends _i1.Mock implements _i50.CustomerInfo {
   String get requestDate =>
       (super.noSuchMethod(
             Invocation.getter(#requestDate),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#requestDate),
             ),
@@ -17530,12 +16915,12 @@ class MockCustomerInfo extends _i1.Mock implements _i50.CustomerInfo {
           as String);
 
   @override
-  Map<String, _i93.SubscriptionInfo> get subscriptionsByProductIdentifier =>
+  Map<String, _i92.SubscriptionInfo> get subscriptionsByProductIdentifier =>
       (super.noSuchMethod(
             Invocation.getter(#subscriptionsByProductIdentifier),
-            returnValue: <String, _i93.SubscriptionInfo>{},
+            returnValue: <String, _i92.SubscriptionInfo>{},
           )
-          as Map<String, _i93.SubscriptionInfo>);
+          as Map<String, _i92.SubscriptionInfo>);
 
   @override
   List<Object?> get props =>
@@ -17547,25 +16932,25 @@ class MockCustomerInfo extends _i1.Mock implements _i50.CustomerInfo {
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockQuantityPickerInputDelegate<
-  PickerType extends _i46.GeneratedMessage,
+  PickerType extends _i19.GeneratedMessage,
   InputType
 >
     extends _i1.Mock
-    implements _i94.QuantityPickerInputDelegate<PickerType, InputType> {
+    implements _i93.QuantityPickerInputDelegate<PickerType, InputType> {
   MockQuantityPickerInputDelegate() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i53.SetInputController<InputType> get controller =>
+  _i26.SetInputController<InputType> get controller =>
       (super.noSuchMethod(
             Invocation.getter(#controller),
-            returnValue: _FakeSetInputController_142<InputType>(
+            returnValue: _FakeSetInputController_115<InputType>(
               this,
               Invocation.getter(#controller),
             ),
           )
-          as _i53.SetInputController<InputType>);
+          as _i26.SetInputController<InputType>);
 
   @override
   Set<PickerType> get pickerTypeInitialValues =>
@@ -17576,17 +16961,17 @@ class MockQuantityPickerInputDelegate<
           as Set<PickerType>);
 
   @override
-  _i54.Widget pickerPage(
-    _i95.ManageableListPagePickerSettings<PickerType>? pickerSettings,
+  _i27.Widget pickerPage(
+    _i94.ManageableListPagePickerSettings<PickerType>? pickerSettings,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#pickerPage, [pickerSettings]),
-            returnValue: _FakeWidget_143(
+            returnValue: _FakeWidget_116(
               this,
               Invocation.method(#pickerPage, [pickerSettings]),
             ),
           )
-          as _i54.Widget);
+          as _i27.Widget);
 
   @override
   bool inputTypeEntityExists(InputType? item) =>
@@ -17600,7 +16985,7 @@ class MockQuantityPickerInputDelegate<
   Object inputTypeKey(InputType? item) =>
       (super.noSuchMethod(
             Invocation.method(#inputTypeKey, [item]),
-            returnValue: _FakeObject_55(
+            returnValue: _FakeObject_28(
               this,
               Invocation.method(#inputTypeKey, [item]),
             ),
@@ -17621,7 +17006,7 @@ class MockQuantityPickerInputDelegate<
 
   @override
   String? inputTypeEntityDisplayName(
-    _i54.BuildContext? context,
+    _i27.BuildContext? context,
     InputType? item,
   ) =>
       (super.noSuchMethod(
@@ -17633,7 +17018,7 @@ class MockQuantityPickerInputDelegate<
   InputType newInputItem(PickerType? pickerItem) =>
       (super.noSuchMethod(
             Invocation.method(#newInputItem, [pickerItem]),
-            returnValue: _i96.newInputItemShim(pickerItem),
+            returnValue: _i95.newInputItemShim(pickerItem),
           )
           as InputType);
 
@@ -17658,24 +17043,24 @@ class MockQuantityPickerInputDelegate<
 /// A class which mocks [Response].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockResponse extends _i1.Mock implements _i35.Response {
+class MockResponse extends _i1.Mock implements _i8.Response {
   MockResponse() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i58.Uint8List get bodyBytes =>
+  _i33.Uint8List get bodyBytes =>
       (super.noSuchMethod(
             Invocation.getter(#bodyBytes),
-            returnValue: _i58.Uint8List(0),
+            returnValue: _i33.Uint8List(0),
           )
-          as _i58.Uint8List);
+          as _i33.Uint8List);
 
   @override
   String get body =>
       (super.noSuchMethod(
             Invocation.getter(#body),
-            returnValue: _i55.dummyValue<String>(
+            returnValue: _i29.dummyValue<String>(
               this,
               Invocation.getter(#body),
             ),
@@ -17767,14 +17152,14 @@ class MockStreamSubscription<T> extends _i1.Mock
       (super.noSuchMethod(
             Invocation.method(#asFuture, [futureValue]),
             returnValue:
-                _i55.ifNotNull(
-                  _i55.dummyValueOrNull<E>(
+                _i29.ifNotNull(
+                  _i29.dummyValueOrNull<E>(
                     this,
                     Invocation.method(#asFuture, [futureValue]),
                   ),
                   (E v) => _i2.Future<E>.value(v),
                 ) ??
-                _FakeFuture_128<E>(
+                _FakeFuture_101<E>(
                   this,
                   Invocation.method(#asFuture, [futureValue]),
                 ),

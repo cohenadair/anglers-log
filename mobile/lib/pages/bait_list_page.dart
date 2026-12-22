@@ -37,10 +37,9 @@ class BaitListPageState extends State<BaitListPage> {
   late final _BaitListPageModel _model;
   final _selectedVariants = <BaitVariant>{};
 
-  BaitCategoryManager get _baitCategoryManager =>
-      BaitCategoryManager.of(context);
+  BaitCategoryManager get _baitCategoryManager => BaitCategoryManager.get;
 
-  BaitManager get _baitManager => BaitManager.of(context);
+  BaitManager get _baitManager => BaitManager.get;
 
   MediaQueryData get _mediaQuery => MediaQuery.of(context);
 
@@ -286,8 +285,8 @@ class BaitPickerInput extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var baitCategoryManager = BaitCategoryManager.of(context);
-    var baitManager = BaitManager.of(context);
+    var baitCategoryManager = BaitCategoryManager.get;
+    var baitManager = BaitManager.get;
 
     return EntityListenerBuilder(
       managers: [baitCategoryManager, baitManager],

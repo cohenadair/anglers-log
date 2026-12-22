@@ -66,27 +66,25 @@ class _CsvPageState extends State<CsvPage> {
   var _includeCatches = true;
   var _includeTrips = true;
 
-  AnglerManager get _anglerManager => AnglerManager.of(context);
+  AnglerManager get _anglerManager => AnglerManager.get;
 
-  BaitManager get _baitManager => BaitManager.of(context);
+  BaitManager get _baitManager => BaitManager.get;
 
-  BodyOfWaterManager get _bodyOfWaterManager => BodyOfWaterManager.of(context);
+  BodyOfWaterManager get _bodyOfWaterManager => BodyOfWaterManager.get;
 
-  CsvWrapper get _csvWrapper => CsvWrapper.of(context);
+  CsvWrapper get _csvWrapper => CsvWrapper.get;
 
-  CustomEntityManager get _customEntityManager =>
-      CustomEntityManager.of(context);
+  CustomEntityManager get _customEntityManager => CustomEntityManager.get;
 
   FishingSpotManager get _fishingSpotManager => FishingSpotManager.get;
 
   ShareWrapper get _shareWrapper => ShareWrapper.get;
 
-  SpeciesManager get _speciesManager => SpeciesManager.of(context);
+  SpeciesManager get _speciesManager => SpeciesManager.get;
 
-  TripManager get _tripManager => TripManager.of(context);
+  TripManager get _tripManager => TripManager.get;
 
-  WaterClarityManager get _waterClarityManager =>
-      WaterClarityManager.of(context);
+  WaterClarityManager get _waterClarityManager => WaterClarityManager.get;
 
   @override
   Widget build(BuildContext context) {

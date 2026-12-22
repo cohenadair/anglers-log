@@ -53,7 +53,7 @@ class CatchListPage extends StatelessWidget {
       itemManager: ManageableListPageItemManager<Catch>(
         listenerManagers: [
           ...CatchListItemModel.listenerManagers(context),
-          BaitCategoryManager.of(context),
+          BaitCategoryManager.get,
           CatchManager.get,
         ],
         // Rebuild items when preferences, such as the catch list subtitle

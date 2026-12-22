@@ -92,17 +92,17 @@ void main() {
       managers.userPreferenceManager.windSpeedSystem,
     ).thenReturn(MeasurementSystem.metric);
 
-    anglerManager = AnglerManager(managers.app);
-    when(managers.app.anglerManager).thenReturn(anglerManager);
+    AnglerManager.reset();
+    anglerManager = AnglerManager.get;
 
-    baitCategoryManager = BaitCategoryManager(managers.app);
-    when(managers.app.baitCategoryManager).thenReturn(baitCategoryManager);
+    BaitCategoryManager.reset();
+    baitCategoryManager = BaitCategoryManager.get;
 
-    baitManager = BaitManager(managers.app);
-    when(managers.app.baitManager).thenReturn(baitManager);
+    BaitManager.reset();
+    baitManager = BaitManager.get;
 
-    bodyOfWaterManager = BodyOfWaterManager(managers.app);
-    when(managers.app.bodyOfWaterManager).thenReturn(bodyOfWaterManager);
+    BodyOfWaterManager.reset();
+    bodyOfWaterManager = BodyOfWaterManager.get;
 
     FishingSpotManager.reset();
     fishingSpotManager = FishingSpotManager.get;
@@ -110,17 +110,17 @@ void main() {
     CatchManager.reset();
     catchManager = CatchManager.get;
 
-    methodManager = MethodManager(managers.app);
-    when(managers.app.methodManager).thenReturn(methodManager);
+    MethodManager.reset();
+    methodManager = MethodManager.get;
 
-    speciesManager = SpeciesManager(managers.app);
-    when(managers.app.speciesManager).thenReturn(speciesManager);
+    SpeciesManager.reset();
+    speciesManager = SpeciesManager.get;
 
-    tripManager = TripManager(managers.app);
-    when(managers.app.tripManager).thenReturn(tripManager);
+    TripManager.reset();
+    tripManager = TripManager.get;
 
-    waterClarityManager = WaterClarityManager(managers.app);
-    when(managers.app.waterClarityManager).thenReturn(waterClarityManager);
+    WaterClarityManager.reset();
+    waterClarityManager = WaterClarityManager.get;
 
     // Create a temporary directory for images.
     tmpDir = Directory(tmpPath);
@@ -1317,7 +1317,7 @@ void main() {
       when(mockAnglerManager.named(any)).thenReturn(null);
       when(mockAnglerManager.entity(any)).thenReturn(null);
 
-      when(managers.app.anglerManager).thenReturn(mockAnglerManager);
+      AnglerManager.set(mockAnglerManager);
 
       var file = File("test/resources/backups/legacy_android_trips.zip");
       await LegacyImporter(file).start();
@@ -1336,7 +1336,7 @@ void main() {
       when(mockBodyOfWaterManager.named(any)).thenReturn(null);
       when(mockBodyOfWaterManager.entity(any)).thenReturn(null);
 
-      when(managers.app.bodyOfWaterManager).thenReturn(mockBodyOfWaterManager);
+      BodyOfWaterManager.set(mockBodyOfWaterManager);
 
       var file = File("test/resources/backups/legacy_android_trips.zip");
       await LegacyImporter(file).start();

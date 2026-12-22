@@ -489,8 +489,8 @@ void main() {
   testWidgets("If current report is deleted, falls back to default", (
     tester,
   ) async {
-    var reportManager = ReportManager(managers.app);
-    when(managers.app.reportManager).thenReturn(reportManager);
+    ReportManager.reset();
+    var reportManager = ReportManager.get;
     var reportId = randomId();
     await reportManager.addOrUpdate(
       Report()
@@ -517,8 +517,8 @@ void main() {
   });
 
   testWidgets("If current report is updated, state is updated", (tester) async {
-    var comparisonReportManager = ReportManager(managers.app);
-    when(managers.app.reportManager).thenReturn(comparisonReportManager);
+    ReportManager.reset();
+    var comparisonReportManager = ReportManager.get;
     var reportId = randomId();
     await comparisonReportManager.addOrUpdate(
       Report()
@@ -557,8 +557,8 @@ void main() {
   testWidgets("If non-current report is deleted, report stays the same", (
     tester,
   ) async {
-    var reportManager = ReportManager(managers.app);
-    when(managers.app.reportManager).thenReturn(reportManager);
+    ReportManager.reset();
+    var reportManager = ReportManager.get;
     var comparisonId = randomId();
     await reportManager.addOrUpdate(
       Report()

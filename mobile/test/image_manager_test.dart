@@ -48,7 +48,8 @@ void main() {
       managers.lib.pathProviderWrapper.temporaryPath,
     ).thenAnswer((_) => Future.value(_cachePath));
 
-    imageManager = ImageManager(managers.app);
+    ImageManager.reset();
+    imageManager = ImageManager.get;
     await imageManager.initialize();
     verify(managers.lib.ioWrapper.directory(any)).called(2);
   });

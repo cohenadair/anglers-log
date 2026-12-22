@@ -28,7 +28,7 @@ class _EditCoordinatesPageState extends State<EditCoordinatesPage> {
   bool _isTargetShowing = false;
   Symbol? _fishingSpotSymbol;
 
-  LocationMonitor get _locationMonitor => LocationMonitor.of(context);
+  LocationMonitor get _locationMonitor => LocationMonitor.get;
 
   FishingSpot get _fishingSpot => widget.controller.value!;
 

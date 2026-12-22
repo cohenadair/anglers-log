@@ -13,8 +13,6 @@ abstract class NamedEntityManager<T extends GeneratedMessage>
   @protected
   String name(T entity);
 
-  NamedEntityManager(super.app);
-
   int Function(T, T) displayNameComparator(BuildContext context) =>
       (lhs, rhs) => ignoreCaseAlphabeticalComparator(
         displayName(context, lhs),

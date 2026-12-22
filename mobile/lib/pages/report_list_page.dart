@@ -26,7 +26,7 @@ class ReportListPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var reportManager = ReportManager.of(context);
+    var reportManager = ReportManager.get;
 
     return ManageableListPage<dynamic>(
       itemBuilder: _buildItem,
@@ -70,7 +70,7 @@ class ReportListPage extends StatelessWidget {
   }
 
   ManageableListPageItemModel _buildItem(BuildContext context, dynamic item) {
-    var reportManager = ReportManager.of(context);
+    var reportManager = ReportManager.get;
 
     if (item is Report) {
       return ManageableListPageItemModel(
@@ -93,7 +93,7 @@ class ReportListPage extends StatelessWidget {
   }
 
   Widget _buildCustomReportsHeader(BuildContext context) {
-    var reportManager = ReportManager.of(context);
+    var reportManager = ReportManager.get;
 
     return HeadingNoteDivider(
       hideNote: reportManager.list().isNotEmpty,
@@ -106,7 +106,7 @@ class ReportListPage extends StatelessWidget {
   }
 
   Widget _buildBlurredReports(BuildContext context) {
-    var reportManager = ReportManager.of(context);
+    var reportManager = ReportManager.get;
 
     return Padding(
       padding: insetsBottomDefault,
@@ -147,7 +147,7 @@ class ReportListPage extends StatelessWidget {
   }
 
   List<dynamic> _loadItems(BuildContext context) {
-    var reportManager = ReportManager.of(context);
+    var reportManager = ReportManager.get;
 
     var section1 = [reportIdPersonalBests];
     var section2 = [

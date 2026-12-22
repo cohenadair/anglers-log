@@ -31,7 +31,8 @@ void main() {
     ).thenAnswer((_) => const Stream.empty());
     when(managers.lib.subscriptionManager.isPro).thenReturn(false);
 
-    baitManager = BaitManager(managers.app);
+    BaitManager.reset();
+    baitManager = BaitManager.get;
   });
 
   test("Add without image", () async {

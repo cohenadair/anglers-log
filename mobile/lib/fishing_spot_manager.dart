@@ -6,7 +6,6 @@ import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/user_preference_manager.dart';
 import 'package:quiver/strings.dart';
 
-import 'app_manager.dart';
 import 'body_of_water_manager.dart';
 import 'catch_manager.dart';
 import 'image_entity_manager.dart';
@@ -26,9 +25,9 @@ class FishingSpotManager extends ImageEntityManager<FishingSpot> {
   @visibleForTesting
   static void reset() => _instance = FishingSpotManager._();
 
-  BodyOfWaterManager get _bodyOfWaterManager => appManager.bodyOfWaterManager;
+  BodyOfWaterManager get _bodyOfWaterManager => BodyOfWaterManager.get;
 
-  FishingSpotManager._() : super(AppManager.get);
+  FishingSpotManager._();
 
   @override
   FishingSpot entityFromBytes(List<int> bytes) => FishingSpot.fromBuffer(bytes);

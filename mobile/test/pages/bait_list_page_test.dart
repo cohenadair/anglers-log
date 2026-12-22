@@ -110,8 +110,8 @@ void main() {
     ).thenAnswer((_) => const Stream.empty());
     when(managers.lib.subscriptionManager.isPro).thenReturn(false);
 
-    baitManager = BaitManager(managers.app);
-    when(managers.app.baitManager).thenReturn(baitManager);
+    BaitManager.reset();
+    baitManager = BaitManager.get;
 
     for (var bait in baits) {
       await baitManager.addOrUpdate(bait);

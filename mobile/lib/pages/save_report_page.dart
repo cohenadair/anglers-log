@@ -99,22 +99,21 @@ class SaveReportPageState extends State<SaveReportPage> {
   final _moonPhasesController = SetInputController<MoonPhase>();
   final _tideTypesController = SetInputController<TideType>();
 
-  AnglerManager get _anglerManager => AnglerManager.of(context);
+  AnglerManager get _anglerManager => AnglerManager.get;
 
-  BodyOfWaterManager get _bodyOfWaterManager => BodyOfWaterManager.of(context);
+  BodyOfWaterManager get _bodyOfWaterManager => BodyOfWaterManager.get;
 
-  ReportManager get _reportManager => ReportManager.of(context);
+  ReportManager get _reportManager => ReportManager.get;
 
   FishingSpotManager get _fishingSpotManager => FishingSpotManager.get;
 
-  GearManager get _gearManager => GearManager.of(context);
+  GearManager get _gearManager => GearManager.get;
 
-  MethodManager get _methodManager => MethodManager.of(context);
+  MethodManager get _methodManager => MethodManager.get;
 
-  SpeciesManager get _speciesManager => SpeciesManager.of(context);
+  SpeciesManager get _speciesManager => SpeciesManager.get;
 
-  WaterClarityManager get _waterClarityManager =>
-      WaterClarityManager.of(context);
+  WaterClarityManager get _waterClarityManager => WaterClarityManager.get;
 
   Report? get _oldReport => widget.oldReport;
 

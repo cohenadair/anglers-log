@@ -54,7 +54,7 @@ class SaveBaitVariantPageState extends State<SaveBaitVariantPage> {
 
   List<CustomEntityValue> _customEntityValues = [];
 
-  ImageManager get _imageManager => ImageManager.of(context);
+  ImageManager get _imageManager => ImageManager.get;
 
   BaitVariant? get _oldBaitVariant => widget.oldBaitVariant;
 

@@ -116,9 +116,9 @@ class AnglersLogState extends State<AnglersLog> {
   late StreamSubscription<String> _userPreferenceSub;
   LegacyJsonResult? _legacyJsonResult;
 
-  ServicesWrapper get _servicesWrapper => AppManager.get.servicesWrapper;
+  ServicesWrapper get _servicesWrapper => ServicesWrapper.get;
 
-  TripManager get _tripManager => AppManager.get.tripManager;
+  TripManager get _tripManager => TripManager.get;
 
   @override
   void initState() {

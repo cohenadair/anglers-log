@@ -7,6 +7,7 @@ import 'package:mobile/bait_manager.dart';
 import 'package:mobile/catch_manager.dart';
 import 'package:mobile/fishing_spot_manager.dart';
 import 'package:mobile/model/gen/anglers_log.pb.dart';
+import 'package:mobile/species_manager.dart';
 import 'package:mobile/utils/protobuf_utils.dart';
 import 'package:mockito/mockito.dart';
 
@@ -23,7 +24,6 @@ void main() {
   late MockSpeciesManager speciesManager;
   late MockWaterClarityManager waterClarityManager;
 
-  late BaitManager baitManager;
   late CatchManager catchManager;
 
   setUp(() {
@@ -58,8 +58,7 @@ void main() {
 
     FishingSpotManager.reset();
 
-    baitManager = BaitManager(managers.app);
-    when(managers.app.baitManager).thenReturn(baitManager);
+    BaitManager.reset();
 
     speciesManager = managers.speciesManager;
     when(speciesManager.idsMatchFilter(any, any, any)).thenReturn(false);
@@ -359,7 +358,7 @@ void main() {
 
   testWidgets("Filtering by search query; bait", (tester) async {
     var baitManager = MockBaitManager();
-    when(managers.app.baitManager).thenReturn(baitManager);
+    BaitManager.set(baitManager);
     when(baitManager.attachmentsMatchesFilter(any, any, any)).thenReturn(true);
 
     await catchManager.addOrUpdate(
@@ -420,7 +419,7 @@ void main() {
 
   testWidgets("Filtering by search query; species", (tester) async {
     var speciesManager = MockSpeciesManager();
-    when(managers.app.speciesManager).thenReturn(speciesManager);
+    SpeciesManager.set(speciesManager);
     when(speciesManager.idsMatchFilter(any, any, any)).thenReturn(true);
 
     await catchManager.addOrUpdate(

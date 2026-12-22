@@ -55,8 +55,8 @@ void main() {
     ).thenAnswer((_) => const Stream.empty());
     when(managers.lib.subscriptionManager.isPro).thenReturn(false);
 
-    speciesManager = SpeciesManager(managers.app);
-    when(managers.app.speciesManager).thenReturn(speciesManager);
+    SpeciesManager.reset();
+    speciesManager = SpeciesManager.get;
 
     for (var species in speciesList) {
       await speciesManager.addOrUpdate(species);

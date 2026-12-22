@@ -1230,11 +1230,11 @@ void main() {
       managers.customEntityManager.customValuesDisplayValue(any, any),
     ).thenReturn("");
 
-    var baitManager = BaitManager(managers.app);
+    BaitManager.reset();
+    var baitManager = BaitManager.get;
     for (var bait in baitMap.values) {
       await baitManager.addOrUpdate(bait);
     }
-    when(managers.app.baitManager).thenReturn(baitManager);
 
     await pumpCatchSummary(
       tester,
@@ -2231,8 +2231,8 @@ void main() {
       catchManager.existsWith(speciesId: anyNamed("speciesId")),
     ).thenReturn(false);
 
-    var speciesManager = SpeciesManager(managers.app);
-    when(managers.app.speciesManager).thenReturn(speciesManager);
+    SpeciesManager.reset();
+    var speciesManager = SpeciesManager.get;
     await testDeleteRealEntity(
       tester,
       speciesManager,
@@ -2266,8 +2266,8 @@ void main() {
       managers.customEntityManager.customValuesDisplayValue(any, any),
     ).thenReturn("Custom Value");
 
-    var baitManager = BaitManager(managers.app);
-    when(managers.app.baitManager).thenReturn(baitManager);
+    BaitManager.reset();
+    var baitManager = BaitManager.get;
     await testDeleteRealEntity(tester, baitManager, baitMap.values, baitId0);
 
     // At this point, if the test finishes without throwing an NPE, it is
@@ -2275,8 +2275,8 @@ void main() {
   });
 
   testWidgets("Deleting an angler doesn't throw NPE", (tester) async {
-    var anglerManager = AnglerManager(managers.app);
-    when(managers.app.anglerManager).thenReturn(anglerManager);
+    AnglerManager.reset();
+    var anglerManager = AnglerManager.get;
     await testDeleteRealEntity(
       tester,
       anglerManager,
@@ -2289,8 +2289,8 @@ void main() {
   });
 
   testWidgets("Deleting a body of water doesn't throw NPE", (tester) async {
-    var bodyOfWaterManager = BodyOfWaterManager(managers.app);
-    when(managers.app.bodyOfWaterManager).thenReturn(bodyOfWaterManager);
+    BodyOfWaterManager.reset();
+    var bodyOfWaterManager = BodyOfWaterManager.get;
     await testDeleteRealEntity(
       tester,
       bodyOfWaterManager,
@@ -2303,8 +2303,8 @@ void main() {
   });
 
   testWidgets("Deleting a method doesn't throw NPE", (tester) async {
-    var methodManager = MethodManager(managers.app);
-    when(managers.app.methodManager).thenReturn(methodManager);
+    MethodManager.reset();
+    var methodManager = MethodManager.get;
     await testDeleteRealEntity(
       tester,
       methodManager,
@@ -2317,8 +2317,8 @@ void main() {
   });
 
   testWidgets("Deleting gear doesn't throw NPE", (tester) async {
-    var gearManager = GearManager(managers.app);
-    when(managers.app.gearManager).thenReturn(gearManager);
+    GearManager.reset();
+    var gearManager = GearManager.get;
     await testDeleteRealEntity(tester, gearManager, gearMap.values, gearId0);
 
     // At this point, if the test finishes without throwing an NPE, it is
@@ -2326,8 +2326,8 @@ void main() {
   });
 
   testWidgets("Deleting a water clarity doesn't throw NPE", (tester) async {
-    var waterClarityManager = WaterClarityManager(managers.app);
-    when(managers.app.waterClarityManager).thenReturn(waterClarityManager);
+    WaterClarityManager.reset();
+    var waterClarityManager = WaterClarityManager.get;
     await testDeleteRealEntity(
       tester,
       waterClarityManager,

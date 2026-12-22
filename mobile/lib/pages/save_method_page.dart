@@ -17,7 +17,7 @@ class SaveMethodPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var methodManager = MethodManager.of(context);
+    var methodManager = MethodManager.get;
 
     return SaveNamePage(
       title: oldMethod == null

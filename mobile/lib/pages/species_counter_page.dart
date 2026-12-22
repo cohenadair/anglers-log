@@ -37,9 +37,9 @@ class _SpeciesCounterPageState extends State<SpeciesCounterPage> {
 
   var _counts = <Id, int>{};
 
-  SpeciesManager get _speciesManager => SpeciesManager.of(context);
+  SpeciesManager get _speciesManager => SpeciesManager.get;
 
-  TripManager get _tripManager => TripManager.of(context);
+  TripManager get _tripManager => TripManager.get;
 
   @override
   void initState() {

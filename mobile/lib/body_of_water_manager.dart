@@ -3,17 +3,23 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/named_entity_manager.dart';
 
-import 'app_manager.dart';
 import 'fishing_spot_manager.dart';
 import 'model/gen/anglers_log.pb.dart';
 
 class BodyOfWaterManager extends NamedEntityManager<BodyOfWater> {
-  static BodyOfWaterManager of(BuildContext context) =>
-      AppManager.get.bodyOfWaterManager;
+  static var _instance = BodyOfWaterManager._();
+
+  static BodyOfWaterManager get get => _instance;
+
+  @visibleForTesting
+  static void set(BodyOfWaterManager manager) => _instance = manager;
+
+  @visibleForTesting
+  static void reset() => _instance = BodyOfWaterManager._();
+
+  BodyOfWaterManager._();
 
   FishingSpotManager get _fishingSpotManager => FishingSpotManager.get;
-
-  BodyOfWaterManager(super.app);
 
   @override
   BodyOfWater entityFromBytes(List<int> bytes) => BodyOfWater.fromBuffer(bytes);

@@ -9,8 +9,6 @@ import 'mocks/mocks.mocks.dart';
 import 'mocks/stubbed_managers.dart';
 
 class TestNamedEntityManager extends NamedEntityManager<Species> {
-  TestNamedEntityManager(super.app);
-
   @override
   Species entityFromBytes(List<int> bytes) => Species.fromBuffer(bytes);
 
@@ -42,7 +40,7 @@ void main() {
     ).thenAnswer((_) => const Stream.empty());
     when(managers.lib.subscriptionManager.isPro).thenReturn(false);
 
-    entityManager = TestNamedEntityManager(managers.app);
+    entityManager = TestNamedEntityManager();
   });
 
   test("nameExists", () async {
