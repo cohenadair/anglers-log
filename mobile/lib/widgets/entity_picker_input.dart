@@ -141,7 +141,7 @@ class EntityPickerInput<T extends GeneratedMessage> extends StatelessWidget {
               return MultiListPickerInput(
                 padding: insetsDefault,
                 values: displayValues,
-                emptyValue: (context) => _emptyValue!,
+                emptyValue: _emptyValue!,
                 onTap: () => showPickerPage(context, values),
               );
             } else {

@@ -33,8 +33,7 @@ class SaveBaitCategoryPage extends StatelessWidget {
         return true;
       },
       validator: NameValidator(
-        nameExistsMessage: (_) =>
-            L10n.get.app.saveBaitCategoryPageExistsMessage,
+        nameExistsMessage: L10n.get.app.saveBaitCategoryPageExistsMessage,
         nameExists: (name) => baitCategoryManager.nameExists(name),
       ),
     );

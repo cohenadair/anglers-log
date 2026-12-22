@@ -354,25 +354,25 @@ void main() {
           editableFields: [
             Field(
               id: nameId,
-              name: (_) => "Name",
+              name: "Name",
               isShowing: true,
               controller: InputController(),
             ),
             Field(
               id: descriptionId,
-              name: (_) => "Description",
+              name: "Description",
               isShowing: false,
               controller: InputController(),
             ),
             Field(
               id: ageId,
-              name: (_) => "Age",
+              name: "Age",
               isShowing: true,
               controller: InputController(),
             ),
             Field(
               id: enabledId,
-              name: (_) => "Enabled",
+              name: "Enabled",
               isRemovable: false,
               controller: InputController(),
             ),
@@ -431,7 +431,7 @@ void main() {
           editableFields: [
             Field(
               id: nameId,
-              name: (_) => "Name",
+              name: "Name",
               isShowing: true,
               controller: InputController(),
             ),
@@ -464,7 +464,7 @@ void main() {
           editableFields: [
             Field(
               id: nameId,
-              name: (_) => "Name",
+              name: "Name",
               isShowing: true,
               controller: InputController(),
             ),
@@ -512,7 +512,7 @@ void main() {
         editableFields: [
           Field(
             id: customEntityId,
-            name: (_) => customEntity.name,
+            name: customEntity.name,
             controller: InputController(),
           ),
         ],
@@ -546,7 +546,7 @@ void main() {
             editableFields: [
               Field(
                 id: customEntityId,
-                name: (_) => customEntity.name,
+                name: customEntity.name,
                 controller: InputController(),
               ),
             ],
@@ -594,12 +594,12 @@ void main() {
           editableFields: [
             Field(
               id: customEntityId1,
-              name: (_) => customEntity1.name,
+              name: customEntity1.name,
               controller: InputController(),
             ),
             Field(
               id: customEntityId2,
-              name: (_) => customEntity2.name,
+              name: customEntity2.name,
               controller: InputController(),
             ),
           ],

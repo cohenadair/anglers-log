@@ -14,7 +14,7 @@ void main() {
       Testable(
         (_) => MultiListPickerInput(
           values: const {},
-          emptyValue: (_) => "Empty",
+          emptyValue: "Empty",
           onTap: () {},
         ),
       ),
@@ -27,7 +27,7 @@ void main() {
       Testable(
         (_) => MultiListPickerInput(
           values: const {"Value 1", "Value 2"},
-          emptyValue: (_) => "Empty",
+          emptyValue: "Empty",
           onTap: () {},
         ),
       ),

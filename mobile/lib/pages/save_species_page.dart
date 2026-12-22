@@ -33,7 +33,7 @@ class SaveSpeciesPage extends StatelessWidget {
         return true;
       },
       validator: NameValidator(
-        nameExistsMessage: (_) => L10n.get.app.saveSpeciesPageExistsError,
+        nameExistsMessage: L10n.get.app.saveSpeciesPageExistsError,
         nameExists: (name) => speciesManager.nameExists(name),
       ),
     );

@@ -49,7 +49,7 @@ class SaveCustomEntityPageState extends State<SaveCustomEntityPage> {
 
     _nameController = TextInputController(
       validator: NameValidator(
-        nameExistsMessage: (_) => L10n.get.app.saveCustomEntityPageNameExists,
+        nameExistsMessage: L10n.get.app.saveCustomEntityPageNameExists,
         nameExists: _customEntityManager.nameExists,
         oldName: _oldEntity?.name,
       ),

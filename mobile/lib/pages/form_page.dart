@@ -444,8 +444,8 @@ class _SelectionPageState extends State<_SelectionPage> {
         );
 
         return PickerPageItem<Id>(
-          title: item.name?.call(context),
-          subtitle: item.description?.call(context),
+          title: item.name,
+          subtitle: item.description,
           value: item.id,
           enabled: item.isRemovable,
         );
@@ -469,7 +469,7 @@ class _SelectionPageState extends State<_SelectionPage> {
           a.name != null && b.name != null,
           "Custom field in an editable form must have a name",
         );
-        return a.name!(context).compareTo(b.name!(context));
+        return a.name!.compareTo(b.name!);
       });
 
       // If there are no custom fields, show a note on how to add them.
@@ -485,8 +485,8 @@ class _SelectionPageState extends State<_SelectionPage> {
       result.addAll(
         customFields.map(
           (field) => PickerPageItem<Id>(
-            title: field.name?.call(context),
-            subtitle: field.description?.call(context),
+            title: field.name,
+            subtitle: field.description,
             value: field.id,
           ),
         ),

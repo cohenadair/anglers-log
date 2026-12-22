@@ -63,129 +63,129 @@ List<Field> allCatchFields(BuildContext context) {
     Field(
       id: catchFieldIdTimestamp,
       isRemovable: false,
-      name: (_) => L10n.get.app.catchFieldDateTime,
+      name: L10n.get.app.catchFieldDateTime,
       controller: CurrentDateTimeInputController(context),
     ),
     Field(
       id: catchFieldIdTimeZone,
-      name: (_) => L10n.get.app.timeZoneInputLabel,
-      description: (_) => L10n.get.app.timeZoneInputDescription,
+      name: L10n.get.app.timeZoneInputLabel,
+      description: L10n.get.app.timeZoneInputDescription,
       controller: TimeZoneInputController(context),
     ),
     Field(
       id: catchFieldIdPeriod,
-      name: (_) => L10n.get.app.catchFieldPeriod,
-      description: (_) => L10n.get.app.catchFieldPeriodDescription,
+      name: L10n.get.app.catchFieldPeriod,
+      description: L10n.get.app.catchFieldPeriodDescription,
       controller: InputController<Period>(),
     ),
     Field(
       id: catchFieldIdSeason,
-      name: (_) => L10n.get.app.catchFieldSeason,
-      description: (_) => L10n.get.app.catchFieldSeasonDescription,
+      name: L10n.get.app.catchFieldSeason,
+      description: L10n.get.app.catchFieldSeasonDescription,
       controller: InputController<Season>(),
     ),
     Field(
       id: catchFieldIdSpecies,
       isRemovable: false,
-      name: (_) => L10n.get.app.entityNameSpecies,
+      name: L10n.get.app.entityNameSpecies,
       controller: SetInputController<Id>(),
     ),
     Field(
       id: catchFieldIdBait,
-      name: (_) => L10n.get.app.catchFieldBait,
+      name: L10n.get.app.catchFieldBait,
       controller: SetInputController<BaitAttachment>(),
     ),
     Field(
       id: catchFieldIdGear,
-      name: (_) => L10n.get.app.catchFieldGear,
+      name: L10n.get.app.catchFieldGear,
       controller: SetInputController<Id>(),
     ),
     Field(
       id: catchFieldIdImages,
-      name: (_) => L10n.get.app.catchFieldImages,
+      name: L10n.get.app.catchFieldImages,
       controller: ImagesInputController(),
     ),
     Field(
       id: catchFieldIdFishingSpot,
-      name: (_) => L10n.get.app.catchFieldFishingSpot,
-      description: (_) => L10n.get.app.catchFieldFishingSpotDescription,
+      name: L10n.get.app.catchFieldFishingSpot,
+      description: L10n.get.app.catchFieldFishingSpotDescription,
       controller: InputController<FishingSpot>(),
     ),
     Field(
       id: catchFieldIdAngler,
-      name: (_) => L10n.get.app.catchFieldAngler,
+      name: L10n.get.app.catchFieldAngler,
       controller: IdInputController(),
     ),
     Field(
       id: catchFieldIdCatchAndRelease,
-      name: (_) => L10n.get.app.catchFieldCatchAndRelease,
-      description: (_) => L10n.get.app.catchFieldCatchAndReleaseDescription,
+      name: L10n.get.app.catchFieldCatchAndRelease,
+      description: L10n.get.app.catchFieldCatchAndReleaseDescription,
       controller: BoolInputController(),
     ),
     Field(
       id: catchFieldIdFavorite,
-      name: (_) => L10n.get.app.catchFieldFavorite,
-      description: (_) => L10n.get.app.catchFieldFavoriteDescription,
+      name: L10n.get.app.catchFieldFavorite,
+      description: L10n.get.app.catchFieldFavoriteDescription,
       controller: BoolInputController(),
     ),
     Field(
       id: catchFieldIdMethods,
-      name: (_) => L10n.get.app.entityNameFishingMethods,
-      description: (_) => L10n.get.app.catchFieldMethodsDescription,
+      name: L10n.get.app.entityNameFishingMethods,
+      description: L10n.get.app.catchFieldMethodsDescription,
       controller: SetInputController<Id>(),
     ),
     Field(
       id: catchFieldIdAtmosphere,
-      name: (_) => L10n.get.app.inputAtmosphere,
+      name: L10n.get.app.inputAtmosphere,
       controller: InputController<Atmosphere>(),
     ),
     Field(
       id: catchFieldIdTide,
-      name: (_) => L10n.get.app.catchFieldTide,
+      name: L10n.get.app.catchFieldTide,
       controller: InputController<Tide>(),
     ),
     Field(
       id: catchFieldIdWaterClarity,
-      name: (_) => L10n.get.app.fieldWaterClarityLabel,
+      name: L10n.get.app.fieldWaterClarityLabel,
       controller: IdInputController(),
     ),
     Field(
       id: catchFieldIdWaterDepth,
-      name: (_) => L10n.get.app.fieldWaterDepthLabel,
+      name: L10n.get.app.fieldWaterDepthLabel,
       controller: MultiMeasurementInputSpec.waterDepth(
         context,
       ).newInputController(),
     ),
     Field(
       id: catchFieldIdWaterTemperature,
-      name: (_) => L10n.get.app.fieldWaterTemperatureLabel,
+      name: L10n.get.app.fieldWaterTemperatureLabel,
       controller: MultiMeasurementInputSpec.waterTemperature(
         context,
       ).newInputController(),
     ),
     Field(
       id: catchFieldIdLength,
-      name: (_) => L10n.get.app.catchFieldLengthLabel,
+      name: L10n.get.app.catchFieldLengthLabel,
       controller: MultiMeasurementInputSpec.length(
         context,
       ).newInputController(),
     ),
     Field(
       id: catchFieldIdWeight,
-      name: (_) => L10n.get.app.catchFieldWeightLabel,
+      name: L10n.get.app.catchFieldWeightLabel,
       controller: MultiMeasurementInputSpec.weight(
         context,
       ).newInputController(),
     ),
     Field(
       id: catchFieldIdQuantity,
-      name: (_) => L10n.get.app.catchFieldQuantityLabel,
-      description: (_) => L10n.get.app.catchFieldQuantityDescription,
+      name: L10n.get.app.catchFieldQuantityLabel,
+      description: L10n.get.app.catchFieldQuantityDescription,
       controller: NumberInputController(),
     ),
     Field(
       id: catchFieldIdNotes,
-      name: (_) => L10n.get.app.catchFieldNotesLabel,
+      name: L10n.get.app.catchFieldNotesLabel,
       controller: TextInputController(),
     ),
   ];
@@ -194,7 +194,7 @@ List<Field> allCatchFields(BuildContext context) {
 /// Returns all catch fields sorted alphabetically.
 List<Field> allCatchFieldsSorted(BuildContext context) {
   var fields = allCatchFields(context);
-  fields.sort((lhs, rhs) => lhs.name!(context).compareTo(rhs.name!(context)));
+  fields.sort((lhs, rhs) => lhs.name!.compareTo(rhs.name!));
   return fields;
 }
 

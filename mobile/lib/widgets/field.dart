@@ -1,5 +1,4 @@
 import 'package:adair_flutter_lib/l10n/l10n.dart';
-import 'package:adair_flutter_lib/utils/string.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../model/gen/anglers_log.pb.dart';
@@ -9,21 +8,15 @@ import '../widgets/input_type.dart';
 
 /// A simple structure for storing build information for a form's input fields.
 class Field {
-  static StringCallback _customEntityName(CustomEntity entity) =>
-      (_) => entity.name;
-
-  static StringCallback _customEntityDescription(CustomEntity entity) =>
-      (_) => entity.description;
-
   final Id id;
 
   /// Returns user-visible label text. This is required for displaying this
   /// input in the list of available inputs in an [EditableFormPage]. If the
   /// [Field] does not belong to an [EditableFormPage], this value can be
   /// null.
-  late final StringCallback? name;
+  final String? name;
 
-  late final StringCallback? description;
+  final String? description;
 
   /// Whether the input can be removed from the associated form. Defaults to
   /// `true`.
@@ -44,24 +37,21 @@ class Field {
     required this.id,
     required this.controller,
     this.name,
-    StringCallback? description,
+    String? description,
     this.isShowing = true,
     this.isRemovable = true,
-  }) : fakeBuilder = null {
-    if (description == null && !isRemovable) {
-      // Fields without a description and not removable are by definition,
-      // required. Indicate this is the case in the user-facing description.
-      this.description = (_) => L10n.get.lib.inputGenericRequired;
-    } else {
-      this.description = description;
-    }
-  }
+  }) : fakeBuilder = null,
+       // Fields without a description and not removable are, by definition,
+       // required. Indicate this is the case in the user-facing description.
+       description = description == null && !isRemovable
+           ? L10n.get.lib.inputGenericRequired
+           : description;
 
   Field.fromCustomEntity(CustomEntity entity)
     : id = entity.id,
       controller = inputTypeController(entity.type),
-      name = _customEntityName(entity),
-      description = _customEntityDescription(entity),
+      name = entity.name,
+      description = entity.description,
       isShowing = true,
       isRemovable = true,
       fakeBuilder = null;

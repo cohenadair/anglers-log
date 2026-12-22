@@ -246,9 +246,7 @@ void main() {
     };
 
     await tester.pumpWidget(
-      Testable(
-        (_) => BaitPickerInput(controller: controller, emptyValue: (_) => ""),
-      ),
+      Testable((_) => BaitPickerInput(controller: controller, emptyValue: "")),
     );
 
     // Verify chips are shown.
@@ -289,10 +287,7 @@ void main() {
 
     await tester.pumpWidget(
       Testable(
-        (_) => BaitPickerInput(
-          controller: controller,
-          emptyValue: (_) => "No baits",
-        ),
+        (_) => BaitPickerInput(controller: controller, emptyValue: "No baits"),
       ),
     );
 
@@ -325,7 +320,7 @@ void main() {
       Testable(
         (_) => BaitPickerInput(
           controller: controller,
-          emptyValue: (_) => "No baits",
+          emptyValue: "No baits",
           isAllEmpty: false,
         ),
       ),
@@ -348,7 +343,7 @@ void main() {
       Testable(
         (_) => BaitPickerInput(
           controller: controller,
-          emptyValue: (_) => "No baits",
+          emptyValue: "No baits",
           isAllEmpty: true,
         ),
       ),
@@ -375,7 +370,7 @@ void main() {
       Testable(
         (_) => BaitPickerInput(
           controller: controller,
-          emptyValue: (_) => "No baits",
+          emptyValue: "No baits",
           isAllEmpty: false,
         ),
       ),
@@ -406,10 +401,7 @@ void main() {
 
     await tester.pumpWidget(
       Testable(
-        (_) => BaitPickerInput(
-          controller: controller,
-          emptyValue: (_) => "No baits",
-        ),
+        (_) => BaitPickerInput(controller: controller, emptyValue: "No baits"),
       ),
     );
 
@@ -497,10 +489,7 @@ void main() {
 
     await tester.pumpWidget(
       Testable(
-        (_) => BaitPickerInput(
-          controller: controller,
-          emptyValue: (_) => "No baits",
-        ),
+        (_) => BaitPickerInput(controller: controller, emptyValue: "No baits"),
       ),
     );
 

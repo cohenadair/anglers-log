@@ -940,7 +940,7 @@ void main() {
     var context = await buildContext(tester);
     var names = catchListItemSubtitleFields(
       context,
-    ).map((e) => e.name!(context)).toList();
+    ).map((e) => e.name!).toList();
     expect(names, List.of(names)..sort());
     expect(names.first, "Angler");
     expect(names.last, "Weight");

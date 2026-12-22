@@ -61,8 +61,7 @@ void main() {
         (widget) =>
             widget is Padding &&
             widget.child is MultiMeasurementInput &&
-            (widget.child as MultiMeasurementInput).spec.title!(context) ==
-                text,
+            (widget.child as MultiMeasurementInput).spec.title == text,
       ),
     );
   }

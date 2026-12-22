@@ -316,7 +316,7 @@ class EditableFormPageState extends State<EditableFormPage> {
           () => Field(
             id: id,
             controller: inputTypeController(customField.type),
-            name: (_) => customField.name,
+            name: customField.name,
             isShowing: true,
           ),
         );

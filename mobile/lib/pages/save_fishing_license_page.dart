@@ -43,8 +43,7 @@ class _SaveFishingLicensePageState extends State<SaveFishingLicensePage> {
     _nameController = TextInputController(
       validator: NameValidator(
         nameExists: _manager.nameExists,
-        nameExistsMessage: (_) =>
-            L10n.get.app.saveFishingLicensePageExistsMessage,
+        nameExistsMessage: L10n.get.app.saveFishingLicensePageExistsMessage,
         oldName: _oldLicense?.name,
       ),
     );

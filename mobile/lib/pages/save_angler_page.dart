@@ -33,7 +33,7 @@ class SaveAnglerPage extends StatelessWidget {
         return true;
       },
       validator: NameValidator(
-        nameExistsMessage: (_) => L10n.get.app.saveAnglerPageExistsMessage,
+        nameExistsMessage: L10n.get.app.saveAnglerPageExistsMessage,
         nameExists: (name) => anglerManager.nameExists(name),
       ),
     );

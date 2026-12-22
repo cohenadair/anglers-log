@@ -12,25 +12,25 @@ void main() {
   });
 
   testWidgets("Required field without description", (tester) async {
-    var context = await buildContext(tester);
+    await buildContext(tester);
     var field = Field(
       id: randomId(),
       controller: InputController(),
       isRemovable: false,
     );
     expect(field.description, isNotNull);
-    expect(field.description!(context), "Required");
+    expect(field.description, "Required");
   });
 
   testWidgets("Required field with description", (tester) async {
-    var context = await buildContext(tester);
+    await buildContext(tester);
     var field = Field(
       id: randomId(),
       controller: InputController(),
-      description: (_) => "Test",
+      description: "Test",
       isRemovable: false,
     );
     expect(field.description, isNotNull);
-    expect(field.description!(context), "Test");
+    expect(field.description, "Test");
   });
 }

@@ -407,7 +407,7 @@ class SaveCatchPageState extends State<SaveCatchPage> {
   Widget _buildBaits() {
     return BaitPickerInput(
       controller: _baitsController,
-      emptyValue: (_) => L10n.get.app.catchFieldNoBaits,
+      emptyValue: L10n.get.app.catchFieldNoBaits,
     );
   }
 

@@ -33,8 +33,7 @@ class SaveWaterClarityPage extends StatelessWidget {
         return true;
       },
       validator: NameValidator(
-        nameExistsMessage: (_) =>
-            L10n.get.app.saveWaterClarityPageExistsMessage,
+        nameExistsMessage: L10n.get.app.saveWaterClarityPageExistsMessage,
         nameExists: (name) => waterClarityManager.nameExists(name),
       ),
     );

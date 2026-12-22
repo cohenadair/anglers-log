@@ -33,7 +33,7 @@ class SaveMethodPage extends StatelessWidget {
         return true;
       },
       validator: NameValidator(
-        nameExistsMessage: (_) => L10n.get.app.saveMethodPageExistsMessage,
+        nameExistsMessage: L10n.get.app.saveMethodPageExistsMessage,
         nameExists: (name) => methodManager.nameExists(name),
       ),
     );
