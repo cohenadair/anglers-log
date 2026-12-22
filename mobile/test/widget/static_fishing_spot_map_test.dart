@@ -3,8 +3,8 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/map/map_type.dart';
 import 'package:mobile/model/gen/anglers_log.pb.dart';
-import 'package:mobile/utils/map_utils.dart';
 import 'package:mobile/widgets/static_fishing_spot_map.dart';
 import 'package:mockito/mockito.dart';
 

@@ -6,8 +6,8 @@ import 'package:adair_flutter_lib/wrappers/url_launcher_wrapper.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
+import 'package:mobile/map/map_type.dart';
 import 'package:mobile/res/style.dart';
-import 'package:mobile/utils/map_utils.dart';
 
 import '../map/map_controller.dart';
 import 'bottom_sheet_picker.dart';
@@ -40,7 +40,7 @@ class MapboxAttribution extends StatelessWidget {
             child: SvgPicture.asset(
               "assets/mapbox-logo.svg",
               colorFilter: ColorFilter.mode(
-                mapIconColor(mapType ?? MapType.of(context)),
+                (mapType ?? MapType.of(context)).iconColor,
                 BlendMode.srcIn,
               ),
             ),

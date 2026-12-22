@@ -8,8 +8,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mobile/body_of_water_manager.dart';
 import 'package:mobile/catch_manager.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
+import 'package:mobile/map/symbol_trail.dart';
 import 'package:mobile/res/style.dart';
-import 'package:mobile/utils/map_utils.dart';
 import 'package:mobile/utils/protobuf_utils.dart';
 import 'package:quiver/strings.dart';
 

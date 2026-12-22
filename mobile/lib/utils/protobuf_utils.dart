@@ -10,6 +10,7 @@ import 'package:collection/collection.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:fixnum/fixnum.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
+import 'package:mobile/map/map_utils.dart';
 import 'package:mobile/utils/bool_utils.dart';
 import 'package:mobile/utils/report_utils.dart';
 import 'package:protobuf/protobuf.dart';
@@ -22,7 +23,6 @@ import '../model/fraction.dart';
 import '../model/gen/anglers_log.pb.dart';
 import '../pages/picker_page.dart';
 import '../user_preference_manager.dart';
-import '../utils/map_utils.dart';
 import '../utils/string_utils.dart';
 import '../widgets/multi_measurement_input.dart';
 import 'catch_utils.dart';
@@ -433,6 +433,9 @@ extension IdList on List<Id> {
 }
 
 extension FishingSpots on FishingSpot {
+  static LatLngBounds? mapBounds(Iterable<FishingSpot> fishingSpots) =>
+      LatLngBoundsExt.fromLatLngs(fishingSpots.map((e) => e.latLng));
+
   LatLng get latLng => LatLng(lat: lat, lng: lng);
 }
 
@@ -2156,7 +2159,7 @@ extension GpsTrails on GpsTrail {
   bool get isInProgress => !hasEndTimestamp();
 
   LatLngBounds? get latLngBounds =>
-      latLngsToBounds(points.map((e) => e.latLng));
+      LatLngBoundsExt.fromLatLngs(points.map((e) => e.latLng));
 
   LatLng? get center => latLngBounds?.center;
 
@@ -2314,6 +2317,13 @@ extension LatLngs on LatLng {
       (other.lat - lat).abs() < 1e-6 &&
       (other.lng - lng).abs() < 1e-6;
 
+  /// Returns an approximate distance, in meters, to [other].
+  double distanceTo(LatLng other) {
+    var latDistance = (lat - other.lat).abs() * metersPerDegree;
+    var lngDistance = (lng - other.lng).abs() * metersPerDegree;
+    return math.sqrt(math.pow(latDistance, 2) + math.pow(lngDistance, 2));
+  }
+
   GpsTrailPoint toGpsTrailPoint(int timestamp) {
     return GpsTrailPoint(
       timestamp: Int64(timestamp),
@@ -2325,6 +2335,45 @@ extension LatLngs on LatLng {
 }
 
 extension LatLngBoundsExt on LatLngBounds {
+  /// Returns the smallest bounds that includes all [latLngs], or null if
+  /// [latLngs] is empty.
+  static LatLngBounds? fromLatLngs(Iterable<LatLng> latLngs) {
+    if (latLngs.isEmpty) {
+      return null;
+    }
+
+    var mostWestLat = latLngs.first.lat;
+    var mostEastLat = latLngs.first.lat;
+    var mostNorthLng = latLngs.first.lng;
+    var mostSouthLng = latLngs.first.lng;
+
+    for (var latLng in latLngs) {
+      var lat = latLng.lat;
+      var lng = latLng.lng;
+
+      if (lat < mostWestLat) {
+        mostWestLat = lat;
+      }
+
+      if (lat > mostEastLat) {
+        mostEastLat = lat;
+      }
+
+      if (lng < mostSouthLng) {
+        mostSouthLng = lng;
+      }
+
+      if (lng > mostNorthLng) {
+        mostNorthLng = lng;
+      }
+    }
+
+    return LatLngBounds(
+      southwest: LatLng(lat: mostWestLat, lng: mostSouthLng),
+      northeast: LatLng(lat: mostEastLat, lng: mostNorthLng),
+    );
+  }
+
   LatLng get center => LatLng(
     lat: southwest.lat + (southwest.lat - northeast.lat).abs() / 2,
     lng: southwest.lng + (southwest.lng - northeast.lng).abs() / 2,

@@ -7,10 +7,11 @@ import 'package:collection/collection.dart';
 import 'package:flutter/services.dart';
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
 import 'package:mobile/map/map_controller.dart';
+import 'package:mobile/map/map_type.dart';
+import 'package:mobile/map/mapbox_style.dart';
 import 'package:mobile/utils/protobuf_utils.dart';
 
 import '../model/gen/anglers_log.pb.dart';
-import '../utils/map_utils.dart';
 
 /// True if [error] indicates the native Mapbox platform view (and its
 /// pigeon channels) has already been torn down - for example, when the user
@@ -194,7 +195,7 @@ class MapboxMapController extends MapController {
   @override
   Future<void> setMapType(MapType type) async {
     try {
-      await _guard(() => _map.loadStyleURI(type.url));
+      await _guard(() => _map.loadStyleURI(type.mapboxUrl));
     } on PlatformException catch (e) {
       if (e.code != _styleLoadErrorCode) {
         rethrow;

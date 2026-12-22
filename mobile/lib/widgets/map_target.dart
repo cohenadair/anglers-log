@@ -1,8 +1,8 @@
 import 'package:adair_flutter_lib/widgets/animated_visibility.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/map/map_type.dart';
 
 import '../res/gen/custom_icons.dart';
-import '../utils/map_utils.dart';
 
 /// A "cross hairs" icon meant to pinpoint a point on the map.
 class MapTarget extends StatelessWidget {
@@ -18,7 +18,7 @@ class MapTarget extends StatelessWidget {
       child: Center(
         child: Icon(
           CustomIcons.mapTarget,
-          color: mapIconColor(mapType ?? MapType.of(context)),
+          color: (mapType ?? MapType.of(context)).iconColor,
         ),
       ),
     );

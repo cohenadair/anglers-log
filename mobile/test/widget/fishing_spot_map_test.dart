@@ -8,13 +8,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mobile/entity_manager.dart';
 import 'package:mobile/fishing_spot_manager.dart';
 import 'package:mobile/gps_trail_manager.dart';
+import 'package:mobile/map/map_type.dart';
+import 'package:mobile/map/mapbox_style.dart';
 import 'package:mobile/model/gen/anglers_log.pb.dart';
 import 'package:mobile/pages/anglers_log_pro_page.dart';
 import 'package:mobile/pages/fishing_spot_list_page.dart';
 import 'package:mobile/pages/gps_trail_page.dart';
 import 'package:mobile/res/gen/custom_icons.dart';
 import 'package:mobile/user_preference_manager.dart';
-import 'package:mobile/utils/map_utils.dart';
 import 'package:mobile/utils/protobuf_utils.dart';
 import 'package:mobile/widgets/button.dart';
 import 'package:mobile/widgets/default_mapbox_map.dart';
@@ -573,7 +574,7 @@ void main() {
     expect(find.text("Spot 1"), findsNWidgets(2));
     verify(managers.userPreferenceManager.setMapType(any)).called(1);
     verify(
-      mapController.map.value.loadStyleURI(MapType.satellite.url),
+      mapController.map.value.loadStyleURI(MapType.satellite.mapboxUrl),
     ).called(1);
   });
 
@@ -1793,18 +1794,18 @@ void main() {
         ),
       ),
     );
-    expect(findFirst<DefaultMapboxMap>(tester).style, MapType.light.url);
+    expect(findFirst<DefaultMapboxMap>(tester).style, MapType.light.mapboxUrl);
 
     // Trigger update, but not a theme change.
     controller.add("not a theme mode change event");
     await tester.pumpAndSettle(const Duration(milliseconds: 50));
-    expect(findFirst<DefaultMapboxMap>(tester).style, MapType.light.url);
+    expect(findFirst<DefaultMapboxMap>(tester).style, MapType.light.mapboxUrl);
 
     // Trigger a theme change.
     when(managers.lib.appConfig.themeMode).thenReturn(() => ThemeMode.dark);
     controller.add(UserPreferenceManager.keyMapType);
     await tester.pumpAndSettle(const Duration(milliseconds: 50));
-    expect(findFirst<DefaultMapboxMap>(tester).style, MapType.dark.url);
+    expect(findFirst<DefaultMapboxMap>(tester).style, MapType.dark.mapboxUrl);
   });
 
   testWidgets("Dropping pin while spot is selected creates new spot", (

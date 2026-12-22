@@ -8,9 +8,10 @@ import 'package:adair_flutter_lib/wrappers/http_wrapper.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/image_manager.dart';
+import 'package:mobile/map/map_type.dart';
+import 'package:mobile/map/mapbox_style.dart';
 import 'package:mobile/model/gen/anglers_log.pb.dart';
 import 'package:mobile/properties_manager.dart';
-import 'package:mobile/utils/map_utils.dart';
 import 'package:mobile/widgets/fishing_spot_details.dart';
 import 'package:mobile/widgets/map_attribution.dart';
 

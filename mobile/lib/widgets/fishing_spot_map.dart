@@ -14,6 +14,10 @@ import 'package:collection/collection.dart' show IterableExtension;
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/gps_trail_manager.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
+import 'package:mobile/map/map_type.dart';
+import 'package:mobile/map/map_utils.dart';
+import 'package:mobile/map/mapbox_style.dart';
+import 'package:mobile/map/symbol_trail.dart';
 import 'package:mobile/pages/anglers_log_pro_page.dart';
 import 'package:mobile/pages/gps_trail_page.dart';
 import 'package:mobile/user_preference_manager.dart';
@@ -28,7 +32,6 @@ import '../location_monitor.dart';
 import '../map/map_controller.dart';
 import '../model/gen/anglers_log.pb.dart';
 import '../pages/fishing_spot_list_page.dart';
-import '../utils/map_utils.dart';
 import '../utils/protobuf_utils.dart';
 import '../widgets/button.dart';
 import '../widgets/our_search_bar.dart';
@@ -266,7 +269,7 @@ class FishingSpotMapState extends State<FishingSpotMap> {
   Widget _buildMap() {
     return DefaultMapboxMap(
       isMyLocationEnabled: _myLocationEnabled,
-      style: _mapType.url,
+      style: _mapType.mapboxUrl,
       startPosition:
           _activeFishingSpot?.latLng ??
           _pickerSettings?.controller.value?.latLng,
@@ -468,7 +471,7 @@ class FishingSpotMapState extends State<FishingSpotMap> {
       tooltip: L10n.get.app.mapPageShowAllTooltip,
       icon: Icons.zoom_out_map,
       onPressed: () async {
-        var bounds = fishingSpotMapBounds(_fishingSpotManager.list());
+        var bounds = FishingSpots.mapBounds(_fishingSpotManager.list());
         if (bounds == null) {
           return;
         }
