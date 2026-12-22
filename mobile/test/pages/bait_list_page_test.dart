@@ -78,7 +78,7 @@ void main() {
   ];
 
   setUp(() async {
-    managers = await StubbedManagers.create();
+    managers = StubbedManagers.create();
 
     when(
       managers.baitCategoryManager.listSortedByDisplayName(any),

@@ -13,8 +13,8 @@ import '../mocks/stubbed_managers.dart';
 import '../test_utils.dart';
 
 void main() {
-  setUp(() async {
-    await StubbedManagers.create(); // For TimeManager.
+  setUp(() {
+    StubbedManagers.create(); // For TimeManager.
   });
 
   group("Initialization", () {
@@ -128,7 +128,7 @@ void main() {
 
   group("Chart rows", () {
     testWidgets("Row with non-null onTap action", (tester) async {
-      var managers = await StubbedManagers.create();
+      var managers = StubbedManagers.create();
       when(managers.lib.timeManager.currentDateTime).thenReturn(now());
 
       var series = Series<Species>({
@@ -160,7 +160,7 @@ void main() {
     testWidgets("Row with non-null onTap, but value of 0 is disabled", (
       tester,
     ) async {
-      var managers = await StubbedManagers.create();
+      var managers = StubbedManagers.create();
       when(managers.lib.timeManager.currentDateTime).thenReturn(now());
 
       var series = Series<Species>({

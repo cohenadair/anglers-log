@@ -14,8 +14,8 @@ import '../mocks/stubbed_managers.dart';
 void main() {
   late StubbedManagers managers;
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
     when(managers.userPreferenceManager.mapType).thenReturn(MapType.light.id);
     when(managers.propertiesManager.mapboxApiKey).thenReturn("");
     when(managers.lib.ioWrapper.isAndroid).thenReturn(false);

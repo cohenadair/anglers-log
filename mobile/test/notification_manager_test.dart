@@ -21,8 +21,8 @@ void main() {
 
   late StreamController<BackupRestoreProgress> progressController;
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
     notificationManager = NotificationManager(managers.app);
 
     progressController = StreamController<BackupRestoreProgress>.broadcast();

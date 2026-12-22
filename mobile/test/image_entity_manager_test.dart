@@ -15,8 +15,8 @@ void main() {
   // Use real ImageEntityManager subclass for testing.
   late BaitManager baitManager;
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
 
     when(
       managers.baitCategoryManager.listen(any),

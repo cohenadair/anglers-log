@@ -47,8 +47,8 @@ void main() {
       ..type = Report_Type.comparison,
   ];
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
 
     when(
       managers.localDatabaseManager.insertOrReplace(any, any),

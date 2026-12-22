@@ -62,9 +62,8 @@ class StubbedManagers {
   MockRegionSettingsWrapper regionSettingsWrapper = MockRegionSettingsWrapper();
   MockServicesWrapper servicesWrapper = MockServicesWrapper();
 
-  // TODO: Can remove the Future return type.
-  static Future<StubbedManagers> create() async =>
-      StubbedManagers._(await s.StubbedManagers.create());
+  static StubbedManagers create() =>
+      StubbedManagers._(s.StubbedManagers.create());
 
   StubbedManagers._(this.lib) {
     when(app.anglerManager).thenReturn(anglerManager);

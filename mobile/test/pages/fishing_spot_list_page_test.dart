@@ -31,8 +31,8 @@ void main() {
       ..lng = 7.654322,
   ];
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
 
     when(
       managers.bodyOfWaterManager.listSortedByDisplayName(

@@ -26,8 +26,8 @@ void main() {
   late MockAtmosphereFetcher fetcher;
   late InputController<Atmosphere> controller;
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
 
     when(managers.customEntityManager.entityExists(any)).thenReturn(false);
 

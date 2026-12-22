@@ -16,8 +16,8 @@ void main() {
   late StubbedManagers managers;
   late MockSharedPreferencesAsync sharedPrefsAsync;
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
 
     sharedPrefsAsync = MockSharedPreferencesAsync();
     when(sharedPrefsAsync.getBool(any)).thenAnswer((_) => Future.value(null));

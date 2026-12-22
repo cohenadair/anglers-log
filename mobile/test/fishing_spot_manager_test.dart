@@ -15,8 +15,8 @@ void main() {
   late MockLocalDatabaseManager dataManager;
   late FishingSpotManager fishingSpotManager;
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
 
     catchManager = managers.catchManager;
 

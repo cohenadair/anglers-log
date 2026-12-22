@@ -13,8 +13,8 @@ import '../test_utils.dart';
 void main() {
   late StubbedManagers managers;
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
 
     when(
       managers.lib.timeManager.filteredLocations(

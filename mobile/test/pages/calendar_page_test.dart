@@ -21,8 +21,8 @@ void main() {
   late StubbedManagers managers;
   late TZDateTime currentDateTime;
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
 
     when(managers.catchManager.list()).thenReturn([]);
     when(managers.catchManager.deleteMessage(any, any)).thenReturn("Delete");

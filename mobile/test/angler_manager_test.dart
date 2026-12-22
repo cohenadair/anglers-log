@@ -14,8 +14,8 @@ void main() {
 
   late AnglerManager anglerManager;
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
 
     catchManager = managers.catchManager;
 

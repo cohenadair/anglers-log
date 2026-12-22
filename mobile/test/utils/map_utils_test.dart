@@ -70,7 +70,7 @@ void main() {
     late StubbedMapController controller;
 
     setUp(() async {
-      managers = await StubbedManagers.create();
+      managers = StubbedManagers.create();
 
       when(managers.lib.ioWrapper.isAndroid).thenReturn(false);
 
@@ -282,7 +282,7 @@ void main() {
   testWidgets(
     "updateMapAttributionMargin calls with 0 when key has no context",
     (tester) async {
-      final managers = await StubbedManagers.create();
+      final managers = StubbedManagers.create();
       when(managers.lib.ioWrapper.isAndroid).thenReturn(false);
 
       final mockController = MockMapController();
@@ -298,7 +298,7 @@ void main() {
   testWidgets(
     "updateMapAttributionMargin calls with 0 when rendered height is zero",
     (tester) async {
-      final managers = await StubbedManagers.create();
+      final managers = StubbedManagers.create();
       when(managers.lib.ioWrapper.isAndroid).thenReturn(false);
 
       final mockController = MockMapController();
@@ -326,7 +326,7 @@ void main() {
   testWidgets(
     "updateMapAttributionMargin calls with height plus margin when rendered height is positive",
     (tester) async {
-      final managers = await StubbedManagers.create();
+      final managers = StubbedManagers.create();
       when(managers.lib.ioWrapper.isAndroid).thenReturn(false);
 
       final mockController = MockMapController();
@@ -358,7 +358,7 @@ void main() {
   testWidgets(
     "updateMapAttributionMargin adds Android bottom inset when rendered height is zero",
     (tester) async {
-      final managers = await StubbedManagers.create();
+      final managers = StubbedManagers.create();
       when(managers.lib.ioWrapper.isAndroid).thenReturn(true);
 
       final mockController = MockMapController();
@@ -386,7 +386,7 @@ void main() {
   testWidgets(
     "updateMapAttributionMargin adds Android bottom inset when rendered height is positive",
     (tester) async {
-      final managers = await StubbedManagers.create();
+      final managers = StubbedManagers.create();
       when(managers.lib.ioWrapper.isAndroid).thenReturn(true);
 
       final mockController = MockMapController();

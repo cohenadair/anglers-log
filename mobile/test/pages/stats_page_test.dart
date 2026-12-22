@@ -188,8 +188,8 @@ void main() {
       ..baits.add(baitAttachment0),
   ];
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
 
     when(managers.anglerManager.list()).thenReturn([]);
     when(managers.anglerManager.uuidMapEntries()).thenReturn({});

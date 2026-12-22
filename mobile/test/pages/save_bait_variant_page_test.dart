@@ -16,8 +16,8 @@ import '../test_utils.dart';
 void main() {
   late StubbedManagers managers;
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
 
     when(managers.customEntityManager.entityExists(any)).thenReturn(false);
 

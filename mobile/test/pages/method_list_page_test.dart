@@ -22,8 +22,8 @@ void main() {
       ..name = "Kayak",
   ];
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
 
     when(
       managers.methodManager.listSortedByDisplayName(

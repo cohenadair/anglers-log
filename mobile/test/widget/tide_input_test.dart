@@ -20,8 +20,8 @@ void main() {
   late StubbedManagers managers;
   late InputController<Tide> controller;
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
     when(
       managers.userPreferenceManager.tideHeightSystem,
     ).thenReturn(MeasurementSystem.metric);

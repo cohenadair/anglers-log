@@ -185,8 +185,8 @@ void main() {
     );
   }
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
     resetSpecies();
     resetCatches();
     resetTrips();

@@ -7,8 +7,8 @@ import '../mocks/stubbed_managers.dart';
 import '../test_utils.dart';
 
 void main() {
-  setUp(() async {
-    await StubbedManagers.create();
+  setUp(() {
+    StubbedManagers.create();
   });
 
   testWidgets("Title is shown", (tester) async {

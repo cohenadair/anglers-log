@@ -18,8 +18,8 @@ import '../mocks/stubbed_managers.dart';
 void main() {
   late StubbedManagers managers;
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
     when(
       managers.userPreferenceManager.stream,
     ).thenAnswer((_) => const Stream.empty());

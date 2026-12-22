@@ -22,8 +22,8 @@ void main() {
       ..name = "Someone",
   ];
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
 
     when(
       managers.anglerManager.listSortedByDisplayName(

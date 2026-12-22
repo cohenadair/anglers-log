@@ -60,8 +60,8 @@ void main() {
     );
   }
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
     polls = defaultPolls();
 
     when(managers.pollManager.fetchPolls()).thenAnswer((_) => Future.value());

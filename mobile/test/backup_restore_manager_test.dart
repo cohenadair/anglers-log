@@ -33,8 +33,8 @@ void main() {
   var databaseName = "anglerslog.db"; // From BackupRestoreManager.
   var databasePath = "path/to/db/$databaseName";
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
 
     when(
       managers.catchManager.listen(any),

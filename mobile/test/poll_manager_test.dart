@@ -48,8 +48,8 @@ void main() {
     await PollManager.get.initialize();
   }
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
 
     when(managers.propertiesManager.firebaseSecret).thenReturn("Secret");
 

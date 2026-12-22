@@ -22,8 +22,8 @@ void main() {
   late StubbedManagers managers;
   late MockQuantityPickerInputDelegate<Species, Trip_CatchesPerEntity> delegate;
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
 
     when(managers.speciesManager.listSortedByDisplayName(any)).thenReturn([
       Species(id: randomId(), name: "Trout"),

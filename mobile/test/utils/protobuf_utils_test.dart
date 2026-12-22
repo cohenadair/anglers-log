@@ -15,8 +15,8 @@ import '../mocks/stubbed_managers.dart';
 import '../test_utils.dart';
 
 void main() {
-  setUp(() async {
-    await StubbedManagers.create(); // For TimeManager.
+  setUp(() {
+    StubbedManagers.create(); // For TimeManager.
   });
 
   Trip trip(TZDateTime start, TZDateTime end) {
@@ -1444,7 +1444,7 @@ void main() {
     });
 
     testWidgets("currentDisplayValue with current height", (tester) async {
-      var managers = await StubbedManagers.create();
+      var managers = StubbedManagers.create();
       when(
         managers.userPreferenceManager.tideHeightSystem,
       ).thenReturn(MeasurementSystem.metric);
@@ -1463,7 +1463,7 @@ void main() {
     });
 
     testWidgets("currentDisplayValue all properties", (tester) async {
-      var managers = await StubbedManagers.create();
+      var managers = StubbedManagers.create();
       when(
         managers.userPreferenceManager.tideHeightSystem,
       ).thenReturn(MeasurementSystem.metric);
@@ -1548,7 +1548,7 @@ void main() {
         secondHighHeight: Tide_Height(timestamp: Int64(1626976603000)),
       );
 
-      var managers = await StubbedManagers.create();
+      var managers = StubbedManagers.create();
       when(
         managers.lib.timeManager.currentTimeZone,
       ).thenReturn(defaultTimeZone);
@@ -1813,9 +1813,7 @@ void main() {
     testWidgets("elapsedDisplayValue shows date only for all-day same day", (
       tester,
     ) async {
-      (await StubbedManagers.create()).lib.stubCurrentTime(
-        DateTime(2024, 6, 20, 12),
-      );
+      (StubbedManagers.create()).lib.stubCurrentTime(DateTime(2024, 6, 20, 12));
       var context = await buildContext(tester);
       var location = getLocation("America/Chicago");
       expect(
@@ -1830,9 +1828,7 @@ void main() {
     testWidgets("elapsedDisplayValue shows same day time range", (
       tester,
     ) async {
-      (await StubbedManagers.create()).lib.stubCurrentTime(
-        DateTime(2024, 6, 20, 12),
-      );
+      (StubbedManagers.create()).lib.stubCurrentTime(DateTime(2024, 6, 20, 12));
       var context = await buildContext(tester);
       var location = getLocation("America/Chicago");
       expect(
@@ -1847,7 +1843,7 @@ void main() {
     testWidgets(
       "elapsedDisplayValue shows full range if one time is midnight",
       (tester) async {
-        (await StubbedManagers.create()).lib.stubCurrentTime(
+        (StubbedManagers.create()).lib.stubCurrentTime(
           DateTime(2024, 6, 20, 12),
         );
         var context = await buildContext(tester);
@@ -1865,9 +1861,7 @@ void main() {
     testWidgets("elapsedDisplayValue shows full range for different days", (
       tester,
     ) async {
-      (await StubbedManagers.create()).lib.stubCurrentTime(
-        DateTime(2024, 6, 20, 12),
-      );
+      (StubbedManagers.create()).lib.stubCurrentTime(DateTime(2024, 6, 20, 12));
       var context = await buildContext(tester);
       var location = getLocation("America/Chicago");
       expect(
@@ -1974,9 +1968,7 @@ void main() {
     testWidgets("elapsedDisplayValue returns same day time range", (
       tester,
     ) async {
-      (await StubbedManagers.create()).lib.stubCurrentTime(
-        DateTime(2024, 6, 20, 12),
-      );
+      (StubbedManagers.create()).lib.stubCurrentTime(DateTime(2024, 6, 20, 12));
       var context = await buildContext(tester);
       var location = getLocation("America/Chicago");
       expect(

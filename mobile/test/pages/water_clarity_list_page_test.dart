@@ -22,8 +22,8 @@ void main() {
       ..name = "Stained",
   ];
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
 
     when(
       managers.waterClarityManager.listSortedByDisplayName(

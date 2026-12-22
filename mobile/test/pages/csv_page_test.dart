@@ -34,8 +34,8 @@ void main() {
     return mockFile;
   }
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
     stubFile();
 
     when(managers.lib.ioWrapper.isAndroid).thenReturn(false);
