@@ -125,6 +125,7 @@ class AnglersLogState extends State<AnglersLog> {
       companyName: "Cohen Adair",
       landingLogo: "assets/catches.svg",
       proLogo: "assets/catches.svg",
+      appStoreId: "959989008",
       colorAppTheme: Colors.lightBlue,
       colorAppBarContent: (isDark) => isDark ? Colors.white : Colors.black,
       themeMode: () => UserPreferenceManager.get.themeMode,

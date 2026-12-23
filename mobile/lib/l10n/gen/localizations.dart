@@ -217,30 +217,6 @@ abstract class AnglersLogLocalizations {
   /// **'Catches: {value}'**
   String shareCatches(int value);
 
-  /// No description provided for @rateDialogTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Rate Anglers\'\' Log'**
-  String get rateDialogTitle;
-
-  /// No description provided for @rateDialogDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Please take a moment to write a review of Anglers\'\' Log. All feedback is greatly appreciated!'**
-  String get rateDialogDescription;
-
-  /// No description provided for @rateDialogRate.
-  ///
-  /// In en, this message translates to:
-  /// **'Rate'**
-  String get rateDialogRate;
-
-  /// No description provided for @rateDialogLater.
-  ///
-  /// In en, this message translates to:
-  /// **'Later'**
-  String get rateDialogLater;
-
   /// No description provided for @done.
   ///
   /// In en, this message translates to:
@@ -1741,23 +1717,11 @@ abstract class AnglersLogLocalizations {
   /// **'More'**
   String get morePageTitle;
 
-  /// No description provided for @morePageRateApp.
-  ///
-  /// In en, this message translates to:
-  /// **'Rate Anglers\'\' Log'**
-  String get morePageRateApp;
-
   /// No description provided for @morePagePro.
   ///
   /// In en, this message translates to:
   /// **'Anglers\'\' Log Pro'**
   String get morePagePro;
-
-  /// No description provided for @morePageRateErrorApple.
-  ///
-  /// In en, this message translates to:
-  /// **'Device does not have App Store installed.'**
-  String get morePageRateErrorApple;
 
   /// No description provided for @fishingLicenseListPageTitle.
   ///
@@ -1836,12 +1800,6 @@ abstract class AnglersLogLocalizations {
   /// In en, this message translates to:
   /// **'Licences'**
   String get morePageFishingLicenses;
-
-  /// No description provided for @morePageRateErrorAndroid.
-  ///
-  /// In en, this message translates to:
-  /// **'Device has no web browser app installed.'**
-  String get morePageRateErrorAndroid;
 
   /// No description provided for @tripListPageTitle.
   ///

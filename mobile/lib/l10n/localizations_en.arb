@@ -88,10 +88,6 @@
       }
     }
   },
-  "rateDialogTitle": "Rate Anglers'' Log",
-  "rateDialogDescription": "Please take a moment to write a review of Anglers'' Log. All feedback is greatly appreciated!",
-  "rateDialogRate": "Rate",
-  "rateDialogLater": "Later",
   "done": "Done",
   "save": "Save",
   "edit": "Edit",
@@ -564,9 +560,7 @@
   "reportSummaryViewGear": "View all gear",
   "reportSummaryPerGearDescription": "Viewing number of catches per gear.",
   "morePageTitle": "More",
-  "morePageRateApp": "Rate Anglers'' Log",
   "morePagePro": "Anglers'' Log Pro",
-  "morePageRateErrorApple": "Device does not have App Store installed.",
   "fishingLicenseListPageTitle": "Licences ({numOfLicenses})",
   "@fishingLicenseListPageTitle": {
     "placeholders": {
@@ -594,7 +588,6 @@
   "fishingLicenseCardBack": "Back",
   "fishingLicenseCardNoPhoto": "No photo",
   "morePageFishingLicenses": "Licences",
-  "morePageRateErrorAndroid": "Device has no web browser app installed.",
   "tripListPageTitle": "Trips ({numOfTrips})",
   "@tripListPageTitle": {
     "placeholders": {

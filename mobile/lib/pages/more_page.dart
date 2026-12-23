@@ -1,9 +1,11 @@
+import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
 import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/managers/subscription_manager.dart';
 import 'package:adair_flutter_lib/pages/scroll_page.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
+import 'package:adair_flutter_lib/utils/store.dart';
 import 'package:adair_flutter_lib/widgets/min_divider.dart';
 import 'package:adair_flutter_lib/widgets/right_chevron_icon.dart';
 import 'package:adair_flutter_lib/wrappers/url_launcher_wrapper.dart';
@@ -21,7 +23,6 @@ import '../pages/fishing_license_list_page.dart';
 import '../pages/photos_page.dart';
 import '../pages/settings_page.dart';
 import '../utils/share_utils.dart';
-import '../utils/store_utils.dart';
 import '../widgets/list_item.dart';
 import '../widgets/widget.dart';
 import 'anglers_log_pro_page.dart';
@@ -166,8 +167,8 @@ class MorePage extends StatelessWidget {
       context,
       icon: Icons.star,
       trailing: const OpenInWebIcon(),
-      title: L10n.get.app.morePageRateApp,
-      onTap: () => launchStore(context),
+      title: L10n.get.lib.rateApp(AdairFlutterLibAppConfig.get.appName),
+      onTap: () => openStoreListing(context),
     );
 
     var feedbackItem = _buildPageItem(

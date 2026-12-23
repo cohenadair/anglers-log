@@ -23,6 +23,7 @@ void main() {
 
   setUp(() {
     managers = StubbedManagers.create();
+    when(managers.lib.appConfig.appName).thenReturn("Anglers' Log");
 
     when(
       managers.backupRestoreManager.progressStream,
@@ -87,14 +88,17 @@ void main() {
     await tester.pumpWidget(Testable((_) => const MorePage()));
 
     when(
-      managers.lib.urlLauncherWrapper.canLaunch(any),
-    ).thenAnswer((_) => Future.value(true));
-    when(
-      managers.lib.urlLauncherWrapper.launch(any),
-    ).thenAnswer((_) => Future.value(true));
+      managers.lib.inAppReviewWrapper.openStoreListing(
+        appStoreId: anyNamed("appStoreId"),
+      ),
+    ).thenAnswer((_) => Future.value());
     await tester.ensureVisible(find.text("Rate Anglers' Log"));
     await tapAndSettle(tester, find.text("Rate Anglers' Log"));
-    verify(managers.lib.urlLauncherWrapper.launch(any)).called(1);
+    verify(
+      managers.lib.inAppReviewWrapper.openStoreListing(
+        appStoreId: anyNamed("appStoreId"),
+      ),
+    ).called(1);
   });
 
   testWidgets("Rate and feedback are not highlighted", (tester) async {

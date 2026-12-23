@@ -87,19 +87,6 @@ class AnglersLogLocalizationsEn extends AnglersLogLocalizations {
   }
 
   @override
-  String get rateDialogTitle => 'Rate Anglers\' Log';
-
-  @override
-  String get rateDialogDescription =>
-      'Please take a moment to write a review of Anglers\' Log. All feedback is greatly appreciated!';
-
-  @override
-  String get rateDialogRate => 'Rate';
-
-  @override
-  String get rateDialogLater => 'Later';
-
-  @override
   String get done => 'Done';
 
   @override
@@ -946,14 +933,7 @@ class AnglersLogLocalizationsEn extends AnglersLogLocalizations {
   String get morePageTitle => 'More';
 
   @override
-  String get morePageRateApp => 'Rate Anglers\' Log';
-
-  @override
   String get morePagePro => 'Anglers\' Log Pro';
-
-  @override
-  String get morePageRateErrorApple =>
-      'Device does not have App Store installed.';
 
   @override
   String fishingLicenseListPageTitle(int numOfLicenses) {
@@ -998,10 +978,6 @@ class AnglersLogLocalizationsEn extends AnglersLogLocalizations {
 
   @override
   String get morePageFishingLicenses => 'Licences';
-
-  @override
-  String get morePageRateErrorAndroid =>
-      'Device has no web browser app installed.';
 
   @override
   String tripListPageTitle(int numOfTrips) {
