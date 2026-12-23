@@ -2,15 +2,16 @@ import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
 import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/anim.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
+import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/utils/dialog.dart';
 import 'package:adair_flutter_lib/widgets/animated_visibility.dart';
+import 'package:adair_flutter_lib/widgets/min_divider.dart';
 import 'package:adair_flutter_lib/widgets/padded_checkbox.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/res/theme.dart';
 import 'package:quiver/strings.dart';
 
-import '../res/style.dart';
 import '../widgets/button.dart';
 import '../widgets/widget.dart';
 import 'photo.dart';
@@ -46,7 +47,7 @@ class ListItem extends StatelessWidget {
     var title = this.title;
     if (title is Text) {
       title = DefaultTextStyle(
-        style: stylePrimary(context, enabled: enabled),
+        style: enabled ? context.stylePrimary : context.styleDisabled,
         overflow: TextOverflow.ellipsis,
         child: title,
       );
@@ -55,7 +56,7 @@ class ListItem extends StatelessWidget {
     var subtitle = this.subtitle;
     if (subtitle is Text) {
       subtitle = DefaultTextStyle(
-        style: styleSubtitle(context, enabled: enabled),
+        style: enabled ? context.styleSubtitle : context.styleSubtitleDisabled,
         overflow: TextOverflow.ellipsis,
         child: subtitle,
       );
@@ -64,7 +65,7 @@ class ListItem extends StatelessWidget {
     var subtitle2 = this.subtitle2;
     if (subtitle2 is Text) {
       subtitle2 = DefaultTextStyle(
-        style: styleSubtitle(context, enabled: enabled),
+        style: enabled ? context.styleSubtitle : context.styleSubtitleDisabled,
         overflow: TextOverflow.ellipsis,
         child: subtitle2,
       );
@@ -195,7 +196,7 @@ class PickerListItem extends StatelessWidget {
         subtitle: isNotEmpty(subtitle)
             ? Text(
                 subtitle!,
-                style: styleSubtitle(context),
+                style: context.styleSubtitle,
                 overflow: TextOverflow.visible,
               )
             : null,
@@ -360,12 +361,12 @@ class ManageableListItem extends StatelessWidget {
   Widget build(BuildContext context) {
     var child = this.child;
     if (child is Text) {
-      child = DefaultTextStyle(style: stylePrimary(context), child: child);
+      child = DefaultTextStyle(style: context.stylePrimary, child: child);
     }
 
     var grandchild = this.grandchild;
     if (grandchild is Text) {
-      grandchild = DefaultTextStyle(style: stylePrimary(context), child: child);
+      grandchild = DefaultTextStyle(style: context.stylePrimary, child: child);
     }
 
     if (grandchild != null) {
@@ -545,18 +546,18 @@ class ManageableListImageItem extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SingleLineText(title, style: stylePrimary(context)),
+              SingleLineText(title, style: context.stylePrimary),
               SingleLineText(
                 subtitle,
-                style: styleSubtitle(context).merge(subtitleStyle),
+                style: context.styleSubtitle.merge(subtitleStyle),
               ),
               SingleLineText(
                 subtitle2,
-                style: styleSubtitle(context).merge(subtitle2Style),
+                style: context.styleSubtitle.merge(subtitle2Style),
               ),
               isEmpty(subtitle3)
                   ? const SizedBox()
-                  : Text(subtitle3!, style: styleSubtitle(context)),
+                  : Text(subtitle3!, style: context.styleSubtitle),
             ],
           ),
         ),

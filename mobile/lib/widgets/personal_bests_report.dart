@@ -3,9 +3,13 @@ import 'package:adair_flutter_lib/managers/time_manager.dart';
 import 'package:adair_flutter_lib/model/gen/adair_flutter_lib.pb.dart';
 import 'package:adair_flutter_lib/pages/scroll_page.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
+import 'package:adair_flutter_lib/res/style.dart';
+import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/utils/date_range.dart';
 import 'package:adair_flutter_lib/utils/log.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
+import 'package:adair_flutter_lib/widgets/min_divider.dart';
+import 'package:adair_flutter_lib/widgets/right_chevron_icon.dart';
 import 'package:adair_flutter_lib/widgets/title_text.dart';
 import 'package:collection/collection.dart' show IterableExtension;
 import 'package:material_ui/material_ui.dart';
@@ -18,7 +22,6 @@ import 'package:mobile/pages/catch_list_page.dart';
 import 'package:mobile/pages/catch_page.dart';
 import 'package:mobile/pages/trip_page.dart';
 import 'package:mobile/res/gen/custom_icons.dart';
-import 'package:mobile/res/style.dart';
 import 'package:mobile/species_manager.dart';
 import 'package:mobile/trip_manager.dart';
 import 'package:mobile/user_preference_manager.dart';
@@ -441,12 +444,7 @@ class _PersonalBest extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Container(height: paddingDefault),
-                    Row(
-                      children: [
-                        TitleText.style2(context, title),
-                        MinChip(chipText),
-                      ],
-                    ),
+                    Row(children: [TitleText.style2(title), MinChip(chipText)]),
                     Container(height: paddingSmall),
                     _buildDetails(context),
                   ],
@@ -483,12 +481,12 @@ class _PersonalBest extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(subtitle, style: stylePrimary(context)),
+          Text(subtitle, style: context.stylePrimary),
           isEmpty(secondarySubtitle)
               ? const SizedBox()
               : Text(
                   secondarySubtitle!,
-                  style: styleSecondary(context),
+                  style: context.styleSecondary,
                   overflow: TextOverflow.ellipsis,
                 ),
         ],
@@ -546,7 +544,7 @@ class _MeasurementPerSpecies extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Container(height: paddingDefault),
-        isEmpty(title) ? const SizedBox() : TitleText.style2(context, title!),
+        isEmpty(title) ? const SizedBox() : TitleText.style2(title!),
         Table(
           defaultVerticalAlignment: TableCellVerticalAlignment.middle,
           columnWidths: const <int, TableColumnWidth>{
@@ -597,7 +595,7 @@ class _MeasurementPerSpecies extends StatelessWidget {
               child: Text(
                 speciesManager.displayName(context, species),
                 overflow: TextOverflow.ellipsis,
-                style: stylePrimary(context),
+                style: context.stylePrimary,
               ),
               padding: const EdgeInsets.only(
                 left: paddingDefault,
@@ -643,7 +641,7 @@ class _MeasurementPerSpecies extends StatelessWidget {
     bool isBold = false,
     EdgeInsets padding = insetsZero,
   }) {
-    var style = stylePrimary(context);
+    var style = context.stylePrimary;
     if (isBold) {
       style = style.copyWith(fontWeight: fontWeightBold);
     }

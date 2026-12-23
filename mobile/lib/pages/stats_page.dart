@@ -1,6 +1,7 @@
 import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/model/gen/adair_flutter_lib.pb.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
+import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/utils/log.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
 import 'package:adair_flutter_lib/widgets/app_bar_dropdown.dart';
@@ -19,7 +20,6 @@ import 'package:mobile/pages/gear_list_page.dart';
 import 'package:mobile/pages/method_list_page.dart';
 import 'package:mobile/pages/water_clarity_list_page.dart';
 import 'package:mobile/res/gen/custom_icons.dart';
-import 'package:mobile/res/style.dart';
 import 'package:mobile/utils/collection_utils.dart';
 import 'package:mobile/utils/protobuf_utils.dart';
 import 'package:mobile/utils/report_utils.dart';
@@ -148,7 +148,7 @@ class StatsPageState extends State<StatsPage> {
         child: Text(
           _report.description,
           overflow: TextOverflow.visible,
-          style: stylePrimary(context),
+          style: context.stylePrimary,
         ),
       );
     }

@@ -1,9 +1,11 @@
 import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
+import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
 import 'package:adair_flutter_lib/utils/string.dart';
 import 'package:adair_flutter_lib/utils/widget.dart';
 import 'package:adair_flutter_lib/widgets/empty_or.dart';
+import 'package:adair_flutter_lib/widgets/right_chevron_icon.dart';
 import 'package:adair_flutter_lib/widgets/title_text.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/angler_manager.dart';
@@ -15,7 +17,6 @@ import 'package:mobile/gps_trail_manager.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/pages/catch_page.dart';
 import 'package:mobile/pages/gps_trail_page.dart';
-import 'package:mobile/res/style.dart';
 import 'package:mobile/trip_manager.dart';
 import 'package:mobile/utils/catch_utils.dart';
 import 'package:mobile/utils/share_utils.dart';
@@ -97,7 +98,7 @@ class TripPage extends StatelessWidget {
           EmptyOr(
             isShowing: isNotEmpty(subtitle),
             builder: (context) =>
-                Text(subtitle, style: styleListHeading(context)),
+                Text(subtitle, style: context.styleListHeading),
             padding: insetsHorizontalDefault,
           ),
           EmptyOr(
@@ -107,7 +108,7 @@ class TripPage extends StatelessWidget {
           EmptyOr(
             isShowing: isNotEmpty(trip.notes),
             builder: (context) =>
-                Text(trip.notes, style: styleSecondary(context)),
+                Text(trip.notes, style: context.styleSecondary),
             padding: insetsHorizontalDefault,
           ),
         ],
@@ -292,7 +293,7 @@ class TripPage extends StatelessWidget {
             padding: insetsSmall,
             child: Text(
               L10n.get.app.tripSkunked.toUpperCase(),
-              style: styleError(context).copyWith(fontSize: _skunkedFontSize),
+              style: context.styleError.copyWith(fontSize: _skunkedFontSize),
             ),
           ),
         ),

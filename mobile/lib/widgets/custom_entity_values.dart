@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/res/theme.dart';
 import 'package:mobile/widgets/label_value_list.dart';
 
 import '../custom_entity_manager.dart';
 import '../model/gen/anglers_log.pb.dart';
-import '../res/style.dart';
 import '../utils/protobuf_utils.dart';
 import '../widgets/label_value.dart';
 
@@ -69,7 +69,7 @@ class CustomEntityValues extends StatelessWidget {
   ) {
     return Text(
       entityManager.customValuesDisplayValue(values, context),
-      style: styleSubtitle(context),
+      style: context.styleSubtitle,
     );
   }
 }

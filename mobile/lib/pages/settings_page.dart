@@ -2,13 +2,15 @@ import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
 import 'package:adair_flutter_lib/widgets/checkbox_input.dart';
+import 'package:adair_flutter_lib/widgets/min_divider.dart';
+import 'package:adair_flutter_lib/widgets/right_chevron_icon.dart';
 import 'package:collection/collection.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/map/map_type.dart';
 import 'package:mobile/pages/import_page.dart';
 import 'package:mobile/pages/migration_page.dart';
-import 'package:mobile/res/style.dart';
+import 'package:mobile/res/theme.dart';
 import 'package:mobile/widgets/input_controller.dart';
 import 'package:mobile/widgets/multi_measurement_input.dart';
 
@@ -18,7 +20,6 @@ import '../user_preference_manager.dart';
 import '../utils/catch_utils.dart';
 import '../widgets/list_item.dart';
 import '../widgets/list_picker_input.dart';
-import '../widgets/widget.dart';
 import 'about_page.dart';
 import 'anglers_log_pro_page.dart';
 import 'picker_page.dart';
@@ -284,7 +285,7 @@ class _MultiMeasurementSettingState extends State<_MultiMeasurementSetting> {
           Text(
             widget.description,
             overflow: TextOverflow.visible,
-            style: styleSubtitle(context),
+            style: context.styleSubtitle,
           ),
         ],
       ),

@@ -3,15 +3,15 @@ import 'dart:math';
 import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/pages/scroll_page.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
+import 'package:adair_flutter_lib/res/theme.dart';
+import 'package:adair_flutter_lib/widgets/min_divider.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
 
 import '../model/gen/anglers_log.pb.dart';
-import '../res/style.dart';
 import '../user_preference_manager.dart';
 import '../utils/protobuf_utils.dart';
 import '../widgets/radio_input.dart';
-import '../widgets/widget.dart';
 
 class UnitsPage extends StatelessWidget {
   @override
@@ -470,7 +470,7 @@ class _UnitSelector extends StatelessWidget {
       children: [
         Padding(
           padding: insetsDefault,
-          child: Text(title, style: styleListHeading(context)),
+          child: Text(title, style: context.styleListHeading),
         ),
         RadioInput(
           padding: const EdgeInsets.only(

@@ -1,6 +1,7 @@
 import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/managers/time_manager.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
+import 'package:adair_flutter_lib/widgets/min_divider.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/widgets/input_controller.dart';
@@ -8,7 +9,6 @@ import 'package:mobile/widgets/list_picker_input.dart';
 import 'package:timezone/timezone.dart';
 
 import '../pages/manageable_list_page.dart';
-import 'widget.dart';
 
 class TimeZoneInput extends StatelessWidget {
   final TimeZoneInputController controller;

@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:adair_flutter_lib/model/gen/adair_flutter_lib.pb.dart';
+import 'package:adair_flutter_lib/res/style.dart';
+import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/utils/string.dart';
 import 'package:adair_flutter_lib/widgets/title_text.dart';
 import 'package:collection/src/iterable_extensions.dart';
@@ -8,7 +10,6 @@ import 'package:fixnum/fixnum.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/model/gen/anglers_log.pb.dart';
-import 'package:mobile/res/style.dart';
 import 'package:mobile/utils/collection_utils.dart';
 import 'package:mobile/utils/protobuf_utils.dart';
 import 'package:mobile/widgets/date_range_picker_input.dart';
@@ -591,21 +592,21 @@ void main() {
     expect(
       find.textStyle(
         "Longest",
-        stylePrimary(context).copyWith(fontWeight: fontWeightBold),
+        context.stylePrimary.copyWith(fontWeight: fontWeightBold),
       ),
       findsOneWidget,
     );
     expect(
       find.textStyle(
         "Heaviest",
-        stylePrimary(context).copyWith(fontWeight: fontWeightBold),
+        context.stylePrimary.copyWith(fontWeight: fontWeightBold),
       ),
       findsOneWidget,
     );
     expect(
       find.textStyle(
         "Average",
-        stylePrimary(context).copyWith(fontWeight: fontWeightBold),
+        context.stylePrimary.copyWith(fontWeight: fontWeightBold),
       ),
       findsNWidgets(2),
     );

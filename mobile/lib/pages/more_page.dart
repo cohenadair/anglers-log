@@ -2,7 +2,10 @@ import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/managers/subscription_manager.dart';
 import 'package:adair_flutter_lib/pages/scroll_page.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
+import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
+import 'package:adair_flutter_lib/widgets/min_divider.dart';
+import 'package:adair_flutter_lib/widgets/right_chevron_icon.dart';
 import 'package:adair_flutter_lib/wrappers/url_launcher_wrapper.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/backup_restore_manager.dart';
@@ -10,7 +13,6 @@ import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/pages/species_counter_page.dart';
 import 'package:mobile/poll_manager.dart';
 import 'package:mobile/res/gen/custom_icons.dart';
-import 'package:mobile/res/theme.dart';
 import 'package:mobile/user_preference_manager.dart';
 import 'package:mobile/utils/entity_utils.dart';
 

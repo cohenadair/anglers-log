@@ -6,7 +6,7 @@ import 'package:fixnum/fixnum.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
-import 'package:mobile/res/style.dart';
+import 'package:mobile/res/theme.dart';
 import 'package:mobile/tide_fetcher.dart';
 import 'package:mobile/utils/protobuf_utils.dart';
 import 'package:quiver/iterables.dart';
@@ -217,7 +217,10 @@ class TideChart extends StatelessWidget {
           color: AdairFlutterLibAppConfig.get.colorAppTheme,
         ),
         getTooltipItems: (_) => [
-          LineTooltipItem(tide.currentDisplayValue(context), styleHeadingSmall),
+          LineTooltipItem(
+            tide.currentDisplayValue(context),
+            context.styleHeadingSmall,
+          ),
         ],
       ),
     );

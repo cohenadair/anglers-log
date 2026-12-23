@@ -1,5 +1,5 @@
 import 'package:adair_flutter_lib/res/dimen.dart';
-import 'package:adair_flutter_lib/res/style.dart';
+import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/widgets/title_text.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -21,8 +21,11 @@ void main() {
   });
 
   testWidgets("Tile title is not empty", (tester) async {
-    await pumpContext(tester, (_) => Tile(TileItem(title: "Title")));
-    expect(find.textStyle("Title", styleTitle1), findsOneWidget);
+    final context = await pumpContext(
+      tester,
+      (_) => Tile(TileItem(title: "Title")),
+    );
+    expect(find.textStyle("Title", context.styleTitle1), findsOneWidget);
   });
 
   testWidgets("Tile subtitle is empty", (tester) async {
@@ -35,7 +38,7 @@ void main() {
       tester,
       (_) => Tile(TileItem(subtitle: "Subtitle")),
     );
-    expect(find.textStyle("Subtitle", styleTitle2(context)), findsOneWidget);
+    expect(find.textStyle("Subtitle", context.styleTitle2), findsOneWidget);
   });
 
   testWidgets("Tile subtitle wraps up to 3 lines", (tester) async {

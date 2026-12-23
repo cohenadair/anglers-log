@@ -1,7 +1,7 @@
 import 'package:adair_flutter_lib/res/dimen.dart';
+import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../res/style.dart';
 import 'widget.dart';
 
 /// A widget that displays an icon to the left of only the first item in the
@@ -33,7 +33,7 @@ class IconList extends StatelessWidget {
         Expanded(
           child: Text(
             value,
-            style: stylePrimary(context),
+            style: context.stylePrimary,
             overflow: TextOverflow.visible,
           ),
         ),

@@ -1,4 +1,5 @@
 import 'package:adair_flutter_lib/l10n/l10n.dart';
+import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/widgets/checkbox_input.dart';
 import 'package:adair_flutter_lib/widgets/loading.dart';
 import 'package:adair_flutter_lib/wrappers/io_wrapper.dart';
@@ -7,7 +8,6 @@ import 'package:flutter_svg/svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/map/map_type.dart';
-import 'package:mobile/res/style.dart';
 
 import '../map/map_controller.dart';
 import 'bottom_sheet_picker.dart';
@@ -59,7 +59,7 @@ class MapboxAttribution extends StatelessWidget {
       title: IoWrapper.get.isAndroid
           ? L10n.get.app.mapAttributionTitleAndroid
           : L10n.get.app.mapAttributionTitleApple,
-      itemStyle: styleHyperlink(context),
+      itemStyle: context.styleHyperlink,
       items: {
         L10n.get.app.mapAttributionMapbox: _urlMapbox,
         L10n.get.app.mapAttributionOpenStreetMap: _urlOpenStreetMap,

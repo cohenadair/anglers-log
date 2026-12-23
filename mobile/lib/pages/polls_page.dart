@@ -2,6 +2,7 @@ import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
 import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/pages/scroll_page.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
+import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
 import 'package:adair_flutter_lib/widgets/button.dart';
 import 'package:adair_flutter_lib/widgets/loading.dart';
@@ -9,7 +10,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/model/gen/anglers_log.pb.dart';
 import 'package:mobile/poll_manager.dart';
-import 'package:mobile/res/style.dart';
 import 'package:mobile/widgets/empty_list_placeholder.dart';
 import 'package:quiver/strings.dart';
 
@@ -69,10 +69,7 @@ class _PollsPageState extends State<PollsPage> {
   }
 
   Widget _buildIntroText() {
-    return Text(
-      L10n.get.app.pollsPageDescription,
-      style: stylePrimary(context),
-    );
+    return Text(L10n.get.app.pollsPageDescription, style: context.stylePrimary);
   }
 
   Widget _buildFreePoll() {
@@ -164,7 +161,7 @@ class _PollWidgetState extends State<_PollWidget> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(widget.titleText, style: styleListHeading(context)),
+        Text(widget.titleText, style: context.styleListHeading),
         Container(height: paddingDefault),
         ..._options.map((option) {
           var value = totalVotes > 0
@@ -205,10 +202,10 @@ class _PollWidgetState extends State<_PollWidget> {
         child = const Loading();
         break;
       case _VoteState.success:
-        child = Text(widget.successText, style: styleSuccess(context));
+        child = Text(widget.successText, style: context.styleSuccess);
         break;
       case _VoteState.fail:
-        child = Text(L10n.get.app.pollsPageError, style: styleError(context));
+        child = Text(L10n.get.app.pollsPageError, style: context.styleError);
         break;
     }
 
@@ -234,9 +231,9 @@ class _PollWidgetState extends State<_PollWidget> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Container(height: paddingDefault),
-        Text(widget.comingSoonTitleText, style: styleListHeading(context)),
+        Text(widget.comingSoonTitleText, style: context.styleListHeading),
         Container(height: paddingSmall),
-        Text(_localization(_poll.comingSoon), style: stylePrimary(context)),
+        Text(_localization(_poll.comingSoon), style: context.stylePrimary),
       ],
     );
   }

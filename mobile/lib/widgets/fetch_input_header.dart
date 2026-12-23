@@ -1,8 +1,10 @@
 import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/managers/subscription_manager.dart';
+import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/utils/date_time.dart';
 import 'package:adair_flutter_lib/utils/snack_bar.dart';
 import 'package:adair_flutter_lib/widgets/loading.dart';
+import 'package:adair_flutter_lib/widgets/min_divider.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:timezone/timezone.dart';
@@ -10,7 +12,6 @@ import 'package:timezone/timezone.dart';
 import '../fishing_spot_manager.dart';
 import '../model/gen/anglers_log.pb.dart';
 import '../pages/anglers_log_pro_page.dart';
-import '../res/style.dart';
 import 'input_controller.dart';
 import 'list_item.dart';
 import 'widget.dart';
@@ -73,10 +74,10 @@ class _FetchInputHeaderState<T> extends State<FetchInputHeader<T>> {
     return Column(
       children: [
         ListItem(
-          title: Text(location, style: stylePrimary(context)),
+          title: Text(location, style: context.stylePrimary),
           subtitle: Text(
             formatDateTime(context, widget.dateTime),
-            style: stylePrimary(context),
+            style: context.stylePrimary,
           ),
           trailing: _buildFetchButton(),
         ),

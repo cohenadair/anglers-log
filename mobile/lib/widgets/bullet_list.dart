@@ -1,6 +1,6 @@
 import 'package:adair_flutter_lib/res/dimen.dart';
+import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mobile/res/style.dart';
 import 'package:mobile/widgets/text.dart';
 import 'package:quiver/core.dart';
 
@@ -27,15 +27,15 @@ class BulletList extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text("\u2022", style: stylePrimary(context)),
+          Text("\u2022", style: context.stylePrimary),
           Container(width: paddingDefault),
           Expanded(
             child: item.textArg == null
-                ? Text(item.text, style: stylePrimary(context))
+                ? Text(item.text, style: context.stylePrimary)
                 : IconLabel(
                     text: item.text,
                     textArg: item.textArg!,
-                    textStyle: stylePrimary(context),
+                    textStyle: context.stylePrimary,
                   ),
           ),
         ],

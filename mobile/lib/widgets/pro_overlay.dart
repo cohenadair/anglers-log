@@ -1,11 +1,11 @@
 import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/managers/subscription_manager.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
+import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/widgets/button.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/pages/anglers_log_pro_page.dart';
-import 'package:mobile/res/style.dart';
 
 class ProOverlay extends StatelessWidget {
   /// A widget available only for pro users.
@@ -28,7 +28,7 @@ class ProOverlay extends StatelessWidget {
       children: [
         Padding(
           padding: insetsHorizontalDefault,
-          child: Text(description, style: stylePrimary(context)),
+          child: Text(description, style: context.stylePrimary),
         ),
         Container(height: paddingDefault),
         Button(

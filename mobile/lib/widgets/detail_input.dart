@@ -1,4 +1,5 @@
 import 'package:adair_flutter_lib/res/dimen.dart';
+import 'package:adair_flutter_lib/widgets/right_chevron_icon.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'widget.dart';

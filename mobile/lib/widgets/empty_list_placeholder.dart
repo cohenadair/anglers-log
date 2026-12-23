@@ -1,12 +1,12 @@
 import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
+import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/widgets/watermark_logo.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/res/theme.dart';
 import 'package:quiver/strings.dart';
 
-import '../res/style.dart';
 import '../widgets/text.dart';
 
 class EmptyListPlaceholder extends StatelessWidget {
@@ -68,20 +68,19 @@ class EmptyListPlaceholder extends StatelessWidget {
     if (isNotEmpty(description)) {
       var overflow = TextOverflow.visible;
       var align = TextAlign.center;
-      var enabled = false;
 
       if (descriptionIcon == null) {
         descriptionWidget = Text(
           description,
           overflow: overflow,
           textAlign: align,
-          style: stylePrimary(context, enabled: enabled),
+          style: context.styleDisabled,
         );
       } else {
         descriptionWidget = IconLabel(
           text: description,
           textArg: Icon(descriptionIcon, color: context.colorAppBarContent),
-          textStyle: stylePrimary(context, enabled: enabled),
+          textStyle: context.styleDisabled,
           overflow: overflow,
           align: align,
         );

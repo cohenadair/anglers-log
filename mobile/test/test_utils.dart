@@ -2,7 +2,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:adair_flutter_lib/managers/time_manager.dart';
-import 'package:adair_flutter_lib/res/style.dart' show styleDisabled;
+import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/utils/string.dart';
 import 'package:adair_flutter_lib/widgets/button.dart';
 import 'package:adair_flutter_lib/widgets/padded_checkbox.dart';
@@ -13,7 +13,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mobile/entity_manager.dart';
 import 'package:mobile/model/gen/anglers_log.pb.dart' show Id;
 import 'package:mobile/region_manager.dart';
-import 'package:mobile/res/style.dart';
+import 'package:mobile/res/theme.dart';
 import 'package:mobile/widgets/list_item.dart';
 import 'package:mockito/mockito.dart';
 import 'package:photo_manager/photo_manager.dart';
@@ -388,42 +388,38 @@ extension CommonFindersExt on CommonFinders {
   );
 
   Finder primaryText(BuildContext context, {String? text}) {
-    return textStyle(text, stylePrimary(context));
+    return textStyle(text, context.stylePrimary);
   }
 
   Finder secondaryText(BuildContext context, {String? text}) {
-    return textStyle(text, styleSecondary(context));
+    return textStyle(text, context.styleSecondary);
   }
 
   Finder subtitleText(BuildContext context, {String? text}) {
-    return textStyle(text, styleSubtitle(context));
+    return textStyle(text, context.styleSubtitle);
   }
 
-  Finder headingText({String? text}) {
-    return textStyle(text, styleHeading);
-  }
-
-  Finder headingSmallText({String? text}) {
-    return textStyle(text, styleHeadingSmall);
+  Finder headingSmallText(BuildContext context, {String? text}) {
+    return textStyle(text, context.styleHeadingSmall);
   }
 
   Finder listHeadingText(BuildContext context, {String? text}) {
-    return textStyle(text, styleListHeading(context));
+    return textStyle(text, context.styleListHeading);
   }
 
   Finder noteText(BuildContext context, {String? text}) {
-    return textStyle(text, styleNote(context));
+    return textStyle(text, context.styleNote);
   }
 
   Finder disabledText(BuildContext context, {String? text}) {
-    return textStyle(text, styleDisabled(context));
+    return textStyle(text, context.styleDisabled);
   }
 
   Finder errorText(BuildContext context, {String? text}) {
-    return textStyle(text, styleError(context));
+    return textStyle(text, context.styleError);
   }
 
   Finder successText(BuildContext context, {String? text}) {
-    return textStyle(text, styleSuccess(context));
+    return textStyle(text, context.styleSuccess);
   }
 }

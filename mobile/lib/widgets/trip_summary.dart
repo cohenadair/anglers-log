@@ -6,6 +6,7 @@ import 'package:adair_flutter_lib/utils/date_range.dart';
 import 'package:adair_flutter_lib/utils/log.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
 import 'package:adair_flutter_lib/widgets/loading.dart';
+import 'package:adair_flutter_lib/widgets/min_divider.dart';
 import 'package:fixnum/fixnum.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/catch_manager.dart';
@@ -17,7 +18,6 @@ import 'package:mobile/trip_manager.dart';
 import 'package:mobile/user_preference_manager.dart';
 import 'package:mobile/utils/protobuf_utils.dart';
 import 'package:mobile/widgets/tile.dart';
-import 'package:mobile/widgets/widget.dart';
 import 'package:timezone/data/latest_all.dart';
 
 import '../entity_manager.dart';

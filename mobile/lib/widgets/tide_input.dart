@@ -2,11 +2,11 @@ import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/anim.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
+import 'package:adair_flutter_lib/widgets/right_chevron_icon.dart';
 import 'package:fixnum/fixnum.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/widgets/tide_chart.dart';
-import 'package:mobile/widgets/widget.dart';
 import 'package:quiver/strings.dart';
 import 'package:timezone/timezone.dart';
 

@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mobile/res/style.dart';
 import 'package:mobile/widgets/bottom_sheet_picker.dart';
 import 'package:mobile/widgets/list_item.dart';
 
@@ -114,6 +113,7 @@ void main() {
   });
 
   testWidgets("Item has custom style", (tester) async {
+    const style = TextStyle(fontSize: 18);
     await tester.pumpWidget(
       Testable(
         (_) => const BottomSheetPicker<String>(
@@ -123,13 +123,13 @@ void main() {
             "Option 2": "Value 2",
             "Option 3": "Value 3",
           },
-          itemStyle: styleHeading,
+          itemStyle: style,
         ),
       ),
     );
 
-    expect(find.headingText(text: "Option 1"), findsOneWidget);
-    expect(find.headingText(text: "Option 2"), findsOneWidget);
-    expect(find.headingText(text: "Option 3"), findsOneWidget);
+    expect(find.textStyle("Option 1", style), findsOneWidget);
+    expect(find.textStyle("Option 2", style), findsOneWidget);
+    expect(find.textStyle("Option 3", style), findsOneWidget);
   });
 }

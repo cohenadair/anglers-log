@@ -1,8 +1,8 @@
 import 'package:adair_flutter_lib/res/dimen.dart';
+import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/utils/duration.dart';
 import 'package:adair_flutter_lib/widgets/title_text.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mobile/res/style.dart';
 import 'package:mobile/utils/color_utils.dart';
 import 'package:quiver/core.dart';
 import 'package:quiver/strings.dart';
@@ -40,7 +40,6 @@ class _TileState extends State<Tile> {
       subtitle1 = Padding(
         padding: insetsHorizontalSmall,
         child: TitleText.style2(
-          context,
           item.subtitle!,
           align: TextAlign.center,
           maxLines: _subtitleMaxLines,
@@ -55,7 +54,7 @@ class _TileState extends State<Tile> {
         padding: insetsSmall,
         child: Text(
           item.subtitle2!,
-          style: stylePrimary(context),
+          style: context.stylePrimary,
           textAlign: TextAlign.center,
           maxLines: 2,
           overflow: TextOverflow.ellipsis,

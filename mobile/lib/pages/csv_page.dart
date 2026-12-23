@@ -5,6 +5,7 @@ import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/managers/time_manager.dart';
 import 'package:adair_flutter_lib/pages/scroll_page.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
+import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/utils/date_format.dart';
 import 'package:adair_flutter_lib/utils/date_time.dart';
 import 'package:adair_flutter_lib/utils/log.dart';
@@ -25,7 +26,6 @@ import 'package:mobile/catch_manager.dart';
 import 'package:mobile/custom_entity_manager.dart';
 import 'package:mobile/fishing_spot_manager.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
-import 'package:mobile/res/style.dart';
 import 'package:mobile/species_manager.dart';
 import 'package:mobile/trip_manager.dart';
 import 'package:mobile/user_preference_manager.dart';
@@ -106,7 +106,7 @@ class _CsvPageState extends State<CsvPage> {
           padding: insetsHorizontalDefault,
           child: Text(
             L10n.get.app.csvPageDescription,
-            style: stylePrimary(context),
+            style: context.stylePrimary,
           ),
         ),
         Container(height: paddingDefault),
@@ -128,7 +128,7 @@ class _CsvPageState extends State<CsvPage> {
           padding: insetsHorizontalDefault,
           child: Text(
             L10n.get.app.csvPageImportWarning,
-            style: stylePrimary(context),
+            style: context.stylePrimary,
           ),
         ),
         Container(height: paddingDefault),

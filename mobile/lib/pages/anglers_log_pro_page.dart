@@ -1,6 +1,6 @@
 import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/pages/pro_page.dart';
-import 'package:adair_flutter_lib/res/style.dart';
+import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/utils/page.dart' as page;
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
@@ -30,11 +30,14 @@ class AnglersLogProPage extends StatelessWidget {
         ProPageFeatureRow(L10n.get.app.proPageFishingLicenses),
       ],
       embedsInScrollPage: embedsInScrollPage,
-      footnote: _buildBackupWarning(),
+      footnote: _buildBackupWarning(context),
     );
   }
 
-  Widget _buildBackupWarning() {
-    return Text("*${L10n.get.app.proPageBackupWarning}", style: styleSubtext);
+  Widget _buildBackupWarning(BuildContext context) {
+    return Text(
+      "*${L10n.get.app.proPageBackupWarning}",
+      style: context.styleSubtext,
+    );
   }
 }

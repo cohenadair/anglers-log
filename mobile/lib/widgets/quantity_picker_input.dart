@@ -1,7 +1,10 @@
 import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
+import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/utils/log.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
+import 'package:adair_flutter_lib/widgets/min_divider.dart';
+import 'package:adair_flutter_lib/widgets/right_chevron_icon.dart';
 import 'package:adair_flutter_lib/widgets/text_input.dart';
 import 'package:collection/collection.dart' show IterableExtension;
 import 'package:material_ui/material_ui.dart';
@@ -11,7 +14,6 @@ import 'package:mobile/model/gen/anglers_log.pb.dart';
 import 'package:mobile/pages/bait_list_page.dart';
 import 'package:mobile/pages/fishing_spot_list_page.dart';
 import 'package:mobile/pages/manageable_list_page.dart';
-import 'package:mobile/res/style.dart';
 import 'package:mobile/widgets/input_controller.dart';
 import 'package:mobile/widgets/list_item.dart';
 import 'package:protobuf/protobuf.dart';
@@ -19,7 +21,6 @@ import 'package:quiver/strings.dart';
 
 import '../bait_manager.dart';
 import '../entity_manager.dart';
-import 'widget.dart';
 
 /// A widget that allows users to pick items from a list and assign a quantity
 /// value to each item.
@@ -97,7 +98,7 @@ class _QuantityPickerInputState<PickerType extends GeneratedMessage, InputType>
                 widget.title,
                 style: _controller.value.isEmpty
                     ? null
-                    : styleListHeading(context),
+                    : context.styleListHeading,
               ),
               onTap: () => push(context, _buildPickerPage(context)),
               trailing: RightChevronIcon(),
@@ -139,7 +140,7 @@ class _QuantityPickerInputState<PickerType extends GeneratedMessage, InputType>
 
     return Row(
       children: [
-        Expanded(child: Text(label!, style: stylePrimary(context))),
+        Expanded(child: Text(label!, style: context.stylePrimary)),
         Container(width: paddingDefault),
         SizedBox(
           width: _textInputWidth,

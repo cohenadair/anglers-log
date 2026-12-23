@@ -1,4 +1,5 @@
 import 'package:adair_flutter_lib/l10n/l10n.dart';
+import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/widgets/widget.dart';
@@ -6,7 +7,6 @@ import 'package:mobile/widgets/widget.dart';
 import '../method_manager.dart';
 import '../model/gen/anglers_log.pb.dart';
 import '../pages/manageable_list_page.dart';
-import '../res/style.dart';
 import 'save_method_page.dart';
 
 class MethodListPage extends StatelessWidget {
@@ -25,7 +25,7 @@ class MethodListPage extends StatelessWidget {
           Text(L10n.get.app.methodListPageTitle(methods.length)),
       forceCenterTitle: !_isPicking,
       itemBuilder: (context, method) => ManageableListPageItemModel(
-        child: Text(method.name, style: stylePrimary(context)),
+        child: Text(method.name, style: context.stylePrimary),
       ),
       searchDelegate: ManageableListPageSearchDelegate(
         hint: L10n.get.app.methodListPageSearchHint,

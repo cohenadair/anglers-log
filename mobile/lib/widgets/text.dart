@@ -1,11 +1,10 @@
 import 'package:adair_flutter_lib/l10n/l10n.dart';
-import 'package:adair_flutter_lib/res/style.dart';
+import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/utils/date_format.dart';
 import 'package:adair_flutter_lib/utils/date_time.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/res/theme.dart';
 import 'package:quiver/strings.dart';
-
-import '../res/style.dart';
 
 class SingleLineText extends StatelessWidget {
   final String? text;
@@ -49,7 +48,7 @@ class IconLabel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var strings = text.split("%s");
-    var style = textStyle ?? styleNote(context);
+    var style = textStyle ?? context.styleNote;
 
     return RichText(
       overflow: overflow ?? TextOverflow.clip,
@@ -76,7 +75,7 @@ class AlertTitleLabel extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       text,
-      style: styleTitleAlert(context),
+      style: context.styleTitle2,
       textAlign: align,
       overflow: overflow,
     );

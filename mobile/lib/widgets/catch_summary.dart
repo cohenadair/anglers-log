@@ -2,7 +2,7 @@ import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/managers/time_manager.dart';
 import 'package:adair_flutter_lib/model/gen/adair_flutter_lib.pb.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
-import 'package:adair_flutter_lib/res/style.dart';
+import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/utils/date_format.dart';
 import 'package:adair_flutter_lib/utils/date_range.dart';
 import 'package:adair_flutter_lib/utils/date_time.dart';
@@ -10,6 +10,7 @@ import 'package:adair_flutter_lib/utils/duration.dart' as dur;
 import 'package:adair_flutter_lib/utils/log.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
 import 'package:adair_flutter_lib/widgets/loading.dart';
+import 'package:adair_flutter_lib/widgets/min_divider.dart';
 import 'package:adair_flutter_lib/widgets/title_text.dart';
 import 'package:fixnum/fixnum.dart';
 import 'package:material_ui/material_ui.dart';
@@ -40,7 +41,6 @@ import 'chart.dart';
 import 'date_range_picker_input.dart';
 import 'list_picker_input.dart';
 import 'tile.dart';
-import 'widget.dart';
 
 const _log = Log("CatchSummary");
 
@@ -269,7 +269,7 @@ class _CatchSummaryState<T> extends State<CatchSummary<T>> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Container(height: paddingDefault),
-        TitleText.style2(context, title),
+        TitleText.style2(title),
         Container(height: paddingDefault),
         series.isEmpty
             ? _buildNoCatches()
@@ -300,7 +300,7 @@ class _CatchSummaryState<T> extends State<CatchSummary<T>> {
         _report.isComparing
             ? L10n.get.app.reportSummaryNoComparisonDifference
             : L10n.get.app.reportViewNoCatchesDescription,
-        style: stylePrimary(context),
+        style: context.stylePrimary,
       ),
     );
   }

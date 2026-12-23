@@ -1,11 +1,12 @@
 import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/res/theme.dart';
+import 'package:adair_flutter_lib/widgets/min_divider.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
+import 'package:mobile/res/theme.dart';
 
 import '../model/gen/anglers_log.pb.dart';
-import '../res/style.dart';
 import '../widgets/list_item.dart';
 import '../widgets/text.dart';
 import '../widgets/widget.dart';
@@ -155,7 +156,7 @@ class PickerPageState<T> extends State<PickerPage<T>> {
                 child: Padding(
                   padding: insetsHorizontalDefaultBottomDefault,
                   child: item.noteIcon == null
-                      ? Text(item.title!, style: styleNote(context))
+                      ? Text(item.title!, style: context.styleNote)
                       : IconLabel(
                           text: item.title!,
                           textArg: Icon(

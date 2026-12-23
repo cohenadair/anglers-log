@@ -1,10 +1,10 @@
 import 'package:adair_flutter_lib/res/anim.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
+import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/widgets/app_color_icon.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:quiver/strings.dart';
 
-import '../res/style.dart';
 import '../widgets/widget.dart';
 
 /// A radio button selection widget. This should be used when three or fewer
@@ -67,7 +67,7 @@ class RadioInputState extends State<RadioInput> {
                     right: paddingDefault,
                     bottom: paddingSmall,
                   ),
-                  child: Text(widget.title!, style: styleListHeading(context)),
+                  child: Text(widget.title!, style: context.styleListHeading),
                 ),
           ...List<Widget>.generate(widget.optionCount, _buildOption),
         ],
@@ -105,7 +105,7 @@ class RadioInputState extends State<RadioInput> {
                   padding: const EdgeInsets.only(left: paddingXL),
                   child: Text(
                     widget.optionBuilder(context, index),
-                    style: stylePrimary(context),
+                    style: context.stylePrimary,
                   ),
                 ),
               ),

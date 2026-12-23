@@ -2,13 +2,15 @@ import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
 import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/pages/scroll_page.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
+import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
 import 'package:adair_flutter_lib/utils/snack_bar.dart';
+import 'package:adair_flutter_lib/widgets/min_divider.dart';
+import 'package:adair_flutter_lib/widgets/right_chevron_icon.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/pages/manageable_list_page.dart';
 import 'package:mobile/pages/save_trip_page.dart';
-import 'package:mobile/res/style.dart';
 import 'package:mobile/species_manager.dart';
 import 'package:mobile/trip_manager.dart';
 import 'package:mobile/user_preference_manager.dart';
@@ -20,7 +22,6 @@ import 'package:quiver/strings.dart';
 import '../model/gen/anglers_log.pb.dart';
 import '../utils/protobuf_utils.dart';
 import '../widgets/input_controller.dart';
-import '../widgets/widget.dart';
 import 'form_page.dart';
 import 'species_list_page.dart';
 import 'trip_list_page.dart';
@@ -160,7 +161,7 @@ class _SpeciesCounterPageState extends State<SpeciesCounterPage> {
             child: Center(
               child: Text(
                 _counts[species.id]?.toString() ?? "0",
-                style: stylePrimary(context),
+                style: context.stylePrimary,
               ),
             ),
           ),

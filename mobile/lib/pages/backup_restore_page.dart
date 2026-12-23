@@ -6,10 +6,12 @@ import 'package:adair_flutter_lib/managers/time_manager.dart';
 import 'package:adair_flutter_lib/pages/scroll_page.dart';
 import 'package:adair_flutter_lib/res/anim.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
+import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/utils/date_time.dart';
 import 'package:adair_flutter_lib/utils/dialog.dart';
 import 'package:adair_flutter_lib/widgets/button.dart';
 import 'package:adair_flutter_lib/widgets/checkbox_input.dart';
+import 'package:adair_flutter_lib/widgets/min_divider.dart';
 import 'package:adair_flutter_lib/widgets/transparent_app_bar.dart';
 import 'package:adair_flutter_lib/widgets/watermark_logo.dart';
 import 'package:adair_flutter_lib/wrappers/io_wrapper.dart';
@@ -20,14 +22,12 @@ import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/notification_manager.dart';
 import 'package:mobile/pages/anglers_log_pro_page.dart';
 import 'package:mobile/pages/feedback_page.dart';
-import 'package:mobile/res/style.dart';
 import 'package:mobile/user_preference_manager.dart';
 import 'package:mobile/utils/device_utils.dart';
 import 'package:mobile/widgets/async_feedback.dart';
 import 'package:mobile/widgets/cloud_auth.dart';
 import 'package:mobile/widgets/label_value.dart';
 import 'package:mobile/widgets/warning_container.dart';
-import 'package:mobile/widgets/widget.dart';
 import 'package:quiver/strings.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -310,7 +310,7 @@ class _BackupRestorePageState extends State<_BackupRestorePage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           extra,
-          Text(widget.description, style: stylePrimary(context)),
+          Text(widget.description, style: context.stylePrimary),
           Container(height: paddingDefault),
           Center(
             child: AsyncFeedback(

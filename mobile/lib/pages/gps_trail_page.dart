@@ -1,5 +1,6 @@
 import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/managers/time_manager.dart';
+import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/utils/duration.dart';
 import 'package:adair_flutter_lib/utils/log.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
@@ -9,7 +10,7 @@ import 'package:mobile/body_of_water_manager.dart';
 import 'package:mobile/catch_manager.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/map/symbol_trail.dart';
-import 'package:mobile/res/style.dart';
+import 'package:mobile/res/theme.dart';
 import 'package:mobile/utils/protobuf_utils.dart';
 import 'package:quiver/strings.dart';
 
@@ -83,24 +84,23 @@ class _GpsTrailPageState extends State<GpsTrailPage> {
     );
     var bodyOfWaterWidget = EmptyOr(
       isShowing: isNotEmpty(bodyOfWaterName),
-      builder: (context) =>
-          Text(bodyOfWaterName!, style: stylePrimary(context)),
+      builder: (context) => Text(bodyOfWaterName!, style: context.stylePrimary),
     );
 
     var timestampWidget = Text(
       _trail.elapsedDisplayValue(context) ?? _trail.startDisplayValue(context),
       style: isEmpty(bodyOfWaterName)
-          ? stylePrimary(context)
-          : styleSubtitle(context),
+          ? context.stylePrimary
+          : context.styleSubtitle,
     );
 
     var inProgressWidget = EmptyOr(
       isShowing: _trail.isInProgress,
       builder: (context) => Text(
         L10n.get.app.gpsTrailListPageInProgress,
-        style: styleSuccess(
-          context,
-        ).copyWith(fontSize: styleSubtitle(context).fontSize),
+        style: context.styleSuccess.copyWith(
+          fontSize: context.styleSubtitle.fontSize,
+        ),
       ),
     );
 
@@ -115,7 +115,7 @@ class _GpsTrailPageState extends State<GpsTrailPage> {
         ],
         condensed: true,
       ),
-      style: styleSubtitle(context),
+      style: context.styleSubtitle,
     );
 
     return Column(

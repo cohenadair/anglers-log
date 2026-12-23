@@ -1,4 +1,5 @@
 import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
+import 'package:adair_flutter_lib/res/style.dart';
 import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -102,14 +103,25 @@ extension BuildContexts on BuildContext {
     }
   }
 
+  TextStyle get styleHeadingSmall => Theme.of(this).textTheme.titleSmall!
+      .copyWith(color: stylePrimary.color, fontWeight: fontWeightBold);
+
+  TextStyle get styleNote => stylePrimary.copyWith(fontStyle: FontStyle.italic);
+
+  TextStyle get styleSubtitle => Theme.of(this).textTheme.titleSmall!.copyWith(
+    color: Colors.grey,
+    fontWeight: FontWeight.normal,
+  );
+
+  TextStyle get styleSubtitleDisabled =>
+      styleSubtitle.copyWith(color: Theme.of(this).disabledColor);
+
   @Deprecated("Use AdairFlutterLibAppConfig.colorAppBarContent instead")
   Color get colorAppBarContent =>
       AdairFlutterLibAppConfig.get.colorAppBarContent(isDarkTheme);
 
   Color get colorIconFloatingButton =>
       isDarkTheme ? Colors.white : Colors.black;
-
-  Color get colorGreyAccent => isDarkTheme ? Colors.white38 : Colors.black45;
 
   Color get colorGreyMedium => isDarkTheme ? Colors.white12 : Colors.black12;
 

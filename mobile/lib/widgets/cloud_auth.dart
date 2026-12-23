@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/anim.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
+import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/utils/log.dart';
 import 'package:adair_flutter_lib/widgets/button.dart';
 import 'package:adair_flutter_lib/widgets/enabled_opacity.dart';
@@ -68,7 +69,7 @@ class _CloudAuthState extends State<CloudAuth> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(L10n.get.app.cloudAuthDescription, style: stylePrimary(context)),
+        Text(L10n.get.app.cloudAuthDescription, style: context.stylePrimary),
         Container(height: paddingDefault),
         Center(child: _buildGoogleButton()),
         Center(child: _buildSignInStatus()),
@@ -102,7 +103,7 @@ class _CloudAuthState extends State<CloudAuth> {
         _authState == BackupRestoreAuthState.error
             ? L10n.get.app.cloudAuthError
             : L10n.get.app.cloudAuthNetworkError,
-        style: styleError(context),
+        style: context.styleError,
       ),
     );
   }
@@ -112,16 +113,13 @@ class _CloudAuthState extends State<CloudAuth> {
       key: key,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          L10n.get.app.cloudAuthSignedInAs,
-          style: styleListHeading(context),
-        ),
+        Text(L10n.get.app.cloudAuthSignedInAs, style: context.styleListHeading),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
               _backupRestoreManager.currentUser!.email,
-              style: stylePrimary(context),
+              style: context.stylePrimary,
             ),
             Button(
               text: L10n.get.app.cloudAuthSignOut,

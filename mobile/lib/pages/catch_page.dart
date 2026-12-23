@@ -5,11 +5,13 @@ import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
 import 'package:adair_flutter_lib/utils/string.dart';
 import 'package:adair_flutter_lib/utils/widget.dart';
+import 'package:adair_flutter_lib/widgets/right_chevron_icon.dart';
 import 'package:adair_flutter_lib/widgets/title_text.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/gear_manager.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/pages/gear_page.dart';
+import 'package:mobile/res/theme.dart';
 import 'package:mobile/utils/share_utils.dart';
 import 'package:mobile/widgets/static_fishing_spot_map.dart';
 import 'package:mobile/widgets/tide_details.dart';
@@ -29,7 +31,6 @@ import '../pages/bait_page.dart';
 import '../pages/entity_page.dart';
 import '../pages/save_catch_page.dart';
 import '../res/gen/custom_icons.dart';
-import '../res/style.dart';
 import '../species_manager.dart';
 import '../utils/gear_utils.dart';
 import '../utils/protobuf_utils.dart';
@@ -161,7 +162,7 @@ class CatchPageState extends State<CatchPage> {
   Widget _buildTimeFields() {
     return Padding(
       padding: insetsLeftDefault,
-      child: Text(_formatTimeFields(), style: styleSubtitle(context)),
+      child: Text(_formatTimeFields(), style: context.styleSubtitle),
     );
   }
 
@@ -175,7 +176,7 @@ class CatchPageState extends State<CatchPage> {
 
     return Padding(
       padding: insetsLeftDefault,
-      child: Text(_catch.displayTimeZone, style: styleSubtitle(context)),
+      child: Text(_catch.displayTimeZone, style: context.styleSubtitle),
     );
   }
 

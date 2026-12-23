@@ -46,16 +46,15 @@ void main() {
   });
 
   testWidgets("Title is not set", (tester) async {
-    await tester.pumpWidget(
-      Testable(
-        (_) => RadioInput(
-          optionCount: 3,
-          optionBuilder: (context, i) => "Option $i",
-          onSelect: (_) {},
-        ),
+    final context = await pumpContext(
+      tester,
+      (_) => RadioInput(
+        optionCount: 3,
+        optionBuilder: (context, i) => "Option $i",
+        onSelect: (_) {},
       ),
     );
-    expect(find.headingText(), findsNothing);
+    expect(find.listHeadingText(context), findsNothing);
   });
 
   testWidgets("Change selection", (tester) async {

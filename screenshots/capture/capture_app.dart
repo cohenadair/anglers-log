@@ -10,13 +10,13 @@ import 'package:adair_flutter_lib/managers/subscription_manager.dart';
 import 'package:adair_flutter_lib/utils/firebase_setup.dart';
 import 'package:adair_flutter_lib/widgets/app_bar_dropdown.dart';
 import 'package:adair_flutter_lib/wrappers/path_provider_wrapper.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
-import 'package:mobile/app_manager.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mobile/catch_manager.dart';
 import 'package:mobile/database/sqlite_open_helper.dart';
 import 'package:mobile/firebase_options.dart';
+import 'package:mobile/gps_trail_manager.dart';
 import 'package:mobile/main.dart';
 import 'package:mobile/model/gen/anglers_log.pb.dart';
 import 'package:mobile/pages/calendar_page.dart';
@@ -27,6 +27,7 @@ import 'package:mobile/pages/main_page.dart';
 import 'package:mobile/pages/more_page.dart';
 import 'package:mobile/pages/species_counter_page.dart';
 import 'package:mobile/pages/stats_page.dart';
+import 'package:mobile/report_manager.dart';
 import 'package:mobile/user_preference_manager.dart';
 import 'package:mobile/utils/protobuf_utils.dart';
 import 'package:mobile/utils/report_utils.dart';
@@ -158,9 +159,7 @@ class _AnglersLogCapture implements CaptureApp {
           tester,
           find.byType(MorePage),
           GpsTrailPage(
-            AppManager.get.gpsTrailManager.entity(
-              _seedId(capture["gpsTrail"]),
-            )!,
+            GpsTrailManager.get.entity(_seedId(capture["gpsTrail"]))!,
           ),
         );
       case "species_counter":
@@ -214,7 +213,7 @@ class _AnglersLogCapture implements CaptureApp {
 
   /// Picks [reportId] from the stats page's report dropdown, as a user would.
   Future<void> _selectReport(WidgetTester tester, Id reportId) async {
-    var reportManager = AppManager.get.reportManager;
+    var reportManager = ReportManager.get;
     // Read before opening the dropdown, which shows the same names.
     var name = reportManager.displayName(
       tester.element(find.byType(StatsPage)),

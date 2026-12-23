@@ -1,14 +1,15 @@
 import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
+import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/utils/dialog.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
+import 'package:adair_flutter_lib/widgets/right_chevron_icon.dart';
 import 'package:adair_flutter_lib/wrappers/io_wrapper.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/pages/image_picker_page.dart';
 
 import '../res/dimen.dart';
-import '../res/style.dart';
 import '../widgets/widget.dart';
 import 'button.dart';
 import 'safe_image.dart';
@@ -89,7 +90,7 @@ class ImagePicker extends StatelessWidget {
                             (isMulti
                                 ? L10n.get.app.inputPhotosLabel
                                 : L10n.get.app.inputPhotoLabel),
-                        style: stylePrimary(context),
+                        style: context.stylePrimary,
                       ),
                       RightChevronIcon(),
                     ],

@@ -5,6 +5,7 @@ import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/widgets/animated_visibility.dart';
 import 'package:adair_flutter_lib/widgets/app_color_icon.dart';
+import 'package:adair_flutter_lib/widgets/min_divider.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/res/gen/custom_icons.dart';
@@ -12,7 +13,6 @@ import 'package:mobile/res/theme.dart';
 import 'package:quiver/strings.dart';
 
 import '../model/gen/anglers_log.pb.dart';
-import '../res/style.dart';
 import '../widgets/text.dart';
 import 'button.dart';
 import 'input_controller.dart';
@@ -36,18 +36,6 @@ const iconTrip = Icons.public;
 const iconWaterClarity = CustomIcons.waterClarities;
 
 const animDurationSlow = Duration(milliseconds: 450);
-
-// TODO: Replace with lib version.
-class MinDivider extends StatelessWidget {
-  final Color? color;
-
-  const MinDivider({this.color});
-
-  @override
-  Widget build(BuildContext context) {
-    return Divider(height: 1, color: color);
-  }
-}
 
 class HeadingDivider extends StatelessWidget {
   final String text;
@@ -84,7 +72,7 @@ class HeadingDivider extends StatelessWidget {
             bottom: false,
             child: Row(
               children: [
-                Expanded(child: Text(text, style: styleListHeading(context))),
+                Expanded(child: Text(text, style: context.styleListHeading)),
                 trailing ?? const SizedBox(),
               ],
             ),
@@ -183,13 +171,6 @@ class GreyAccentIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Icon(data, color: context.colorGreyAccent);
-  }
-}
-
-class RightChevronIcon extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return const GreyAccentIcon(Icons.chevron_right);
   }
 }
 

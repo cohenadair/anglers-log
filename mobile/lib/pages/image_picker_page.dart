@@ -8,6 +8,7 @@ import 'package:adair_flutter_lib/managers/permissions_manager.dart';
 import 'package:adair_flutter_lib/managers/time_manager.dart';
 import 'package:adair_flutter_lib/res/anim.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
+import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/utils/log.dart';
 import 'package:adair_flutter_lib/utils/snack_bar.dart';
 import 'package:adair_flutter_lib/widgets/button.dart';
@@ -31,7 +32,6 @@ import 'package:timezone/timezone.dart';
 import '../model/gen/anglers_log.pb.dart';
 import '../res/dimen.dart';
 import '../res/gen/custom_icons.dart';
-import '../res/style.dart';
 import '../widgets/button.dart';
 import '../widgets/empty_list_placeholder.dart';
 import '../widgets/our_bottom_sheet.dart';
@@ -556,7 +556,7 @@ class ImagePickerPageState extends State<ImagePickerPage> {
             _selectedIndexes.length,
             snapshot.hasData ? snapshot.data! : 0,
           ),
-          style: stylePrimary(context),
+          style: context.stylePrimary,
         ),
       ),
     );

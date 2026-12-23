@@ -1,4 +1,5 @@
 import 'package:adair_flutter_lib/l10n/l10n.dart';
+import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/widgets/widget.dart';
@@ -6,7 +7,6 @@ import 'package:mobile/widgets/widget.dart';
 import '../body_of_water_manager.dart';
 import '../model/gen/anglers_log.pb.dart';
 import '../pages/manageable_list_page.dart';
-import '../res/style.dart';
 import 'save_body_of_water_page.dart';
 
 class BodyOfWaterListPage extends StatelessWidget {
@@ -25,7 +25,7 @@ class BodyOfWaterListPage extends StatelessWidget {
           Text(L10n.get.app.bodyOfWaterListPageTitle(bodies.length)),
       forceCenterTitle: !_isPicking,
       itemBuilder: (context, body) => ManageableListPageItemModel(
-        child: Text(body.name, style: stylePrimary(context)),
+        child: Text(body.name, style: context.stylePrimary),
       ),
       searchDelegate: ManageableListPageSearchDelegate(
         hint: L10n.get.app.bodyOfWaterListPageSearchHint,

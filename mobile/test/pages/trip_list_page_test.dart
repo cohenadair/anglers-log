@@ -1,3 +1,4 @@
+import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:fixnum/fixnum.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -72,10 +73,10 @@ void main() {
     ).thenReturn([defaultTrip()]);
     when(managers.tripManager.numberOfCatches(any)).thenReturn(0);
 
-    await pumpContext(tester, (_) => const TripListPage());
+    final context = await pumpContext(tester, (_) => const TripListPage());
     expect(
       findFirst<ManageableListImageItem>(tester).subtitle2Style!.color,
-      Colors.red,
+      context.colorError,
     );
     expect(find.text("Skunked"), findsOneWidget);
   });

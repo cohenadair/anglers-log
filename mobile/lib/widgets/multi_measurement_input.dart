@@ -1,5 +1,6 @@
 import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
+import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/widgets/chip_button.dart';
 import 'package:adair_flutter_lib/widgets/text_input.dart';
 import 'package:material_ui/material_ui.dart';
@@ -8,7 +9,6 @@ import 'package:mobile/widgets/chip_list.dart';
 
 import '../model/fraction.dart';
 import '../model/gen/anglers_log.pb.dart';
-import '../res/style.dart';
 import '../user_preference_manager.dart';
 import '../utils/protobuf_utils.dart';
 import 'input_controller.dart';
@@ -106,7 +106,7 @@ class MultiMeasurementInput extends StatelessWidget {
 
         inchesLabel = Text(
           Unit.inches.shorthandDisplayName(context),
-          style: styleSecondary(context),
+          style: context.styleSecondary,
         );
       } else if (spec.fractionUnit != null) {
         imperialFractionInput = Expanded(

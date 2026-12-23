@@ -1,8 +1,9 @@
 import 'package:adair_flutter_lib/l10n/l10n.dart';
+import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:collection/collection.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
-import 'package:mobile/res/style.dart';
+import 'package:mobile/res/theme.dart';
 import 'package:mobile/utils/catch_utils.dart';
 import 'package:quiver/strings.dart';
 
@@ -79,10 +80,10 @@ class TripListPage extends StatelessWidget {
 
     var numberOfCatches = tripManager.numberOfCatches(trip);
     var subtitle2 = formatNumberOfCatches(context, numberOfCatches);
-    var subtitle2Style = styleSuccess(context);
+    var subtitle2Style = context.styleSuccess;
     if (numberOfCatches <= 0) {
       subtitle2 = L10n.get.app.tripSkunked;
-      subtitle2Style = styleError(context);
+      subtitle2Style = context.styleError;
     }
 
     return ManageableListPageItemModel(
@@ -92,7 +93,7 @@ class TripListPage extends StatelessWidget {
         subtitle: subtitle,
         subtitle2: subtitle2,
         subtitle2Style: subtitle2Style.copyWith(
-          fontSize: styleSubtitle(context).fontSize,
+          fontSize: context.styleSubtitle.fontSize,
         ),
       ),
     );

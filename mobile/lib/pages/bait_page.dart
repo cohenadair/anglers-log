@@ -1,4 +1,5 @@
 import 'package:adair_flutter_lib/res/dimen.dart';
+import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
 import 'package:adair_flutter_lib/widgets/title_text.dart';
 import 'package:material_ui/material_ui.dart';
@@ -9,7 +10,6 @@ import '../entity_manager.dart';
 import '../model/gen/anglers_log.pb.dart';
 import '../pages/entity_page.dart';
 import '../pages/save_bait_page.dart';
-import '../res/style.dart';
 import '../utils/protobuf_utils.dart';
 import '../widgets/bait_variant_list_input.dart';
 import '../widgets/widget.dart';
@@ -75,7 +75,7 @@ class BaitPageState extends State<BaitPage> {
 
     return Padding(
       padding: insetsHorizontalDefault,
-      child: Text(baitCategory.name, style: styleListHeading(context)),
+      child: Text(baitCategory.name, style: context.styleListHeading),
     );
   }
 

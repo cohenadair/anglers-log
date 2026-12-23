@@ -1,14 +1,14 @@
+import 'package:adair_flutter_lib/res/theme.dart';
+import 'package:adair_flutter_lib/widgets/min_divider.dart';
 import 'package:adair_flutter_lib/widgets/text_input.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/model/gen/anglers_log.pb.dart';
 import 'package:mobile/pages/species_list_page.dart';
-import 'package:mobile/res/style.dart';
 import 'package:mobile/utils/protobuf_utils.dart';
 import 'package:mobile/widgets/input_controller.dart';
 import 'package:mobile/widgets/list_item.dart';
 import 'package:mobile/widgets/quantity_picker_input.dart';
-import 'package:mobile/widgets/widget.dart';
 import 'package:mockito/mockito.dart';
 
 import '../../../../adair-flutter-lib/test/test_utils/finder.dart';
@@ -88,7 +88,7 @@ void main() {
     expect(children[0] is MinDivider, isTrue);
     expect(
       ((children[1] as ListItem).title as Text).style,
-      styleListHeading(context),
+      context.styleListHeading,
     );
     expect(children[2] is Padding, isTrue);
   });

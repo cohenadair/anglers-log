@@ -1,11 +1,11 @@
 import 'package:adair_flutter_lib/l10n/l10n.dart';
+import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/widgets/widget.dart';
 
 import '../model/gen/anglers_log.pb.dart';
 import '../pages/manageable_list_page.dart';
-import '../res/style.dart';
 import '../water_clarity_manager.dart';
 import 'save_water_clarity_page.dart';
 
@@ -25,7 +25,7 @@ class WaterClarityListPage extends StatelessWidget {
           Text(L10n.get.app.waterClarityListPageTitle(clarities.length)),
       forceCenterTitle: !_isPicking,
       itemBuilder: (context, clarity) => ManageableListPageItemModel(
-        child: Text(clarity.name, style: stylePrimary(context)),
+        child: Text(clarity.name, style: context.stylePrimary),
       ),
       searchDelegate: ManageableListPageSearchDelegate(
         hint: L10n.get.app.waterClarityListPageSearchHint,

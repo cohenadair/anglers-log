@@ -1,4 +1,5 @@
 import 'package:adair_flutter_lib/l10n/l10n.dart';
+import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/utils/dialog.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
@@ -7,7 +8,6 @@ import 'package:mobile/widgets/widget.dart';
 import '../model/gen/anglers_log.pb.dart';
 import '../pages/manageable_list_page.dart';
 import '../pages/save_species_page.dart';
-import '../res/style.dart';
 import '../species_manager.dart';
 
 class SpeciesListPage extends StatelessWidget {
@@ -28,7 +28,7 @@ class SpeciesListPage extends StatelessWidget {
       appBarLeading: appBarLeading,
       forceCenterTitle: pickerSettings == null,
       itemBuilder: (context, species) => ManageableListPageItemModel(
-        child: Text(species.name, style: stylePrimary(context)),
+        child: Text(species.name, style: context.stylePrimary),
       ),
       searchDelegate: ManageableListPageSearchDelegate(
         hint: L10n.get.app.speciesListPageSearchHint,

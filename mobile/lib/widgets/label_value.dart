@@ -1,8 +1,7 @@
 import 'package:adair_flutter_lib/res/dimen.dart';
+import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:quiver/strings.dart';
-
-import '../res/style.dart';
 
 /// A widget that displays a primary label with a secondary label value text.
 /// By default, the label and value are displayed in a [Row]. If [value] is
@@ -29,9 +28,9 @@ class LabelValue extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var title = Text(label, style: labelStyle ?? stylePrimary(context));
+    var title = Text(label, style: labelStyle ?? context.stylePrimary);
 
-    var subtitle = Text(value, style: valueStyle ?? styleSecondary(context));
+    var subtitle = Text(value, style: valueStyle ?? context.styleSecondary);
 
     Widget child;
     if (value.length > _textWrapLength) {

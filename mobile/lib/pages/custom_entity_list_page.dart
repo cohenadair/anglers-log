@@ -1,7 +1,9 @@
 import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/managers/subscription_manager.dart';
+import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
+import 'package:mobile/res/theme.dart';
 import 'package:quiver/strings.dart';
 
 import '../bait_manager.dart';
@@ -11,7 +13,6 @@ import '../gear_manager.dart';
 import '../model/gen/anglers_log.pb.dart';
 import '../pages/manageable_list_page.dart';
 import '../pages/save_custom_entity_page.dart';
-import '../res/style.dart';
 import '../trip_manager.dart';
 import 'anglers_log_pro_page.dart';
 
@@ -33,10 +34,10 @@ class CustomEntityListPage extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(entity.name, style: stylePrimary(context)),
+            Text(entity.name, style: context.stylePrimary),
             isEmpty(entity.description)
                 ? const SizedBox()
-                : Text(entity.description, style: styleSubtitle(context)),
+                : Text(entity.description, style: context.styleSubtitle),
           ],
         ),
       ),

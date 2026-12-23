@@ -1,6 +1,7 @@
 import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/anim.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
+import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/utils/log.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
@@ -14,7 +15,6 @@ import '../model/gen/anglers_log.pb.dart';
 import '../pages/editable_form_page.dart';
 import '../pages/form_page.dart';
 import '../pages/picker_page.dart';
-import '../res/style.dart';
 import '../user_preference_manager.dart';
 import '../utils/atmosphere_utils.dart';
 import '../utils/protobuf_utils.dart';
@@ -66,7 +66,7 @@ class AtmosphereInput extends StatelessWidget {
 
         var firstChild = Text(
           L10n.get.app.inputAtmosphere,
-          style: stylePrimary(context),
+          style: context.stylePrimary,
         );
 
         Widget secondChild;

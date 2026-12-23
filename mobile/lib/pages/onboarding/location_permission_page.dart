@@ -1,12 +1,12 @@
 import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
+import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/widgets/button.dart';
 import 'package:adair_flutter_lib/widgets/watermark_logo.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/utils/widget_utils.dart';
 
-import '../../res/style.dart';
 import '../../utils/permission_utils.dart';
 import 'onboarding_page.dart';
 
@@ -38,7 +38,7 @@ class _LocationPermissionPageState extends State<LocationPermissionPage> {
             L10n.get.app.onboardingJourneyLocationAccessDescription,
             overflow: TextOverflow.visible,
             textAlign: TextAlign.center,
-            style: stylePrimary(context),
+            style: context.stylePrimary,
           ),
         ),
         Container(height: paddingDefault),

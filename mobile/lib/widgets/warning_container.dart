@@ -1,6 +1,6 @@
 import 'package:adair_flutter_lib/res/dimen.dart';
+import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mobile/res/style.dart';
 
 import '../res/dimen.dart';
 
@@ -14,7 +14,7 @@ class WarningContainer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DefaultTextStyle(
-      style: stylePrimary(context).copyWith(color: Colors.black),
+      style: context.stylePrimary.copyWith(color: Colors.black),
       child: Container(
         padding: insetsDefault,
         decoration: BoxDecoration(

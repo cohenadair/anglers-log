@@ -1,6 +1,8 @@
 import 'package:adair_flutter_lib/l10n/l10n.dart';
+import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
+import 'package:mobile/res/theme.dart';
 import 'package:quiver/strings.dart';
 
 import '../body_of_water_manager.dart';
@@ -8,7 +10,6 @@ import '../fishing_spot_manager.dart';
 import '../model/gen/anglers_log.pb.dart';
 import '../pages/manageable_list_page.dart';
 import '../pages/save_fishing_spot_page.dart';
-import '../res/style.dart';
 import '../utils/sectioned_list_model.dart';
 import '../utils/string_utils.dart';
 import '../widgets/widget.dart';
@@ -115,10 +116,10 @@ class _FishingSpotListPageState extends State<FishingSpotListPage> {
         children: [
           Text(
             isNotEmpty(fishingSpot.name) ? fishingSpot.name : latLngString,
-            style: stylePrimary(context),
+            style: context.stylePrimary,
           ),
           isNotEmpty(fishingSpot.name)
-              ? Text(latLngString, style: styleSubtitle(context))
+              ? Text(latLngString, style: context.styleSubtitle)
               : const SizedBox(),
         ],
       ),

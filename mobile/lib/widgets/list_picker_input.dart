@@ -1,6 +1,7 @@
 import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/managers/subscription_manager.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
+import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
@@ -8,7 +9,6 @@ import 'package:quiver/strings.dart';
 
 import '../pages/manageable_list_page.dart';
 import '../pages/picker_page.dart';
-import '../res/style.dart';
 import '../widgets/radio_input.dart';
 import 'detail_input.dart';
 import 'input_controller.dart';
@@ -102,11 +102,11 @@ class ListPickerInput extends StatelessWidget {
           : value!;
     }
 
-    Widget titleWidget = Text(titleText, style: stylePrimary(context));
+    Widget titleWidget = Text(titleText, style: context.stylePrimary);
     Widget valueWidget = Text(
       valueText,
       textAlign: TextAlign.right,
-      style: styleSecondary(context),
+      style: context.styleSecondary,
     );
     if (isEmpty(title)) {
       titleWidget = Expanded(child: titleWidget);

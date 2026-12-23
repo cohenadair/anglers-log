@@ -3,11 +3,11 @@ import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/widgets/app_color_icon.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
+import 'package:mobile/res/theme.dart';
 import 'package:quiver/strings.dart';
 
 import '../model/gen/anglers_log.pb.dart';
 import '../res/gen/custom_icons.dart';
-import '../res/style.dart';
 import '../utils/protobuf_utils.dart';
 import 'multi_measurement_input.dart';
 
@@ -165,7 +165,7 @@ class _Item extends StatelessWidget {
             : Text(
                 subtitle!,
                 textAlign: TextAlign.center,
-                style: styleSubtitle(context),
+                style: context.styleSubtitle,
                 overflow: TextOverflow.visible,
               ),
       ],

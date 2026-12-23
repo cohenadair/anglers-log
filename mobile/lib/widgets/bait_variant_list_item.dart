@@ -1,4 +1,5 @@
 import 'package:adair_flutter_lib/utils/page.dart';
+import 'package:adair_flutter_lib/widgets/right_chevron_icon.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../bait_manager.dart';
@@ -8,7 +9,6 @@ import '../pages/bait_variant_page.dart';
 import '../pages/save_bait_variant_page.dart';
 import '../utils/catch_utils.dart';
 import 'list_item.dart';
-import 'widget.dart';
 
 class BaitVariantListItem extends StatelessWidget {
   final BaitVariant variant;

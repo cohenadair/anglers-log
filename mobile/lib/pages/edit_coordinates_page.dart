@@ -1,10 +1,11 @@
 import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
+import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/location_monitor.dart';
 import 'package:mobile/pages/details_map_page.dart';
-import 'package:mobile/res/style.dart';
+import 'package:mobile/res/theme.dart';
 import 'package:mobile/utils/protobuf_utils.dart';
 import 'package:mobile/utils/string_utils.dart';
 
@@ -84,12 +85,12 @@ class _EditCoordinatesPageState extends State<EditCoordinatesPage> {
             lat: _fishingSpot.lat,
             lng: _fishingSpot.lng,
           ),
-          style: stylePrimary(context),
+          style: context.stylePrimary,
         ),
         Container(height: paddingDefault),
         Text(
           L10n.get.app.editCoordinatesHint,
-          style: styleSubtitle(context),
+          style: context.styleSubtitle,
           textAlign: TextAlign.center,
         ),
       ],
