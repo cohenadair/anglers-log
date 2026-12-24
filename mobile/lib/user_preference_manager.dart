@@ -5,11 +5,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mobile/utils/atmosphere_utils.dart';
 import 'package:quiver/strings.dart';
 
+import 'database_preference_manager.dart';
 import 'model/gen/anglers_log.pb.dart';
-import 'preference_manager.dart';
 import 'utils/catch_utils.dart';
 
-class UserPreferenceManager extends PreferenceManager {
+class UserPreferenceManager extends DatabasePreferenceManager {
   static var _instance = UserPreferenceManager._();
 
   static UserPreferenceManager get get => _instance;

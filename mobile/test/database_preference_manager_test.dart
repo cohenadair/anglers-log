@@ -2,14 +2,14 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mobile/database_preference_manager.dart';
 import 'package:mobile/model/gen/anglers_log.pb.dart';
-import 'package:mobile/preference_manager.dart';
 import 'package:mobile/utils/protobuf_utils.dart';
 import 'package:mockito/mockito.dart';
 
 import 'mocks/stubbed_managers.dart';
 
-class TestPreferenceManager extends PreferenceManager {
+class TestPreferenceManager extends DatabasePreferenceManager {
   TestPreferenceManager();
 
   @override
@@ -126,6 +126,34 @@ void main() {
       expect(called, isTrue);
       sub.cancel();
     });
+  });
+
+  test("Changes are written to and deleted from the database", () {
+    preferenceManager.testInt = 10;
+    verify(
+      managers.localDatabaseManager.insertOrReplace("test_preference", {
+        "id": "test_int",
+        "value": "10",
+      }),
+    ).called(1);
+
+    preferenceManager.testInt = null;
+    verify(
+      managers.localDatabaseManager.delete(
+        "test_preference",
+        where: "id = ?",
+        whereArgs: ["test_int"],
+      ),
+    ).called(1);
+  });
+
+  test("init replaces values that are no longer in the database", () async {
+    when(
+      managers.localDatabaseManager.fetchAll(any),
+    ).thenAnswer((_) => Future.value([]));
+    preferenceManager.testInt = 10;
+    await preferenceManager.init();
+    expect(preferenceManager.testInt, isNull);
   });
 
   test("Id", () {

@@ -38,7 +38,6 @@ import 'package:mobile/method_manager.dart';
 import 'package:mobile/model/gen/anglers_log.pb.dart';
 import 'package:mobile/notification_manager.dart';
 import 'package:mobile/poll_manager.dart';
-import 'package:mobile/preference_manager.dart';
 import 'package:mobile/properties_manager.dart';
 import 'package:mobile/region_manager.dart';
 import 'package:mobile/report_manager.dart';
@@ -110,7 +109,6 @@ Trip_CatchesPerEntity newInputItemShim(dynamic pickerItem) =>
 @GenerateMocks([NotificationManager])
 @GenerateMocks([PlatformException])
 @GenerateMocks([PollManager])
-@GenerateMocks([PreferenceManager])
 @GenerateMocks([PropertiesManager])
 @GenerateMocks([ReportManager])
 @GenerateMocks([SpeciesManager])

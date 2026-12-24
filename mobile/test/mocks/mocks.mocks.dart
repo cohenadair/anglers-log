@@ -10,12 +10,12 @@ import 'dart:typed_data' as _i33;
 import 'dart:ui' as _i56;
 
 import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as _i40;
-import 'package:adair_flutter_lib/model/gen/adair_flutter_lib.pb.dart' as _i66;
-import 'package:adair_flutter_lib/utils/validator.dart' as _i87;
+import 'package:adair_flutter_lib/model/gen/adair_flutter_lib.pb.dart' as _i65;
+import 'package:adair_flutter_lib/utils/validator.dart' as _i86;
 import 'package:adair_flutter_lib/wrappers/local_notifications_wrapper.dart'
-    as _i73;
+    as _i72;
 import 'package:adair_flutter_lib/wrappers/permission_handler_wrapper.dart'
-    as _i77;
+    as _i76;
 import 'package:cupertino_ui/cupertino_ui.dart' as _i27;
 import 'package:device_info_plus/src/model/android_device_info.dart' as _i4;
 import 'package:fixnum/fixnum.dart' as _i20;
@@ -31,7 +31,7 @@ import 'package:googleapis_auth/googleapis_auth.dart' as _i7;
 import 'package:http/http.dart' as _i8;
 import 'package:listen/src/listen.dart' as _i50;
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart' as _i16;
-import 'package:material_ui/material_ui.dart' as _i65;
+import 'package:material_ui/material_ui.dart' as _i64;
 import 'package:mobile/angler_manager.dart' as _i28;
 import 'package:mobile/app_manager.dart' as _i31;
 import 'package:mobile/atmosphere_fetcher.dart' as _i32;
@@ -41,7 +41,7 @@ import 'package:mobile/bait_manager.dart' as _i36;
 import 'package:mobile/body_of_water_manager.dart' as _i37;
 import 'package:mobile/catch_manager.dart' as _i38;
 import 'package:mobile/custom_entity_manager.dart' as _i39;
-import 'package:mobile/database/legacy_importer.dart' as _i85;
+import 'package:mobile/database/legacy_importer.dart' as _i84;
 import 'package:mobile/entity_manager.dart' as _i30;
 import 'package:mobile/fishing_license_manager.dart' as _i42;
 import 'package:mobile/fishing_spot_manager.dart' as _i43;
@@ -51,61 +51,60 @@ import 'package:mobile/image_manager.dart' as _i48;
 import 'package:mobile/local_database_manager.dart' as _i51;
 import 'package:mobile/location_data_fetcher.dart' as _i52;
 import 'package:mobile/location_monitor.dart' as _i53;
-import 'package:mobile/map/map_controller.dart' as _i75;
-import 'package:mobile/map/map_type.dart' as _i76;
+import 'package:mobile/map/map_controller.dart' as _i74;
+import 'package:mobile/map/map_type.dart' as _i75;
 import 'package:mobile/method_manager.dart' as _i54;
 import 'package:mobile/model/gen/anglers_log.pb.dart' as _i3;
 import 'package:mobile/model/gen/user_polls.pb.dart' as _i58;
 import 'package:mobile/notification_manager.dart' as _i55;
-import 'package:mobile/pages/manageable_list_page.dart' as _i94;
+import 'package:mobile/pages/manageable_list_page.dart' as _i93;
 import 'package:mobile/poll_manager.dart' as _i57;
-import 'package:mobile/preference_manager.dart' as _i59;
-import 'package:mobile/properties_manager.dart' as _i60;
-import 'package:mobile/region_manager.dart' as _i79;
-import 'package:mobile/report_manager.dart' as _i61;
-import 'package:mobile/species_manager.dart' as _i62;
-import 'package:mobile/trip_manager.dart' as _i63;
-import 'package:mobile/user_preference_manager.dart' as _i64;
-import 'package:mobile/water_clarity_manager.dart' as _i67;
+import 'package:mobile/properties_manager.dart' as _i59;
+import 'package:mobile/region_manager.dart' as _i78;
+import 'package:mobile/report_manager.dart' as _i60;
+import 'package:mobile/species_manager.dart' as _i61;
+import 'package:mobile/trip_manager.dart' as _i62;
+import 'package:mobile/user_preference_manager.dart' as _i63;
+import 'package:mobile/water_clarity_manager.dart' as _i66;
 import 'package:mobile/widgets/fetch_input_header.dart' as _i6;
 import 'package:mobile/widgets/input_controller.dart' as _i26;
-import 'package:mobile/widgets/quantity_picker_input.dart' as _i93;
-import 'package:mobile/wrappers/csv_wrapper.dart' as _i68;
+import 'package:mobile/widgets/quantity_picker_input.dart' as _i92;
+import 'package:mobile/wrappers/csv_wrapper.dart' as _i67;
 import 'package:mobile/wrappers/drive_api_wrapper.dart' as _i41;
-import 'package:mobile/wrappers/exif_wrapper.dart' as _i69;
+import 'package:mobile/wrappers/exif_wrapper.dart' as _i68;
 import 'package:mobile/wrappers/geolocator_wrapper.dart' as _i45;
-import 'package:mobile/wrappers/google_sign_in_wrapper.dart' as _i70;
-import 'package:mobile/wrappers/image_compress_wrapper.dart' as _i71;
-import 'package:mobile/wrappers/isolates_wrapper.dart' as _i72;
-import 'package:mobile/wrappers/mapbox_wrapper.dart' as _i74;
-import 'package:mobile/wrappers/photo_manager_wrapper.dart' as _i78;
-import 'package:mobile/wrappers/region_settings_wrapper.dart' as _i80;
-import 'package:mobile/wrappers/services_wrapper.dart' as _i81;
+import 'package:mobile/wrappers/google_sign_in_wrapper.dart' as _i69;
+import 'package:mobile/wrappers/image_compress_wrapper.dart' as _i70;
+import 'package:mobile/wrappers/isolates_wrapper.dart' as _i71;
+import 'package:mobile/wrappers/mapbox_wrapper.dart' as _i73;
+import 'package:mobile/wrappers/photo_manager_wrapper.dart' as _i77;
+import 'package:mobile/wrappers/region_settings_wrapper.dart' as _i79;
+import 'package:mobile/wrappers/services_wrapper.dart' as _i80;
 import 'package:mockito/mockito.dart' as _i1;
 import 'package:mockito/src/dummies.dart' as _i29;
 import 'package:native_exif/native_exif.dart' as _i14;
-import 'package:package_info_plus/package_info_plus.dart' as _i90;
+import 'package:package_info_plus/package_info_plus.dart' as _i89;
 import 'package:photo_manager/photo_manager.dart' as _i21;
 import 'package:protobuf/protobuf.dart' as _i19;
-import 'package:purchases_flutter/models/entitlement_info_wrapper.dart' as _i82;
+import 'package:purchases_flutter/models/entitlement_info_wrapper.dart' as _i81;
 import 'package:purchases_flutter/models/entitlement_infos_wrapper.dart'
     as _i25;
-import 'package:purchases_flutter/models/offering_wrapper.dart' as _i88;
-import 'package:purchases_flutter/models/package_wrapper.dart' as _i89;
+import 'package:purchases_flutter/models/offering_wrapper.dart' as _i87;
+import 'package:purchases_flutter/models/package_wrapper.dart' as _i88;
 import 'package:purchases_flutter/models/presented_offering_context_wrapper.dart'
     as _i24;
-import 'package:purchases_flutter/models/store.dart' as _i83;
-import 'package:purchases_flutter/models/store_transaction.dart' as _i91;
+import 'package:purchases_flutter/models/store.dart' as _i82;
+import 'package:purchases_flutter/models/store_transaction.dart' as _i90;
 import 'package:purchases_flutter/models/subscription_info_wrapper.dart'
-    as _i92;
-import 'package:purchases_flutter/models/verification_result.dart' as _i84;
+    as _i91;
+import 'package:purchases_flutter/models/verification_result.dart' as _i83;
 import 'package:purchases_flutter/object_wrappers.dart' as _i23;
-import 'package:purchases_flutter/purchases_flutter.dart' as _i86;
+import 'package:purchases_flutter/purchases_flutter.dart' as _i85;
 import 'package:region_settings/region_settings.dart' as _i17;
 import 'package:sqflite/sqflite.dart' as _i22;
 import 'package:timezone/timezone.dart' as _i5;
 
-import 'mocks.dart' as _i95;
+import 'mocks.dart' as _i94;
 
 // ignore_for_file: type=lint
 // ignore_for_file: avoid_redundant_argument_values
@@ -7573,131 +7572,10 @@ class MockPollManager extends _i1.Mock implements _i57.PollManager {
           as _i2.Future<bool>);
 }
 
-/// A class which mocks [PreferenceManager].
-///
-/// See the documentation for Mockito's code generation for more information.
-class MockPreferenceManager extends _i1.Mock implements _i59.PreferenceManager {
-  MockPreferenceManager() {
-    _i1.throwOnMissingStub(this);
-  }
-
-  @override
-  String get tableName =>
-      (super.noSuchMethod(
-            Invocation.getter(#tableName),
-            returnValue: _i29.dummyValue<String>(
-              this,
-              Invocation.getter(#tableName),
-            ),
-          )
-          as String);
-
-  @override
-  Map<String, dynamic> get preferences =>
-      (super.noSuchMethod(
-            Invocation.getter(#preferences),
-            returnValue: <String, dynamic>{},
-          )
-          as Map<String, dynamic>);
-
-  @override
-  _i2.Stream<String> get stream =>
-      (super.noSuchMethod(
-            Invocation.getter(#stream),
-            returnValue: _i2.Stream<String>.empty(),
-          )
-          as _i2.Stream<String>);
-
-  @override
-  _i2.Future<void> init() =>
-      (super.noSuchMethod(
-            Invocation.method(#init, []),
-            returnValue: _i2.Future<void>.value(),
-            returnValueForMissingStub: _i2.Future<void>.value(),
-          )
-          as _i2.Future<void>);
-
-  @override
-  void notify(String? key) => super.noSuchMethod(
-    Invocation.method(#notify, [key]),
-    returnValueForMissingStub: null,
-  );
-
-  @override
-  _i2.Future<void> put(String? key, dynamic value) =>
-      (super.noSuchMethod(
-            Invocation.method(#put, [key, value]),
-            returnValue: _i2.Future<void>.value(),
-            returnValueForMissingStub: _i2.Future<void>.value(),
-          )
-          as _i2.Future<void>);
-
-  @override
-  void putLocal(String? key, dynamic value) => super.noSuchMethod(
-    Invocation.method(#putLocal, [key, value]),
-    returnValueForMissingStub: null,
-  );
-
-  @override
-  List<String> stringList(String? key) =>
-      (super.noSuchMethod(
-            Invocation.method(#stringList, [key]),
-            returnValue: <String>[],
-          )
-          as List<String>);
-
-  @override
-  _i2.Future<void> putId(String? key, _i3.Id? value) =>
-      (super.noSuchMethod(
-            Invocation.method(#putId, [key, value]),
-            returnValue: _i2.Future<void>.value(),
-            returnValueForMissingStub: _i2.Future<void>.value(),
-          )
-          as _i2.Future<void>);
-
-  @override
-  _i3.Id? id(String? key) =>
-      (super.noSuchMethod(Invocation.method(#id, [key])) as _i3.Id?);
-
-  @override
-  _i2.Future<void> putIdCollection(String? key, Iterable<_i3.Id>? value) =>
-      (super.noSuchMethod(
-            Invocation.method(#putIdCollection, [key, value]),
-            returnValue: _i2.Future<void>.value(),
-            returnValueForMissingStub: _i2.Future<void>.value(),
-          )
-          as _i2.Future<void>);
-
-  @override
-  List<_i3.Id> idList(String? key) =>
-      (super.noSuchMethod(
-            Invocation.method(#idList, [key]),
-            returnValue: <_i3.Id>[],
-          )
-          as List<_i3.Id>);
-
-  @override
-  Map<_i3.Id, T> idMap<T>(String? key) =>
-      (super.noSuchMethod(
-            Invocation.method(#idMap, [key]),
-            returnValue: <_i3.Id, T>{},
-          )
-          as Map<_i3.Id, T>);
-
-  @override
-  _i2.Future<void> putIdMap<T>(String? key, Map<_i3.Id, T>? value) =>
-      (super.noSuchMethod(
-            Invocation.method(#putIdMap, [key, value]),
-            returnValue: _i2.Future<void>.value(),
-            returnValueForMissingStub: _i2.Future<void>.value(),
-          )
-          as _i2.Future<void>);
-}
-
 /// A class which mocks [PropertiesManager].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockPropertiesManager extends _i1.Mock implements _i60.PropertiesManager {
+class MockPropertiesManager extends _i1.Mock implements _i59.PropertiesManager {
   MockPropertiesManager() {
     _i1.throwOnMissingStub(this);
   }
@@ -7761,7 +7639,7 @@ class MockPropertiesManager extends _i1.Mock implements _i60.PropertiesManager {
 /// A class which mocks [ReportManager].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockReportManager extends _i1.Mock implements _i61.ReportManager {
+class MockReportManager extends _i1.Mock implements _i60.ReportManager {
   MockReportManager() {
     _i1.throwOnMissingStub(this);
   }
@@ -8126,7 +8004,7 @@ class MockReportManager extends _i1.Mock implements _i61.ReportManager {
 /// A class which mocks [SpeciesManager].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockSpeciesManager extends _i1.Mock implements _i62.SpeciesManager {
+class MockSpeciesManager extends _i1.Mock implements _i61.SpeciesManager {
   MockSpeciesManager() {
     _i1.throwOnMissingStub(this);
   }
@@ -8480,7 +8358,7 @@ class MockSpeciesManager extends _i1.Mock implements _i62.SpeciesManager {
 /// A class which mocks [TripManager].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockTripManager extends _i1.Mock implements _i63.TripManager {
+class MockTripManager extends _i1.Mock implements _i62.TripManager {
   MockTripManager() {
     _i1.throwOnMissingStub(this);
   }
@@ -8881,7 +8759,7 @@ class MockTripManager extends _i1.Mock implements _i63.TripManager {
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockUserPreferenceManager extends _i1.Mock
-    implements _i64.UserPreferenceManager {
+    implements _i63.UserPreferenceManager {
   MockUserPreferenceManager() {
     _i1.throwOnMissingStub(this);
   }
@@ -9169,12 +9047,12 @@ class MockUserPreferenceManager extends _i1.Mock
           as bool);
 
   @override
-  _i65.ThemeMode get themeMode =>
+  _i64.ThemeMode get themeMode =>
       (super.noSuchMethod(
             Invocation.getter(#themeMode),
-            returnValue: _i65.ThemeMode.system,
+            returnValue: _i64.ThemeMode.system,
           )
-          as _i65.ThemeMode);
+          as _i64.ThemeMode);
 
   @override
   Map<_i3.Id, int> get speciesCounter =>
@@ -9640,7 +9518,7 @@ class MockUserPreferenceManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  _i2.Future<void> setStatsDateRange(_i66.DateRange? dateRange) =>
+  _i2.Future<void> setStatsDateRange(_i65.DateRange? dateRange) =>
       (super.noSuchMethod(
             Invocation.method(#setStatsDateRange, [dateRange]),
             returnValue: _i2.Future<void>.value(),
@@ -9649,7 +9527,7 @@ class MockUserPreferenceManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  _i2.Future<void> setThemeMode(_i65.ThemeMode? themeMode) =>
+  _i2.Future<void> setThemeMode(_i64.ThemeMode? themeMode) =>
       (super.noSuchMethod(
             Invocation.method(#setThemeMode, [themeMode]),
             returnValue: _i2.Future<void>.value(),
@@ -9703,33 +9581,32 @@ class MockUserPreferenceManager extends _i1.Mock
           as _i2.Future<void>);
 
   @override
-  void notify(String? key) => super.noSuchMethod(
-    Invocation.method(#notify, [key]),
-    returnValueForMissingStub: null,
-  );
+  _i2.Future<Map<String, dynamic>> load() =>
+      (super.noSuchMethod(
+            Invocation.method(#load, []),
+            returnValue: _i2.Future<Map<String, dynamic>>.value(
+              <String, dynamic>{},
+            ),
+          )
+          as _i2.Future<Map<String, dynamic>>);
 
   @override
-  _i2.Future<void> put(String? key, dynamic value) =>
+  _i2.Future<void> save(String? key, dynamic value) =>
       (super.noSuchMethod(
-            Invocation.method(#put, [key, value]),
+            Invocation.method(#save, [key, value]),
             returnValue: _i2.Future<void>.value(),
             returnValueForMissingStub: _i2.Future<void>.value(),
           )
           as _i2.Future<void>);
 
   @override
-  void putLocal(String? key, dynamic value) => super.noSuchMethod(
-    Invocation.method(#putLocal, [key, value]),
-    returnValueForMissingStub: null,
-  );
-
-  @override
-  List<String> stringList(String? key) =>
+  _i2.Future<void> delete(String? key) =>
       (super.noSuchMethod(
-            Invocation.method(#stringList, [key]),
-            returnValue: <String>[],
+            Invocation.method(#delete, [key]),
+            returnValue: _i2.Future<void>.value(),
+            returnValueForMissingStub: _i2.Future<void>.value(),
           )
-          as List<String>);
+          as _i2.Future<void>);
 
   @override
   _i2.Future<void> putId(String? key, _i3.Id? value) =>
@@ -9777,13 +9654,54 @@ class MockUserPreferenceManager extends _i1.Mock
             returnValueForMissingStub: _i2.Future<void>.value(),
           )
           as _i2.Future<void>);
+
+  @override
+  _i2.Future<void> put(String? key, dynamic value) =>
+      (super.noSuchMethod(
+            Invocation.method(#put, [key, value]),
+            returnValue: _i2.Future<void>.value(),
+            returnValueForMissingStub: _i2.Future<void>.value(),
+          )
+          as _i2.Future<void>);
+
+  @override
+  _i2.Future<void> putLocal(String? key, dynamic value) =>
+      (super.noSuchMethod(
+            Invocation.method(#putLocal, [key, value]),
+            returnValue: _i2.Future<void>.value(),
+            returnValueForMissingStub: _i2.Future<void>.value(),
+          )
+          as _i2.Future<void>);
+
+  @override
+  void notify(String? key) => super.noSuchMethod(
+    Invocation.method(#notify, [key]),
+    returnValueForMissingStub: null,
+  );
+
+  @override
+  List<String> stringList(String? key) =>
+      (super.noSuchMethod(
+            Invocation.method(#stringList, [key]),
+            returnValue: <String>[],
+          )
+          as List<String>);
+
+  @override
+  _i2.Future<void> onSignOut() =>
+      (super.noSuchMethod(
+            Invocation.method(#onSignOut, []),
+            returnValue: _i2.Future<void>.value(),
+            returnValueForMissingStub: _i2.Future<void>.value(),
+          )
+          as _i2.Future<void>);
 }
 
 /// A class which mocks [WaterClarityManager].
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockWaterClarityManager extends _i1.Mock
-    implements _i67.WaterClarityManager {
+    implements _i66.WaterClarityManager {
   MockWaterClarityManager() {
     _i1.throwOnMissingStub(this);
   }
@@ -10152,7 +10070,7 @@ class MockWaterClarityManager extends _i1.Mock
 /// A class which mocks [CsvWrapper].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockCsvWrapper extends _i1.Mock implements _i68.CsvWrapper {
+class MockCsvWrapper extends _i1.Mock implements _i67.CsvWrapper {
   MockCsvWrapper() {
     _i1.throwOnMissingStub(this);
   }
@@ -10172,7 +10090,7 @@ class MockCsvWrapper extends _i1.Mock implements _i68.CsvWrapper {
 /// A class which mocks [ExifWrapper].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockExifWrapper extends _i1.Mock implements _i69.ExifWrapper {
+class MockExifWrapper extends _i1.Mock implements _i68.ExifWrapper {
   MockExifWrapper() {
     _i1.throwOnMissingStub(this);
   }
@@ -10202,7 +10120,7 @@ class MockGlobalKey<T extends _i27.State<_i27.StatefulWidget>> extends _i1.Mock
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockGoogleSignInWrapper extends _i1.Mock
-    implements _i70.GoogleSignInWrapper {
+    implements _i69.GoogleSignInWrapper {
   MockGoogleSignInWrapper() {
     _i1.throwOnMissingStub(this);
   }
@@ -10254,7 +10172,7 @@ class MockGoogleSignInWrapper extends _i1.Mock
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockImageCompressWrapper extends _i1.Mock
-    implements _i71.ImageCompressWrapper {
+    implements _i70.ImageCompressWrapper {
   MockImageCompressWrapper() {
     _i1.throwOnMissingStub(this);
   }
@@ -10271,7 +10189,7 @@ class MockImageCompressWrapper extends _i1.Mock
 /// A class which mocks [IsolatesWrapper].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockIsolatesWrapper extends _i1.Mock implements _i72.IsolatesWrapper {
+class MockIsolatesWrapper extends _i1.Mock implements _i71.IsolatesWrapper {
   MockIsolatesWrapper() {
     _i1.throwOnMissingStub(this);
   }
@@ -10292,7 +10210,7 @@ class MockIsolatesWrapper extends _i1.Mock implements _i72.IsolatesWrapper {
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockLocalNotificationsWrapper extends _i1.Mock
-    implements _i73.LocalNotificationsWrapper {
+    implements _i72.LocalNotificationsWrapper {
   MockLocalNotificationsWrapper() {
     _i1.throwOnMissingStub(this);
   }
@@ -13265,7 +13183,7 @@ class MockScaleBarSettingsInterface extends _i1.Mock
 /// A class which mocks [MapboxWrapper].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockMapboxWrapper extends _i1.Mock implements _i74.MapboxWrapper {
+class MockMapboxWrapper extends _i1.Mock implements _i73.MapboxWrapper {
   MockMapboxWrapper() {
     _i1.throwOnMissingStub(this);
   }
@@ -13280,7 +13198,7 @@ class MockMapboxWrapper extends _i1.Mock implements _i74.MapboxWrapper {
 /// A class which mocks [MapController].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockMapController extends _i1.Mock implements _i75.MapController {
+class MockMapController extends _i1.Mock implements _i74.MapController {
   MockMapController() {
     _i1.throwOnMissingStub(this);
   }
@@ -13302,12 +13220,12 @@ class MockMapController extends _i1.Mock implements _i75.MapController {
           as List<_i3.Symbol>);
 
   @override
-  List<_i75.OnSymbolTappedCallback> get onSymbolTappedCallbacks =>
+  List<_i74.OnSymbolTappedCallback> get onSymbolTappedCallbacks =>
       (super.noSuchMethod(
             Invocation.getter(#onSymbolTappedCallbacks),
-            returnValue: <_i75.OnSymbolTappedCallback>[],
+            returnValue: <_i74.OnSymbolTappedCallback>[],
           )
-          as List<_i75.OnSymbolTappedCallback>);
+          as List<_i74.OnSymbolTappedCallback>);
 
   @override
   Iterable<_i3.Symbol> get fishingSpotSymbols =>
@@ -13324,14 +13242,14 @@ class MockMapController extends _i1.Mock implements _i75.MapController {
   );
 
   @override
-  void addOnSymbolTapped(_i75.OnSymbolTappedCallback? onSymbolTapped) =>
+  void addOnSymbolTapped(_i74.OnSymbolTappedCallback? onSymbolTapped) =>
       super.noSuchMethod(
         Invocation.method(#addOnSymbolTapped, [onSymbolTapped]),
         returnValueForMissingStub: null,
       );
 
   @override
-  void removeOnSymbolTapped(_i75.OnSymbolTappedCallback? onSymbolTapped) =>
+  void removeOnSymbolTapped(_i74.OnSymbolTappedCallback? onSymbolTapped) =>
       super.noSuchMethod(
         Invocation.method(#removeOnSymbolTapped, [onSymbolTapped]),
         returnValueForMissingStub: null,
@@ -13441,7 +13359,7 @@ class MockMapController extends _i1.Mock implements _i75.MapController {
           as _i2.Future<void>);
 
   @override
-  _i2.Future<void> setMapType(_i76.MapType? type) =>
+  _i2.Future<void> setMapType(_i75.MapType? type) =>
       (super.noSuchMethod(
             Invocation.method(#setMapType, [type]),
             returnValue: _i2.Future<void>.value(),
@@ -13463,7 +13381,7 @@ class MockMapController extends _i1.Mock implements _i75.MapController {
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockPermissionHandlerWrapper extends _i1.Mock
-    implements _i77.PermissionHandlerWrapper {
+    implements _i76.PermissionHandlerWrapper {
   MockPermissionHandlerWrapper() {
     _i1.throwOnMissingStub(this);
   }
@@ -13553,7 +13471,7 @@ class MockPermissionHandlerWrapper extends _i1.Mock
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockPhotoManagerWrapper extends _i1.Mock
-    implements _i78.PhotoManagerWrapper {
+    implements _i77.PhotoManagerWrapper {
   MockPhotoManagerWrapper() {
     _i1.throwOnMissingStub(this);
   }
@@ -13572,7 +13490,7 @@ class MockPhotoManagerWrapper extends _i1.Mock
 /// A class which mocks [RegionManager].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockRegionManager extends _i1.Mock implements _i79.RegionManager {
+class MockRegionManager extends _i1.Mock implements _i78.RegionManager {
   MockRegionManager() {
     _i1.throwOnMissingStub(this);
   }
@@ -13619,7 +13537,7 @@ class MockRegionManager extends _i1.Mock implements _i79.RegionManager {
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockRegionSettingsWrapper extends _i1.Mock
-    implements _i80.RegionSettingsWrapper {
+    implements _i79.RegionSettingsWrapper {
   MockRegionSettingsWrapper() {
     _i1.throwOnMissingStub(this);
   }
@@ -13638,7 +13556,7 @@ class MockRegionSettingsWrapper extends _i1.Mock
 /// A class which mocks [ServicesWrapper].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockServicesWrapper extends _i1.Mock implements _i81.ServicesWrapper {
+class MockServicesWrapper extends _i1.Mock implements _i80.ServicesWrapper {
   MockServicesWrapper() {
     _i1.throwOnMissingStub(this);
   }
@@ -15848,7 +15766,7 @@ class MockDirectory extends _i1.Mock implements _i12.Directory {
 /// A class which mocks [EntitlementInfo].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockEntitlementInfo extends _i1.Mock implements _i82.EntitlementInfo {
+class MockEntitlementInfo extends _i1.Mock implements _i81.EntitlementInfo {
   MockEntitlementInfo() {
     _i1.throwOnMissingStub(this);
   }
@@ -15913,36 +15831,36 @@ class MockEntitlementInfo extends _i1.Mock implements _i82.EntitlementInfo {
           as bool);
 
   @override
-  _i82.OwnershipType get ownershipType =>
+  _i81.OwnershipType get ownershipType =>
       (super.noSuchMethod(
             Invocation.getter(#ownershipType),
-            returnValue: _i82.OwnershipType.purchased,
+            returnValue: _i81.OwnershipType.purchased,
           )
-          as _i82.OwnershipType);
+          as _i81.OwnershipType);
 
   @override
-  _i83.Store get store =>
+  _i82.Store get store =>
       (super.noSuchMethod(
             Invocation.getter(#store),
-            returnValue: _i83.Store.appStore,
+            returnValue: _i82.Store.appStore,
           )
-          as _i83.Store);
+          as _i82.Store);
 
   @override
-  _i82.PeriodType get periodType =>
+  _i81.PeriodType get periodType =>
       (super.noSuchMethod(
             Invocation.getter(#periodType),
-            returnValue: _i82.PeriodType.intro,
+            returnValue: _i81.PeriodType.intro,
           )
-          as _i82.PeriodType);
+          as _i81.PeriodType);
 
   @override
-  _i84.VerificationResult get verification =>
+  _i83.VerificationResult get verification =>
       (super.noSuchMethod(
             Invocation.getter(#verification),
-            returnValue: _i84.VerificationResult.notRequested,
+            returnValue: _i83.VerificationResult.notRequested,
           )
-          as _i84.VerificationResult);
+          as _i83.VerificationResult);
 
   @override
   List<Object?> get props =>
@@ -15959,28 +15877,28 @@ class MockEntitlementInfos extends _i1.Mock implements _i25.EntitlementInfos {
   }
 
   @override
-  Map<String, _i82.EntitlementInfo> get all =>
+  Map<String, _i81.EntitlementInfo> get all =>
       (super.noSuchMethod(
             Invocation.getter(#all),
-            returnValue: <String, _i82.EntitlementInfo>{},
+            returnValue: <String, _i81.EntitlementInfo>{},
           )
-          as Map<String, _i82.EntitlementInfo>);
+          as Map<String, _i81.EntitlementInfo>);
 
   @override
-  Map<String, _i82.EntitlementInfo> get active =>
+  Map<String, _i81.EntitlementInfo> get active =>
       (super.noSuchMethod(
             Invocation.getter(#active),
-            returnValue: <String, _i82.EntitlementInfo>{},
+            returnValue: <String, _i81.EntitlementInfo>{},
           )
-          as Map<String, _i82.EntitlementInfo>);
+          as Map<String, _i81.EntitlementInfo>);
 
   @override
-  _i84.VerificationResult get verification =>
+  _i83.VerificationResult get verification =>
       (super.noSuchMethod(
             Invocation.getter(#verification),
-            returnValue: _i84.VerificationResult.notRequested,
+            returnValue: _i83.VerificationResult.notRequested,
           )
-          as _i84.VerificationResult);
+          as _i83.VerificationResult);
 
   @override
   List<Object?> get props =>
@@ -16194,7 +16112,7 @@ class MockFileSystemEntity extends _i1.Mock implements _i12.FileSystemEntity {
 /// A class which mocks [LegacyImporter].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockLegacyImporter extends _i1.Mock implements _i85.LegacyImporter {
+class MockLegacyImporter extends _i1.Mock implements _i84.LegacyImporter {
   MockLegacyImporter() {
     _i1.throwOnMissingStub(this);
   }
@@ -16212,7 +16130,7 @@ class MockLegacyImporter extends _i1.Mock implements _i85.LegacyImporter {
 /// A class which mocks [LogInResult].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockLogInResult extends _i1.Mock implements _i86.LogInResult {
+class MockLogInResult extends _i1.Mock implements _i85.LogInResult {
   MockLogInResult() {
     _i1.throwOnMissingStub(this);
   }
@@ -16314,15 +16232,15 @@ class MockMethodChannel extends _i1.Mock implements _i18.MethodChannel {
 /// A class which mocks [NameValidator].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockNameValidator extends _i1.Mock implements _i87.NameValidator {
+class MockNameValidator extends _i1.Mock implements _i86.NameValidator {
   MockNameValidator() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i87.ValidationCallback? run(_i27.BuildContext? context, String? newName) =>
+  _i86.ValidationCallback? run(_i27.BuildContext? context, String? newName) =>
       (super.noSuchMethod(Invocation.method(#run, [context, newName]))
-          as _i87.ValidationCallback?);
+          as _i86.ValidationCallback?);
 }
 
 /// A class which mocks [NavigatorObserver].
@@ -16398,7 +16316,7 @@ class MockNavigatorObserver extends _i1.Mock implements _i27.NavigatorObserver {
 /// A class which mocks [Offering].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockOffering extends _i1.Mock implements _i88.Offering {
+class MockOffering extends _i1.Mock implements _i87.Offering {
   MockOffering() {
     _i1.throwOnMissingStub(this);
   }
@@ -16434,12 +16352,12 @@ class MockOffering extends _i1.Mock implements _i88.Offering {
           as Map<String, Object>);
 
   @override
-  List<_i89.Package> get availablePackages =>
+  List<_i88.Package> get availablePackages =>
       (super.noSuchMethod(
             Invocation.getter(#availablePackages),
-            returnValue: <_i89.Package>[],
+            returnValue: <_i88.Package>[],
           )
-          as List<_i89.Package>);
+          as List<_i88.Package>);
 
   @override
   List<Object?> get props =>
@@ -16447,9 +16365,9 @@ class MockOffering extends _i1.Mock implements _i88.Offering {
           as List<Object?>);
 
   @override
-  _i89.Package? getPackage(String? identifier) =>
+  _i88.Package? getPackage(String? identifier) =>
       (super.noSuchMethod(Invocation.method(#getPackage, [identifier]))
-          as _i89.Package?);
+          as _i88.Package?);
 }
 
 /// A class which mocks [Offerings].
@@ -16461,12 +16379,12 @@ class MockOfferings extends _i1.Mock implements _i23.Offerings {
   }
 
   @override
-  Map<String, _i88.Offering> get all =>
+  Map<String, _i87.Offering> get all =>
       (super.noSuchMethod(
             Invocation.getter(#all),
-            returnValue: <String, _i88.Offering>{},
+            returnValue: <String, _i87.Offering>{},
           )
-          as Map<String, _i88.Offering>);
+          as Map<String, _i87.Offering>);
 
   @override
   List<Object?> get props =>
@@ -16474,15 +16392,15 @@ class MockOfferings extends _i1.Mock implements _i23.Offerings {
           as List<Object?>);
 
   @override
-  _i88.Offering? getOffering(String? identifier) =>
+  _i87.Offering? getOffering(String? identifier) =>
       (super.noSuchMethod(Invocation.method(#getOffering, [identifier]))
-          as _i88.Offering?);
+          as _i87.Offering?);
 }
 
 /// A class which mocks [Package].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockPackage extends _i1.Mock implements _i89.Package {
+class MockPackage extends _i1.Mock implements _i88.Package {
   MockPackage() {
     _i1.throwOnMissingStub(this);
   }
@@ -16499,12 +16417,12 @@ class MockPackage extends _i1.Mock implements _i89.Package {
           as String);
 
   @override
-  _i89.PackageType get packageType =>
+  _i88.PackageType get packageType =>
       (super.noSuchMethod(
             Invocation.getter(#packageType),
-            returnValue: _i89.PackageType.unknown,
+            returnValue: _i88.PackageType.unknown,
           )
-          as _i89.PackageType);
+          as _i88.PackageType);
 
   @override
   _i23.StoreProduct get storeProduct =>
@@ -16537,7 +16455,7 @@ class MockPackage extends _i1.Mock implements _i89.Package {
 /// A class which mocks [PackageInfo].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockPackageInfo extends _i1.Mock implements _i90.PackageInfo {
+class MockPackageInfo extends _i1.Mock implements _i89.PackageInfo {
   MockPackageInfo() {
     _i1.throwOnMissingStub(this);
   }
@@ -16724,12 +16642,12 @@ class MockCustomerInfo extends _i1.Mock implements _i23.CustomerInfo {
           as List<String>);
 
   @override
-  List<_i91.StoreTransaction> get nonSubscriptionTransactions =>
+  List<_i90.StoreTransaction> get nonSubscriptionTransactions =>
       (super.noSuchMethod(
             Invocation.getter(#nonSubscriptionTransactions),
-            returnValue: <_i91.StoreTransaction>[],
+            returnValue: <_i90.StoreTransaction>[],
           )
-          as List<_i91.StoreTransaction>);
+          as List<_i90.StoreTransaction>);
 
   @override
   String get firstSeen =>
@@ -16773,12 +16691,12 @@ class MockCustomerInfo extends _i1.Mock implements _i23.CustomerInfo {
           as String);
 
   @override
-  Map<String, _i92.SubscriptionInfo> get subscriptionsByProductIdentifier =>
+  Map<String, _i91.SubscriptionInfo> get subscriptionsByProductIdentifier =>
       (super.noSuchMethod(
             Invocation.getter(#subscriptionsByProductIdentifier),
-            returnValue: <String, _i92.SubscriptionInfo>{},
+            returnValue: <String, _i91.SubscriptionInfo>{},
           )
-          as Map<String, _i92.SubscriptionInfo>);
+          as Map<String, _i91.SubscriptionInfo>);
 
   @override
   List<Object?> get props =>
@@ -16794,7 +16712,7 @@ class MockQuantityPickerInputDelegate<
   InputType
 >
     extends _i1.Mock
-    implements _i93.QuantityPickerInputDelegate<PickerType, InputType> {
+    implements _i92.QuantityPickerInputDelegate<PickerType, InputType> {
   MockQuantityPickerInputDelegate() {
     _i1.throwOnMissingStub(this);
   }
@@ -16820,7 +16738,7 @@ class MockQuantityPickerInputDelegate<
 
   @override
   _i27.Widget pickerPage(
-    _i94.ManageableListPagePickerSettings<PickerType>? pickerSettings,
+    _i93.ManageableListPagePickerSettings<PickerType>? pickerSettings,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#pickerPage, [pickerSettings]),
@@ -16876,7 +16794,7 @@ class MockQuantityPickerInputDelegate<
   InputType newInputItem(PickerType? pickerItem) =>
       (super.noSuchMethod(
             Invocation.method(#newInputItem, [pickerItem]),
-            returnValue: _i95.newInputItemShim(pickerItem),
+            returnValue: _i94.newInputItemShim(pickerItem),
           )
           as InputType);
 
