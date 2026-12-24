@@ -36,8 +36,6 @@ abstract class SectionedListModel<Header, Item> {
 
   List<Item> get items => List<Item>.of(_items);
 
-  Header? get firstHeader => _firstHeader;
-
   List<dynamic> buildModel(BuildContext context, String? query) {
     var result = <dynamic>[];
 

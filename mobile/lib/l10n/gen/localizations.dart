@@ -319,18 +319,6 @@ abstract class AnglersLogLocalizations {
   /// **'Add'**
   String get add;
 
-  /// No description provided for @more.
-  ///
-  /// In en, this message translates to:
-  /// **'More'**
-  String get more;
-
-  /// No description provided for @na.
-  ///
-  /// In en, this message translates to:
-  /// **'N/A'**
-  String get na;
-
   /// No description provided for @finish.
   ///
   /// In en, this message translates to:
@@ -367,18 +355,6 @@ abstract class AnglersLogLocalizations {
   /// **'Unknown Bait'**
   String get unknownBait;
 
-  /// No description provided for @viewDetails.
-  ///
-  /// In en, this message translates to:
-  /// **'View Details'**
-  String get viewDetails;
-
-  /// No description provided for @viewAll.
-  ///
-  /// In en, this message translates to:
-  /// **'View All'**
-  String get viewAll;
-
   /// No description provided for @share.
   ///
   /// In en, this message translates to:
@@ -402,12 +378,6 @@ abstract class AnglersLogLocalizations {
   /// In en, this message translates to:
   /// **'Text'**
   String get fieldTypeText;
-
-  /// No description provided for @inputRequiredMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'{inputLabel} is required'**
-  String inputRequiredMessage(String inputLabel);
 
   /// No description provided for @inputNotesLabel.
   ///
@@ -751,12 +721,6 @@ abstract class AnglersLogLocalizations {
   /// **'Report name already exists'**
   String get saveReportPageNameExists;
 
-  /// No description provided for @saveReportPageTypeTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Type'**
-  String get saveReportPageTypeTitle;
-
   /// No description provided for @saveReportPageComparison.
   ///
   /// In en, this message translates to:
@@ -870,12 +834,6 @@ abstract class AnglersLogLocalizations {
   /// In en, this message translates to:
   /// **'Photos'**
   String get photosPageMenuLabel;
-
-  /// No description provided for @photosPageTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Photos ({numOfPhotos})'**
-  String photosPageTitle(int numOfPhotos);
 
   /// No description provided for @photosPageEmptyTitle.
   ///
@@ -1231,18 +1189,6 @@ abstract class AnglersLogLocalizations {
   /// **'Stats'**
   String get statsPageMenuTitle;
 
-  /// No description provided for @statsPageTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Stats'**
-  String get statsPageTitle;
-
-  /// No description provided for @statsPageNewReport.
-  ///
-  /// In en, this message translates to:
-  /// **'New Report'**
-  String get statsPageNewReport;
-
   /// No description provided for @statsPageSpeciesSummary.
   ///
   /// In en, this message translates to:
@@ -1411,29 +1357,11 @@ abstract class AnglersLogLocalizations {
   /// **'You haven\'\'t yet added any catches. To add a catch, tap the %s icon.'**
   String get reportViewEmptyLogDescription;
 
-  /// No description provided for @reportViewNoCatches.
-  ///
-  /// In en, this message translates to:
-  /// **'No catches found'**
-  String get reportViewNoCatches;
-
   /// No description provided for @reportViewNoCatchesDescription.
   ///
   /// In en, this message translates to:
   /// **'No catches found in the selected date range.'**
   String get reportViewNoCatchesDescription;
-
-  /// No description provided for @reportViewNoCatchesReportDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'No catches found in the selected report\'\'s date range.'**
-  String get reportViewNoCatchesReportDescription;
-
-  /// No description provided for @reportSummaryCatchTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Catch Summary'**
-  String get reportSummaryCatchTitle;
 
   /// No description provided for @reportSummaryPerSpecies.
   ///
@@ -1512,12 +1440,6 @@ abstract class AnglersLogLocalizations {
   /// In en, this message translates to:
   /// **'No difference between these date ranges.'**
   String get reportSummaryNoComparisonDifference;
-
-  /// No description provided for @reportSummaryNumberOfCatches.
-  ///
-  /// In en, this message translates to:
-  /// **'Number of catches'**
-  String get reportSummaryNumberOfCatches;
 
   /// No description provided for @reportSummaryFilters.
   ///
@@ -2017,18 +1939,6 @@ abstract class AnglersLogLocalizations {
   /// **'Use the current date and time for copied catches, instead of the original catch date and time.'**
   String get settingsPageCopyCatchDateTimeDescription;
 
-  /// No description provided for @settingsPageLogout.
-  ///
-  /// In en, this message translates to:
-  /// **'Logout'**
-  String get settingsPageLogout;
-
-  /// No description provided for @settingsPageLogoutConfirmMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Are you sure you want to logout?'**
-  String get settingsPageLogoutConfirmMessage;
-
   /// No description provided for @settingsPageAbout.
   ///
   /// In en, this message translates to:
@@ -2106,12 +2016,6 @@ abstract class AnglersLogLocalizations {
   /// In en, this message translates to:
   /// **'Measurement Units'**
   String get unitsPageTitle;
-
-  /// No description provided for @unitsPageCatchLength.
-  ///
-  /// In en, this message translates to:
-  /// **'Catch Length'**
-  String get unitsPageCatchLength;
 
   /// No description provided for @unitsPageFractionalInches.
   ///
@@ -2220,18 +2124,6 @@ abstract class AnglersLogLocalizations {
   /// In en, this message translates to:
   /// **'Distance'**
   String get unitsPageDistanceTitle;
-
-  /// No description provided for @unitsPageRodLengthTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Rod Length'**
-  String get unitsPageRodLengthTitle;
-
-  /// No description provided for @unitsPageLeaderLengthTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Leader Length'**
-  String get unitsPageLeaderLengthTitle;
 
   /// No description provided for @unitsPageTippetLengthTitle.
   ///
@@ -2371,12 +2263,6 @@ abstract class AnglersLogLocalizations {
   /// **'Add Fishing Spot'**
   String get mapPageAddTooltip;
 
-  /// No description provided for @saveFishingSpotPageNewTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'New Fishing Spot'**
-  String get saveFishingSpotPageNewTitle;
-
   /// No description provided for @saveFishingSpotPageEditTitle.
   ///
   /// In en, this message translates to:
@@ -2509,12 +2395,6 @@ abstract class AnglersLogLocalizations {
   /// **'Try changing the photo source from the dropdown above.'**
   String get imagePickerPageNoPhotosFound;
 
-  /// No description provided for @imagePickerPageOpenCameraLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Open Camera'**
-  String get imagePickerPageOpenCameraLabel;
-
   /// No description provided for @imagePickerPageCameraLabel.
   ///
   /// In en, this message translates to:
@@ -2550,18 +2430,6 @@ abstract class AnglersLogLocalizations {
   /// In en, this message translates to:
   /// **'{numSelected} / {numTotal} Selected'**
   String imagePickerPageSelectedLabel(int numSelected, int numTotal);
-
-  /// No description provided for @imagePickerPageInvalidSelectionSingle.
-  ///
-  /// In en, this message translates to:
-  /// **'Must select an image file.'**
-  String get imagePickerPageInvalidSelectionSingle;
-
-  /// No description provided for @imagePickerPageInvalidSelectionPlural.
-  ///
-  /// In en, this message translates to:
-  /// **'Must select image files.'**
-  String get imagePickerPageInvalidSelectionPlural;
 
   /// No description provided for @imagePickerPageNoPermissionTitle.
   ///
@@ -2686,12 +2554,6 @@ abstract class AnglersLogLocalizations {
   /// **'You haven\'\'t yet added any species. Tap the %s button to begin.'**
   String get speciesListPageEmptyListDescription;
 
-  /// No description provided for @fishingSpotPickerPageHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Long press the map to pick exact coordinates, or select an existing fishing spot.'**
-  String get fishingSpotPickerPageHint;
-
   /// No description provided for @fishingSpotListPageTitle.
   ///
   /// In en, this message translates to:
@@ -2728,12 +2590,6 @@ abstract class AnglersLogLocalizations {
   /// **'No Body of Water'**
   String get fishingSpotListPageNoBodyOfWater;
 
-  /// No description provided for @fishingSpotMapAddSpotHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Long press anywhere on the map to drop a pin and add a fishing spot.'**
-  String get fishingSpotMapAddSpotHelp;
-
   /// No description provided for @editCoordinatesHint.
   ///
   /// In en, this message translates to:
@@ -2745,12 +2601,6 @@ abstract class AnglersLogLocalizations {
   /// In en, this message translates to:
   /// **'Send Feedback'**
   String get feedbackPageTitle;
-
-  /// No description provided for @backupPageMoreTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Backup and Restore'**
-  String get backupPageMoreTitle;
 
   /// No description provided for @importPageMoreTitle.
   ///
@@ -2769,12 +2619,6 @@ abstract class AnglersLogLocalizations {
   /// In en, this message translates to:
   /// **'Legacy import requires you to choose a backup file (.zip) that you created with an older version of Anglers\'\' Log. Imported legacy data is added to your existing log.\n\nThe import process may take several minutes.'**
   String get importPageDescription;
-
-  /// No description provided for @importPageImportingImages.
-  ///
-  /// In en, this message translates to:
-  /// **'Copying images...'**
-  String get importPageImportingImages;
 
   /// No description provided for @importPageImportingData.
   ///
@@ -2884,36 +2728,6 @@ abstract class AnglersLogLocalizations {
   /// **'Migration Error'**
   String get migrationPageFeedbackTitle;
 
-  /// No description provided for @anglerNameLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Angler'**
-  String get anglerNameLabel;
-
-  /// No description provided for @onboardingJourneyWelcomeTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Welcome'**
-  String get onboardingJourneyWelcomeTitle;
-
-  /// No description provided for @onboardingJourneyStartDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Welcome to Anglers\'\' Log! Let\'\'s start by figuring out what kind of data you want to track.'**
-  String get onboardingJourneyStartDescription;
-
-  /// No description provided for @onboardingJourneyStartButton.
-  ///
-  /// In en, this message translates to:
-  /// **'Get Started'**
-  String get onboardingJourneyStartButton;
-
-  /// No description provided for @onboardingJourneySkip.
-  ///
-  /// In en, this message translates to:
-  /// **'No thanks, I\'\'ll learn as I go.'**
-  String get onboardingJourneySkip;
-
   /// No description provided for @onboardingJourneyCatchFieldDescription.
   ///
   /// In en, this message translates to:
@@ -2931,12 +2745,6 @@ abstract class AnglersLogLocalizations {
   /// In en, this message translates to:
   /// **'Manage default fields, or add custom fields at any time when adding or editing gear, a catch, bait, trip, or weather.'**
   String get onboardingJourneyManageFieldsDescription;
-
-  /// No description provided for @onboardingJourneyManageFieldsSpecies.
-  ///
-  /// In en, this message translates to:
-  /// **'Rainbow Trout'**
-  String get onboardingJourneyManageFieldsSpecies;
 
   /// No description provided for @onboardingJourneyLocationAccessTitle.
   ///
@@ -3117,24 +2925,6 @@ abstract class AnglersLogLocalizations {
   /// In en, this message translates to:
   /// **'All seasons'**
   String get seasonPickerAll;
-
-  /// No description provided for @measurementSystemImperial.
-  ///
-  /// In en, this message translates to:
-  /// **'Imperial'**
-  String get measurementSystemImperial;
-
-  /// No description provided for @measurementSystemImperialDecimal.
-  ///
-  /// In en, this message translates to:
-  /// **'Imperial Decimal'**
-  String get measurementSystemImperialDecimal;
-
-  /// No description provided for @measurementSystemMetric.
-  ///
-  /// In en, this message translates to:
-  /// **'Metric'**
-  String get measurementSystemMetric;
 
   /// No description provided for @numberBoundaryAny.
   ///
@@ -3928,12 +3718,6 @@ abstract class AnglersLogLocalizations {
   /// **'Select Moon Phases'**
   String get pickerTitleMoonPhases;
 
-  /// No description provided for @pickerTitleSkyCondition.
-  ///
-  /// In en, this message translates to:
-  /// **'Select Sky Condition'**
-  String get pickerTitleSkyCondition;
-
   /// No description provided for @pickerTitleSkyConditions.
   ///
   /// In en, this message translates to:
@@ -4486,54 +4270,6 @@ abstract class AnglersLogLocalizations {
   /// **'Body of water already exists'**
   String get saveBodyOfWaterPageExistsMessage;
 
-  /// No description provided for @mapAttributionTitleApple.
-  ///
-  /// In en, this message translates to:
-  /// **'Mapbox Maps SDK for iOS'**
-  String get mapAttributionTitleApple;
-
-  /// No description provided for @mapAttributionTitleAndroid.
-  ///
-  /// In en, this message translates to:
-  /// **'Mapbox Maps SDK for Android'**
-  String get mapAttributionTitleAndroid;
-
-  /// No description provided for @mapAttributionMapbox.
-  ///
-  /// In en, this message translates to:
-  /// **'© Mapbox'**
-  String get mapAttributionMapbox;
-
-  /// No description provided for @mapAttributionOpenStreetMap.
-  ///
-  /// In en, this message translates to:
-  /// **'© OpenStreetMap'**
-  String get mapAttributionOpenStreetMap;
-
-  /// No description provided for @mapAttributionImproveThisMap.
-  ///
-  /// In en, this message translates to:
-  /// **'Improve This Map'**
-  String get mapAttributionImproveThisMap;
-
-  /// No description provided for @mapAttributionMaxar.
-  ///
-  /// In en, this message translates to:
-  /// **'© Maxar'**
-  String get mapAttributionMaxar;
-
-  /// No description provided for @mapAttributionTelemetryTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Mapbox Telemetry'**
-  String get mapAttributionTelemetryTitle;
-
-  /// No description provided for @mapAttributionTelemetryDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Help make OpenStreetMap and Mapbox maps better by contributing anonymous usage data.'**
-  String get mapAttributionTelemetryDescription;
-
   /// No description provided for @entityNameAnglers.
   ///
   /// In en, this message translates to:
@@ -4894,12 +4630,6 @@ abstract class AnglersLogLocalizations {
   /// **'Creating backup folder...'**
   String get backupRestoreCreatingFolder;
 
-  /// No description provided for @backupRestoreBackingUpDatabase.
-  ///
-  /// In en, this message translates to:
-  /// **'Backing up database...'**
-  String get backupRestoreBackingUpDatabase;
-
   /// No description provided for @backupRestoreDownloadingDatabase.
   ///
   /// In en, this message translates to:
@@ -4977,12 +4707,6 @@ abstract class AnglersLogLocalizations {
   /// In en, this message translates to:
   /// **'Upgrade'**
   String get proBlurUpgradeButton;
-
-  /// No description provided for @aboutPageEula.
-  ///
-  /// In en, this message translates to:
-  /// **'Terms of Use (EULA)'**
-  String get aboutPageEula;
 
   /// No description provided for @aboutPagePrivacy.
   ///

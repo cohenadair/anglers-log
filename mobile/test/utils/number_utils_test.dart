@@ -22,12 +22,6 @@ void main() {
     expect(2.toDouble().isWhole, isTrue);
   });
 
-  test("roundIfWhole", () {
-    expect(2.5.roundIfWhole(), isNull);
-    expect(2.0.roundIfWhole(), 2);
-    expect(2.toDouble().roundIfWhole(), 2);
-  });
-
   test("displayValue", () {
     // Whole number.
     expect(10.toDouble().displayValue(), "10");

@@ -6,7 +6,6 @@ import '../map/map_controller.dart';
 import '../widgets/button.dart';
 import '../widgets/default_mapbox_map.dart';
 import '../widgets/floating_container.dart';
-import '../widgets/map_attribution.dart';
 
 class DetailsMapPage extends StatefulWidget {
   final MapController? controller;
@@ -79,12 +78,11 @@ class _DetailsMapPageState extends State<DetailsMapPage> {
       child: Padding(
         padding: insetsDefault,
         child: SafeArea(
+          // A Column so details are only as tall as their content.
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              MapboxAttribution(mapController: widget.controller),
-              Container(height: paddingSmall),
               FloatingContainer(
                 key: _detailsKey,
                 padding: insetsDefault,

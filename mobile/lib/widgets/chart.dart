@@ -18,50 +18,6 @@ import '../utils/collection_utils.dart';
 import '../widgets/list_item.dart';
 import '../widgets/widget.dart';
 
-/// An [ExpandableListItem] that, when tapped, shows a condensed [Chart] widget.
-class ExpandableChart<T> extends StatelessWidget {
-  final String title;
-  final String? viewAllTitle;
-  final String? viewAllDescription;
-  final Set<String> filters;
-  final List<Series<T>> series;
-  final Widget Function(T, DateRange)? rowDetailsPage;
-
-  /// See [Chart.labelBuilder].
-  final String Function(T) labelBuilder;
-
-  const ExpandableChart({
-    required this.title,
-    this.viewAllTitle,
-    this.viewAllDescription,
-    this.filters = const {},
-    this.series = const [],
-    this.rowDetailsPage,
-    required this.labelBuilder,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return ExpansionListItem(
-      title: Text(title, style: const TextStyle(color: Colors.black)),
-      children: [
-        Chart<T>(
-          series: series,
-          padding: insetsHorizontalDefaultVerticalSmall,
-          viewAllTitle: viewAllTitle,
-          chartPageDescription: viewAllDescription,
-          chartPageFilters: filters,
-          onTapRow: rowDetailsPage == null
-              ? null
-              : (entity, dateRange) =>
-                    push(context, rowDetailsPage!(entity, dateRange)),
-          labelBuilder: labelBuilder,
-        ),
-      ],
-    );
-  }
-}
-
 class Series<T> {
   final Map<T, int> data;
 

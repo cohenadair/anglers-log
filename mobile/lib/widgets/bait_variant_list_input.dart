@@ -17,7 +17,6 @@ import 'widget.dart';
 
 class BaitVariantListInput extends StatefulWidget {
   final ListInputController<BaitVariant> controller;
-  final EdgeInsets? padding;
 
   /// When true, items in the list include delete and edit buttons. If
   /// [showHeader] is true, an add button is rendered in the header.
@@ -48,7 +47,6 @@ class BaitVariantListInput extends StatefulWidget {
     required this.controller,
     this.onCheckboxChanged,
     this.onPicked,
-    this.padding,
     this.isEditing = true,
     this.isCondensed = false,
     this.showHeader = true,
@@ -62,7 +60,6 @@ class BaitVariantListInput extends StatefulWidget {
     List<BaitVariant> items, {
     bool showHeader = true,
     bool isCondensed = false,
-    EdgeInsets? padding,
     void Function(BaitVariant, bool)? onCheckboxChanged,
     void Function(BaitVariant)? onPicked,
     Set<BaitVariant> selectedItems = const {},
@@ -71,7 +68,6 @@ class BaitVariantListInput extends StatefulWidget {
          isEditing: false,
          isCondensed: isCondensed,
          showHeader: showHeader,
-         padding: padding,
          onCheckboxChanged: onCheckboxChanged,
          onPicked: onPicked,
          selectedItems: selectedItems,

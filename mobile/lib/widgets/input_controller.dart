@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:io';
 
 import 'package:adair_flutter_lib/managers/time_manager.dart';
@@ -48,8 +47,6 @@ class SetInputController<T> extends lib.InputController<Set<T>> {
 
   bool get isEmpty => value.isEmpty;
 
-  bool get isNotEmpty => value.isNotEmpty;
-
   void addAll(Iterable<T> items) => value = Set.of(value)..addAll(items);
 
   void remove(T item) => value = Set.of(value)..remove(item);
@@ -80,10 +77,6 @@ class ListInputController<T> extends lib.InputController<List<T>> {
     );
     return super.hasValue;
   }
-
-  void addAll(Iterable<T> items) => value = List.of(value)..addAll(items);
-
-  void remove(T item) => value = List.of(value)..remove(item);
 }
 
 class ImagesInputController extends SetInputController<PickedImage> {
@@ -127,10 +120,6 @@ class IdInputController extends lib.InputController<Id> {
 }
 
 class TimeZoneInputController extends lib.InputController<String> {
-  final BuildContext context;
-
-  TimeZoneInputController(this.context);
-
   /// If the current value is empty, always returns the current time zone.
   @override
   String get value => isEmpty(super.value)
@@ -166,8 +155,6 @@ class MultiMeasurementInputController
   MeasurementSystem? _systemOverride;
   Unit? _mainUnitOverride;
   Unit? _fractionUnitOverride;
-
-  late StreamSubscription<void> preferenceSubscription;
 
   MultiMeasurementInputController({
     required this.context,

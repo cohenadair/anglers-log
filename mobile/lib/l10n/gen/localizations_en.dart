@@ -142,12 +142,6 @@ class AnglersLogLocalizationsEn extends AnglersLogLocalizations {
   String get add => 'Add';
 
   @override
-  String get more => 'More';
-
-  @override
-  String get na => 'N/A';
-
-  @override
   String get finish => 'Finish';
 
   @override
@@ -168,12 +162,6 @@ class AnglersLogLocalizationsEn extends AnglersLogLocalizations {
   String get unknownBait => 'Unknown Bait';
 
   @override
-  String get viewDetails => 'View Details';
-
-  @override
-  String get viewAll => 'View All';
-
-  @override
   String get share => 'Share';
 
   @override
@@ -184,11 +172,6 @@ class AnglersLogLocalizationsEn extends AnglersLogLocalizations {
 
   @override
   String get fieldTypeText => 'Text';
-
-  @override
-  String inputRequiredMessage(String inputLabel) {
-    return '$inputLabel is required';
-  }
 
   @override
   String get inputNotesLabel => 'Notes';
@@ -379,9 +362,6 @@ class AnglersLogLocalizationsEn extends AnglersLogLocalizations {
   String get saveReportPageNameExists => 'Report name already exists';
 
   @override
-  String get saveReportPageTypeTitle => 'Type';
-
-  @override
   String get saveReportPageComparison => 'Comparison';
 
   @override
@@ -437,11 +417,6 @@ class AnglersLogLocalizationsEn extends AnglersLogLocalizations {
 
   @override
   String get photosPageMenuLabel => 'Photos';
-
-  @override
-  String photosPageTitle(int numOfPhotos) {
-    return 'Photos ($numOfPhotos)';
-  }
 
   @override
   String get photosPageEmptyTitle => 'No Photos';
@@ -669,12 +644,6 @@ class AnglersLogLocalizationsEn extends AnglersLogLocalizations {
   String get statsPageMenuTitle => 'Stats';
 
   @override
-  String get statsPageTitle => 'Stats';
-
-  @override
-  String get statsPageNewReport => 'New Report';
-
-  @override
   String get statsPageSpeciesSummary => 'Species Summary';
 
   @override
@@ -763,18 +732,8 @@ class AnglersLogLocalizationsEn extends AnglersLogLocalizations {
       'You haven\'t yet added any catches. To add a catch, tap the %s icon.';
 
   @override
-  String get reportViewNoCatches => 'No catches found';
-
-  @override
   String get reportViewNoCatchesDescription =>
       'No catches found in the selected date range.';
-
-  @override
-  String get reportViewNoCatchesReportDescription =>
-      'No catches found in the selected report\'s date range.';
-
-  @override
-  String get reportSummaryCatchTitle => 'Catch Summary';
 
   @override
   String get reportSummaryPerSpecies => 'Per Species';
@@ -815,9 +774,6 @@ class AnglersLogLocalizationsEn extends AnglersLogLocalizations {
   @override
   String get reportSummaryNoComparisonDifference =>
       'No difference between these date ranges.';
-
-  @override
-  String get reportSummaryNumberOfCatches => 'Number of catches';
 
   @override
   String get reportSummaryFilters => 'Filters';
@@ -1102,13 +1058,6 @@ class AnglersLogLocalizationsEn extends AnglersLogLocalizations {
       'Use the current date and time for copied catches, instead of the original catch date and time.';
 
   @override
-  String get settingsPageLogout => 'Logout';
-
-  @override
-  String get settingsPageLogoutConfirmMessage =>
-      'Are you sure you want to logout?';
-
-  @override
   String get settingsPageAbout => 'About, Terms, and Privacy';
 
   @override
@@ -1150,9 +1099,6 @@ class AnglersLogLocalizationsEn extends AnglersLogLocalizations {
 
   @override
   String get unitsPageTitle => 'Measurement Units';
-
-  @override
-  String get unitsPageCatchLength => 'Catch Length';
 
   @override
   String unitsPageFractionalInches(String value) {
@@ -1241,12 +1187,6 @@ class AnglersLogLocalizationsEn extends AnglersLogLocalizations {
   String get unitsPageDistanceTitle => 'Distance';
 
   @override
-  String get unitsPageRodLengthTitle => 'Rod Length';
-
-  @override
-  String get unitsPageLeaderLengthTitle => 'Leader Length';
-
-  @override
   String get unitsPageTippetLengthTitle => 'Tippet Length';
 
   @override
@@ -1323,9 +1263,6 @@ class AnglersLogLocalizationsEn extends AnglersLogLocalizations {
 
   @override
   String get mapPageAddTooltip => 'Add Fishing Spot';
-
-  @override
-  String get saveFishingSpotPageNewTitle => 'New Fishing Spot';
 
   @override
   String get saveFishingSpotPageEditTitle => 'Edit Fishing Spot';
@@ -1407,9 +1344,6 @@ class AnglersLogLocalizationsEn extends AnglersLogLocalizations {
       'Try changing the photo source from the dropdown above.';
 
   @override
-  String get imagePickerPageOpenCameraLabel => 'Open Camera';
-
-  @override
   String get imagePickerPageCameraLabel => 'Camera';
 
   @override
@@ -1428,14 +1362,6 @@ class AnglersLogLocalizationsEn extends AnglersLogLocalizations {
   String imagePickerPageSelectedLabel(int numSelected, int numTotal) {
     return '$numSelected / $numTotal Selected';
   }
-
-  @override
-  String get imagePickerPageInvalidSelectionSingle =>
-      'Must select an image file.';
-
-  @override
-  String get imagePickerPageInvalidSelectionPlural =>
-      'Must select image files.';
 
   @override
   String get imagePickerPageNoPermissionTitle => 'Permission required';
@@ -1518,10 +1444,6 @@ class AnglersLogLocalizationsEn extends AnglersLogLocalizations {
       'You haven\'t yet added any species. Tap the %s button to begin.';
 
   @override
-  String get fishingSpotPickerPageHint =>
-      'Long press the map to pick exact coordinates, or select an existing fishing spot.';
-
-  @override
   String fishingSpotListPageTitle(int numOfSpots) {
     return 'Fishing Spots ($numOfSpots)';
   }
@@ -1544,18 +1466,11 @@ class AnglersLogLocalizationsEn extends AnglersLogLocalizations {
   String get fishingSpotListPageNoBodyOfWater => 'No Body of Water';
 
   @override
-  String get fishingSpotMapAddSpotHelp =>
-      'Long press anywhere on the map to drop a pin and add a fishing spot.';
-
-  @override
   String get editCoordinatesHint =>
       'Drag the map to update the fishing spot\'s coordinates.';
 
   @override
   String get feedbackPageTitle => 'Send Feedback';
-
-  @override
-  String get backupPageMoreTitle => 'Backup and Restore';
 
   @override
   String get importPageMoreTitle => 'Legacy Import';
@@ -1566,9 +1481,6 @@ class AnglersLogLocalizationsEn extends AnglersLogLocalizations {
   @override
   String get importPageDescription =>
       'Legacy import requires you to choose a backup file (.zip) that you created with an older version of Anglers\' Log. Imported legacy data is added to your existing log.\n\nThe import process may take several minutes.';
-
-  @override
-  String get importPageImportingImages => 'Copying images...';
 
   @override
   String get importPageImportingData => 'Copying fishing data...';
@@ -1633,22 +1545,6 @@ class AnglersLogLocalizationsEn extends AnglersLogLocalizations {
   String get migrationPageFeedbackTitle => 'Migration Error';
 
   @override
-  String get anglerNameLabel => 'Angler';
-
-  @override
-  String get onboardingJourneyWelcomeTitle => 'Welcome';
-
-  @override
-  String get onboardingJourneyStartDescription =>
-      'Welcome to Anglers\' Log! Let\'s start by figuring out what kind of data you want to track.';
-
-  @override
-  String get onboardingJourneyStartButton => 'Get Started';
-
-  @override
-  String get onboardingJourneySkip => 'No thanks, I\'ll learn as I go.';
-
-  @override
   String get onboardingJourneyCatchFieldDescription =>
       'When you log a catch, what do you want to know?';
 
@@ -1658,9 +1554,6 @@ class AnglersLogLocalizationsEn extends AnglersLogLocalizations {
   @override
   String get onboardingJourneyManageFieldsDescription =>
       'Manage default fields, or add custom fields at any time when adding or editing gear, a catch, bait, trip, or weather.';
-
-  @override
-  String get onboardingJourneyManageFieldsSpecies => 'Rainbow Trout';
 
   @override
   String get onboardingJourneyLocationAccessTitle => 'Location Access';
@@ -1754,15 +1647,6 @@ class AnglersLogLocalizationsEn extends AnglersLogLocalizations {
 
   @override
   String get seasonPickerAll => 'All seasons';
-
-  @override
-  String get measurementSystemImperial => 'Imperial';
-
-  @override
-  String get measurementSystemImperialDecimal => 'Imperial Decimal';
-
-  @override
-  String get measurementSystemMetric => 'Metric';
 
   @override
   String get numberBoundaryAny => 'Any';
@@ -2202,9 +2086,6 @@ class AnglersLogLocalizationsEn extends AnglersLogLocalizations {
   String get pickerTitleMoonPhases => 'Select Moon Phases';
 
   @override
-  String get pickerTitleSkyCondition => 'Select Sky Condition';
-
-  @override
   String get pickerTitleSkyConditions => 'Select Sky Conditions';
 
   @override
@@ -2499,31 +2380,6 @@ class AnglersLogLocalizationsEn extends AnglersLogLocalizations {
   String get saveBodyOfWaterPageExistsMessage => 'Body of water already exists';
 
   @override
-  String get mapAttributionTitleApple => 'Mapbox Maps SDK for iOS';
-
-  @override
-  String get mapAttributionTitleAndroid => 'Mapbox Maps SDK for Android';
-
-  @override
-  String get mapAttributionMapbox => '© Mapbox';
-
-  @override
-  String get mapAttributionOpenStreetMap => '© OpenStreetMap';
-
-  @override
-  String get mapAttributionImproveThisMap => 'Improve This Map';
-
-  @override
-  String get mapAttributionMaxar => '© Maxar';
-
-  @override
-  String get mapAttributionTelemetryTitle => 'Mapbox Telemetry';
-
-  @override
-  String get mapAttributionTelemetryDescription =>
-      'Help make OpenStreetMap and Mapbox maps better by contributing anonymous usage data.';
-
-  @override
   String get entityNameAnglers => 'Anglers';
 
   @override
@@ -2716,9 +2572,6 @@ class AnglersLogLocalizationsEn extends AnglersLogLocalizations {
   String get backupRestoreCreatingFolder => 'Creating backup folder...';
 
   @override
-  String get backupRestoreBackingUpDatabase => 'Backing up database...';
-
-  @override
   String get backupRestoreDownloadingDatabase => 'Downloading database...';
 
   @override
@@ -2760,9 +2613,6 @@ class AnglersLogLocalizationsEn extends AnglersLogLocalizations {
 
   @override
   String get proBlurUpgradeButton => 'Upgrade';
-
-  @override
-  String get aboutPageEula => 'Terms of Use (EULA)';
 
   @override
   String get aboutPagePrivacy => 'Privacy Policy';

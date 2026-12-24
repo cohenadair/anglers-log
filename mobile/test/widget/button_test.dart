@@ -26,16 +26,6 @@ void main() {
       expect(find.text("DONE"), findsOneWidget);
 
       await tester.pumpWidget(
-        Testable((context) => ActionButton.save(context)),
-      );
-      expect(find.text("SAVE"), findsOneWidget);
-
-      await tester.pumpWidget(
-        Testable((context) => ActionButton.cancel(context)),
-      );
-      expect(find.text("CANCEL"), findsOneWidget);
-
-      await tester.pumpWidget(
         Testable((context) => ActionButton.edit(context)),
       );
       expect(find.text("EDIT"), findsOneWidget);

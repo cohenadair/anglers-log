@@ -37,7 +37,7 @@ void main() {
     late TimeZoneInputController controller;
     var invoked = false;
     await pumpContext(tester, (context) {
-      controller = TimeZoneInputController(context);
+      controller = TimeZoneInputController();
       return TimeZoneInput(
         controller: controller,
         onPicked: () => invoked = true,
@@ -58,7 +58,7 @@ void main() {
   testWidgets("Initial value is selected", (tester) async {
     late TimeZoneInputController controller;
     await pumpContext(tester, (context) {
-      controller = TimeZoneInputController(context);
+      controller = TimeZoneInputController();
       controller.value = "America/Chicago";
       return TimeZoneInput(controller: controller);
     });

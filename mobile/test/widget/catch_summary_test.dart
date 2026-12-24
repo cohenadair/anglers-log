@@ -521,7 +521,6 @@ void main() {
     when(
       baitManager.entity(any),
     ).thenAnswer((invocation) => baitMap[invocation.positionalArguments[0]]);
-    when(baitManager.attachmentComparator).thenReturn((lhs, rhs) => 0);
     when(baitManager.entityExists(any)).thenReturn(true);
     when(baitManager.attachmentsDisplayValues(any, any)).thenReturn([]);
     when(baitManager.attachmentDisplayValue(any, any)).thenReturn("Attachment");

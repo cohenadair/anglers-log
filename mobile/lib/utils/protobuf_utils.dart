@@ -440,27 +440,11 @@ extension FishingSpots on FishingSpot {
 }
 
 extension MeasurementSystems on MeasurementSystem {
-  String displayName(BuildContext context) {
-    switch (this) {
-      case MeasurementSystem.imperial_whole:
-        return L10n.get.app.measurementSystemImperial;
-      case MeasurementSystem.imperial_decimal:
-        return L10n.get.app.measurementSystemImperialDecimal;
-      case MeasurementSystem.metric:
-        return L10n.get.app.measurementSystemMetric;
-    }
-    throw ArgumentError("Invalid input: $this");
-  }
-
   bool get isMetric => this == MeasurementSystem.metric;
-
-  bool get isImperialWhole => this == MeasurementSystem.imperial_whole;
 
   Unit get lengthUnit => isMetric ? Unit.centimeters : Unit.inches;
 
   Unit get weightUnit => isMetric ? Unit.kilograms : Unit.pounds;
-
-  Unit get heightUnit => isMetric ? Unit.meters : Unit.feet;
 }
 
 extension Measurements on Measurement {
@@ -900,13 +884,6 @@ extension Periods on Period {
     );
   }
 
-  static int Function(Period, Period) nameComparator(BuildContext context) {
-    return (lhs, rhs) => ignoreCaseAlphabeticalComparator(
-      lhs.displayName(context),
-      rhs.displayName(context),
-    );
-  }
-
   String displayName(BuildContext context) {
     switch (this) {
       case Period.period_all:
@@ -984,13 +961,6 @@ extension Seasons on Season {
       [],
       (context, season) => season.displayName(context),
       sort: false,
-    );
-  }
-
-  static int Function(Season, Season) nameComparator(BuildContext context) {
-    return (lhs, rhs) => ignoreCaseAlphabeticalComparator(
-      lhs.displayName(context),
-      rhs.displayName(context),
     );
   }
 
@@ -1465,15 +1435,6 @@ extension MoonPhases on MoonPhase {
     }
   }
 
-  static int Function(MoonPhase, MoonPhase) nameComparator(
-    BuildContext context,
-  ) {
-    return (lhs, rhs) => ignoreCaseAlphabeticalComparator(
-      lhs.displayName(context),
-      rhs.displayName(context),
-    );
-  }
-
   String displayName(BuildContext context) {
     switch (this) {
       case MoonPhase.moon_phase_all:
@@ -1844,13 +1805,6 @@ extension TideTypes on TideType {
     );
   }
 
-  static int Function(TideType, TideType) nameComparator(BuildContext context) {
-    return (lhs, rhs) => ignoreCaseAlphabeticalComparator(
-      lhs.displayName(context),
-      rhs.displayName(context),
-    );
-  }
-
   String displayName(BuildContext context) {
     switch (this) {
       case TideType.tide_type_none:
@@ -2113,9 +2067,6 @@ extension Trips on Trip {
       existing.value += catchQuantity(cat);
     }
   }
-
-  void incCatchesPerAngler(Catch cat) =>
-      incCatchesPerEntity(catchesPerAngler, cat.anglerId, cat);
 
   void incCatchesPerFishingSpot(Catch cat) =>
       incCatchesPerEntity(catchesPerFishingSpot, cat.fishingSpotId, cat);

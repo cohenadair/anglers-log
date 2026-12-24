@@ -395,19 +395,6 @@ class BaitManager extends ImageEntityManager<Bait> {
         : L10n.get.app.saveBaitPageDeleteVariantPlural(numOfCatches);
   }
 
-  int Function(BaitAttachment, BaitAttachment) get attachmentComparator =>
-      (lhs, rhs) =>
-          compareIgnoreCase(_sortValue(lhs.baitId), _sortValue(rhs.baitId));
-
-  String _sortValue(Id baitId) {
-    var bait = entity(baitId);
-    if (bait == null) {
-      return "";
-    }
-
-    return formatNameWithCategory(baitId) ?? bait.name;
-  }
-
   void _onDeleteBaitCategory(BaitCategory baitCategory) {
     for (var bait in List<Bait>.from(
       list().where((bait) => baitCategory.id == bait.baitCategoryId),

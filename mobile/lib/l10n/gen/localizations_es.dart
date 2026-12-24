@@ -142,12 +142,6 @@ class AnglersLogLocalizationsEs extends AnglersLogLocalizations {
   String get add => 'Añadir';
 
   @override
-  String get more => 'Más';
-
-  @override
-  String get na => 'N/D';
-
-  @override
   String get finish => 'Finalizar';
 
   @override
@@ -168,12 +162,6 @@ class AnglersLogLocalizationsEs extends AnglersLogLocalizations {
   String get unknownBait => 'Cebo desconocido';
 
   @override
-  String get viewDetails => 'Ver detalles';
-
-  @override
-  String get viewAll => 'Ver todo';
-
-  @override
   String get share => 'Compartir';
 
   @override
@@ -184,11 +172,6 @@ class AnglersLogLocalizationsEs extends AnglersLogLocalizations {
 
   @override
   String get fieldTypeText => 'Texto';
-
-  @override
-  String inputRequiredMessage(String inputLabel) {
-    return '$inputLabel es requerido';
-  }
 
   @override
   String get inputNotesLabel => 'Notas';
@@ -380,9 +363,6 @@ class AnglersLogLocalizationsEs extends AnglersLogLocalizations {
   String get saveReportPageNameExists => 'El nombre del informe ya existe';
 
   @override
-  String get saveReportPageTypeTitle => 'Tipo';
-
-  @override
   String get saveReportPageComparison => 'Comparación';
 
   @override
@@ -440,11 +420,6 @@ class AnglersLogLocalizationsEs extends AnglersLogLocalizations {
 
   @override
   String get photosPageMenuLabel => 'Fotos';
-
-  @override
-  String photosPageTitle(int numOfPhotos) {
-    return 'Fotos ($numOfPhotos)';
-  }
 
   @override
   String get photosPageEmptyTitle => 'Sin fotos';
@@ -672,12 +647,6 @@ class AnglersLogLocalizationsEs extends AnglersLogLocalizations {
   String get statsPageMenuTitle => 'Estadísticas';
 
   @override
-  String get statsPageTitle => 'Estadísticas';
-
-  @override
-  String get statsPageNewReport => 'Nuevo informe';
-
-  @override
   String get statsPageSpeciesSummary => 'Resumen de especies';
 
   @override
@@ -766,18 +735,8 @@ class AnglersLogLocalizationsEs extends AnglersLogLocalizations {
       'Aún no has agregado ninguna captura. Para agregar una captura, toca el ícono %s.';
 
   @override
-  String get reportViewNoCatches => 'No se encontraron capturas';
-
-  @override
   String get reportViewNoCatchesDescription =>
       'No se encontraron capturas en el rango de fechas seleccionado.';
-
-  @override
-  String get reportViewNoCatchesReportDescription =>
-      'No se encontraron capturas en el rango de fechas del informe seleccionado.';
-
-  @override
-  String get reportSummaryCatchTitle => 'Resumen de capturas';
 
   @override
   String get reportSummaryPerSpecies => 'Por especie';
@@ -818,9 +777,6 @@ class AnglersLogLocalizationsEs extends AnglersLogLocalizations {
   @override
   String get reportSummaryNoComparisonDifference =>
       'No hay diferencia entre estos rangos de fechas.';
-
-  @override
-  String get reportSummaryNumberOfCatches => 'Número de capturas';
 
   @override
   String get reportSummaryFilters => 'Filtros';
@@ -1106,13 +1062,6 @@ class AnglersLogLocalizationsEs extends AnglersLogLocalizations {
       'Usar la fecha y hora actuales en las capturas copiadas, en lugar de la fecha y hora de la captura original.';
 
   @override
-  String get settingsPageLogout => 'Cerrar sesión';
-
-  @override
-  String get settingsPageLogoutConfirmMessage =>
-      '¿Estás seguro de que deseas cerrar sesión?';
-
-  @override
   String get settingsPageAbout => 'Acerca de, términos y privacidad';
 
   @override
@@ -1155,9 +1104,6 @@ class AnglersLogLocalizationsEs extends AnglersLogLocalizations {
 
   @override
   String get unitsPageTitle => 'Unidades de medida';
-
-  @override
-  String get unitsPageCatchLength => 'Longitud de captura';
 
   @override
   String unitsPageFractionalInches(String value) {
@@ -1246,12 +1192,6 @@ class AnglersLogLocalizationsEs extends AnglersLogLocalizations {
   String get unitsPageDistanceTitle => 'Distancia';
 
   @override
-  String get unitsPageRodLengthTitle => 'Longitud de la caña';
-
-  @override
-  String get unitsPageLeaderLengthTitle => 'Longitud del líder';
-
-  @override
   String get unitsPageTippetLengthTitle => 'Longitud del tippet';
 
   @override
@@ -1328,9 +1268,6 @@ class AnglersLogLocalizationsEs extends AnglersLogLocalizations {
 
   @override
   String get mapPageAddTooltip => 'Agregar lugar de pesca';
-
-  @override
-  String get saveFishingSpotPageNewTitle => 'Nuevo lugar de pesca';
 
   @override
   String get saveFishingSpotPageEditTitle => 'Editar lugar de pesca';
@@ -1413,9 +1350,6 @@ class AnglersLogLocalizationsEs extends AnglersLogLocalizations {
       'Intenta cambiar la fuente de la foto desde el menú desplegable de arriba.';
 
   @override
-  String get imagePickerPageOpenCameraLabel => 'Abrir cámara';
-
-  @override
   String get imagePickerPageCameraLabel => 'Cámara';
 
   @override
@@ -1434,14 +1368,6 @@ class AnglersLogLocalizationsEs extends AnglersLogLocalizations {
   String imagePickerPageSelectedLabel(int numSelected, int numTotal) {
     return '$numSelected / $numTotal seleccionados';
   }
-
-  @override
-  String get imagePickerPageInvalidSelectionSingle =>
-      'Debes seleccionar un archivo de imagen.';
-
-  @override
-  String get imagePickerPageInvalidSelectionPlural =>
-      'Debes seleccionar archivos de imagen.';
 
   @override
   String get imagePickerPageNoPermissionTitle => 'Permiso requerido';
@@ -1524,10 +1450,6 @@ class AnglersLogLocalizationsEs extends AnglersLogLocalizations {
       'Aún no has agregado ninguna especie. Toca el botón %s para comenzar.';
 
   @override
-  String get fishingSpotPickerPageHint =>
-      'Mantén presionado el mapa para elegir coordenadas exactas o selecciona un lugar de pesca existente.';
-
-  @override
   String fishingSpotListPageTitle(int numOfSpots) {
     return 'Lugares de pesca ($numOfSpots)';
   }
@@ -1550,18 +1472,11 @@ class AnglersLogLocalizationsEs extends AnglersLogLocalizations {
   String get fishingSpotListPageNoBodyOfWater => 'Sin cuerpo de agua';
 
   @override
-  String get fishingSpotMapAddSpotHelp =>
-      'Mantén presionado en cualquier parte del mapa para dejar un pin y agregar un lugar de pesca.';
-
-  @override
   String get editCoordinatesHint =>
       'Arrastra el mapa para actualizar las coordenadas del lugar de pesca.';
 
   @override
   String get feedbackPageTitle => 'Enviar comentarios';
-
-  @override
-  String get backupPageMoreTitle => 'Copia de seguridad y restauración';
 
   @override
   String get importPageMoreTitle => 'Importación heredada';
@@ -1572,9 +1487,6 @@ class AnglersLogLocalizationsEs extends AnglersLogLocalizations {
   @override
   String get importPageDescription =>
       'La importación heredada requiere que elijas un archivo de respaldo (.zip) que creaste con una versión anterior de Anglers\' Log. Los datos heredados importados se añaden a tu registro existente.\n\nEl proceso de importación puede tardar varios minutos.';
-
-  @override
-  String get importPageImportingImages => 'Copiando imágenes...';
 
   @override
   String get importPageImportingData => 'Copiando datos de pesca...';
@@ -1639,22 +1551,6 @@ class AnglersLogLocalizationsEs extends AnglersLogLocalizations {
   String get migrationPageFeedbackTitle => 'Error de migración';
 
   @override
-  String get anglerNameLabel => 'Pescador';
-
-  @override
-  String get onboardingJourneyWelcomeTitle => 'Bienvenido';
-
-  @override
-  String get onboardingJourneyStartDescription =>
-      '¡Bienvenido a Anglers\' Log! Comencemos por averiguar qué tipo de datos deseas rastrear.';
-
-  @override
-  String get onboardingJourneyStartButton => 'Comenzar';
-
-  @override
-  String get onboardingJourneySkip => 'No gracias, aprenderé sobre la marcha.';
-
-  @override
   String get onboardingJourneyCatchFieldDescription =>
       '¿Qué quieres saber cuando registras una captura?';
 
@@ -1664,9 +1560,6 @@ class AnglersLogLocalizationsEs extends AnglersLogLocalizations {
   @override
   String get onboardingJourneyManageFieldsDescription =>
       'Gestiona campos predeterminados o agrega campos personalizados en cualquier momento al agregar o editar equipo, una captura, cebo, viaje o clima.';
-
-  @override
-  String get onboardingJourneyManageFieldsSpecies => 'Trucha arcoíris';
 
   @override
   String get onboardingJourneyLocationAccessTitle => 'Acceso a la ubicación';
@@ -1763,15 +1656,6 @@ class AnglersLogLocalizationsEs extends AnglersLogLocalizations {
 
   @override
   String get seasonPickerAll => 'Todas las estaciones';
-
-  @override
-  String get measurementSystemImperial => 'Imperial';
-
-  @override
-  String get measurementSystemImperialDecimal => 'Decimal imperial';
-
-  @override
-  String get measurementSystemMetric => 'Métrico';
 
   @override
   String get numberBoundaryAny => 'Cualquiera';
@@ -2210,9 +2094,6 @@ class AnglersLogLocalizationsEs extends AnglersLogLocalizations {
   String get pickerTitleMoonPhases => 'Seleccionar fases lunares';
 
   @override
-  String get pickerTitleSkyCondition => 'Seleccionar condición del cielo';
-
-  @override
   String get pickerTitleSkyConditions => 'Seleccionar condiciones del cielo';
 
   @override
@@ -2508,31 +2389,6 @@ class AnglersLogLocalizationsEs extends AnglersLogLocalizations {
   String get saveBodyOfWaterPageExistsMessage => 'El cuerpo de agua ya existe';
 
   @override
-  String get mapAttributionTitleApple => 'SDK de Mapbox Maps para iOS';
-
-  @override
-  String get mapAttributionTitleAndroid => 'SDK de Mapbox Maps para Android';
-
-  @override
-  String get mapAttributionMapbox => '© Mapbox';
-
-  @override
-  String get mapAttributionOpenStreetMap => '© OpenStreetMap';
-
-  @override
-  String get mapAttributionImproveThisMap => 'Mejorar este mapa';
-
-  @override
-  String get mapAttributionMaxar => '© Maxar';
-
-  @override
-  String get mapAttributionTelemetryTitle => 'Telemetría de Mapbox';
-
-  @override
-  String get mapAttributionTelemetryDescription =>
-      'Ayuda a mejorar los mapas de OpenStreetMap y Mapbox contribuyendo con datos de uso anónimos.';
-
-  @override
   String get entityNameAnglers => 'Pescadores';
 
   @override
@@ -2725,10 +2581,6 @@ class AnglersLogLocalizationsEs extends AnglersLogLocalizations {
   String get backupRestoreCreatingFolder => 'Creando carpeta de respaldo...';
 
   @override
-  String get backupRestoreBackingUpDatabase =>
-      'Haciendo copia de seguridad de la base de datos...';
-
-  @override
   String get backupRestoreDownloadingDatabase => 'Descargando base de datos...';
 
   @override
@@ -2771,9 +2623,6 @@ class AnglersLogLocalizationsEs extends AnglersLogLocalizations {
 
   @override
   String get proBlurUpgradeButton => 'Actualizar';
-
-  @override
-  String get aboutPageEula => 'Términos de Uso (EULA)';
 
   @override
   String get aboutPagePrivacy => 'Política de privacidad';

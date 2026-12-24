@@ -49,7 +49,6 @@ void main() {
     when(
       dataManager.deleteEntity(any, any),
     ).thenAnswer((_) => Future.value(true));
-    when(dataManager.replaceRows(any, any)).thenAnswer((_) => Future.value());
 
     var baitListener = MockEntityListener<Bait>();
     when(baitListener.onAdd).thenReturn((_) {});
@@ -1022,43 +1021,5 @@ void main() {
       "This variant is associated with 1 catch; are you sure you want "
       "to delete it? This cannot be undone.",
     );
-  });
-
-  test("baitAttachmentComparator", () async {
-    var categoryId = randomId();
-    await baitCategoryManager.addOrUpdate(
-      BaitCategory(id: categoryId, name: "Live"),
-    );
-
-    var baitId0 = randomId();
-    var baitId1 = randomId();
-    var baitId2 = randomId();
-    var baitId3 = randomId();
-    var baits = <Bait>[
-      Bait(id: baitId0, name: "C", baitCategoryId: categoryId),
-      Bait(id: baitId1, name: "D"),
-      Bait(id: baitId2, name: "A"),
-      Bait(id: baitId3, name: "B"),
-    ];
-    for (var bait in baits) {
-      await baitManager.addOrUpdate(bait);
-    }
-
-    var attachments = <BaitAttachment>[
-      BaitAttachment(baitId: baitId0),
-      BaitAttachment(baitId: baitId1),
-      BaitAttachment(baitId: baitId2),
-      BaitAttachment(baitId: baitId3),
-    ];
-
-    attachments.sort(baitManager.attachmentComparator);
-
-    expect(baitManager.entity(attachments[0].baitId)!.name, "A");
-    expect(baitManager.entity(attachments[1].baitId)!.name, "B");
-    expect(baitManager.entity(attachments[2].baitId)!.name, "D");
-
-    // Bait "C" has category "Live", so the sorting value is "Live - C" and
-    // therefore, is last in the list.
-    expect(baitManager.entity(attachments[3].baitId)!.name, "C");
   });
 }

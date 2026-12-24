@@ -152,22 +152,6 @@ class MapboxMapController extends MapController {
   }
 
   @override
-  Future<bool> isTelemetryEnabled() {
-    print(
-      "NOT IMPLEMENTED: isTelemetryEnabled (https://github.com/cohenadair/anglers-log/issues/1101)",
-    );
-    return Future.value(false);
-  }
-
-  @override
-  Future<void> setTelemetryEnabled(bool enabled) {
-    print(
-      "NOT IMPLEMENTED: setTelemetryEnabled (https://github.com/cohenadair/anglers-log/issues/1101)",
-    );
-    return Future.value();
-  }
-
-  @override
   Future<void> updateLogoAndAttributionMarginBottom(double marginBottom) async {
     await Future.wait([
       _guard(
@@ -281,18 +265,6 @@ class MapboxMapController extends MapController {
     _log.d(
       "Deleted ${symbols.length} annotations; total: ${_annotationSymbolMap.length}",
     );
-  }
-
-  @override
-  Future<void> clearSymbols() async {
-    final didDelete = await _guard(() async {
-      await _pointManager.deleteAll();
-      return true;
-    });
-    if (didDelete == null) {
-      return;
-    }
-    _annotationSymbolMap.clear();
   }
 
   @override

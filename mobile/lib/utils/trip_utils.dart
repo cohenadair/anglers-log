@@ -78,7 +78,7 @@ List<Field> allTripFields(BuildContext context) {
       id: tripFieldIdTimeZone,
       name: L10n.get.app.timeZoneInputLabel,
       description: L10n.get.app.timeZoneInputDescription,
-      controller: TimeZoneInputController(context),
+      controller: TimeZoneInputController(),
     ),
     Field(
       id: tripFieldIdName,

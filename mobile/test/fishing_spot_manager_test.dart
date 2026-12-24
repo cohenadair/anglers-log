@@ -110,34 +110,6 @@ void main() {
     expect(fishingSpot.lng, -84.240300);
   });
 
-  test("Fishing spot with LatLng", () async {
-    await fishingSpotManager.addOrUpdate(
-      FishingSpot()
-        ..id = randomId()
-        ..lat = 35.955296
-        ..lng = -84.240337,
-    );
-    expect(
-      fishingSpotManager.withLatLng(
-        FishingSpot()
-          ..id = randomId()
-          ..lat = 35.955296
-          ..lng = -84.240337,
-      ),
-      isNotNull,
-    );
-    expect(
-      fishingSpotManager.withLatLng(
-        FishingSpot()
-          ..id = randomId()
-          ..lat = 35.955297
-          ..lng = -84.240337,
-      ),
-      isNull,
-    );
-    expect(fishingSpotManager.withLatLng(null), isNull);
-  });
-
   test("Number of catches", () {
     var speciesId0 = randomId();
 

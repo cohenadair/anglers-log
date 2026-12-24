@@ -70,7 +70,7 @@ List<Field> allCatchFields(BuildContext context) {
       id: catchFieldIdTimeZone,
       name: L10n.get.app.timeZoneInputLabel,
       description: L10n.get.app.timeZoneInputDescription,
-      controller: TimeZoneInputController(context),
+      controller: TimeZoneInputController(),
     ),
     Field(
       id: catchFieldIdPeriod,

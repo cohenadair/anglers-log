@@ -206,7 +206,6 @@ void main() {
     when(
       managers.baitManager.displayNameComparator(any),
     ).thenReturn((lhs, rhs) => quiver.compareIgnoreCase(lhs.name, rhs.name));
-    when(managers.baitManager.attachmentComparator).thenReturn((lhs, rhs) => 0);
     when(managers.baitManager.attachmentsDisplayValues(any, any)).thenAnswer((
       invocation,
     ) {

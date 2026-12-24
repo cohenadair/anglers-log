@@ -6,7 +6,6 @@ import 'package:mobile/widgets/list_item.dart';
 import '../../../../adair-flutter-lib/test/test_utils/testable.dart';
 import '../../../../adair-flutter-lib/test/test_utils/widget.dart';
 import '../mocks/stubbed_managers.dart';
-import '../test_utils.dart';
 
 void main() {
   Visibility? visibility(String text, tester) {
@@ -96,40 +95,5 @@ void main() {
     expect(find.text("Option 1"), findsOneWidget);
     expect(find.text("Option 2"), findsOneWidget);
     expect(find.text("Option 3"), findsOneWidget);
-  });
-
-  testWidgets("Footer is shown", (tester) async {
-    await tester.pumpWidget(
-      Testable((_) => const BottomSheetPicker<String>(footer: Text("Footer"))),
-    );
-    expect(find.text("Footer"), findsOneWidget);
-    expect(find.byType(SizedBox), findsOneWidget);
-  });
-
-  testWidgets("Footer is hidden", (tester) async {
-    await tester.pumpWidget(Testable((_) => const BottomSheetPicker<String>()));
-    expect(find.byType(Text), findsNothing);
-    expect(find.byType(SizedBox), findsNWidgets(2));
-  });
-
-  testWidgets("Item has custom style", (tester) async {
-    const style = TextStyle(fontSize: 18);
-    await tester.pumpWidget(
-      Testable(
-        (_) => const BottomSheetPicker<String>(
-          currentValue: "Value 1",
-          items: {
-            "Option 1": "Value 1",
-            "Option 2": "Value 2",
-            "Option 3": "Value 3",
-          },
-          itemStyle: style,
-        ),
-      ),
-    );
-
-    expect(find.textStyle("Option 1", style), findsOneWidget);
-    expect(find.textStyle("Option 2", style), findsOneWidget);
-    expect(find.textStyle("Option 3", style), findsOneWidget);
   });
 }

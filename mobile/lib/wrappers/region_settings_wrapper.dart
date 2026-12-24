@@ -14,7 +14,5 @@ class RegionSettingsWrapper {
 
   RegionSettingsWrapper._();
 
-  late final RegionSettings settings;
-
   Future<RegionSettings> getSettings() => RegionSettings.getSettings();
 }

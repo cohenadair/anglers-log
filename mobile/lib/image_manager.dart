@@ -145,7 +145,7 @@ class ImageManager {
   }
 
   void _addToCache(String fileName) {
-    _thumbnails.putIfAbsent(fileName, () => _CachedThumbnail(fileName));
+    _thumbnails.putIfAbsent(fileName, _CachedThumbnail.new);
   }
 
   /// Returns a list of file names that were saved to disk.
@@ -279,7 +279,7 @@ class ImageManager {
       return cachedImage.thumbnail(size);
     }
 
-    cachedImage ??= _CachedThumbnail(fileName);
+    cachedImage ??= _CachedThumbnail();
 
     // Create sized directory if it doesn't exist.
     var sizePath = "$_cachePath/${size.round()}";
@@ -357,10 +357,7 @@ class ImageManager {
 
 /// Stores image thumbnails of various sizes in memory as [Uint8List] objects.
 class _CachedThumbnail {
-  final String name;
   final Map<double, Uint8List> _thumbnails = {};
-
-  _CachedThumbnail(this.name);
 
   void put(double size, Uint8List bytes) {
     _thumbnails[size] = bytes;

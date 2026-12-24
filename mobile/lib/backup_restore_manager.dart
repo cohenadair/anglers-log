@@ -178,8 +178,6 @@ class BackupRestoreManager {
 
   bool get isInProgress => _isInProgress;
 
-  int? get lastBackupAt => UserPreferenceManager.get.lastBackupAt;
-
   Future<void> initialize() async {
     // Per google_sign_in's contract, this must be called exactly once, before
     // any other GoogleSignIn method.

@@ -1,6 +1,5 @@
 import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/utils/string.dart';
-import 'package:collection/collection.dart' show IterableExtension;
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/user_preference_manager.dart';
@@ -195,18 +194,6 @@ class FishingSpotManager extends ImageEntityManager<FishingSpot> {
     });
 
     return result;
-  }
-
-  /// Returns a [FishingSpot] with the same coordinates as the given
-  /// [FishingSpot], or null if one doesn't exist.
-  FishingSpot? withLatLng(FishingSpot? rhs) {
-    if (rhs == null) {
-      return null;
-    }
-
-    return entities.values.firstWhereOrNull(
-      (fishingSpot) => fishingSpot.lat == rhs.lat && fishingSpot.lng == rhs.lng,
-    );
   }
 
   int numberOfCatches(Id? fishingSpotId) => numberOf<Catch>(

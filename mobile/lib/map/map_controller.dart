@@ -3,7 +3,6 @@ import 'package:mobile/map/map_type.dart';
 import 'package:mobile/model/gen/anglers_log.pb.dart';
 
 typedef OnSymbolTappedCallback = void Function(Symbol);
-typedef OnMapCreatedCallback = void Function(MapController);
 
 abstract class MapController {
   /// Should be _continuously_ called while the map is moving.
@@ -29,8 +28,6 @@ abstract class MapController {
 
   Future<void> removeSymbol(Symbol symbol);
 
-  Future<void> clearSymbols();
-
   Future<void> updateSymbol(Symbol symbol);
 
   Future<void> setAllowSymbolOverlap(bool allowOverlap);
@@ -42,10 +39,6 @@ abstract class MapController {
   Future<void> moveCamera(CameraPosition position);
 
   Future<void> animateToBounds(LatLngBounds? bounds);
-
-  Future<bool> isTelemetryEnabled();
-
-  Future<void> setTelemetryEnabled(bool enabled);
 
   Future<void> updateLogoAndAttributionMarginBottom(double marginBottom);
 

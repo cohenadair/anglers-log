@@ -810,8 +810,6 @@ class CatchSummaryPicker<T> {
 }
 
 extension CatchReports on CatchReport {
-  bool get hasCatches => models.containsWhere((e) => e.catchIds.isNotEmpty);
-
   bool get hasPerAngler => models.containsWhere((e) => e.perAngler.isNotEmpty);
 
   bool get hasPerBait => models.containsWhere((e) => e.perBait.isNotEmpty);

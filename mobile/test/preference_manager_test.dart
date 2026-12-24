@@ -21,11 +21,6 @@ class TestPreferenceManager extends PreferenceManager {
 
   set testInt(int? value) => put("test_int", value);
 
-  List<String> get testStringList => stringList("test_string_list");
-
-  set testStringList(List<String>? value) =>
-      putStringList("test_string_list", value);
-
   List<Id> get testIdList => idList("test_id_list");
 
   set testIdList(List<Id>? value) => putIdCollection("test_id_list", value);
@@ -131,21 +126,6 @@ void main() {
       expect(called, isTrue);
       sub.cancel();
     });
-  });
-
-  test("String list", () {
-    expect(preferenceManager.testStringList, isEmpty);
-    preferenceManager.testStringList = ["0", "1"];
-    expect(preferenceManager.testStringList, ["0", "1"]);
-    verify(managers.localDatabaseManager.insertOrReplace(any, any)).called(1);
-
-    // Setting to the same value is a no-op.
-    preferenceManager.testStringList = ["0", "1"];
-    verifyNever(managers.localDatabaseManager.insertOrReplace(any, any));
-
-    // Reset to null.
-    preferenceManager.testStringList = null;
-    expect(preferenceManager.testStringList, isEmpty);
   });
 
   test("Id", () {

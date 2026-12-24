@@ -9,37 +9,27 @@ class BottomSheetPicker<T> extends StatelessWidget {
   final T? currentValue;
   final Map<String, T> items;
   final String? title;
-  final TextStyle? itemStyle;
-  final Widget? footer;
 
   const BottomSheetPicker({
     this.items = const {},
     this.onPicked,
     this.currentValue,
     this.title,
-    this.itemStyle,
-    this.footer,
   });
 
   @override
   Widget build(BuildContext context) {
     return OurBottomSheet(
       title: title,
-      children: [
-        ...items.keys.map((key) => _buildItem(context, key, items[key])),
-        footer ?? const SizedBox(),
-      ],
+      children: items.keys
+          .map((key) => _buildItem(context, key, items[key]))
+          .toList(),
     );
   }
 
   Widget _buildItem(BuildContext context, String title, T? value) {
-    Widget titleWidget = Text(title);
-    if (itemStyle != null) {
-      titleWidget = Text(title, style: itemStyle);
-    }
-
     return ListItem(
-      title: titleWidget,
+      title: Text(title),
       trailing: Visibility(
         visible: currentValue != null && currentValue == value,
         child: const ItemSelectedIcon(),

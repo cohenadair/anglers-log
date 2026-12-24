@@ -135,7 +135,7 @@ class SaveReportPageState extends State<SaveReportPage> {
       ),
     );
 
-    _timeZoneController = TimeZoneInputController(context);
+    _timeZoneController = TimeZoneInputController();
 
     if (_isEditing) {
       _nameController.value = _oldReport!.name;

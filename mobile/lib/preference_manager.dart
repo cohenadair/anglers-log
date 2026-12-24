@@ -76,15 +76,6 @@ abstract class PreferenceManager {
   }
 
   @protected
-  void putStringList(String key, List<String>? value) {
-    if (listEquals(preferences[key], value)) {
-      return;
-    }
-
-    put(key, value);
-  }
-
-  @protected
   List<String> stringList(String key) {
     if (!preferences.containsKey(key)) {
       return [];

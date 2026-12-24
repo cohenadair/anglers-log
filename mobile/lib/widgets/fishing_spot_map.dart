@@ -40,7 +40,6 @@ import 'bottom_sheet_picker.dart';
 import 'default_mapbox_map.dart';
 import 'fishing_spot_details.dart';
 import 'input_controller.dart';
-import 'map_attribution.dart';
 import 'map_target.dart';
 import 'slide_up_transition.dart';
 
@@ -67,8 +66,7 @@ class FishingSpotMap extends StatefulWidget {
   final bool showFishingSpotActionButtons;
 
   /// Widgets placed in the map's stack, between the actual map, and the search
-  /// bar and floating action buttons. This is used as an easy way to show
-  /// the [HelpTooltip] above all widgets.
+  /// bar and floating action buttons.
   late final List<Widget> children;
 
   /// When true, the map is placed inside a [Scaffold].
@@ -233,7 +231,6 @@ class FishingSpotMapState extends State<FishingSpotMap> {
             _buildMap(),
             ...widget.children,
             _buildNewFishingSpotTarget(),
-            _buildNoSelectionMapAttribution(),
             _buildFishingSpot(),
             SafeArea(
               child: Column(
@@ -592,10 +589,7 @@ class FishingSpotMapState extends State<FishingSpotMap> {
           right: paddingDefault,
           bottom: paddingDefault,
         ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [_buildAttribution(), details],
-        ),
+        child: details,
       ),
     );
 
@@ -618,19 +612,6 @@ class FishingSpotMapState extends State<FishingSpotMap> {
         );
       },
     );
-  }
-
-  Widget _buildNoSelectionMapAttribution() {
-    return SafeArea(
-      child: Align(
-        alignment: Alignment.bottomCenter,
-        child: Padding(padding: insetsDefault, child: _buildAttribution()),
-      ),
-    );
-  }
-
-  Widget _buildAttribution() {
-    return MapboxAttribution(mapController: _mapController, mapType: _mapType);
   }
 
   void _updateAttributionMargin() {

@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/map/map_type.dart';
@@ -142,5 +143,19 @@ void main() {
     expect(find.byType(Image), findsOneWidget);
     verify(managers.lib.httpWrapper.httpGet(captureAny)).called(1);
     verify(managers.imageManager.saveImageBytes(any, any)).called(1);
+  });
+
+  testWidgets("Pin is centered on the map", (tester) async {
+    await pumpContext(
+      tester,
+      (_) => StaticFishingSpotMap(FishingSpot(lat: 1.2345, lng: 6.7891)),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byType(SvgPicture), findsOneWidget);
+    expect(
+      tester.getCenter(find.byType(SvgPicture)),
+      tester.getCenter(find.byType(ClipRRect).first),
+    );
   });
 }

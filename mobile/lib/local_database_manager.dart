@@ -58,18 +58,6 @@ class LocalDatabaseManager {
 
   String databasePath() => _database.path;
 
-  /// Commits a batch of SQL statements. See [Batch].
-  Future<List<dynamic>> commitBatch(void Function(Batch) execute) async {
-    var batch = _database.batch();
-    execute(batch);
-    return await batch.commit();
-  }
-
-  /// Returns `true` if values were successfully added.
-  Future<bool> insert(String tableName, Map<String, dynamic> values) async {
-    return await _database.insert(tableName, values) > 0;
-  }
-
   /// Returns `true` if values were successfully added or replaced.
   Future<bool> insertOrReplace(
     String tableName,
@@ -106,16 +94,6 @@ class LocalDatabaseManager {
     return _database.rawQuery(sql, args);
   }
 
-  Future<bool> rawExists(String query, [List<dynamic>? args]) async {
-    return Sqflite.firstIntValue(await _database.rawQuery(query, args))
-            as FutureOr<bool>? ??
-        0 > 0;
-  }
-
-  Future<bool> rawUpdate(String query, [List<dynamic>? args]) async {
-    return await _database.rawUpdate(query, args) > 0;
-  }
-
   /// Deletes a given [Entity] from the given [tableName].
   Future<bool> deleteEntity(
     Id entityId,
@@ -146,26 +124,5 @@ class LocalDatabaseManager {
 
   Future<List<Map<String, dynamic>>> fetchAll(String tableName) async {
     return await query("SELECT * FROM $tableName");
-  }
-
-  /// Completely replaces the contents of [tableName] with [newRows].
-  Future<void> replaceRows(
-    String tableName,
-    List<Map<String, dynamic>> newRows,
-  ) async {
-    await commitBatch((batch) {
-      batch.rawQuery("DELETE FROM $tableName");
-      for (var row in newRows) {
-        batch.insert(tableName, row);
-      }
-    });
-  }
-
-  Future<void> commitTransaction(void Function(Batch) updateBatch) async {
-    await _database.transaction((txn) async {
-      var batch = txn.batch();
-      updateBatch(batch);
-      await batch.commit(noResult: true);
-    });
   }
 }

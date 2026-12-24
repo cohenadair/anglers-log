@@ -1,7 +1,7 @@
 import 'dart:async';
 
+import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/widgets/animated_visibility.dart';
-import 'package:adair_flutter_lib/widgets/padded_checkbox.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
 import 'package:material_ui/material_ui.dart';
@@ -784,14 +784,6 @@ void main() {
     ).called(1);
   });
 
-  testWidgets("Mapbox telemetry toggled", skip: true, (tester) async {
-    when(managers.lib.ioWrapper.isAndroid).thenReturn(false);
-
-    await pumpMapWrapper(tester, FishingSpotMap());
-    await tapAndSettle(tester, find.byIcon(Icons.info_outline).first);
-    await tapAndSettle(tester, find.byType(PaddedCheckbox));
-  });
-
   testWidgets("Updating map style re-selects fishing spot", (tester) async {
     var fishingSpot1 = FishingSpot(
       id: randomId(),
@@ -983,7 +975,7 @@ void main() {
     await pumpMapWrapper(tester, FishingSpotMap());
     await tapAndSettle(tester, find.byType(OurSearchBar));
 
-    await mapController.value.clearSymbols();
+    await mapController.value.removeSymbols(mapController.value.symbols);
     expect(mapController.value.symbols, isEmpty);
 
     await tapAndSettle(tester, find.text("Spot 1"));
@@ -1909,5 +1901,24 @@ void main() {
     );
 
     expect(find.text("Directions"), findsNothing);
+  });
+
+  testWidgets("Selected spot details are centered at the bottom", (
+    tester,
+  ) async {
+    await pumpMapWrapper(
+      tester,
+      FishingSpotMap.selected(
+        FishingSpot(id: randomId(), name: "Spot 1", lat: 1, lng: 2),
+      ),
+    );
+
+    final mapRect = tester.getRect(find.byType(FishingSpotMap));
+    final detailsRect = tester.getRect(find.byType(FishingSpotDetails));
+    expect(detailsRect.bottom, mapRect.bottom - paddingDefault);
+    expect(detailsRect.center.dx, mapRect.center.dx);
+    expect(detailsRect.width, mapRect.width - paddingDefault * 2);
+    // Only as tall as its content.
+    expect(detailsRect.height, lessThan(mapRect.height / 2));
   });
 }

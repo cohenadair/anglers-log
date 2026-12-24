@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mobile/pages/photos_page.dart';
-import 'package:mobile/widgets/app_bar_gradient.dart';
 import 'package:mobile/widgets/photo.dart';
 import 'package:mockito/mockito.dart';
 
@@ -30,14 +29,5 @@ void main() {
     await tester.pumpWidget(Testable((_) => PhotosPage()));
 
     expect(find.byType(Photo), findsNWidgets(4));
-  });
-
-  testWidgets("If there are no images, gradient app bar isn't shown", (
-    tester,
-  ) async {
-    when(managers.catchManager.imageNamesSortedByTimestamp(any)).thenReturn([]);
-    await tester.pumpWidget(Testable((_) => PhotosPage()));
-
-    expect(find.byType(AppBarGradient), findsNothing);
   });
 }

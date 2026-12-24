@@ -212,68 +212,6 @@ void main() {
     expect(mapController.symbols.isEmpty, isTrue);
   });
 
-  test("clearSymbols clears all symbols", () async {
-    const lat = 5.0;
-    const lng = 2.0;
-
-    final symbol = Symbol(
-      options: SymbolOptions(
-        latLng: LatLng(lat: lat, lng: lng),
-      ),
-    );
-
-    // Stub annotation result from Mapbox.
-    final annotation = PointAnnotation(
-      id: randomId().uuid,
-      geometry: Point(coordinates: Position(lng, lat)),
-    );
-    final annotations = [annotation];
-    when(
-      pointAnnotationManager.createMulti(any),
-    ).thenAnswer((_) => Future.value(annotations));
-
-    // Add a single symbol.
-    await mapController.addSymbol(symbol);
-    expect(mapController.symbols.length, 1);
-
-    // Clear symbols.
-    when(pointAnnotationManager.deleteAll()).thenAnswer((_) => Future.value());
-    await mapController.clearSymbols();
-    expect(mapController.symbols.isEmpty, isTrue);
-  });
-
-  test(
-    "clearSymbols keeps symbols locally when deleteAll hits a disposal error",
-    () async {
-      const lat = 5.0;
-      const lng = 2.0;
-
-      final symbol = Symbol(
-        options: SymbolOptions(
-          latLng: LatLng(lat: lat, lng: lng),
-        ),
-      );
-
-      final annotation = PointAnnotation(
-        id: randomId().uuid,
-        geometry: Point(coordinates: Position(lng, lat)),
-      );
-      when(
-        pointAnnotationManager.createMulti(any),
-      ).thenAnswer((_) => Future.value([annotation]));
-
-      await mapController.addSymbol(symbol);
-      expect(mapController.symbols.length, 1);
-
-      when(
-        pointAnnotationManager.deleteAll(),
-      ).thenThrow(MissingPluginException());
-
-      await mapController.clearSymbols();
-      expect(mapController.symbols.length, 1);
-    },
-  );
-
   test("updateSymbol updates the symbol", () async {
     const lat = 5.0;
     const lng = 2.0;

@@ -4,7 +4,6 @@ import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 const maxTextScale = 1.28;
-const minTextScale = 1.0;
 
 /// Equivalent to `Colors.grey[700]`, which can't be used in a const context.
 const colorFloatingContainerBackgroundDark = Color(0xFF616161);
@@ -80,7 +79,6 @@ List<ThemeExtension> _themeExtensions() => [
   AdairFlutterLibThemeExtension(
     app: AdairFlutterLibAppConfig.get.colorAppTheme,
     onApp: Colors.black,
-    onAppSecondary: Colors.black45,
   ),
 ];
 

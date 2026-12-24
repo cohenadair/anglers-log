@@ -2437,16 +2437,6 @@ class MockBaitManager extends _i1.Mock implements _i36.BaitManager {
           as String);
 
   @override
-  int Function(_i3.BaitAttachment, _i3.BaitAttachment)
-  get attachmentComparator =>
-      (super.noSuchMethod(
-            Invocation.getter(#attachmentComparator),
-            returnValue: (_i3.BaitAttachment __p0, _i3.BaitAttachment __p1) =>
-                0,
-          )
-          as int Function(_i3.BaitAttachment, _i3.BaitAttachment));
-
-  @override
   _i2.StreamController<_i30.EntityEvent<_i3.Bait>> get controller =>
       (super.noSuchMethod(
             Invocation.getter(#controller),
@@ -6877,22 +6867,6 @@ class MockLocalDatabaseManager extends _i1.Mock
           as String);
 
   @override
-  _i2.Future<List<dynamic>> commitBatch(void Function(_i22.Batch)? execute) =>
-      (super.noSuchMethod(
-            Invocation.method(#commitBatch, [execute]),
-            returnValue: _i2.Future<List<dynamic>>.value(<dynamic>[]),
-          )
-          as _i2.Future<List<dynamic>>);
-
-  @override
-  _i2.Future<bool> insert(String? tableName, Map<String, dynamic>? values) =>
-      (super.noSuchMethod(
-            Invocation.method(#insert, [tableName, values]),
-            returnValue: _i2.Future<bool>.value(false),
-          )
-          as _i2.Future<bool>);
-
-  @override
   _i2.Future<bool> insertOrReplace(
     String? tableName,
     Map<String, dynamic>? values, [
@@ -6934,22 +6908,6 @@ class MockLocalDatabaseManager extends _i1.Mock
           as _i2.Future<List<Map<String, dynamic>>>);
 
   @override
-  _i2.Future<bool> rawExists(String? query, [List<dynamic>? args]) =>
-      (super.noSuchMethod(
-            Invocation.method(#rawExists, [query, args]),
-            returnValue: _i2.Future<bool>.value(false),
-          )
-          as _i2.Future<bool>);
-
-  @override
-  _i2.Future<bool> rawUpdate(String? query, [List<dynamic>? args]) =>
-      (super.noSuchMethod(
-            Invocation.method(#rawUpdate, [query, args]),
-            returnValue: _i2.Future<bool>.value(false),
-          )
-          as _i2.Future<bool>);
-
-  @override
   _i2.Future<bool> deleteEntity(
     _i3.Id? entityId,
     String? tableName, [
@@ -6970,27 +6928,6 @@ class MockLocalDatabaseManager extends _i1.Mock
             ),
           )
           as _i2.Future<List<Map<String, dynamic>>>);
-
-  @override
-  _i2.Future<void> replaceRows(
-    String? tableName,
-    List<Map<String, dynamic>>? newRows,
-  ) =>
-      (super.noSuchMethod(
-            Invocation.method(#replaceRows, [tableName, newRows]),
-            returnValue: _i2.Future<void>.value(),
-            returnValueForMissingStub: _i2.Future<void>.value(),
-          )
-          as _i2.Future<void>);
-
-  @override
-  _i2.Future<void> commitTransaction(void Function(_i22.Batch)? updateBatch) =>
-      (super.noSuchMethod(
-            Invocation.method(#commitTransaction, [updateBatch]),
-            returnValue: _i2.Future<void>.value(),
-            returnValueForMissingStub: _i2.Future<void>.value(),
-          )
-          as _i2.Future<void>);
 }
 
 /// A class which mocks [LocationDataFetcher].
@@ -7698,12 +7635,6 @@ class MockPreferenceManager extends _i1.Mock implements _i59.PreferenceManager {
   @override
   void putLocal(String? key, dynamic value) => super.noSuchMethod(
     Invocation.method(#putLocal, [key, value]),
-    returnValueForMissingStub: null,
-  );
-
-  @override
-  void putStringList(String? key, List<String>? value) => super.noSuchMethod(
-    Invocation.method(#putStringList, [key, value]),
     returnValueForMissingStub: null,
   );
 
@@ -9789,12 +9720,6 @@ class MockUserPreferenceManager extends _i1.Mock
   @override
   void putLocal(String? key, dynamic value) => super.noSuchMethod(
     Invocation.method(#putLocal, [key, value]),
-    returnValueForMissingStub: null,
-  );
-
-  @override
-  void putStringList(String? key, List<String>? value) => super.noSuchMethod(
-    Invocation.method(#putStringList, [key, value]),
     returnValueForMissingStub: null,
   );
 
@@ -13449,15 +13374,6 @@ class MockMapController extends _i1.Mock implements _i75.MapController {
           as _i2.Future<void>);
 
   @override
-  _i2.Future<void> clearSymbols() =>
-      (super.noSuchMethod(
-            Invocation.method(#clearSymbols, []),
-            returnValue: _i2.Future<void>.value(),
-            returnValueForMissingStub: _i2.Future<void>.value(),
-          )
-          as _i2.Future<void>);
-
-  @override
   _i2.Future<void> updateSymbol(_i3.Symbol? symbol) =>
       (super.noSuchMethod(
             Invocation.method(#updateSymbol, [symbol]),
@@ -13508,23 +13424,6 @@ class MockMapController extends _i1.Mock implements _i75.MapController {
   _i2.Future<void> animateToBounds(_i3.LatLngBounds? bounds) =>
       (super.noSuchMethod(
             Invocation.method(#animateToBounds, [bounds]),
-            returnValue: _i2.Future<void>.value(),
-            returnValueForMissingStub: _i2.Future<void>.value(),
-          )
-          as _i2.Future<void>);
-
-  @override
-  _i2.Future<bool> isTelemetryEnabled() =>
-      (super.noSuchMethod(
-            Invocation.method(#isTelemetryEnabled, []),
-            returnValue: _i2.Future<bool>.value(false),
-          )
-          as _i2.Future<bool>);
-
-  @override
-  _i2.Future<void> setTelemetryEnabled(bool? enabled) =>
-      (super.noSuchMethod(
-            Invocation.method(#setTelemetryEnabled, [enabled]),
             returnValue: _i2.Future<void>.value(),
             returnValueForMissingStub: _i2.Future<void>.value(),
           )
@@ -13621,14 +13520,6 @@ class MockPermissionHandlerWrapper extends _i1.Mock
   _i2.Future<bool> requestAccessMediaLocation() =>
       (super.noSuchMethod(
             Invocation.method(#requestAccessMediaLocation, []),
-            returnValue: _i2.Future<bool>.value(false),
-          )
-          as _i2.Future<bool>);
-
-  @override
-  _i2.Future<bool> requestStorage() =>
-      (super.noSuchMethod(
-            Invocation.method(#requestStorage, []),
             returnValue: _i2.Future<bool>.value(false),
           )
           as _i2.Future<bool>);
@@ -13732,23 +13623,6 @@ class MockRegionSettingsWrapper extends _i1.Mock
   MockRegionSettingsWrapper() {
     _i1.throwOnMissingStub(this);
   }
-
-  @override
-  _i17.RegionSettings get settings =>
-      (super.noSuchMethod(
-            Invocation.getter(#settings),
-            returnValue: _FakeRegionSettings_87(
-              this,
-              Invocation.getter(#settings),
-            ),
-          )
-          as _i17.RegionSettings);
-
-  @override
-  set settings(_i17.RegionSettings? value) => super.noSuchMethod(
-    Invocation.setter(#settings, value),
-    returnValueForMissingStub: null,
-  );
 
   @override
   _i2.Future<_i17.RegionSettings> getSettings() =>

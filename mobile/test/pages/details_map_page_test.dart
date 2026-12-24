@@ -1,3 +1,4 @@
+import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/map/map_controller.dart';
@@ -5,6 +6,7 @@ import 'package:mobile/map/map_type.dart';
 import 'package:mobile/pages/details_map_page.dart';
 import 'package:mobile/utils/protobuf_utils.dart';
 import 'package:mobile/widgets/default_mapbox_map.dart';
+import 'package:mobile/widgets/floating_container.dart';
 import 'package:mockito/mockito.dart';
 
 import '../../../../adair-flutter-lib/test/test_utils/testable.dart';
@@ -152,4 +154,36 @@ void main() {
       verifyNever(mockController.updateLogoAndAttributionMarginBottom(any));
     },
   );
+
+  testWidgets("Details fill the width at the bottom of the page", (
+    tester,
+  ) async {
+    const detailsHeight = 50.0;
+
+    await pumpContext(
+      tester,
+      (_) => DetailsMapPage(
+        controller: null,
+        map: DefaultMapboxMap(startPosition: LatLngs.zero),
+        details: const SizedBox(height: detailsHeight),
+      ),
+    );
+    // Wait for map future to finish.
+    await tester.pumpAndSettle(const Duration(milliseconds: 300));
+
+    final pageSize = tester.getSize(find.byType(DetailsMapPage));
+    expect(
+      tester.getRect(
+        find.byWidgetPredicate(
+          (w) => w is FloatingContainer && w.child is SizedBox,
+        ),
+      ),
+      Rect.fromLTRB(
+        paddingDefault,
+        pageSize.height - paddingDefault * 3 - detailsHeight,
+        pageSize.width - paddingDefault,
+        pageSize.height - paddingDefault,
+      ),
+    );
+  });
 }

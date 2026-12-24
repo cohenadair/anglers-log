@@ -206,18 +206,15 @@ class AnglersLogState extends State<AnglersLog> {
   }
 
   Widget _buildLandingPage(BuildContext context, bool hasError) {
-    // The app's onApp/onAppSecondary colors are black for use elsewhere in
-    // the app, but the landing page's logo and author text should be white
-    // to match the rest of the logo uses and stand out against colorApp.
+    // The app's onApp color is black for use elsewhere in the app, but the
+    // landing page's logo should be white to match the rest of the logo uses
+    // and stand out against colorApp.
     return Theme(
       data: Theme.of(context).copyWith(
         extensions: [
-          Theme.of(
-            context,
-          ).extension<AdairFlutterLibThemeExtension>()!.copyWith(
-            onApp: Colors.white,
-            onAppSecondary: context.colorGreyAccent,
-          ),
+          Theme.of(context)
+              .extension<AdairFlutterLibThemeExtension>()!
+              .copyWith(onApp: Colors.white),
         ],
       ),
       child: LandingPage(hasError: hasError),

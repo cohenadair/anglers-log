@@ -54,8 +54,6 @@ int percent(int numerator, int denominator) {
 extension Doubles on double {
   bool get isWhole => this % 1 == 0;
 
-  int? roundIfWhole() => isWhole ? round() : null;
-
   /// Returns a display value for the double. [decimalPlaces] defaults to 2.
   /// The result takes a user's locale and number format preferences into
   /// account via [RegionManager].

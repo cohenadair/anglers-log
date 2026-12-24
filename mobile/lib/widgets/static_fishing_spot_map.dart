@@ -13,7 +13,6 @@ import 'package:mobile/map/mapbox_style.dart';
 import 'package:mobile/model/gen/anglers_log.pb.dart';
 import 'package:mobile/properties_manager.dart';
 import 'package:mobile/widgets/fishing_spot_details.dart';
-import 'package:mobile/widgets/map_attribution.dart';
 
 import '../res/dimen.dart';
 import '../utils/network_utils.dart';
@@ -84,13 +83,6 @@ class _StaticFishingSpotMapState extends State<StaticFishingSpotMap> {
               child: Stack(
                 children: [
                   Positioned.fill(child: _buildImage()),
-                  Align(
-                    alignment: Alignment.bottomCenter,
-                    child: Padding(
-                      padding: insetsSmall,
-                      child: MapboxAttribution(mapType: _mapType),
-                    ),
-                  ),
                   Center(
                     child: SvgPicture.asset(
                       "assets/active-pin.svg",

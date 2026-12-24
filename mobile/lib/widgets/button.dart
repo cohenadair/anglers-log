@@ -37,20 +37,6 @@ class ActionButton extends StatelessWidget {
     this.textColor,
   }) : text = L10n.get.app.done;
 
-  ActionButton.save(
-    BuildContext context, {
-    this.onPressed,
-    this.condensed = false,
-    this.textColor,
-  }) : text = L10n.get.app.save;
-
-  ActionButton.cancel(
-    BuildContext context, {
-    this.onPressed,
-    this.condensed = false,
-    this.textColor,
-  }) : text = L10n.get.lib.cancel;
-
   ActionButton.edit(
     BuildContext context, {
     this.onPressed,

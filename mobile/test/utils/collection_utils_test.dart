@@ -71,14 +71,6 @@ void main() {
     });
   });
 
-  test("valueOf", () {
-    expect(valueOf<TestEnum>(TestEnum.values, 0), TestEnum.a);
-    expect(
-      valueOf<TestEnum>(TestEnum.values, TestEnum.values.length + 1),
-      isNull,
-    );
-  });
-
   test("singleSet", () {
     expect(singleSet<int>(null), <int>{});
     expect(singleSet<int>(5), {5});

@@ -192,46 +192,10 @@ class ItemSelectedIcon extends StatelessWidget {
   }
 }
 
-/// A help popup that fades in and out of view.
-class HelpTooltip extends StatelessWidget {
-  static const _alpha = 0.70;
-  static const _borderRadius = BorderRadius.all(Radius.circular(5.0));
-
-  final Widget? child;
-  final bool showing;
-  final EdgeInsets margin;
-
-  const HelpTooltip({
-    required this.child,
-    this.showing = false,
-    this.margin = insetsDefault,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return IgnorePointer(
-      child: AnimatedVisibility(
-        isVisible: showing,
-        child: Container(
-          decoration: BoxDecoration(
-            color: Colors.black.withValues(alpha: _alpha),
-            borderRadius: _borderRadius,
-          ),
-          padding: insetsDefault,
-          margin: margin,
-          child: child,
-        ),
-      ),
-    );
-  }
-}
-
 class AppBarDropdownItem<T> extends DropdownMenuItem<T> {
-  final String text;
-
   AppBarDropdownItem({
     required BuildContext context,
-    required this.text,
+    required String text,
     super.value,
   }) : assert(isNotEmpty(text)),
        super(

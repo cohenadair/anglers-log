@@ -94,9 +94,6 @@ void main() {
     when(
       managers.localDatabaseManager.deleteEntity(any, any, any),
     ).thenAnswer((_) => Future.value(true));
-    when(managers.localDatabaseManager.commitTransaction(any)).thenAnswer(
-      (invocation) => invocation.positionalArguments.first(MockBatch()),
-    );
 
     when(
       managers.lib.subscriptionManager.stream,
