@@ -1,7 +1,4 @@
-import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/theme.dart';
-import 'package:adair_flutter_lib/utils/date_format.dart';
-import 'package:adair_flutter_lib/utils/date_time.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/res/theme.dart';
 import 'package:quiver/strings.dart';
@@ -79,70 +76,5 @@ class AlertTitleLabel extends StatelessWidget {
       textAlign: align,
       overflow: overflow,
     );
-  }
-}
-
-/// A [Text] widget with an enabled state. If `enabled = false`, the [Text] is
-/// rendered with a `Theme.of(context).disabledColor` color.
-class EnabledLabel extends StatelessWidget {
-  final String text;
-  final bool enabled;
-
-  const EnabledLabel(this.text, {this.enabled = false});
-
-  @override
-  Widget build(BuildContext context) {
-    return Text(
-      text,
-      style: TextStyle(color: enabled ? null : Theme.of(context).disabledColor),
-    );
-  }
-}
-
-class DisabledLabel extends StatelessWidget {
-  final String text;
-
-  const DisabledLabel(this.text);
-
-  @override
-  Widget build(BuildContext context) {
-    return EnabledLabel(text, enabled: false);
-  }
-}
-
-/// A formatted Text widget for a date.
-///
-/// Example:
-///   Dec 8, 2018
-class DateLabel extends StatelessWidget {
-  final DateTime date;
-  final bool enabled;
-
-  const DateLabel(this.date, {this.enabled = true});
-
-  @override
-  Widget build(BuildContext context) {
-    return EnabledLabel(
-      DateFormats.localized(L10n.get.lib.dateFormatMonthDayYear).format(date),
-      enabled: enabled,
-    );
-  }
-}
-
-/// A formatted Text widget for a time of day. The display format depends on a
-/// combination of the current locale and the user's system time format setting.
-///
-/// Example:
-///   21:35, or
-///   9:35 PM
-class TimeLabel extends StatelessWidget {
-  final TimeOfDay time;
-  final bool enabled;
-
-  const TimeLabel(this.time, {this.enabled = true});
-
-  @override
-  Widget build(BuildContext context) {
-    return EnabledLabel(formatTimeOfDay(context, time), enabled: enabled);
   }
 }

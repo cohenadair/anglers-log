@@ -1,10 +1,9 @@
 import 'dart:async';
 
 import 'package:adair_flutter_lib/l10n/l10n.dart';
-import 'package:adair_flutter_lib/managers/time_manager.dart';
 import 'package:adair_flutter_lib/model/gen/adair_flutter_lib.pb.dart';
+import 'package:adair_flutter_lib/utils/custom_date_range.dart';
 import 'package:adair_flutter_lib/utils/date_range.dart';
-import 'package:fixnum/fixnum.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
 
@@ -78,44 +77,14 @@ class DateRangePickerPageState extends State<DateRangePickerPage> {
   }
 
   Future<void> _onTapCustom(BuildContext context) async {
-    var now = TimeManager.get.currentDateTime;
-
-    var pickedRange = await showDateRangePicker(
-      context: context,
-      initialDateRange: DateTimeRange(
-        start: _customDateRange.startDate,
-        end: _customDateRange.endDate,
-      ),
-      firstDate: DateTime.fromMillisecondsSinceEpoch(0),
-      lastDate: now,
-      currentDate: now,
-      confirmText: L10n.get.lib.ok.toUpperCase(),
-      cancelText: L10n.get.lib.cancel.toUpperCase(),
+    var dateRange = await showCustomDateRangePicker(
+      context,
+      initialValue: _customDateRange,
       initialEntryMode: DatePickerEntryMode.input,
     );
-
-    if (pickedRange == null) {
+    if (dateRange == null) {
       return;
     }
-
-    // Include the entire selected end day (up to its last millisecond) so
-    // stats filtering (inclusive `timestamp <= endMs`) captures everything
-    // logged that day, while keeping the same calendar date for display
-    // purposes. If that pushes the end time into the future, clamp it to
-    // "now".
-    var endDate = pickedRange.end
-        .add(const Duration(days: 1))
-        .subtract(const Duration(milliseconds: 1));
-    if (endDate.isAfter(now)) {
-      endDate = now;
-    }
-
-    widget.onDateRangePicked(
-      DateRange()
-        ..period = DateRange_Period.custom
-        ..startTimestamp = Int64(pickedRange.start.millisecondsSinceEpoch)
-        ..endTimestamp = Int64(endDate.millisecondsSinceEpoch)
-        ..timeZone = TimeManager.get.currentTimeZone,
-    );
+    widget.onDateRangePicked(dateRange);
   }
 }

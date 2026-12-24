@@ -2,6 +2,7 @@ import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/anim.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
+import 'package:adair_flutter_lib/widgets/date_time_picker.dart';
 import 'package:adair_flutter_lib/widgets/right_chevron_icon.dart';
 import 'package:fixnum/fixnum.dart';
 import 'package:material_ui/material_ui.dart';
@@ -14,7 +15,6 @@ import '../model/gen/anglers_log.pb.dart';
 import '../pages/form_page.dart';
 import '../tide_fetcher.dart';
 import '../utils/protobuf_utils.dart';
-import 'date_time_picker.dart';
 import 'fetch_input_header.dart';
 import 'input_controller.dart';
 import 'list_item.dart';
@@ -121,10 +121,10 @@ class __TideInputPageState extends State<_TideInputPage> {
   void initState() {
     super.initState();
 
-    _firstLowTideController = DateTimeInputController(context);
-    _firstHighTideController = DateTimeInputController(context);
-    _secondLowTideController = DateTimeInputController(context);
-    _secondHighTideController = DateTimeInputController(context);
+    _firstLowTideController = DateTimeInputController();
+    _firstHighTideController = DateTimeInputController();
+    _secondLowTideController = DateTimeInputController();
+    _secondHighTideController = DateTimeInputController();
 
     if (_hasValue) {
       _firstLowTideController.value = _value!.hasFirstLowHeight()
@@ -252,7 +252,6 @@ class __TideInputPageState extends State<_TideInputPage> {
     return Flexible(
       flex: 1,
       child: TimePicker(
-        context,
         padding: insetsBottomDefault,
         label: label,
         controller: controller,

@@ -1086,14 +1086,26 @@ void main() {
         timeZone: currentTimeZone,
       );
       expectedFromStartMs = fromDateRange.startMs;
-      expectedFromEndMs = fromDateRange.endMs;
+      // Custom ranges include the entire end day, which is today.
+      expectedFromEndMs = TZDateTime(
+        getLocation(currentTimeZone),
+        2020,
+        9,
+        14,
+      ).subtract(const Duration(milliseconds: 1)).millisecondsSinceEpoch;
 
       var toDateRange = DateRange(
         period: DateRange_Period.thisMonth,
         timeZone: currentTimeZone,
       );
       expectedToStartMs = toDateRange.startMs;
-      expectedToEndMs = toDateRange.endMs;
+      // Custom ranges include the entire end day, which is today.
+      expectedToEndMs = TZDateTime(
+        getLocation(currentTimeZone),
+        2020,
+        9,
+        14,
+      ).subtract(const Duration(milliseconds: 1)).millisecondsSinceEpoch;
 
       return const SaveReportPage();
     });

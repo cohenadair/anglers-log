@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:adair_flutter_lib/managers/time_manager.dart';
 import 'package:adair_flutter_lib/utils/date_time.dart';
+import 'package:adair_flutter_lib/widgets/date_time_picker.dart';
 import 'package:adair_flutter_lib/widgets/padded_checkbox.dart';
 import 'package:collection/src/iterable_extensions.dart';
 import 'package:fixnum/fixnum.dart';
@@ -13,9 +14,9 @@ import 'package:mobile/pages/save_trip_page.dart';
 import 'package:mobile/utils/protobuf_utils.dart';
 import 'package:mobile/utils/trip_utils.dart';
 import 'package:mobile/widgets/atmosphere_input.dart';
-import 'package:mobile/widgets/text.dart';
 import 'package:mobile/widgets/tide_input.dart';
 import 'package:mockito/mockito.dart';
+import 'package:timezone/timezone.dart';
 
 import '../../../../adair-flutter-lib/test/mocks/mocks.mocks.dart';
 import '../../../../adair-flutter-lib/test/test_utils/finder.dart';
@@ -903,7 +904,7 @@ void main() {
     await tester.pumpWidget(Testable((_) => SaveTripPage.edit(trip)));
 
     // Verify time pickers are disabled.
-    var timePickers = tester.widgetList<TimeLabel>(find.byType(TimeLabel));
+    var timePickers = tester.widgetList<TimePicker>(find.byType(TimePicker));
     expect(timePickers.length, 2);
     expect(timePickers.first.enabled, isFalse);
     expect(timePickers.last.enabled, isFalse);
@@ -1848,5 +1849,118 @@ void main() {
     expect(savedTrip.catchesPerFishingSpot, isNotEmpty);
     expect(savedTrip.catchesPerSpecies, isNotEmpty);
     expect(savedTrip.catchesPerBait, isNotEmpty);
+  });
+
+  Future<Trip> saveAndCapture(WidgetTester tester) async {
+    await tapAndSettle(tester, find.text("SAVE"));
+    return verify(
+          managers.tripManager.addOrUpdate(
+            captureAny,
+            imageFiles: anyNamed("imageFiles"),
+            setImages: true,
+          ),
+        ).captured.single
+        as Trip;
+  }
+
+  Future<void> pickDay(WidgetTester tester, String label, String day) async {
+    await ensureVisibleAndSettle(tester, find.text(label));
+    await tapAndSettle(tester, find.text(label));
+    await tapAndSettle(tester, find.text(day).last);
+    await tapAndSettle(tester, find.text("OK"));
+  }
+
+  Future<void> pickChicago(WidgetTester tester) async {
+    when(
+      managers.lib.timeManager.filteredLocations(
+        any,
+        exclude: anyNamed("exclude"),
+      ),
+    ).thenReturn([TimeZoneLocation.fromName("America/Chicago")]);
+    await ensureVisibleAndSettle(tester, find.text("America/New York"));
+    await tapAndSettle(tester, find.text("America/New York"));
+    await tapAndSettle(tester, find.substring("America/Chicago"));
+  }
+
+  int chicagoTimestamp(int day, int hour) => TZDateTime(
+    getLocation("America/Chicago"),
+    2020,
+    1,
+    day,
+    hour,
+  ).millisecondsSinceEpoch;
+
+  testWidgets("Changing start date and time saves them", (tester) async {
+    var trip = defaultTrip();
+    await pumpContext(tester, (_) => SaveTripPage.edit(trip));
+
+    await pickDay(tester, "Start Date", "2");
+    await tapAndSettle(tester, find.text("Start Time"));
+    await pickTimeAndSettle(
+      tester,
+      oldHour: "9",
+      oldMinute: "00",
+      newHour: "8",
+      newMinute: "15",
+    );
+    expect(find.text("Jan 2, 2020"), findsOneWidget);
+    expect(find.text("8:15 AM"), findsOneWidget);
+
+    var newTrip = await saveAndCapture(tester);
+    expect(
+      newTrip.startTimestamp.toInt(),
+      dateTime(2020, 1, 2, 8, 15).millisecondsSinceEpoch,
+    );
+    expect(newTrip.endTimestamp, trip.endTimestamp);
+  });
+
+  testWidgets("Changing end date and time saves them", (tester) async {
+    // Cleared so its "5" isn't mistaken for the time picker's hour.
+    var trip = defaultTrip()..catchesPerSpecies.clear();
+    await pumpContext(tester, (_) => SaveTripPage.edit(trip));
+
+    await pickDay(tester, "End Date", "4");
+    await tapAndSettle(tester, find.text("End Time"));
+    await pickTimeAndSettle(
+      tester,
+      oldHour: "5",
+      oldMinute: "00",
+      newHour: "6",
+      newMinute: "45",
+      am: false,
+    );
+    expect(find.text("Jan 4, 2020"), findsOneWidget);
+    expect(find.text("6:45 PM"), findsOneWidget);
+
+    var newTrip = await saveAndCapture(tester);
+    expect(newTrip.startTimestamp, trip.startTimestamp);
+    expect(
+      newTrip.endTimestamp.toInt(),
+      dateTime(2020, 1, 4, 18, 45).millisecondsSinceEpoch,
+    );
+  });
+
+  testWidgets("Changing time zone keeps the displayed times", (tester) async {
+    await pumpContext(tester, (_) => SaveTripPage.edit(defaultTrip()));
+
+    await pickChicago(tester);
+
+    var newTrip = await saveAndCapture(tester);
+    expect(newTrip.timeZone, "America/Chicago");
+    expect(newTrip.startTimestamp.toInt(), chicagoTimestamp(1, 9));
+    expect(newTrip.endTimestamp.toInt(), chicagoTimestamp(3, 17));
+  });
+
+  testWidgets("Changing dates keeps the picked time zone", (tester) async {
+    await pumpContext(tester, (_) => SaveTripPage.edit(defaultTrip()));
+
+    await pickChicago(tester);
+    await pickDay(tester, "Start Date", "2");
+    await pickDay(tester, "End Date", "4");
+
+    var newTrip = await saveAndCapture(tester);
+    expect(newTrip.timeZone, "America/Chicago");
+    expect(newTrip.startTimestamp.toInt(), chicagoTimestamp(2, 9));
+    expect(newTrip.endTimestamp.toInt(), chicagoTimestamp(4, 17));
   });
 }

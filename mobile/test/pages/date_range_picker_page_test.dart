@@ -135,7 +135,9 @@ void main() {
     expect(find.byType(DateRangePickerPage), findsOneWidget);
   });
 
-  testWidgets("End date is clamped to the current time", (tester) async {
+  testWidgets("End date includes all of today when today is picked", (
+    tester,
+  ) async {
     late DateRange picked;
     await tester.pumpWidget(
       Testable((_) {
@@ -154,7 +156,9 @@ void main() {
 
     var expected = DateRange(
       startTimestamp: Int64(DateTime(2020, 1, 1).millisecondsSinceEpoch),
-      endTimestamp: Int64(DateTime(2020, 1, 1).millisecondsSinceEpoch),
+      endTimestamp: Int64(
+        DateTime(2020, 1, 1, 23, 59, 59, 999).millisecondsSinceEpoch,
+      ),
     );
     expect(picked.startTimestamp, expected.startTimestamp);
     expect(picked.endTimestamp, expected.endTimestamp);

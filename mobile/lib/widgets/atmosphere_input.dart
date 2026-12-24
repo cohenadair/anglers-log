@@ -4,6 +4,7 @@ import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/utils/log.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
+import 'package:adair_flutter_lib/widgets/date_time_picker.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:fixnum/fixnum.dart';
 import 'package:material_ui/material_ui.dart';
@@ -19,7 +20,6 @@ import '../user_preference_manager.dart';
 import '../utils/atmosphere_utils.dart';
 import '../utils/protobuf_utils.dart';
 import 'atmosphere_wrap.dart';
-import 'date_time_picker.dart';
 import 'detail_input.dart';
 import 'field.dart';
 import 'input_controller.dart';
@@ -348,7 +348,6 @@ class __AtmosphereInputPageState extends State<_AtmosphereInputPage> {
 
   Widget _buildSunrise() {
     return TimePicker(
-      context,
       padding: const EdgeInsets.only(
         left: paddingDefault,
         right: paddingDefault,
@@ -362,7 +361,6 @@ class __AtmosphereInputPageState extends State<_AtmosphereInputPage> {
 
   Widget _buildSunset() {
     return TimePicker(
-      context,
       padding: const EdgeInsets.only(
         left: paddingDefault,
         right: paddingDefault,

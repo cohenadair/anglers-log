@@ -5,6 +5,7 @@ import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/utils/log.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
 import 'package:adair_flutter_lib/widgets/checkbox_input.dart';
+import 'package:adair_flutter_lib/widgets/date_time_picker.dart';
 import 'package:adair_flutter_lib/widgets/right_chevron_icon.dart';
 import 'package:adair_flutter_lib/widgets/text_input.dart';
 import 'package:collection/collection.dart' show IterableExtension;
@@ -33,7 +34,6 @@ import '../user_preference_manager.dart';
 import '../utils/catch_utils.dart';
 import '../utils/protobuf_utils.dart';
 import '../widgets/atmosphere_input.dart';
-import '../widgets/date_time_picker.dart';
 import '../widgets/field.dart';
 import '../widgets/fishing_spot_details.dart';
 import '../widgets/fishing_spot_map.dart';
@@ -375,7 +375,6 @@ class SaveCatchPageState extends State<SaveCatchPage> {
       padding: const EdgeInsets.only(bottom: paddingSmall),
       child: DateTimePicker(
         datePicker: DatePicker(
-          context,
           controller: _timestampController,
           label: L10n.get.app.catchFieldDate,
           onChange: (newDate) {
@@ -384,7 +383,6 @@ class SaveCatchPageState extends State<SaveCatchPage> {
           },
         ),
         timePicker: TimePicker(
-          context,
           controller: _timestampController,
           label: L10n.get.app.catchFieldTime,
           onChange: (_) {

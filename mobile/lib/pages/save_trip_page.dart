@@ -7,6 +7,7 @@ import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/utils/dialog.dart';
 import 'package:adair_flutter_lib/utils/log.dart';
 import 'package:adair_flutter_lib/widgets/checkbox_input.dart';
+import 'package:adair_flutter_lib/widgets/date_time_picker.dart';
 import 'package:adair_flutter_lib/widgets/padded_checkbox.dart';
 import 'package:adair_flutter_lib/widgets/text_input.dart';
 import 'package:fixnum/fixnum.dart';
@@ -26,7 +27,6 @@ import 'package:mobile/species_manager.dart';
 import 'package:mobile/trip_manager.dart';
 import 'package:mobile/user_preference_manager.dart';
 import 'package:mobile/widgets/atmosphere_input.dart';
-import 'package:mobile/widgets/date_time_picker.dart';
 import 'package:mobile/widgets/entity_picker_input.dart';
 import 'package:mobile/widgets/field.dart';
 import 'package:mobile/widgets/image_input.dart';
@@ -823,13 +823,11 @@ class _DateTimeAllDayPickerState extends State<_DateTimeAllDayPicker> {
         Expanded(
           child: DateTimePicker(
             datePicker: DatePicker(
-              context,
               controller: widget.controller,
               label: widget.dateLabel,
               onChange: (_) => widget.onChange?.call(),
             ),
             timePicker: TimePicker(
-              context,
               controller: widget.controller,
               label: widget.timeLabel,
               enabled: !_isAllDay,

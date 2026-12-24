@@ -66,13 +66,13 @@ List<Field> allTripFields(BuildContext context) {
       id: tripFieldIdStartTimestamp,
       isRemovable: false,
       name: L10n.get.app.saveTripPageStartDateTime,
-      controller: CurrentDateTimeInputController(context),
+      controller: CurrentDateTimeInputController(),
     ),
     Field(
       id: tripFieldIdEndTimestamp,
       isRemovable: false,
       name: L10n.get.app.saveTripPageEndDateTime,
-      controller: CurrentDateTimeInputController(context),
+      controller: CurrentDateTimeInputController(),
     ),
     Field(
       id: tripFieldIdTimeZone,

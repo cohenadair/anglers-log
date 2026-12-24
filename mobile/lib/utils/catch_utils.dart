@@ -64,7 +64,7 @@ List<Field> allCatchFields(BuildContext context) {
       id: catchFieldIdTimestamp,
       isRemovable: false,
       name: L10n.get.app.catchFieldDateTime,
-      controller: CurrentDateTimeInputController(context),
+      controller: CurrentDateTimeInputController(),
     ),
     Field(
       id: catchFieldIdTimeZone,

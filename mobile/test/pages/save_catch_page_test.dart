@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:adair_flutter_lib/managers/time_manager.dart';
+import 'package:adair_flutter_lib/widgets/date_time_picker.dart';
 import 'package:adair_flutter_lib/widgets/text_input.dart';
 import 'package:fixnum/fixnum.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -20,7 +21,6 @@ import 'package:mobile/utils/protobuf_utils.dart';
 import 'package:mobile/water_clarity_manager.dart';
 import 'package:mobile/widgets/atmosphere_input.dart';
 import 'package:mobile/widgets/button.dart';
-import 'package:mobile/widgets/date_time_picker.dart';
 import 'package:mobile/widgets/fishing_spot_details.dart';
 import 'package:mobile/widgets/image_input.dart';
 import 'package:mobile/widgets/image_picker.dart';
@@ -2357,5 +2357,68 @@ void main() {
     );
     result.called(1);
     expect(result.captured.first.gearIds.isEmpty, isTrue);
+  });
+
+  Future<Catch> saveAndCapture(WidgetTester tester) async {
+    await tapAndSettle(tester, find.text("SAVE"));
+    return verify(
+          managers.catchManager.addOrUpdate(
+            captureAny,
+            imageFiles: anyNamed("imageFiles"),
+            setImages: true,
+          ),
+        ).captured.single
+        as Catch;
+  }
+
+  TZDateTime january(String timeZone, int day) =>
+      TZDateTime(getLocation(timeZone), 2020, 1, day, 15, 30);
+
+  Catch catchIn(String timeZone) => Catch()
+    ..id = randomId()
+    ..timestamp = Int64(january(timeZone, 1).millisecondsSinceEpoch)
+    ..timeZone = timeZone;
+
+  testWidgets("Changing time zone keeps the displayed time", (tester) async {
+    when(
+      managers.lib.timeManager.filteredLocations(
+        any,
+        exclude: anyNamed("exclude"),
+      ),
+    ).thenReturn([TimeZoneLocation.fromName("America/Chicago")]);
+    await pumpContext(
+      tester,
+      (_) => SaveCatchPage.edit(catchIn("America/New_York")),
+    );
+
+    await ensureVisibleAndSettle(tester, find.text("America/New York"));
+    await tapAndSettle(tester, find.text("America/New York"));
+    await tapAndSettle(tester, find.substring("America/Chicago"));
+
+    var cat = await saveAndCapture(tester);
+    expect(cat.timeZone, "America/Chicago");
+    expect(
+      cat.timestamp.toInt(),
+      january("America/Chicago", 1).millisecondsSinceEpoch,
+    );
+  });
+
+  testWidgets("Changing date keeps the catch's time zone", (tester) async {
+    await pumpContext(
+      tester,
+      (_) => SaveCatchPage.edit(catchIn("America/Chicago")),
+    );
+
+    await ensureVisibleAndSettle(tester, find.byType(DatePicker));
+    await tapAndSettle(tester, find.byType(DatePicker));
+    await tapAndSettle(tester, find.text("2"));
+    await tapAndSettle(tester, find.text("OK"));
+
+    var cat = await saveAndCapture(tester);
+    expect(cat.timeZone, "America/Chicago");
+    expect(
+      cat.timestamp.toInt(),
+      january("America/Chicago", 2).millisecondsSinceEpoch,
+    );
   });
 }

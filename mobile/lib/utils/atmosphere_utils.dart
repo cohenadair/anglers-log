@@ -88,12 +88,12 @@ List<Field> allAtmosphereFields(BuildContext context) {
     Field(
       id: atmosphereFieldIdSunriseTimestamp,
       name: L10n.get.app.atmosphereInputTimeOfSunrise,
-      controller: DateTimeInputController(context),
+      controller: DateTimeInputController(),
     ),
     Field(
       id: atmosphereFieldIdSunsetTimestamp,
       name: L10n.get.app.atmosphereInputTimeOfSunset,
-      controller: DateTimeInputController(context),
+      controller: DateTimeInputController(),
     ),
   ];
 }
