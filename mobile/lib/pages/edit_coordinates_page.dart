@@ -59,6 +59,7 @@ class _EditCoordinatesPageState extends State<EditCoordinatesPage> {
   DefaultMapboxMap _buildMap() {
     return DefaultMapboxMap(
       startPosition: _fishingSpot.latLng,
+      onMapIdle: (_) => _onMapIdle(),
       onMapCreated: (controller) async {
         setState(() => _mapController = controller);
         _mapController?.onMapMoveCallback = _updateTarget;
@@ -101,28 +102,41 @@ class _EditCoordinatesPageState extends State<EditCoordinatesPage> {
     if (_mapController?.isCameraMoving ?? false) {
       setState(() => _isTargetShowing = true);
     } else {
+      // The map can still be gliding, so the final position is set when the
+      // map is idle (see _onMapIdle). Saving here as well means the move isn't
+      // lost if the user leaves the page before then.
       _updateFishingSpot();
     }
   }
 
-  Future<void> _updateFishingSpot() async {
-    final camera = await _mapController?.cameraPosition();
-    if (camera == null) {
+  Future<void> _onMapIdle() async {
+    // The target only shows after a gesture. Without one (e.g. when the map
+    // first loads), the user hasn't changed the coordinates.
+    if (!_isTargetShowing || (_mapController?.isCameraMoving ?? true)) {
       return;
     }
 
-    setState(() {
-      _isTargetShowing = false;
-      widget.controller.value = _fishingSpot.deepCopy()
-        ..lat = camera.latLng.lat
-        ..lng = camera.latLng.lng;
-    });
+    setState(() => _isTargetShowing = false);
+    await _updateFishingSpot();
 
     if (_fishingSpotSymbol == null) {
       return;
     }
 
-    _fishingSpotSymbol!.options.latLng = camera.latLng;
+    _fishingSpotSymbol!.options.latLng = _fishingSpot.latLng;
     await _mapController?.updateSymbol(_fishingSpotSymbol!);
+  }
+
+  Future<void> _updateFishingSpot() async {
+    final camera = await _mapController?.cameraPosition();
+    if (camera == null || !mounted) {
+      return;
+    }
+
+    setState(() {
+      widget.controller.value = _fishingSpot.deepCopy()
+        ..lat = camera.latLng.lat
+        ..lng = camera.latLng.lng;
+    });
   }
 }
