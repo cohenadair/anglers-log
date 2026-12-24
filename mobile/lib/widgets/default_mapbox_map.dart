@@ -22,7 +22,6 @@ class DefaultMapboxMap extends StatefulWidget {
   final LatLng? startPosition;
   final double? startZoom;
   final String? style;
-  final bool isMyLocationEnabled;
 
   final void Function(MapController)? onMapCreated;
 
@@ -37,7 +36,6 @@ class DefaultMapboxMap extends StatefulWidget {
     Key? key,
     this.startZoom,
     this.style,
-    this.isMyLocationEnabled = false,
     this.onMapCreated,
     this.onMapIdle,
     this.onCameraChangeListener,

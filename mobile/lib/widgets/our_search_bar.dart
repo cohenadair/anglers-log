@@ -28,10 +28,6 @@ class OurSearchBar extends StatefulWidget {
   /// input is allowed, defaults to a close button to clear the text.
   final Widget? trailing;
 
-  /// When true, a shadow is rendered beneath the [OurSearchBar]. Defaults to
-  /// true.
-  final bool elevated;
-
   final SearchBarDelegate delegate;
 
   const OurSearchBar({
@@ -41,7 +37,6 @@ class OurSearchBar extends StatefulWidget {
     this.leading,
     this.leadingPadding,
     this.trailing,
-    this.elevated = true,
     required this.delegate,
   });
 

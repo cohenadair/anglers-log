@@ -297,7 +297,6 @@ class ManageableListPageState<T> extends State<ManageableListPage<T>> {
             leadingPadding: widget.itemsHaveThumbnail
                 ? _thumbSearchTextOffset
                 : null,
-            elevated: false,
             delegate: InputSearchBarDelegate((text) {
               _searchText = text;
               _searchTimer.reset(_searchText);

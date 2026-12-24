@@ -731,6 +731,28 @@ void main() {
     expect(find.byType(FishingSpotDetails), findsNothing);
   });
 
+  testWidgets("Current location button moves map to location", (tester) async {
+    when(
+      managers.lib.permissionHandlerWrapper.isLocationGranted,
+    ).thenAnswer((_) => Future.value(true));
+
+    // The location isn't known until after the map is shown.
+    when(managers.locationMonitor.currentLatLng).thenReturn(null);
+    await pumpMapWrapper(tester, FishingSpotMap());
+    clearInteractions(mapController.map.value);
+
+    when(
+      managers.locationMonitor.currentLatLng,
+    ).thenReturn(LatLng(lat: 5, lng: 6));
+    await tapAndSettle(tester, find.byIcon(Icons.my_location));
+
+    final camera =
+        verify(mapController.map.value.flyTo(captureAny, any)).captured.single
+            as CameraOptions;
+    expect(camera.center!.coordinates.lat, 5);
+    expect(camera.center!.coordinates.lng, 6);
+  });
+
   testWidgets("Zoom button hidden", (tester) async {
     await pumpMapWrapper(tester, FishingSpotMap(showZoomExtentsButton: false));
     expect(find.byIcon(Icons.zoom_out_map), findsNothing);

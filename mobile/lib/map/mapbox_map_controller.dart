@@ -42,10 +42,7 @@ class MapboxMapController extends MapController {
 
   /// Returns null if the map was disposed (see [isMapDisposalError]) before
   /// initialization finished.
-  static Future<MapboxMapController?> create(
-    MapboxMap map, {
-    bool myLocationEnabled = true,
-  }) async {
+  static Future<MapboxMapController?> create(MapboxMap map) async {
     final result = MapboxMapController._(map);
 
     await Future.wait([
@@ -58,7 +55,7 @@ class MapboxMapController extends MapController {
       ),
       result._guard(
         () => map.location.updateSettings(
-          LocationComponentSettings(enabled: myLocationEnabled),
+          LocationComponentSettings(enabled: true),
         ),
       ),
     ]);

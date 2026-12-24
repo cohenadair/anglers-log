@@ -15,6 +15,7 @@ import '../mocks/mocks.mocks.dart';
 void main() {
   late MockPointAnnotationManager pointAnnotationManager;
   late MockAnnotationManager annotations;
+  late MockLocationSettings locationComponentSettings;
   late MockMapboxMap mapboxMap;
   late MapboxMapController mapController;
 
@@ -45,7 +46,7 @@ void main() {
       scaleBarSettings.updateSettings(any),
     ).thenAnswer((_) => Future.value());
 
-    final locationComponentSettings = MockLocationSettings();
+    locationComponentSettings = MockLocationSettings();
     when(
       locationComponentSettings.updateSettings(any),
     ).thenAnswer((_) => Future.value());
@@ -72,6 +73,15 @@ void main() {
       expect(await MapboxMapController.create(mapboxMap), isNull);
     },
   );
+
+  test("create shows the user's location", () {
+    final settings =
+        verify(
+              locationComponentSettings.updateSettings(captureAny),
+            ).captured.single
+            as LocationComponentSettings;
+    expect(settings.enabled, isTrue);
+  });
 
   test("Symbol tapped callback management", () async {
     final cancelable = MockCancelable();

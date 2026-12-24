@@ -136,7 +136,6 @@ class FishingSpotMapState extends State<FishingSpotMap> {
   // later ones.
   Future<void> _dropPinQueue = Future.value();
 
-  bool _myLocationEnabled = true;
   bool _didAddFishingSpot = false;
 
   // Displayed while dismissing the fishing spot container.
@@ -174,7 +173,6 @@ class FishingSpotMapState extends State<FishingSpotMap> {
   void initState() {
     super.initState();
 
-    _myLocationEnabled = _locationMonitor.currentLatLng != null;
     _gpsTrailManagerSub = _gpsTrailManager.stream.listen(_updateGpsTrail);
     _userPreferenceSub = UserPreferenceManager.get.stream.listen(
       _onUserPreferenceUpdate,
@@ -265,7 +263,6 @@ class FishingSpotMapState extends State<FishingSpotMap> {
 
   Widget _buildMap() {
     return DefaultMapboxMap(
-      isMyLocationEnabled: _myLocationEnabled,
       style: _mapType.mapboxUrl,
       startPosition:
           _activeFishingSpot?.latLng ??
@@ -436,8 +433,6 @@ class FishingSpotMapState extends State<FishingSpotMap> {
         if (currentLocation == null) {
           showErrorSnackBar(context, L10n.get.app.mapPageErrorGettingLocation);
         } else {
-          setState(() => _myLocationEnabled = true);
-
           if (_isPicking) {
             await _dropPin(currentLocation);
           } else {
