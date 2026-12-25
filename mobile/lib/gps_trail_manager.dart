@@ -159,8 +159,14 @@ class GpsTrailManager extends EntityManager<GpsTrail> {
   }
 
   void _onLocationUpdate(LatLng loc) {
-    if (!hasActiveTrail ||
-        loc.distanceTo(_activeTrail!.points.last.latLng) < _minPointDist) {
+    if (!hasActiveTrail) {
+      return;
+    }
+
+    // There are no points yet if the device's location wasn't known when
+    // tracking started.
+    var lastPoint = _activeTrail!.points.lastOrNull;
+    if (lastPoint != null && loc.distanceTo(lastPoint.latLng) < _minPointDist) {
       return;
     }
 

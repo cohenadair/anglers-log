@@ -47,6 +47,18 @@ void main() {
     gpsTrailManager = GpsTrailManager.get;
   });
 
+  /// Resets [gpsTrailManager] so it listens to the returned controller.
+  Future<StreamController<LatLng>> initWithLocationStream() async {
+    var controller = StreamController<LatLng>.broadcast();
+    addTearDown(controller.close);
+    when(managers.locationMonitor.stream).thenAnswer((_) => controller.stream);
+
+    GpsTrailManager.reset();
+    gpsTrailManager = GpsTrailManager.get;
+    await gpsTrailManager.init();
+    return controller;
+  }
+
   testWidgets("matchesFilter", (tester) async {
     var context = await buildContext(tester);
     expect(gpsTrailManager.matchesFilter(randomId(), context, null), isFalse);
@@ -331,5 +343,73 @@ void main() {
     testStreamController.add(
       LatLng(lat: 10.86326, lng: -81.34905, heading: 100),
     );
+  });
+
+  testWidgets("Location update is ignored when not tracking", (tester) async {
+    var controller = await initWithLocationStream();
+
+    controller.add(LatLng(lat: 35.75919, lng: 105.88602));
+    await tester.pump();
+
+    expect(tester.takeException(), isNull);
+    expect(gpsTrailManager.hasActiveTrail, isFalse);
+    expect(gpsTrailManager.list(), isEmpty);
+  });
+
+  testWidgets("Location update too close to last point is ignored", (
+    tester,
+  ) async {
+    var controller = await initWithLocationStream();
+    when(
+      managers.locationMonitor.currentLocation,
+    ).thenReturn(LatLng(lat: 35.75919, lng: 105.88602));
+    await gpsTrailManager.startTracking(await buildContext(tester));
+
+    controller.add(LatLng(lat: 35.75920, lng: 105.88602));
+    await tester.pump();
+
+    expect(gpsTrailManager.activeTrial!.points.length, 1);
+  });
+
+  testWidgets("Trail started without a location records updates", (
+    tester,
+  ) async {
+    var controller = await initWithLocationStream();
+    await gpsTrailManager.startTracking(await buildContext(tester));
+    expect(gpsTrailManager.activeTrial!.points, isEmpty);
+
+    // First location is always added.
+    controller.add(LatLng(lat: 35.75919, lng: 105.88602));
+    await tester.pump();
+    expect(gpsTrailManager.activeTrial!.points.length, 1);
+
+    // Too close to the first.
+    controller.add(LatLng(lat: 35.75920, lng: 105.88602));
+    await tester.pump();
+    expect(gpsTrailManager.activeTrial!.points.length, 1);
+
+    // Far enough away.
+    controller.add(LatLng(lat: 35.76919, lng: 105.88602));
+    await tester.pump();
+    var points = gpsTrailManager.list().single.points;
+    expect(points.length, 2);
+    expect(points.first.latLng.lat, 35.75919);
+    expect(points.last.latLng.lat, 35.76919);
+  });
+
+  testWidgets("Resumed trail without points records updates", (tester) async {
+    var trail = GpsTrail(id: randomId(), startTimestamp: Int64(5));
+    when(managers.localDatabaseManager.fetchAll(any)).thenAnswer(
+      (_) => Future.value([
+        {"id": trail.id.uint8List, "bytes": trail.writeToBuffer()},
+      ]),
+    );
+    var controller = await initWithLocationStream();
+    expect(gpsTrailManager.activeTrial!.id, trail.id);
+
+    controller.add(LatLng(lat: 35.75919, lng: 105.88602));
+    await tester.pump();
+
+    expect(gpsTrailManager.activeTrial!.points.length, 1);
   });
 }
