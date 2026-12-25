@@ -615,8 +615,11 @@ class BackupRestoreManager {
       BackupRestoreProgress(BackupRestoreProgressEnum.restoringDatabase),
     );
 
-    // Ensure database is cleaned up before downloading a new one.
-    await LocalDatabaseManager.get.closeAndDeleteDatabase();
+    // The current database is only replaced once everything is downloaded, so
+    // a failed restore doesn't lose any data.
+    final newDatabase = IoWrapper.get.file(
+      "${LocalDatabaseManager.get.databasePath()}.download",
+    );
 
     // Download the database file first. If there's an error with this file,
     // there's no point in downloading images.
@@ -624,16 +627,45 @@ class BackupRestoreManager {
       drive,
       watchdog,
       backupFiles.databaseId!,
-      IoWrapper.get.file(LocalDatabaseManager.get.databasePath()),
+      newDatabase,
     );
 
+    try {
+      await _restoreImages(drive, watchdog, backupFiles.images);
+
+      // Replacing the database and reloading data don't use the network, and
+      // can't be abandoned midway.
+      watchdog.finish();
+      _notifyProgress(
+        BackupRestoreProgress(BackupRestoreProgressEnum.reloadingData),
+      );
+      await LocalDatabaseManager.get.replaceDatabase(newDatabase);
+    } finally {
+      // Only exists if it didn't replace the current database.
+      if (await newDatabase.exists()) {
+        await newDatabase.delete();
+      }
+    }
+
+    // Reinitializing AppManager will reload data from the new database.
+    await AppManager.get.init(isStartup: false);
+
+    _notifyProgress(BackupRestoreProgress(BackupRestoreProgressEnum.finished));
+    _isInProgress = false;
+  }
+
+  Future<void> _restoreImages(
+    DriveApi drive,
+    _StallWatchdog watchdog,
+    List<File> images,
+  ) async {
     // Skip images that already exist. One directory listing replaces an
     // existence check per image, which blocked the UI thread for users with
     // thousands of images. An empty image is downloaded again, since it can't
     // be displayed or backed up.
     final localNames = (await _imageManager.imageFiles).map(basename).toSet();
     final downloads = <({File driveFile, io.File localFile})>[];
-    for (var file in backupFiles.images) {
+    for (var file in images) {
       final imageFile = _imageManager.imageFile(file.name!);
       if (localNames.contains(file.name) && await imageFile.length() > 0) {
         continue;
@@ -641,7 +673,7 @@ class BackupRestoreManager {
       downloads.add((driveFile: file, localFile: imageFile));
     }
     _log.d(
-      "Skipping ${backupFiles.images.length - downloads.length} images that "
+      "Skipping ${images.length - downloads.length} images that "
       "already exist",
     );
 
@@ -671,18 +703,6 @@ class BackupRestoreManager {
         onImageDownloaded();
       }),
     );
-
-    // Reloading data doesn't use the network, and can't be abandoned midway.
-    watchdog.finish();
-    _notifyProgress(
-      BackupRestoreProgress(BackupRestoreProgressEnum.reloadingData),
-    );
-
-    // Reinitializing AppManager will reload data from the new database.
-    await AppManager.get.init(isStartup: false);
-
-    _notifyProgress(BackupRestoreProgress(BackupRestoreProgressEnum.finished));
-    _isInProgress = false;
   }
 
   Future<File> _createDriveFile(DriveApi drive, File file, Media media) {

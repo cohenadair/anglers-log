@@ -70,7 +70,7 @@ void main() {
       ),
     ).thenAnswer((_) => Future.value(true));
     when(
-      managers.localDatabaseManager.closeAndDeleteDatabase(),
+      managers.localDatabaseManager.replaceDatabase(any),
     ).thenAnswer((_) => Future.value());
 
     when(
@@ -207,6 +207,7 @@ void main() {
     when(mockFile.openWrite()).thenReturn(mockIOSink);
     when(mockFile.length()).thenAnswer((_) => Future.value(length));
     when(mockFile.delete()).thenAnswer((_) => Future.value(mockFile));
+    when(mockFile.exists()).thenAnswer((_) => Future.value(false));
 
     return mockFile;
   }
@@ -1444,6 +1445,73 @@ void main() {
     expect(backupRestoreManager.isInProgress, isFalse);
   });
 
+  test(
+    "Restore replaces the database after everything is downloaded",
+    () async {
+      var filesResource = stubRestore();
+      final imageFile = mockFileForDownload();
+      when(managers.imageManager.imageFile(any)).thenReturn(imageFile);
+
+      await backupRestoreManager.initialize();
+      await backupRestoreManager.restore();
+
+      verify(managers.lib.ioWrapper.file("path/to/$databaseName.download"));
+      verifyInOrder([
+        filesResource.get(
+          "abc123",
+          downloadOptions: anyNamed("downloadOptions"),
+        ),
+        filesResource.get("3", downloadOptions: anyNamed("downloadOptions")),
+        managers.localDatabaseManager.replaceDatabase(any),
+        managers.app.init(isStartup: false),
+      ]);
+    },
+  );
+
+  test("Restore keeps the current database when an image fails", () async {
+    var filesResource = stubRestore();
+    when(
+      filesResource.get("2", downloadOptions: anyNamed("downloadOptions")),
+    ).thenAnswer((_) => Future.error(ApiRequestError("Test Error")));
+    final newDatabase = mockFileForDownload();
+    when(newDatabase.exists()).thenAnswer((_) => Future.value(true));
+    when(managers.lib.ioWrapper.file(any)).thenReturn(newDatabase);
+    final imageFile = mockFileForDownload();
+    when(managers.imageManager.imageFile(any)).thenReturn(imageFile);
+
+    await backupRestoreManager.initialize();
+    await backupRestoreManager.restore();
+
+    expect(
+      backupRestoreManager.lastProgressError?.apiError,
+      isA<ApiRequestError>(),
+    );
+    expect(backupRestoreManager.isInProgress, isFalse);
+    verify(newDatabase.delete()).called(1);
+    verifyNever(managers.localDatabaseManager.closeAndDeleteDatabase());
+    verifyNever(managers.localDatabaseManager.replaceDatabase(any));
+    verifyNever(managers.app.init(isStartup: false));
+  });
+
+  test("Restore fails when the database can't be replaced", () async {
+    stubRestore();
+    final imageFile = mockFileForDownload();
+    when(managers.imageManager.imageFile(any)).thenReturn(imageFile);
+    when(
+      managers.localDatabaseManager.replaceDatabase(any),
+    ).thenAnswer((_) => Future.error(PlatformException(code: "open_failed")));
+
+    await backupRestoreManager.initialize();
+    await backupRestoreManager.restore();
+
+    expect(
+      backupRestoreManager.lastProgressError?.apiError,
+      isA<PlatformException>(),
+    );
+    expect(backupRestoreManager.isInProgress, isFalse);
+    verifyNever(managers.app.init(isStartup: false));
+  });
+
   test("Restore downloads empty images that already exist", () async {
     var filesResource = stubRestore(
       localImages: ["images/1$imgExt", "images/2$imgExt", "images/3$imgExt"],
@@ -1519,6 +1587,8 @@ void main() {
 
     verify(mockIOSink.close()).called(1);
     verify(mockDatabase.delete()).called(1);
+    verifyNever(managers.localDatabaseManager.closeAndDeleteDatabase());
+    verifyNever(managers.localDatabaseManager.replaceDatabase(any));
   });
 
   test("Fetch files in multiple batches", () async {

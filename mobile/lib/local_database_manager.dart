@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:adair_flutter_lib/utils/log.dart';
 import 'package:adair_flutter_lib/wrappers/io_wrapper.dart';
@@ -54,6 +55,48 @@ class LocalDatabaseManager {
     await closeAndDeleteDatabase();
     _database = await openDb();
     await AppManager.get.init(isStartup: false);
+  }
+
+  /// Replaces the current database with [newDatabase], and opens it. If that
+  /// fails, the current database is put back and reopened, and the error is
+  /// rethrown.
+  Future<void> replaceDatabase(File newDatabase) async {
+    final path = databasePath();
+    final oldDatabase = IoWrapper.get.file("$path.old");
+    var isOldDatabaseCopied = false;
+
+    await _database.close();
+    try {
+      // Copied, rather than moved, so there's a database at [path] even if the
+      // app is killed partway through.
+      await IoWrapper.get.file(path).copy(oldDatabase.path);
+      isOldDatabaseCopied = true;
+      await newDatabase.rename(path);
+      _database = await openDb();
+    } catch (error, stackTrace) {
+      _log.e(
+        error,
+        reason: "Failed to replace database",
+        stackTrace: stackTrace,
+      );
+      if (isOldDatabaseCopied) {
+        await oldDatabase.rename(path);
+      }
+      _database = await openDb();
+      rethrow;
+    }
+
+    // The new database is already in use, so don't fail if this does. A file
+    // that's left behind is overwritten next time.
+    try {
+      await oldDatabase.delete();
+    } catch (error, stackTrace) {
+      _log.e(
+        error,
+        reason: "Failed to delete old database",
+        stackTrace: stackTrace,
+      );
+    }
   }
 
   String databasePath() => _database.path;

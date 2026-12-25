@@ -266,6 +266,14 @@ class MockFile extends Mock implements File {
   }
 
   @override
+  Future<File> copy(String? newPath) =>
+      (super.noSuchMethod(
+            Invocation.method(#copy, [newPath]),
+            returnValue: Future.value(File("")),
+          )
+          as Future<File>);
+
+  @override
   Future<FileSystemEntity> delete({bool? recursive = false}) {
     return (super.noSuchMethod(
           Invocation.method(#delete, [], {#recursive: recursive}),
