@@ -51,9 +51,9 @@ void main() {
     },
   );
 
-  test("HTTP errors are logged as debug messages", () async {
+  Future<void> verifyLogLevel(int statusCode, String level) async {
     var response = MockResponse();
-    when(response.statusCode).thenReturn(HttpStatus.gatewayTimeout);
+    when(response.statusCode).thenReturn(statusCode);
     when(response.body).thenReturn("");
     when(
       managers.lib.httpWrapper.httpGet(any),
@@ -61,9 +61,32 @@ void main() {
 
     await expectLater(
       () => getRest(managers.lib.httpWrapper, Uri.parse("www.example.com")),
-      prints(startsWith("D/")),
+      prints(startsWith("$level/")),
     );
-  });
+  }
+
+  for (var statusCode in [
+    HttpStatus.badGateway,
+    HttpStatus.serviceUnavailable,
+    HttpStatus.gatewayTimeout,
+  ]) {
+    test("Temporary server error $statusCode is a debug log", () async {
+      await verifyLogLevel(statusCode, "D");
+    });
+  }
+
+  for (var statusCode in [
+    HttpStatus.badRequest,
+    HttpStatus.unauthorized,
+    HttpStatus.forbidden,
+    HttpStatus.notFound,
+    HttpStatus.tooManyRequests,
+    HttpStatus.internalServerError,
+  ]) {
+    test("HTTP error $statusCode is logged as an error", () async {
+      await verifyLogLevel(statusCode, "E");
+    });
+  }
 
   test("getRestJson invalid JSON", () async {
     var response = MockResponse();
