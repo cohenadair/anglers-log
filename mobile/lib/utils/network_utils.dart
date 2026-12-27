@@ -72,7 +72,8 @@ Future<Response?> _sendRest(
   }
 
   if (response.statusCode != HttpStatus.ok && returnNullOnHttpError) {
-    _log.e(
+    // Not an error in the app; servers fail temporarily and callers handle null.
+    _log.d(
       "Error in REST response: ${response.statusCode}: ${response.body},"
       " query=$uri",
     );

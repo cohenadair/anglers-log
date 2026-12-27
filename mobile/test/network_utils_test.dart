@@ -51,6 +51,20 @@ void main() {
     },
   );
 
+  test("HTTP errors are logged as debug messages", () async {
+    var response = MockResponse();
+    when(response.statusCode).thenReturn(HttpStatus.gatewayTimeout);
+    when(response.body).thenReturn("");
+    when(
+      managers.lib.httpWrapper.httpGet(any),
+    ).thenAnswer((_) => Future.value(response));
+
+    await expectLater(
+      () => getRest(managers.lib.httpWrapper, Uri.parse("www.example.com")),
+      prints(startsWith("D/")),
+    );
+  });
+
   test("getRestJson invalid JSON", () async {
     var response = MockResponse();
     when(response.statusCode).thenReturn(HttpStatus.ok);
