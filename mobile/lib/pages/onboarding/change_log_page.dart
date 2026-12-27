@@ -34,6 +34,7 @@ class ChangeLogPage extends StatelessWidget {
           ),
         ),
         Container(height: paddingDefault),
+        _build2_9_1(context),
         _build2_9_0(context),
         _build2_8_5(context),
         _build2_8_4(context),
@@ -84,10 +85,28 @@ class ChangeLogPage extends StatelessWidget {
     );
   }
 
+  Widget _build2_9_1(BuildContext context) {
+    return ExpansionListItem(
+      title: Text(_buildVersionText(context, "2.9.1")),
+      isExpanded: true,
+      children: [
+        BulletList(
+          padding: insetsHorizontalDefaultBottomDefault,
+          items: {
+            BulletListItem(L10n.get.app.changeLog_291_1),
+            BulletListItem(L10n.get.app.changeLog_291_2),
+            BulletListItem(L10n.get.app.changeLog_291_3),
+            BulletListItem(L10n.get.app.changeLog_291_4),
+          },
+        ),
+      ],
+    );
+  }
+
   Widget _build2_9_0(BuildContext context) {
     return ExpansionListItem(
       title: Text(_buildVersionText(context, "2.9.0")),
-      isExpanded: true,
+      isExpanded: false,
       children: [
         BulletList(
           padding: insetsHorizontalDefaultBottomDefault,

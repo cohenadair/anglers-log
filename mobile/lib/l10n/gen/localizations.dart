@@ -6292,6 +6292,30 @@ abstract class AnglersLogLocalizations {
   /// **'Tide details can now be added to trips.'**
   String get changeLog_290_2;
 
+  /// No description provided for @changeLog_291_1.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed an issue where GPS trails could stay empty if started before your location was known.'**
+  String get changeLog_291_1;
+
+  /// No description provided for @changeLog_291_2.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed an issue where data could be lost if restoring a backup failed.'**
+  String get changeLog_291_2;
+
+  /// No description provided for @changeLog_291_3.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed an issue where the pin could be off-centre after dragging the map while editing coordinates.'**
+  String get changeLog_291_3;
+
+  /// No description provided for @changeLog_291_4.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed an issue where the time of a catch or trip could shift when its date was changed.'**
+  String get changeLog_291_4;
+
   /// No description provided for @changeLog_2720_1.
   ///
   /// In en, this message translates to:

@@ -3603,6 +3603,22 @@ class AnglersLogLocalizationsEs extends AnglersLogLocalizations {
       'Ahora se pueden agregar detalles de la marea a los viajes.';
 
   @override
+  String get changeLog_291_1 =>
+      'Se corrigió un problema por el que los recorridos GPS podían quedar vacíos si se iniciaban antes de conocer tu ubicación.';
+
+  @override
+  String get changeLog_291_2 =>
+      'Se corrigió un problema por el que se podían perder datos si fallaba la restauración de una copia de seguridad.';
+
+  @override
+  String get changeLog_291_3 =>
+      'Se corrigió un problema por el que el marcador podía quedar descentrado después de arrastrar el mapa al editar las coordenadas.';
+
+  @override
+  String get changeLog_291_4 =>
+      'Se corrigió un problema por el que la hora de una captura o un viaje podía cambiar al modificar su fecha.';
+
+  @override
   String get changeLog_2720_1 => 'Se corrigió un bloqueo al abrir el mapa.';
 
   @override

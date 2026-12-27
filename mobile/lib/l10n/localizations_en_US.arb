@@ -18,5 +18,6 @@
   "saveFishingLicensePageExistsMessage": "License already exists",
   "morePageFishingLicenses": "Licenses",
   "proPageFishingLicenses": "Manage licenses",
-  "changeLog_290_1": "Added licenses, with photos of the front and back."
+  "changeLog_290_1": "Added licenses, with photos of the front and back.",
+  "changeLog_291_3": "Fixed an issue where the pin could be off-center after dragging the map while editing coordinates."
 }

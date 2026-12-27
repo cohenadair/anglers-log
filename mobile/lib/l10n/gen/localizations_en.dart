@@ -3557,6 +3557,22 @@ class AnglersLogLocalizationsEn extends AnglersLogLocalizations {
   String get changeLog_290_2 => 'Tide details can now be added to trips.';
 
   @override
+  String get changeLog_291_1 =>
+      'Fixed an issue where GPS trails could stay empty if started before your location was known.';
+
+  @override
+  String get changeLog_291_2 =>
+      'Fixed an issue where data could be lost if restoring a backup failed.';
+
+  @override
+  String get changeLog_291_3 =>
+      'Fixed an issue where the pin could be off-centre after dragging the map while editing coordinates.';
+
+  @override
+  String get changeLog_291_4 =>
+      'Fixed an issue where the time of a catch or trip could shift when its date was changed.';
+
+  @override
   String get changeLog_2720_1 => 'Fixed a crash opening the map.';
 
   @override
@@ -3715,6 +3731,10 @@ class AnglersLogLocalizationsEnUs extends AnglersLogLocalizationsEn {
   @override
   String get changeLog_290_1 =>
       'Added licenses, with photos of the front and back.';
+
+  @override
+  String get changeLog_291_3 =>
+      'Fixed an issue where the pin could be off-center after dragging the map while editing coordinates.';
 
   @override
   String get changeLog_2717_2 =>
