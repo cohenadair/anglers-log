@@ -7,6 +7,15 @@ import 'package:http/http.dart';
 
 const _log = Log("NetworkUtils");
 
+/// Responses sent when a server is briefly down or overloaded. There's nothing
+/// to fix in the app, so these aren't logged as errors. All others are, such as
+/// a rejected API key.
+const _temporaryServerErrors = {
+  HttpStatus.badGateway,
+  HttpStatus.serviceUnavailable,
+  HttpStatus.gatewayTimeout,
+};
+
 Future<Response?> getRest(
   HttpWrapper httpWrapper,
   Uri uri, {
@@ -72,10 +81,14 @@ Future<Response?> _sendRest(
   }
 
   if (response.statusCode != HttpStatus.ok && returnNullOnHttpError) {
-    _log.e(
-      "Error in REST response: ${response.statusCode}: ${response.body},"
-      " query=$uri",
-    );
+    var msg =
+        "Error in REST response: ${response.statusCode}: ${response.body},"
+        " query=$uri";
+    if (_temporaryServerErrors.contains(response.statusCode)) {
+      _log.d(msg);
+    } else {
+      _log.e(msg);
+    }
     return null;
   }
 
